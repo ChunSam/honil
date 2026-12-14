@@ -31,3 +31,6 @@ export function findEpoch(epochs: Epoch[], year: number): Epoch | null {
   }
   return null;
 }
+
+export const SLIDER_MIN_YEAR = -3000;
+export const SLIDER_MAX_YEAR = 2024;

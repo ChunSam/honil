@@ -191,7 +191,7 @@ honil/
 - ✅ `npm run dev` shows an empty page, the source GeoJSON is local, and the license is documented
 
 ### Phase 1 — Globe + year slider (2 days)
-- [ ] **1-1** `build-epochs.ts`: collect all FromYear/ToYear boundaries into an epoch list →
+- [x] **1-1** `build-epochs.ts`: collect all FromYear/ToYear boundaries into an epoch list →
   extract polities per epoch → simplify with mapshaper → write TopoJSON
 - [x] **1-2** Unit tests: arbitrary year → correct epoch; boundary inclusion (FromYear/ToYear);
   negative (BCE) years. *(Write these before 1-1's lookup code — see CLAUDE.md.)*

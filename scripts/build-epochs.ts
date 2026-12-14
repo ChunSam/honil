@@ -1,0 +1,161 @@
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { Feature, Polygon, MultiPolygon } from "geojson";
+import mapshaper from "mapshaper";
+import type * as Topo from "topojson-specification";
+import {
+  computeEpochs,
+  isActive,
+  SLIDER_MIN_YEAR,
+  SLIDER_MAX_YEAR,
+} from "../src/data/epochs.ts";
+
+type SourceFeature = Feature<
+  Polygon | MultiPolygon,
+  {
+    Type: string;
+    Name: string;
+    FromYear: number;
+    ToYear: number;
+    Wikidata?: string | null;
+    Wikipedia: string;
+  }
+>;
+
+export function selectPolities(features: SourceFeature[]) {
+  return features
+    .filter((f) => f.properties.Type === "POLITY")
+    .map(({ geometry, properties: p }) => {
+      const wikidata = p.Wikidata ?? "";
+      const id =
+        wikidata ||
+        p.Name.toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, "-")
+          .replace(/^-|-$/g, "");
+      return {
+        type: "Feature" as const,
+        geometry,
+        properties: {
+          id,
+          name: p.Name,
+          from: p.FromYear,
+          to: p.ToYear,
+          wikidata,
+          wikipedia: p.Wikipedia,
+        },
+      };
+    });
+}
+
+type Polity = ReturnType<typeof selectPolities>[number]["properties"];
+type Shape = (Topo.Polygon | Topo.MultiPolygon) & { properties: Polity };
+
+export function* partitionEpochs<T extends { from: number; to: number }>(
+  ranges: T[],
+) {
+  for (const epoch of computeEpochs(ranges)) {
+    const start = Math.max(epoch.start, SLIDER_MIN_YEAR);
+    const end = Math.min(epoch.end, SLIDER_MAX_YEAR);
+    if (start > end) continue;
+    const active = ranges.filter(({ from, to }) => isActive(from, to, start));
+    yield { start, end, file: `${start}.topojson`, active };
+  }
+}
+
+export function epochTopology(
+  source: Pick<Topo.Topology, "arcs" | "transform">,
+  shapes: Shape[],
+): Topo.Topology {
+  const arcs: Topo.Arc[] = [];
+  const indices = new Map<number, number>();
+  function ring(ids: number[]) {
+    return ids.map((id) => {
+      // TopoJSON uses the bitwise complement for backwards traversal.
+      const index = id < 0 ? ~id : id;
+      let local = indices.get(index);
+      if (local === undefined) {
+        local = arcs.length;
+        indices.set(index, local);
+        arcs.push(source.arcs[index]);
+      }
+      return id < 0 ? ~local : local;
+    });
+  }
+  const geometries = shapes.map((shape) =>
+    shape.type === "Polygon"
+      ? { ...shape, arcs: shape.arcs.map(ring) }
+      : { ...shape, arcs: shape.arcs.map((polygon) => polygon.map(ring)) },
+  );
+  return {
+    type: "Topology",
+    transform: source.transform,
+    arcs,
+    objects: { polities: { type: "GeometryCollection", geometries } },
+  };
+}
+
+async function simplify() {
+  const path = join(
+    import.meta.dirname,
+    "../data-raw/cliopatria/cliopatria.geojson",
+  );
+  const features = selectPolities(
+    JSON.parse(await readFile(path, "utf8")).features,
+  );
+  // Overlapping borders from different centuries must simplify independently.
+  const output = await mapshaper.applyCommands(
+    "-i polities.geojson no-topology -simplify 65% keep-shapes no-repair -o format=topojson quantization=100000",
+    { "polities.geojson": { type: "FeatureCollection", features } },
+  );
+  const topology: Topo.Topology = JSON.parse(output["polities.json"]);
+  const layer = topology.objects.polities;
+  if (
+    layer.type !== "GeometryCollection" ||
+    layer.geometries.length !== features.length ||
+    layer.geometries.some(
+      (g) => g.type !== "Polygon" && g.type !== "MultiPolygon",
+    )
+  ) {
+    throw new Error("Simplification lost polity geometry");
+  }
+  return { topology, shapes: layer.geometries as Shape[] };
+}
+
+async function main() {
+  const { topology, shapes } = await simplify();
+  const output = join(import.meta.dirname, "../public/data/base");
+  await rm(output, { recursive: true, force: true });
+  await mkdir(output, { recursive: true });
+  const epochs = [];
+  const sizes = [];
+  const ranges = shapes.map((shape) => ({
+    shape,
+    from: shape.properties.from,
+    to: shape.properties.to,
+  }));
+  for (const { active, ...epoch } of partitionEpochs(ranges)) {
+    const json = JSON.stringify(
+      epochTopology(
+        topology,
+        active.map((r) => r.shape),
+      ),
+    );
+    await writeFile(join(output, epoch.file), json);
+    epochs.push(epoch);
+    sizes.push(Buffer.byteLength(json));
+  }
+  await writeFile(join(output, "epochs.json"), JSON.stringify(epochs));
+  sizes.sort((a, b) => a - b);
+  const total = sizes.reduce((sum, size) => sum + size, 0);
+  const n = sizes.length;
+  console.log({
+    epochs: n,
+    averageBytes: total / n,
+    medianBytes:
+      (sizes[Math.floor((n - 1) / 2)] + sizes[Math.floor(n / 2)]) / 2,
+    maxBytes: sizes.at(-1),
+    totalBytes: total,
+  });
+}
+
+if (import.meta.main) await main();
