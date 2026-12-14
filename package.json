@@ -7,6 +7,7 @@
     "fetch:cliopatria": "node scripts/fetch-cliopatria.ts",
     "fetch:ko-names": "node scripts/fetch-ko-names.ts",
     "build:data": "npm run fetch:cliopatria && npm run fetch:ko-names && node scripts/build-epochs.ts && node scripts/build-land.ts && node scripts/build-seas.ts && node scripts/build-overlay.ts",
+    "validate:overlay": "node scripts/validate-overlay.ts",
     "review:overlay": "node scripts/build-overlay.ts --review",
     "review:ko-names": "node scripts/review-ko-names.ts",
     "dev": "vite",
@@ -36,12 +37,15 @@
     "eslint-config-prettier": "^10.2.0",
     "mapshaper": "^0.8.23",
     "playwright-core": "^1.66.0",
+    "polygon-clipping": "^0.15.7",
     "prettier": "^3.10.3",
+    "robust-predicates": "^3.0.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
-    "yauzl": "^3.4.0"
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
   },
   "dependencies": {
     "globe.gl": "^2.46.2",

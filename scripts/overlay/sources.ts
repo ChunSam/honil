@@ -28,14 +28,20 @@ export function placePoint(id: string, entity?: Entity): Point {
 
 export async function loadPlaces(raw: string, ids: string[]) {
   const places: Record<string, Point> = {};
-  if (!ids.length) return places;
+  const errors = new Map<string, string>();
+  if (!ids.length) return { places, errors };
   for (const id of ids)
     if (!/^Q[1-9]\d*$/.test(id)) throw new Error("Invalid Wikidata ID " + id);
   const { batches } = await snapshot([...new Set(ids)].sort(), "places", raw);
   for (const { ids, response } of batches)
-    for (const id of ids)
-      places[id] = placePoint(id, resolveEntity(id, response));
-  return places;
+    for (const id of ids) {
+      try {
+        places[id] = placePoint(id, resolveEntity(id, response));
+      } catch (error) {
+        errors.set(id, String(error));
+      }
+    }
+  return { places, errors };
 }
 
 type Physical = {
