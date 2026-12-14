@@ -206,7 +206,7 @@ honil/
 ### Phase 2 — Korean localization (1 day)
 - [x] **2-1** `fetch-ko-names.ts`: batch-fetch Korean labels for Cliopatria's Wikidata IDs →
   `names/ko.json`. Missing labels fall back to English and are listed in a `missing_ko` report
-- [ ] **2-2** For the top 200 `missing_ko` polities by area, add manual translations in
+- [x] **2-2** For the top 200 `missing_ko` polities by area, add manual translations in
   `data-src/names-ko-manual.json`
 - [x] **2-3** Whole UI in Korean, including a "동해" sea label
 - ✅ At 500 BCE, 500, 1000, and 1500, all major polity names show in Korean

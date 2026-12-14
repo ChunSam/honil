@@ -1,3 +1,4 @@
+import { polityId } from "./polity-id.ts";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Feature, Polygon, MultiPolygon } from "geojson";
@@ -27,11 +28,7 @@ export function selectPolities(features: SourceFeature[]) {
     .filter((f) => f.properties.Type === "POLITY")
     .map(({ geometry, properties: p }) => {
       const wikidata = p.Wikidata ?? "";
-      const id =
-        wikidata ||
-        p.Name.toLowerCase()
-          .replace(/[^\p{L}\p{N}]+/gu, "-")
-          .replace(/^-|-$/g, "");
+      const id = polityId(p);
       return {
         type: "Feature" as const,
         geometry,
