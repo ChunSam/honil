@@ -82,7 +82,7 @@ Before finalizing (tracked in §9):
 | Wikidata Korean labels | Korean state names | CC0 | Look up via Cliopatria's `Wikidata` IDs |
 | [Natural Earth](https://www.naturalearthdata.com/) rivers, coastlines, physical features | Natural-feature anchors for overlay borders | Public domain | Phase 3 |
 | Wikidata place coordinates | Place anchors (fortresses, capitals) for overlay borders | CC0 | Phase 3 |
-| East Asia override layer (built by Claude from evidence, human-reviewed) | Korean-scholarship override | Our own (license decided after 0-2) | Phase 3 |
+| East Asia override layer (built by Claude from evidence, human-reviewed) | Korean-scholarship override | Our own, CC BY 4.0 | Phase 3 |
 
 Cliopatria fields: `Name`, `geometry` (EPSG:4326 polygons), `Area`, `Type` (POLITY/RELATION),
 `FromYear`, `ToYear` (negative = BCE, both ends inclusive), `Wikipedia`, `Wikidata`, `SeshatID`.
@@ -284,7 +284,7 @@ honil/
 - [x] Revenue model: MVP free and non-commercial; revisit after there are users (decided 2026-12-14)
 - [x] Overlay authoring: Claude builds from evidence, human reviews (decided 2026-12-14; replaces the geojson.io vs. QGIS question)
 - [x] Repo and code license: public repo, MIT for code (decided 2026-12-14)
-- [ ] Data license for our overlay and event data (after Task 0-2)
+- [x] Data license for our overlay and event data: CC BY 4.0 (decided 2026-12-14, see `docs/licenses.md`)
 - [ ] When to extend to late Joseon – modern era
 
 ## References

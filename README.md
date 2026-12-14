@@ -15,4 +15,4 @@ npm run dev
 
 ## 라이선스
 
-[MIT 라이선스](LICENSE)는 코드에만 적용되며, 데이터 라이선스는 작업 0-2에서 결정합니다.
+코드는 [MIT 라이선스](LICENSE)를 따릅니다. 혼일이 직접 만든 데이터(`data-src/`)는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)을 따릅니다. 원본 데이터의 출처와 사용 조건은 [docs/licenses.md](docs/licenses.md)에 있습니다.
