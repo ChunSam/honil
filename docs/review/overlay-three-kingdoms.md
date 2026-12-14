@@ -1,6 +1,6 @@
 # Three Kingdoms review · 400 and 476
 
-**Hold for human review.** Both snapshots replace the full mainland outline of the Gaya aggregate ("가야", Q28084). They show three margins per year, the eastern contact with Silla, the southern coast and the western inland limit. The unchanged base still puts "고령 대가야읍" inside Silla and leaves substantial gaps around the new outline. See the measurements below before approving either feature.
+**Approved by the human reviewer on 2026-12-14 (`reviewed: true`).** Both snapshots replace the full mainland outline of the Gaya aggregate ("가야", Q28084). They show three margins per year, the eastern contact with Silla, the southern coast and the western inland limit. The unchanged base still puts "고령 대가야읍" inside Silla and leaves substantial gaps around the new outline. See the measurements below before approving either feature.
 
 [우리역사넷, 철의 나라 가야][school] explains the shift in leadership from "김해 금관가야" to "고령 대가야". The base uses one outline from 347 through 533. These drafts retain a single identity because the evidence does not delimit the member states. The school text is an older public education source. I could not verify exact lines across the authorized 2022 editions.
 
