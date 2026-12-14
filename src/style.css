@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #070f1d;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  height: 100dvh;
+}
+
+[role="alert"] {
+  position: fixed;
+  inset: 1rem 1rem auto;
+  background: #481f29;
+  padding: 1rem;
+  text-align: center;
+}

@@ -195,7 +195,7 @@ honil/
   extract polities per epoch → simplify with mapshaper → write TopoJSON
 - [x] **1-2** Unit tests: arbitrary year → correct epoch; boundary inclusion (FromYear/ToYear);
   negative (BCE) years. *(Write these before 1-1's lookup code — see CLAUDE.md.)*
-- [ ] **1-3** Render the globe with globe.gl; color current-epoch polygons per polity
+- [x] **1-3** Render the globe with globe.gl; color current-epoch polygons per polity
   (stable across epochs: color = hash of Wikidata ID)
 - [ ] **1-4** Bottom year slider (3000 BCE – 2024), labels "기원전 108년" / "476년".
   While dragging, reload only when the epoch changes

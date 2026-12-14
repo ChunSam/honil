@@ -19,7 +19,10 @@ export function computeEpochs(ranges: { from: number; to: number }[]): Epoch[] {
   return epochs;
 }
 
-export function findEpoch(epochs: Epoch[], year: number): Epoch | null {
+export function findEpoch<T extends Epoch>(
+  epochs: T[],
+  year: number,
+): T | null {
   let low = 0;
   let high = epochs.length - 1;
   while (low <= high) {
