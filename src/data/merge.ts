@@ -5,7 +5,7 @@ import { isActive } from "./epochs.ts";
 import type { PolityFeature } from "./loader";
 
 export type OverlayFeature = Feature<
-  Polygon,
+  Polygon | null,
   Pick<
     Overlay["properties"],
     | "id"
@@ -78,6 +78,7 @@ export function mergeYear(
     ({ properties: p }) => !hidden.has(p.id) && !hidden.has(p.wikidata),
   );
   for (const { geometry, properties: p } of active) {
+    if (!geometry) continue; // A removal has already taken effect above.
     const span = p.wikidata
       ? base.find(
           ({ properties: b }) =>

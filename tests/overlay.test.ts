@@ -193,6 +193,11 @@ it("builds a cached synthetic recipe, plots it and excludes it in production", a
   vi.stubGlobal("fetch", request);
   try {
     const dir = join(root, "data-src/overlay");
+    await mkdir(join(root, "data-src"), { recursive: true });
+    await copyFile(
+      "data-src/theories.json",
+      join(root, "data-src/theories.json"),
+    );
     const output = async () =>
       JSON.parse(
         await readFile(
@@ -202,6 +207,11 @@ it("builds a cached synthetic recipe, plots it and excludes it in production", a
       );
     await buildOverlay(root, false, layers);
     expect((await output()).features).toEqual([]);
+    expect(
+      JSON.parse(
+        await readFile(join(root, "public/data/theories.json"), "utf8"),
+      ),
+    ).toEqual(JSON.parse(await readFile("data-src/theories.json", "utf8")));
     await mkdir(dir, { recursive: true });
     const raw = join(root, "data-raw/cliopatria");
     await mkdir(raw, { recursive: true });
@@ -298,6 +308,11 @@ it("preserves recipe diagnostics when source data is unavailable", async () => {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
   try {
     const dir = join(root, "data-src/overlay");
+    await mkdir(join(root, "data-src"), { recursive: true });
+    await copyFile(
+      "data-src/theories.json",
+      join(root, "data-src/theories.json"),
+    );
     await mkdir(dir, { recursive: true });
     await copyFile(fixture, join(dir, "example.json"));
     await writeFile(join(dir, "broken.json"), "{");

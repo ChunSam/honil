@@ -17,7 +17,9 @@ export async function buildOverlay(
   );
   for (const { properties: p } of features)
     console.log(
-      `${p.id}: ${(p.unsupportedShare * 100).toFixed(2)}% unsupported`,
+      p.removeOnly
+        ? p.id + " (removal only)"
+        : `${p.id}: ${(p.unsupportedShare * 100).toFixed(2)}% unsupported`,
     );
   if (review) {
     if (features.length)
@@ -26,6 +28,10 @@ export async function buildOverlay(
   }
   const out = join(root, "public/data/overlay");
   await mkdir(out, { recursive: true });
+  await writeFile(
+    join(root, "public/data/theories.json"),
+    JSON.stringify(result.theories),
+  );
   await writeFile(
     join(out, "east-asia.geojson"),
     JSON.stringify({ type: "FeatureCollection", features }),

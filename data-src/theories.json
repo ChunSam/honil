@@ -1,0 +1,70 @@
+[
+  {
+    "id": "nangnang-peninsula",
+    "group": "nangnang",
+    "group_name_ko": "낙랑군의 위치",
+    "name_ko": "한반도설",
+    "description_ko": "대부분의 연구자는 낙랑군의 중심지가 대동강 유역의 평양 일대에 있었다고 봐요. 대동강 남쪽에는 낙랑군의 관청 터가 남아 있어요. 평양에서는 낙랑군의 인구를 기록한 나무판인 목간도 발견됐어요.",
+    "default": true,
+    "from": -107,
+    "to": -92,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 낙랑군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011576"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061664"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 고조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+      },
+      {
+        "title": "우리역사넷 · 위만조선 멸망 후 군현의 설치와 전개",
+        "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 한사군의 성격과 변천",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 낙랑평야",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011578"
+      }
+    ]
+  },
+  {
+    "id": "nangnang-liaodong",
+    "group": "nangnang",
+    "group_name_ko": "낙랑군의 위치",
+    "name_ko": "요동설",
+    "description_ko": "일부 연구자는 낙랑군의 중심지가 지금의 중국 요동 지역에 있었다고 봐요. 옛 기록에 나오는 강과 지명을 오늘날의 어느 곳으로 보는지에 따라 해석이 달라져요. 요동설은 학계에서 소수 견해예요.",
+    "default": false,
+    "from": -107,
+    "to": -92,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 낙랑군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011576"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061664"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 고조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+      },
+      {
+        "title": "우리역사넷 · 위만조선 멸망 후 군현의 설치와 전개",
+        "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 한사군의 성격과 변천",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020"
+      }
+    ]
+  }
+]

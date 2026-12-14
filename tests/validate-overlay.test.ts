@@ -42,7 +42,14 @@ function check(...rows: unknown[]) {
   const input = parseRecipes(
     rows.map((row, i) => ({ file: i + ".json", text: JSON.stringify(row) })),
   );
-  return validate(input, places, layers, polities).issues;
+  return validate(
+    input,
+    places,
+    layers,
+    polities,
+    undefined,
+    ["example", "other", "x"].map((id) => ({ id, from: 1, to: 4 })),
+  ).issues;
 }
 it("accepts the full fixture, slider endpoints, inclusive single years and confidence 2", () => {
   expect(check(recipe({ from: -3000, to: 2024, confidence: 2 }))).toEqual([]);
@@ -306,7 +313,7 @@ it("uses the whole enclosing coast for a place + coast island without a connecto
   for (const coast of [ring, ring.slice().reverse()]) {
     const result = run([coast]);
     expect(result.issues).toEqual([]);
-    expect(result.features[0].geometry.coordinates).toEqual([coast]);
+    expect(result.features[0].geometry?.coordinates).toEqual([coast]);
     expect(result.features[0].properties).toMatchObject({
       unsupportedShare: 0,
       segments: [{ anchor: 1, start: 0, end: 4, unsupported: false }],

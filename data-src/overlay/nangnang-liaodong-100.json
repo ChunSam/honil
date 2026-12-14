@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "nangnang-liaodong-100",
+    "name_ko": "요동설에 따른 고조선 표시 삭제",
+    "name_en": "Gojoseon removal (Liaodong view)",
+    "from": -107,
+    "to": -92,
+    "replaces": ["Q28405"],
+    "theory": "nangnang-liaodong",
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "기원전 108년에 멸망한 고조선이 기본 지도에 남아 있어 지웠어요. 요동설에 따라 낙랑군의 경계를 그릴 만한 지점을 충분히 확인하지 못했어요. 빈 곳은 당시 누가 다스렸는지 지도에 표시하지 않은 지역이에요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 낙랑군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011576",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061664",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 고조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 위만조선 멸망 후 군현의 설치와 전개",
+        "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 한사군의 성격과 변천",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      }
+    ],
+    "anchors": [],
+    "removeOnly": true
+  }
+}
