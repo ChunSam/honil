@@ -1,4 +1,9 @@
-import { activeGroups, effectiveTheory } from "./data/theories";
+import {
+  activeGroups,
+  effectiveTheory,
+  parseTheoryChoices,
+  writeTheoryChoices,
+} from "./data/theories";
 import { setupTheories } from "./panel/theories";
 import { setupPanel } from "./panel/panel";
 import {
@@ -40,7 +45,8 @@ async function start() {
   const panel = setupPanel(container, names, theories);
   const globe = createGlobe(container, land, names, seas, panel.select);
   panel.bindClose(globe.clearSelection);
-  const choices = new Map<string, string>();
+  const url = new URL(location.href);
+  const choices = parseTheoryChoices(url.searchParams, theories);
   let theoryIds = new Set<string>();
   const select = createEpochSwitcher(
     epochs,
@@ -54,10 +60,9 @@ async function start() {
     (year) =>
       activeOverlays(overlays, year, theoryIds).map((f) => f.properties.id),
   );
-  const url = new URL(location.href);
   let timer: number;
   let lastSave = -Infinity;
-  function saveYear() {
+  function saveUrl() {
     lastSave = performance.now();
     history.replaceState(history.state, "", url);
   }
@@ -75,18 +80,20 @@ async function start() {
     );
     message.remove();
     select(year).catch(reportError);
+
+    url.searchParams.set("year", String(year));
+    writeTheoryChoices(url.searchParams, theories, choices);
+    // Coalesce continuous input to avoid browser history rate limits.
+    clearTimeout(timer);
+    const delay = lastSave + 350 - performance.now();
+    if (delay <= 0) saveUrl();
+    else timer = window.setTimeout(saveUrl, delay);
   }
 
   setupSlider(currentYear, (year) => {
     currentYear = year;
     render(year);
-    url.searchParams.set("year", String(year));
-    // Coalesce continuous input to avoid browser history rate limits.
-    clearTimeout(timer);
-    const delay = lastSave + 350 - performance.now();
-    if (delay <= 0) saveYear();
-    else timer = window.setTimeout(saveYear, delay);
   });
-  window.addEventListener("pagehide", saveYear);
+  window.addEventListener("pagehide", saveUrl);
 }
 start().catch(reportError);

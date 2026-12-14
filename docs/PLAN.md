@@ -274,7 +274,7 @@ honil/
   (e.g. `nangnang-peninsula` peninsula theory, `nangnang-liaodong` Liaodong theory)
 - [x] **4-2** Toggle UI that appears only within the relevant year range
   ("이 시기에는 학설이 나뉩니다")
-- [ ] **4-3** Default is the textbook theory. Store the selection in the URL query so it can be
+- [x] **4-3** Default is the textbook theory. Store the selection in the URL query so it can be
   shared
 - ✅ At 100 BCE, switching the toggle changes only the affected polygons, and each theory's
   sources show in the panel

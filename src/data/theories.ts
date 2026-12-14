@@ -23,3 +23,29 @@ export function effectiveTheory(
   const id = choices.get(group[0].group);
   return group.find((t) => t.id === id) ?? group.find((t) => t.default)!;
 }
+
+export function parseTheoryChoices(
+  params: URLSearchParams,
+  theories: Theory[],
+) {
+  const choices = new Map<string, string>();
+  const byId = new Map(theories.map((theory) => [theory.id, theory]));
+  for (const id of params.get("theory")?.split(",") ?? []) {
+    const theory = byId.get(id);
+    if (theory) choices.set(theory.group, theory.id);
+  }
+  return choices;
+}
+
+export function writeTheoryChoices(
+  params: URLSearchParams,
+  theories: Theory[],
+  choices: ReadonlyMap<string, string>,
+) {
+  // Keep choices for inactive groups in registry order across year changes.
+  const ids = theories
+    .filter((t) => !t.default && choices.get(t.group) === t.id)
+    .map((t) => t.id);
+  if (ids.length) params.set("theory", ids.join(","));
+  else params.delete("theory");
+}
