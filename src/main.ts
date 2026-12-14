@@ -22,6 +22,7 @@ import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
 import { createEpochSwitcher } from "./timeline/switcher";
 import { parseYear } from "./timeline/year";
+import { viewHref } from "./view-href";
 import "./style.css";
 
 const message = document.createElement("p");
@@ -37,6 +38,11 @@ function reportError(error: unknown) {
 
 async function start() {
   const url = new URL(location.href);
+  const about = document.querySelector<HTMLAnchorElement>(".about")!;
+  function syncAboutLink() {
+    about.href = viewHref("./about.html", url.searchParams);
+  }
+  syncAboutLink();
   let timer: number;
   let lastSave = -Infinity;
   function saveUrl() {
@@ -44,6 +50,8 @@ async function start() {
     history.replaceState(history.state, "", url);
   }
   function scheduleSave() {
+    // Navigation can happen before the throttled history update.
+    syncAboutLink();
     // Coalesce continuous input to avoid browser history rate limits.
     clearTimeout(timer);
     const delay = lastSave + 350 - performance.now();

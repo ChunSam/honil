@@ -12,6 +12,7 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
+      input: ["index.html", "about.html"],
       output: {
         codeSplitting: {
           includeDependenciesRecursively: false,
