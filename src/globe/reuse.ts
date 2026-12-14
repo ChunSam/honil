@@ -10,7 +10,8 @@ export function createPolityReuse() {
       // build-epochs simplifies all rows once and only reindexes arcs per epoch,
       // so the same Cliopatria row has identical geometry across epochs.
       const { id, name, from, to } = feature.properties;
-      const key = JSON.stringify([id, name, from, to]);
+      const key =
+        feature.properties.overlayId ?? JSON.stringify([id, name, from, to]);
       const matches = current.get(key) ?? [];
       let match = previous.get(key)?.[matches.length] ?? feature;
       // A cached input can itself have been reused for an earlier duplicate.

@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { collectPolities } from "./fetch-ko-names.ts";
+
 import type { Layers } from "./overlay/assemble.ts";
 import { loadLayers, loadPlaces } from "./overlay/sources.ts";
 import { parseRecipes, validate } from "./overlay/validate.ts";
@@ -9,10 +9,16 @@ function asError(error: unknown) {
   return error instanceof Error ? error : new Error(String(error));
 }
 
-async function polityIds(raw: string) {
+async function politySpans(raw: string) {
   const path = join(raw, "cliopatria/cliopatria.geojson");
   const data = JSON.parse(await readFile(path, "utf8"));
-  return new Set(collectPolities(data.features).keys());
+  const { selectPolities } = await import("./build-epochs.ts");
+  const spans = new Map<string, { polityFrom: number; polityTo: number }>();
+  for (const {
+    properties: { wikidata, polityFrom, polityTo },
+  } of selectPolities(data.features))
+    if (wikidata) spans.set(wikidata, { polityFrom, polityTo });
+  return spans;
 }
 
 export async function validateOverlay(
@@ -37,9 +43,11 @@ export async function validateOverlay(
     }
   }
   const input = parseRecipes(files);
-  const polities = input.rows.some((r) => r.replaces.length)
-    ? await polityIds(raw).catch(asError)
-    : new Set<string>();
+  const polities = input.rows.some(
+    (r) => r.replaces.length || r.properties?.wikidata,
+  )
+    ? await politySpans(raw).catch(asError)
+    : new Map();
   const anchors = input.rows.flatMap((r) => r.anchors ?? []);
   const ids = anchors.flatMap((a) => (a.kind === "place" ? [a.wikidata] : []));
   const { places, errors } = await loadPlaces(raw, ids).catch((error) => ({

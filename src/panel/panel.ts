@@ -33,9 +33,9 @@ export function setupPanel(container: HTMLElement, names: Names) {
     // Until every polity has a Korean name, fall back to the source name and
     // show the source name under a Korean one so reviewers can cross-check.
     title.textContent = displayName(selected.id, selected.name, names);
-    original.textContent = Object.hasOwn(names, selected.id)
-      ? selected.name
-      : "";
+    original.textContent =
+      selected.originalName ??
+      (Object.hasOwn(names, selected.id) ? selected.name : "");
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";

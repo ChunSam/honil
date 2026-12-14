@@ -61,7 +61,7 @@ it("ignores stale results, deduplicates input and prefetches only current neighb
   await select(24);
   finish(1);
   await first;
-  expect(show.mock.calls).toEqual([[21]]);
+  expect(show.mock.calls).toEqual([[21, 22]]);
   expect(load.mock.calls.flat()).toEqual([
     epochs[0],
     epochs[2],
@@ -82,5 +82,22 @@ it("suppresses stale errors and permits retrying a failed selection", async () =
   await expect(select(11)).rejects.toThrow("current");
   await first;
   await select(12);
-  expect(show).toHaveBeenCalledWith(11);
+  expect(show).toHaveBeenCalledWith(11, 12);
+});
+
+it("switches at overlay edges within an epoch, independent of ID order", async () => {
+  const show = vi.fn();
+  const select = createEpochSwitcher(
+    epochs,
+    async (e) => e.start,
+    show,
+    (year) => (year === 4 ? ["b", "a"] : year === 5 ? ["a", "b"] : []),
+  );
+  for (const year of [1, 3, 4, 5, 6, 11]) await select(year);
+  expect(show.mock.calls).toEqual([
+    [1, 1],
+    [1, 4],
+    [1, 6],
+    [11, 11],
+  ]);
 });

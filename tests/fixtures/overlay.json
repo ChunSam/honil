@@ -3,6 +3,7 @@
   "geometry": null,
   "properties": {
     "id": "fictional",
+    "wikidata": "Q999999990",
     "name_ko": "가상국",
     "name_en": "Fiction",
     "from": 1,

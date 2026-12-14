@@ -3,20 +3,22 @@ import { findEpoch, type Epoch } from "../data/epochs";
 export function createEpochSwitcher<E extends Epoch, T>(
   epochs: E[],
   load: (epoch: E) => Promise<T>,
-  show: (data: T) => void,
+  show: (data: T, year: number) => void,
+  overlayIds: (year: number) => string[] = () => [],
 ) {
-  let selected: E | undefined;
+  let selected: string | undefined;
   let revision = 0;
   return async (year: number) => {
     const epoch = findEpoch(epochs, year);
     if (!epoch) throw new Error(`No epoch for ${year}`);
-    if (epoch === selected) return;
-    selected = epoch;
+    const key = JSON.stringify([epoch.start, overlayIds(year).slice().sort()]);
+    if (key === selected) return;
+    selected = key;
     const request = ++revision;
     try {
       const data = await load(epoch);
       if (request !== revision) return;
-      show(data);
+      show(data, year);
     } catch (error) {
       if (request !== revision) return;
       selected = undefined;

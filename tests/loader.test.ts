@@ -45,7 +45,7 @@ test("decodes the polities layer without changing the topology", () => {
   expect(toPolities(topology)).toEqual([
     {
       type: "Feature",
-      properties,
+      properties: { ...properties, source: "cliopatria", reviewed: true },
       geometry: { type: "Polygon", coordinates: topology.arcs },
     },
   ]);

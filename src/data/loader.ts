@@ -1,6 +1,11 @@
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
+import {
+  normalizeBase,
+  runtimeOverlays,
+  type OverlayFeature,
+} from "./merge.ts";
 import type { Names } from "./names";
 import type { Epoch } from "./epochs";
 
@@ -14,14 +19,19 @@ type Polity = {
   polityTo: number;
   wikidata: string;
   wikipedia: string;
+  source?: "overlay" | "cliopatria";
+  reviewed?: boolean;
+  overlayId?: string;
+  originalName?: string;
 };
 export type PolityTopology = Topology<{ polities: GeometryCollection<Polity> }>;
 export type PolityFeature = Feature<Polygon | MultiPolygon, Polity>;
 
 export function toPolities(topology: PolityTopology): PolityFeature[] {
   // build-epochs validates that this collection contains only polygon geometries.
-  return feature(topology, topology.objects.polities)
-    .features as PolityFeature[];
+  return normalizeBase(
+    feature(topology, topology.objects.polities).features as PolityFeature[],
+  );
 }
 
 async function fetchData<T>(file: string): Promise<T> {
@@ -37,6 +47,13 @@ export type SeaLabel = {
   lng: number;
   rank: number;
 };
+
+export async function loadOverlays() {
+  const { features } = await fetchData<{ features: OverlayFeature[] }>(
+    "overlay/east-asia.geojson",
+  );
+  return runtimeOverlays(features, import.meta.env.DEV);
+}
 
 export function loadSeas() {
   return fetchData<SeaLabel[]>("base/seas.json");

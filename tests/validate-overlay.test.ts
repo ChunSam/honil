@@ -34,7 +34,7 @@ const layers: Layers = {
     ],
   ],
 };
-const polities = new Set(["Q999999990"]);
+const polities = new Map([["Q999999990", { polityFrom: -6, polityTo: 10 }]]);
 function recipe(changes: object = {}) {
   return { ...fixture, properties: { ...fixture.properties, ...changes } };
 }
@@ -50,14 +50,28 @@ it("accepts the full fixture, slider endpoints, inclusive single years and confi
     [],
   );
 });
-it.each(Object.keys(fixture.properties))("requires %s", (key) => {
+it("preserves the optional polity Wikidata ID", () => {
+  expect(check(recipe({ wikidata: undefined }))).toEqual([]);
+  const input = parseRecipes([
+    { file: "fixture.json", text: JSON.stringify(fixture) },
+  ]);
   expect(
-    check(recipe({ [key]: undefined })).some((i) => i.message.includes(key)),
-  ).toBe(true);
+    validate(input, places, layers, polities).features[0].properties.wikidata,
+  ).toBe("Q999999990");
 });
+it.each(Object.keys(fixture.properties).filter((key) => key !== "wikidata"))(
+  "requires %s",
+  (key) => {
+    expect(
+      check(recipe({ [key]: undefined })).some((i) => i.message.includes(key)),
+    ).toBe(true);
+  },
+);
 it.each([
   ["id", "../unsafe"],
   ["id", 1],
+  ["wikidata", "Q1x"],
+  ["wikidata", 123],
   ["name_ko", 3],
   ["name_en", " "],
   ["note_ko", false],
@@ -256,4 +270,16 @@ it("accepts HTTP source URLs and collects each missing place", () => {
       .slice(0, 3)
       .map((id) => "Missing place " + id),
   );
+});
+
+it("attaches the full base span to matched overlays only", () => {
+  const input = parseRecipes([
+    { file: "fixture.json", text: JSON.stringify(fixture) },
+  ]);
+
+  const { features } = validate(input, places, layers, polities);
+  expect(features[0].properties).toMatchObject({
+    polityFrom: -6,
+    polityTo: 10,
+  });
 });
