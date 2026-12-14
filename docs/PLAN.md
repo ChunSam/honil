@@ -284,7 +284,7 @@ honil/
   『역사』 and high school 『한국사』/『세계사』. `summary_ko` is 2–3 sentences. Each event has
   ≥ 1 source URL (Wikipedia only as a secondary source for world history). Claude drafts, a
   human reviews in the PR
-- [ ] **5-2** Two-column panel on the right (East / West), events within ±25 years
+- [x] **5-2** Two-column panel on the right (East / West), events within ±25 years
 - [ ] **5-3** Click an event → jump to its year, rotate the globe to its location, show a pin
 - ✅ At 476, the West column shows the fall of the Western Roman Empire and the East column shows
   contemporary events (e.g. King Jangsu of Goguryeo)
