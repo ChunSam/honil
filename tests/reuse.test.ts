@@ -10,6 +10,8 @@ function polity(): PolityFeature {
       name: "A",
       from: 1,
       to: 3,
+      polityFrom: 1,
+      polityTo: 3,
       wikidata: "",
       wikipedia: "",
     },

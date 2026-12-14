@@ -11,6 +11,8 @@ const properties = {
   name: "Example",
   from: -10,
   to: 5,
+  polityFrom: -10,
+  polityTo: 5,
   wikidata: "Q1",
   wikipedia: "",
 };

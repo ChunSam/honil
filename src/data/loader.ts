@@ -9,6 +9,8 @@ type Polity = {
   name: string;
   from: number;
   to: number;
+  polityFrom: number;
+  polityTo: number;
   wikidata: string;
   wikipedia: string;
 };

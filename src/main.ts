@@ -1,3 +1,4 @@
+import { setupPanel } from "./panel/panel";
 import { loadEpoch, loadEpochs, loadLand } from "./data/loader";
 import { createGlobe } from "./globe/globe";
 import { setupSlider } from "./timeline/slider";
@@ -17,8 +18,14 @@ function reportError(error: unknown) {
 
 async function start() {
   const [land, epochs] = await Promise.all([loadLand(), loadEpochs()]);
-  const globe = createGlobe(document.querySelector("main")!, land);
-  const select = createEpochSwitcher(epochs, loadEpoch, globe.setPolities);
+  const container = document.querySelector("main")!;
+  const panel = setupPanel(container);
+  const globe = createGlobe(container, land, panel.select);
+  panel.bindClose(globe.clearSelection);
+  const select = createEpochSwitcher(epochs, loadEpoch, (features) => {
+    globe.setPolities(features);
+    panel.update(features);
+  });
   const url = new URL(location.href);
   let timer: number;
   let lastSave = -Infinity;
