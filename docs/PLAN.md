@@ -1,0 +1,297 @@
+# Honil (혼일) — Work Plan
+
+> Working title: **혼일 — 한눈에 보는 세계사 지구본** ("Honil — world history on a globe, at a glance")
+>
+> Start with Phase 0 and go in order. Each Task is sized for one PR. A Phase is done only when
+> its ✅ exit criteria are met. Rules for working in this repo are in `/CLAUDE.md`.
+
+---
+
+## 1. Goal
+
+A website where moving a year slider over a globe shows which states and powers existed where in
+that year, at a glance.
+
+- **Audience:** middle/high school students and teachers in Korea. Baseline is the Korean public
+  education curriculum (see CLAUDE.md for the source precedence).
+- **Model:** the MVP is free and non-commercial. A revenue model is decided only after there are
+  users.
+- **Problem:** Korean schools teach East Asian and Western history separately, so students never
+  get a sense of what the whole world looked like at the same moment.
+- **Differentiators** (vs. A History of Nations and similar services):
+  1. **Korean-first:** state names, place names, and descriptions are all in Korean. "동해" and
+     Dokdo labeling.
+  2. **East Asia layer based on Korean scholarship (textbooks):** we draw Korean peninsula /
+     Manchuria / East Asia borders ourselves and override the public data.
+  3. **Theory comparison toggle:** contested areas (e.g. the location of the Lelang commandery,
+     낙랑군) are not reduced to one answer; users switch between scholarly theories. Every
+     territory shows its sources.
+  4. **East–West side by side:** an event panel showing what happened in the East and in the West
+     in the same years.
+
+## 1-1. Project name
+
+**Name: 혼일 (Honil)** — subtitle "한눈에 보는 세계사 지구본"
+
+- Origin: the 1402 Joseon world map *Honil Gangni Yeokdae Gukdo Jido* (혼일강리역대국도지도), an
+  early East Asian world map covering everything from Korea to Europe and Africa on one sheet.
+- Meaning: "unifying into one (혼일) the lands (강리) and historical capitals (역대국도) of many
+  states" — matches the intent of seeing Eastern and Western history as one, from a Korean
+  viewpoint.
+- The About page explains the name and introduces the original map.
+
+Alternatives considered: 천하도 (generic term, buried in search), 동시대 (common word), 그해 세계
+(weak as a brand), 누리연표 (no globe feel), Chronoglobe (English, loses the Korean identity).
+
+Before finalizing (tracked in §9):
+- [ ] Check domains (e.g. honil.kr, honil.app)
+- [ ] Search for existing services / trademarks with the same name (KIPRIS)
+- [ ] Repo name: `honil` (use the same for package and folder names)
+
+## 2. MVP scope
+
+| In | Out (post-MVP) |
+| --- | --- |
+| 3D globe + year slider (3000 BCE – 2024) | Battle / migration path animation |
+| Whole world: public data (Cliopatria) as-is | Reviewing borders worldwide |
+| East Asia override: **Three Kingdoms – early Joseon (1st c. BCE – 1450)** | Late Joseon – modern overrides |
+| Click a polity → Korean name, span, short description, sources | Accounts, favorites |
+| One theory toggle (Lelang location) | Multiple theory toggles |
+| East/West key events panel (~100 events) | Curriculum links, quizzes |
+| Static site deploy (no server) | Ads, payments |
+
+## 3. Tech stack
+
+| Area | Choice | Why |
+| --- | --- | --- |
+| Build | Vite + TypeScript | Light and fast, easy for Claude Code to work with |
+| Globe | **globe.gl** (three.js) | Polygon layers, labels, rotation built in. If blocked, consider MapLibre GL's globe projection |
+| UI | Plain TS + minimal CSS (no framework at first) | Simple screen. Consider Svelte if it grows |
+| Preprocessing | Node scripts + mapshaper (simplification) | Source data is large; shrink it to static files before build |
+| Deploy | **GitHub Pages** (decided 2026-12-14) | Static files only; repo, CI, and hosting all in GitHub keeps Task 6-4 simple. Revisit Cloudflare Pages only if traffic grows or a need appears (custom domain on Cloudflare, Korea latency, per-PR previews) |
+| Tests | Vitest (data transform and year lookup logic) | Bugs cluster in data logic more than in rendering |
+
+## 4. Data design
+
+### 4.1 Sources
+
+| Data | Use | License | Status |
+| --- | --- | --- | --- |
+| [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) `cliopatria.geojson` (~14k rows) | World base layer | **Must read LICENSE.md directly** (A History of Nations cites it as CC BY 4.0) | Verify in Phase 0 |
+| [historical-basemaps](https://github.com/aourednik/historical-basemaps) | Comparison / reference | GPL-3.0 (copyleft risk if shipped with our code → never the base layer) | Reference only |
+| Wikidata Korean labels | Korean state names | CC0 | Look up via Cliopatria's `Wikidata` IDs |
+| [Natural Earth](https://www.naturalearthdata.com/) rivers, coastlines, physical features | Natural-feature anchors for overlay borders | Public domain | Phase 3 |
+| Wikidata place coordinates | Place anchors (fortresses, capitals) for overlay borders | CC0 | Phase 3 |
+| East Asia override layer (built by Claude from evidence, human-reviewed) | Korean-scholarship override | Our own (license decided after 0-2) | Phase 3 |
+
+Cliopatria fields: `Name`, `geometry` (EPSG:4326 polygons), `Area`, `Type` (POLITY/RELATION),
+`FromYear`, `ToYear` (negative = BCE, both ends inclusive), `Wikipedia`, `Wikidata`, `SeshatID`.
+
+### 4.2 Build output (`public/data/`)
+
+```
+public/data/
+  base/epochs.json            # years where any border changes (slider snapping)
+  base/{epochStart}.topojson  # simplified world polygons per epoch
+  overlay/east-asia.geojson   # Korean-scholarship East Asia layer
+  names/ko.json               # Wikidata ID → Korean name
+  events/events.json          # East/West events
+```
+
+- Don't emit one file per year. Group by **epoch** (a span with no border change).
+  Slider value → find the epoch → load that file.
+- There is only one zoom level, so tune simplification for the whole-globe view
+  (target: ≤ 300 KB per epoch file).
+
+### 4.3 East Asia override schema
+
+```jsonc
+{
+  "type": "Feature",
+  "geometry": { "type": "Polygon", "coordinates": [] },  // built from `anchors` only
+  "properties": {
+    "id": "goguryeo-0475",
+    "name_ko": "고구려",
+    "name_en": "Goguryeo",
+    "from": 427,              // first year this border is valid
+    "to": 551,
+    "replaces": ["Q28405"],   // Wikidata IDs of Cliopatria polities hidden for this year range/area (illustrative ID)
+    "theory": null,           // theory ID if part of a theory toggle, else null
+    "confidence": 2,          // 1 = conjectural, 2 = moderate, 3 = certain (max 2 while reviewed = false)
+    "sources": [
+      { "title": "Document/source name", "url": "https://...", "license": "공공누리 1유형" }
+    ],
+    "anchors": [              // evidence for the geometry, in boundary order
+      { "kind": "place", "name_ko": "국내성", "wikidata": "Q…", "source": "https://..." },
+      { "kind": "feature", "name_ko": "청천강", "dataset": "naturalearth/rivers_lake_centerlines", "source": "https://..." },
+      { "kind": "gap", "unsupported": true, "note": "no evidence between the two anchors; straight join" }
+    ],
+    "reviewed": false,        // only a human sets true; unreviewed polygons are dev-only
+    "note_ko": "장수왕 평양 천도 이후 최대 판도 기준"
+  }
+}
+```
+
+**Rules**
+- Every override polygon must have at least one entry in `sources` and in `anchors`
+  (enforced by the validation script).
+- Geometry is built by Claude from evidence: documentary description → anchors (place
+  coordinates from Wikidata, natural features from Natural Earth) → polygon. Never guess, and
+  never trace textbook, published, or any other map image.
+- `reviewed` is set to `true` only by a human. Production builds drop `reviewed: false`
+  polygons; the dev server shows them (marked as unreviewed).
+- Baseline follows Korean public education: curriculum documents and writing guidelines first,
+  then content common to the authorized 『한국사』 textbooks. Where textbooks disagree, use a
+  theory toggle or `confidence: 1`.
+- For a theory toggle, put several polygons with different `theory` values in the same
+  year range/area; the UI shows only the selected theory.
+
+### 4.4 Event data (`events.json`)
+
+```jsonc
+{ "id": "fall-of-western-rome", "year": 476, "region": "west", "title_ko": "서로마 제국 멸망",
+  "lat": 41.9, "lng": 12.5, "summary_ko": "…", "source": "https://..." }
+```
+`region` is `east` / `west` / `other`. The panel shows events within ±25 years of the current
+year, in two columns (East / West).
+
+## 5. Repository layout (target)
+
+```
+honil/
+  CLAUDE.md               # rules for Claude Code
+  docs/PLAN.md            # this document
+  data-raw/               # downloaded sources (gitignored, fetched by script)
+  data-src/
+    overlay/              # East Asia override GeoJSON, built from anchors (committed, human-reviewed)
+    events/               # event sources (CSV or JSON)
+  scripts/
+    fetch-cliopatria.ts   # download sources
+    build-epochs.ts       # epoch split + simplify + TopoJSON
+    fetch-ko-names.ts     # Wikidata Korean labels
+    validate-overlay.ts   # override rule checks
+  src/
+    main.ts
+    globe/                # globe.gl setup, layer rendering
+    timeline/             # slider, epoch lookup
+    panel/                # polity info, event panel
+    data/                 # loaders, merge logic (base + overlay)
+  public/data/            # build output
+  tests/
+```
+
+## 6. Phases and Tasks
+
+### Phase 0 — Setup (0.5 day)
+- [ ] **0-1** `git init` + **public** GitHub repo with an MIT `LICENSE` (code only). Vite + TS project, ESLint/Prettier, Vitest. `.gitignore`
+  covers `data-raw/`, `node_modules/`, `.DS_Store`, `*.bak-*`
+- [ ] **0-2** Read Cliopatria's `LICENSE.md` → record in `docs/licenses.md`: commercial use,
+  redistribution of modified data, and the exact attribution text
+- [ ] **0-3** `fetch-cliopatria.ts`: download the zip → extract into `data-raw/`
+- ✅ `npm run dev` shows an empty page, the source GeoJSON is local, and the license is documented
+
+### Phase 1 — Globe + year slider (2 days)
+- [ ] **1-1** `build-epochs.ts`: collect all FromYear/ToYear boundaries into an epoch list →
+  extract polities per epoch → simplify with mapshaper → write TopoJSON
+- [ ] **1-2** Unit tests: arbitrary year → correct epoch; boundary inclusion (FromYear/ToYear);
+  negative (BCE) years. *(Write these before 1-1's lookup code — see CLAUDE.md.)*
+- [ ] **1-3** Render the globe with globe.gl; color current-epoch polygons per polity
+  (stable across epochs: color = hash of Wikidata ID)
+- [ ] **1-4** Bottom year slider (3000 BCE – 2024), labels "기원전 108년" / "476년".
+  While dragging, reload only when the epoch changes
+- [ ] **1-5** Hover a polity → name tooltip; click → side panel with name and span
+- ✅ Dragging the slider end to end changes borders without stutter (epoch switch ≤ 200 ms).
+  Average epoch file ≤ 300 KB
+
+### Phase 2 — Korean localization (1 day)
+- [ ] **2-1** `fetch-ko-names.ts`: batch-fetch Korean labels for Cliopatria's Wikidata IDs →
+  `names/ko.json`. Missing labels fall back to English and are listed in a `missing_ko` report
+- [ ] **2-2** For the top 200 `missing_ko` polities by area, add manual translations in
+  `data-src/names-ko-manual.json`
+- [ ] **2-3** Whole UI in Korean, including a "동해" sea label
+- ✅ At 500 BCE, 500, 1000, and 1500, all major polity names show in Korean
+
+### Phase 3 — East Asia override (longest: 1–2 weeks)
+- [ ] **3-1** Audit how Cliopatria draws East Asia: screenshots at 100 BCE, 400, 700, 1000, 1400
+  plus an issue list in `docs/east-asia-audit.md` (e.g. Goguryeo extent, the Four Han
+  Commanderies, Balhae, Goryeo's northern border)
+- [ ] **3-2** Anchor tooling: fetch Natural Earth physical layers (rivers, coastlines) into
+  `data-raw/`, plus a script that resolves place anchors (Wikidata coordinates) and assembles
+  a polygon from an ordered `anchors` list. Per-period files go in `data-src/overlay/`.
+  Also a review aid: render each polygon over the anchors as a screenshot for the human reviewer
+- [ ] **3-3** `validate-overlay.ts`: required fields, ≥ 1 `sources`, ≥ 1 `anchors`,
+  `from ≤ to`, valid polygons (no self-intersection), no overlap within the same theory in the
+  same year, `confidence ≤ 2` when `reviewed` is false. Production build drops unreviewed
+  polygons
+- [ ] **3-4** Merge logic: if an overlay exists for the current year, hide the Cliopatria
+  polities in `replaces` and draw the overlay. With unit tests (tests first)
+- [ ] **3-5** First override data: Three Kingdoms (Goguryeo, Baekje, Silla, Gaya),
+  Balhae / Unified Silla, Goryeo, early Joseon. 2–3 representative borders per period.
+  Claude builds each from evidence (textbook-common description → anchors → polygon) with
+  `reviewed: false`; the human checks the review screenshots and sets `reviewed: true`.
+  One period per PR keeps reviews small
+- [ ] **3-6** Polity panel shows `note_ko`, `confidence`, and source links. Borders with
+  confidence 1 are drawn dashed
+- ✅ Validation passes in CI. At each period's representative year, the Korean peninsula and
+  Manchuria render from reviewed overlay polygons
+
+### Phase 4 — Theory toggle (2 days)
+- [ ] **4-1** `data-src/theories.json`: theory ID, name, description, sources
+  (e.g. `nangnang-peninsula` peninsula theory, `nangnang-liaodong` Liaodong theory)
+- [ ] **4-2** Toggle UI that appears only within the relevant year range
+  ("이 시기에는 학설이 나뉩니다")
+- [ ] **4-3** Default is the textbook theory. Store the selection in the URL query so it can be
+  shared
+- ✅ At 100 BCE, switching the toggle changes only the affected polygons, and each theory's
+  sources show in the panel
+
+### Phase 5 — East/West event panel (2 days)
+- [ ] **5-1** Write ~100 events (≈50 East, ≈50 West), prioritizing events in middle school
+  『역사』 and high school 『한국사』/『세계사』. `summary_ko` is 2–3 sentences. Each event has
+  ≥ 1 source URL (Wikipedia only as a secondary source for world history). Claude drafts, a
+  human reviews in the PR
+- [ ] **5-2** Two-column panel on the right (East / West), events within ±25 years
+- [ ] **5-3** Click an event → jump to its year, rotate the globe to its location, show a pin
+- ✅ At 476, the West column shows the fall of the Western Roman Empire and the East column shows
+  contemporary events (e.g. King Jangsu of Goguryeo)
+
+### Phase 6 — Polish and deploy (1 day)
+- [ ] **6-1** Mobile layout (panels become bottom sheets)
+- [ ] **6-2** Loading: load the first-screen epoch first, lazy-load the rest
+- [ ] **6-3** About page: data sources and license attribution, notice that "historical borders
+  are approximate and vary by theory", error report link, origin of the name
+- [ ] **6-4** GitHub Actions: tests + overlay validation + build + deploy to GitHub Pages
+  (set Vite `base` to the repo path, e.g. `/honil/`, unless a custom domain is used)
+- ✅ Works on desktop and mobile at the public URL. Attribution meets the license requirements
+
+## 7. Risks and mitigations
+
+| Risk | Mitigation |
+| --- | --- |
+| Cliopatria license forbids commercial use | Check in Phase 0. If blocked, launch non-commercial or swap the source |
+| East Asia border disputes (Lelang, Goguryeo/Balhae extent, 동해/독도) | Sources required, theory toggle, confidence display, criteria stated on the About page |
+| Disagreement even within "Korean view" (academia vs. fringe) | Default to the mainstream textbook view; offer other theories as toggles and say so |
+| Claude-built borders look precise but are wrong | Evidence-only pipeline with recorded `anchors`, unsupported segments marked, `reviewed` set only by a human, unreviewed polygons excluded from production |
+| Override workload explodes | MVP limited to Three Kingdoms – early Joseon, 2–3 representative borders per period |
+| Large source data makes the app slow | Epoch split + simplification + lazy load; numeric targets in exit criteria |
+| Gaps/overlaps where overlay meets base layer | Consider cutting overlay areas out of the base layer (difference) at merge; visual checklist |
+
+## 8. Open decisions
+
+- [ ] Finalize the name "혼일" (after the domain/trademark checks in §1-1)
+- [x] Baseline for default theories: Korean public education (decided 2026-12-14, see CLAUDE.md)
+- [ ] Which contested points besides Lelang get a toggle
+- [x] Revenue model: MVP free and non-commercial; revisit after there are users (decided 2026-12-14)
+- [x] Overlay authoring: Claude builds from evidence, human reviews (decided 2026-12-14; replaces the geojson.io vs. QGIS question)
+- [x] Repo and code license: public repo, MIT for code (decided 2026-12-14)
+- [ ] Data license for our overlay and event data (after Task 0-2)
+- [ ] When to extend to late Joseon – modern era
+
+## References
+
+- Cliopatria paper: https://doi.org/10.1038/s41597-025-04516-9
+- Similar services: A History of Nations (https://42-apps.github.io/ahistoryofnations/app/nations.html),
+  GeaCron, OldMapsOnline TimeMap
+- Northeast Asian History Map project controversy (2015–2017): a state-led historical atlas was
+  halted over disputes about theories → the reason theory toggles and source attribution are
+  design principles here
