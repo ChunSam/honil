@@ -13,8 +13,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: npm ci
@@ -22,7 +22,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: data-raw/
           key: raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-${{ hashFiles('data-src/overlay/*.json', 'data-src/events/events.json') }}
@@ -34,7 +34,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /honil/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: dist/
@@ -55,4 +55,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
