@@ -4,6 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "fetch:cliopatria": "node scripts/fetch-cliopatria.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -17,12 +18,14 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
+    "@types/yauzl": "^3.4.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yauzl": "^3.4.0"
   }
 }

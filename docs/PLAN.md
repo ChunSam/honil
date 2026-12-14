@@ -187,7 +187,7 @@ honil/
   covers `data-raw/`, `node_modules/`, `.DS_Store`, `*.bak-*`
 - [x] **0-2** Read Cliopatria's `LICENSE.md` → record in `docs/licenses.md`: commercial use,
   redistribution of modified data, and the exact attribution text
-- [ ] **0-3** `fetch-cliopatria.ts`: download the zip → extract into `data-raw/`
+- [x] **0-3** `fetch-cliopatria.ts`: download the zip → extract into `data-raw/`
 - ✅ `npm run dev` shows an empty page, the source GeoJSON is local, and the license is documented
 
 ### Phase 1 — Globe + year slider (2 days)
