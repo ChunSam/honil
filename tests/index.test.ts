@@ -6,7 +6,7 @@ test("the Korean landing page loads the app entry point", () => {
 
   expect(html).toContain('<html lang="ko">');
   expect(html).toContain("<title>혼일 — 한눈에 보는 세계사 지구본</title>");
-  expect(html).toContain('<script type="module" src="/src/main.ts">');
+  expect(html).toContain('<script type="module" src="./src/main.ts">');
 });
 
 test("the initial HTML includes a visible loading status and title", () => {

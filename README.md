@@ -2,6 +2,10 @@
 
 혼일은 연도를 선택해 당시 세계 여러 나라의 영토를 한눈에 살펴보는 3D 세계사 지구본을 목표로 합니다.
 
+[혼일 열기](https://chunsam.github.io/honil/)
+
+`main`에 푸시하면 GitHub Actions가 검사와 빌드를 마친 뒤 GitHub Pages에 자동으로 배포합니다.
+
 ## 실행 방법
 
 ```sh
