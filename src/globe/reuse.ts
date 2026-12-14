@@ -1,0 +1,32 @@
+import type { PolityFeature } from "../data/loader";
+
+// globe.gl retains the triangulated mesh when the feature object survives an update.
+export function createPolityReuse() {
+  let previous = new Map<string, PolityFeature[]>();
+  return (features: PolityFeature[]) => {
+    const current = new Map<string, PolityFeature[]>();
+    const used = new Set<PolityFeature>();
+    const result = features.map((feature) => {
+      // build-epochs simplifies all rows once and only reindexes arcs per epoch,
+      // so the same Cliopatria row has identical geometry across epochs.
+      const { id, name, from, to } = feature.properties;
+      const key = JSON.stringify([id, name, from, to]);
+      const matches = current.get(key) ?? [];
+      let match = previous.get(key)?.[matches.length] ?? feature;
+      // A cached input can itself have been reused for an earlier duplicate.
+      if (used.has(match)) {
+        match = {
+          type: "Feature",
+          properties: feature.properties,
+          geometry: feature.geometry,
+        };
+      }
+      used.add(match);
+      matches.push(match);
+      current.set(key, matches);
+      return match;
+    });
+    previous = current;
+    return result;
+  };
+}

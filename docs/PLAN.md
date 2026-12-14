@@ -197,7 +197,7 @@ honil/
   negative (BCE) years. *(Write these before 1-1's lookup code — see CLAUDE.md.)*
 - [x] **1-3** Render the globe with globe.gl; color current-epoch polygons per polity
   (stable across epochs: color = hash of Wikidata ID)
-- [ ] **1-4** Bottom year slider (3000 BCE – 2024), labels "기원전 108년" / "476년".
+- [x] **1-4** Bottom year slider (3000 BCE – 2024), labels "기원전 108년" / "476년".
   While dragging, reload only when the epoch changes
 - [ ] **1-5** Hover a polity → name tooltip; click → side panel with name and span
 - ✅ Dragging the slider end to end changes borders without stutter (epoch switch ≤ 200 ms).

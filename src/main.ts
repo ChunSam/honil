@@ -1,30 +1,41 @@
-import { findEpoch } from "./data/epochs";
 import { loadEpoch, loadEpochs, loadLand } from "./data/loader";
 import { createGlobe } from "./globe/globe";
+import { setupSlider } from "./timeline/slider";
+import { createEpochSwitcher } from "./timeline/switcher";
+import { parseYear } from "./timeline/year";
 import "./style.css";
 
-const container = document.createElement("main");
-document.body.append(container);
-const globeReady = loadLand().then((land) => createGlobe(container, land));
+const message = document.createElement("p");
+message.setAttribute("role", "alert");
 
-async function showYear(year: number) {
-  const [globe, epochs] = await Promise.all([globeReady, loadEpochs()]);
-  const epoch = findEpoch(epochs, year);
-  if (!epoch) throw new Error(`No epoch for ${year}`);
-  const start = import.meta.env.DEV ? performance.now() : 0;
-  globe.setPolities(await loadEpoch(epoch));
-  if (import.meta.env.DEV) {
-    console.debug(
-      `Epoch ${year} fetch to polygonsData: ${(performance.now() - start).toFixed(1)} ms`,
-    );
-  }
+function reportError(error: unknown) {
+  console.error(error);
+  message.textContent =
+    "지도 데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요.";
+  document.body.append(message);
 }
 
-showYear(476).catch((error) => {
-  console.error(error);
-  const message = document.createElement("p");
-  message.setAttribute("role", "alert");
-  message.textContent =
-    "지도 데이터를 불러오지 못했습니다. `npm run build:data`를 먼저 실행하세요.";
-  document.body.append(message);
-});
+async function start() {
+  const [land, epochs] = await Promise.all([loadLand(), loadEpochs()]);
+  const globe = createGlobe(document.querySelector("main")!, land);
+  const select = createEpochSwitcher(epochs, loadEpoch, globe.setPolities);
+  const url = new URL(location.href);
+  let timer: number;
+  let lastSave = -Infinity;
+  function saveYear() {
+    lastSave = performance.now();
+    history.replaceState(history.state, "", url);
+  }
+  setupSlider(parseYear(url.search), (year) => {
+    message.remove();
+    select(year).catch(reportError);
+    url.searchParams.set("year", String(year));
+    // Coalesce continuous input to avoid browser history rate limits.
+    clearTimeout(timer);
+    const delay = lastSave + 350 - performance.now();
+    if (delay <= 0) saveYear();
+    else timer = window.setTimeout(saveYear, delay);
+  });
+  window.addEventListener("pagehide", saveYear);
+}
+start().catch(reportError);
