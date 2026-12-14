@@ -8,6 +8,7 @@ import {
 } from "./merge.ts";
 import type { Names } from "./names";
 import type { Theory } from "./theories";
+import type { HistoryEvent } from "./events";
 import type { Epoch } from "./epochs";
 
 type EpochEntry = Epoch & { file: string };
@@ -65,6 +66,10 @@ export async function loadOverlays() {
     "overlay/east-asia.geojson",
   );
   return runtimeOverlays(features, import.meta.env.DEV);
+}
+
+export function loadEvents() {
+  return fetchData<HistoryEvent[]>("events/events.json");
 }
 
 export function loadTheories() {

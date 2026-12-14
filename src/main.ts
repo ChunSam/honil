@@ -5,8 +5,10 @@ import {
   writeTheoryChoices,
 } from "./data/theories";
 import { setupTheories } from "./panel/theories";
+import { setupEvents } from "./panel/events";
 import { setupPanel } from "./panel/panel";
 import {
+  loadEvents,
   loadEpoch,
   loadEpochs,
   loadLand,
@@ -33,15 +35,18 @@ function reportError(error: unknown) {
 }
 
 async function start() {
-  const [land, epochs, names, seas, theories, overlays] = await Promise.all([
-    loadLand(),
-    loadEpochs(),
-    loadNames(),
-    loadSeas(),
-    loadTheories(),
-    loadOverlays(),
-  ]);
+  const [land, epochs, names, seas, theories, overlays, events] =
+    await Promise.all([
+      loadLand(),
+      loadEpochs(),
+      loadNames(),
+      loadSeas(),
+      loadTheories(),
+      loadOverlays(),
+      loadEvents(),
+    ]);
   const container = document.querySelector("main")!;
+  const showEvents = setupEvents(events);
   const panel = setupPanel(container, names, theories);
   const globe = createGlobe(container, land, names, seas, panel.select);
   panel.bindClose(globe.clearSelection);
@@ -73,6 +78,7 @@ async function start() {
   });
 
   function render(year: number) {
+    showEvents(year);
     const groups = activeGroups(theories, year);
     showTheories(groups);
     theoryIds = new Set(
