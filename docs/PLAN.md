@@ -204,7 +204,7 @@ honil/
   Average epoch file ≤ 300 KB
 
 ### Phase 2 — Korean localization (1 day)
-- [ ] **2-1** `fetch-ko-names.ts`: batch-fetch Korean labels for Cliopatria's Wikidata IDs →
+- [x] **2-1** `fetch-ko-names.ts`: batch-fetch Korean labels for Cliopatria's Wikidata IDs →
   `names/ko.json`. Missing labels fall back to English and are listed in a `missing_ko` report
 - [ ] **2-2** For the top 200 `missing_ko` polities by area, add manual translations in
   `data-src/names-ko-manual.json`

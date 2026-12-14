@@ -1,9 +1,11 @@
+import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import { selectionInEpoch, spanText } from "./selection";
 
-export function setupPanel(container: HTMLElement) {
+export function setupPanel(container: HTMLElement, names: Names) {
   const panel = document.querySelector<HTMLElement>(".polity")!;
   const title = panel.querySelector("h2")!;
+  const original = panel.querySelector("small")!;
   const lifespan = panel.querySelector(".lifespan")!;
   const border = panel.querySelector(".border")!;
   const absent = panel.querySelector<HTMLElement>("[role=status]")!;
@@ -28,7 +30,10 @@ export function setupPanel(container: HTMLElement) {
   function render(present: boolean) {
     if (!selected) return;
     const text = spanText(selected);
-    title.textContent = selected.name;
+    title.textContent = displayName(selected.id, selected.name, names);
+    original.textContent = Object.hasOwn(names, selected.id)
+      ? selected.name
+      : "";
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";

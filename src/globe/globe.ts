@@ -8,6 +8,7 @@ import {
   MeshBasicMaterial,
   MeshPhongMaterial,
 } from "three";
+import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import { polityColor } from "./colors";
 import { createPolityReuse } from "./reuse";
@@ -17,6 +18,7 @@ const landColor = "#b4b8a3";
 export function createGlobe(
   container: HTMLElement,
   land: Feature[],
+  names: Names,
   onSelect: (feature: PolityFeature | null) => void,
 ) {
   const base = new Set<object>(land);
@@ -51,7 +53,8 @@ export function createGlobe(
     .pointerEventsFilter((_, data) => !data || !base.has(data))
     .polygonLabel((d) => {
       const label = document.createElement("span");
-      label.textContent = (d as PolityFeature).properties.name;
+      const { id, name } = (d as PolityFeature).properties;
+      label.textContent = displayName(id, name, names);
       return label;
     })
     .onPolygonHover((d) => {

@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 import {
+  loadNames,
   loadEpoch,
   loadEpochs,
   toPolities,
@@ -88,4 +89,15 @@ test("a failed epoch can be retried", async () => {
   );
   await expect(loadEpoch(epoch)).rejects.toThrow("404");
   expect(await loadEpoch(epoch)).toEqual(toPolities(topology));
+});
+
+test("loads Korean names once under the Vite base", async () => {
+  vi.stubEnv("BASE_URL", "/honil/");
+  const fetch = vi.fn().mockResolvedValue(Response.json({ Q1: "가" }));
+  vi.stubGlobal("fetch", fetch);
+  expect(await Promise.all([loadNames(), loadNames()])).toEqual([
+    { Q1: "가" },
+    { Q1: "가" },
+  ]);
+  expect(fetch.mock.calls).toEqual([["/honil/data/names/ko.json"]]);
 });

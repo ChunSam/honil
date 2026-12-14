@@ -28,7 +28,7 @@ The [Zenodo v0.2.2 record][release] also lists CC BY 4.0. Its default citation i
 ## Other sources
 
 - [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/) — raster and vector map data are public domain. The neutral land layer uses [1:110m physical land GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_land.geojson) from commit [`ca96624a56bd078437bca8184e78163e5039ad19`](https://github.com/nvkelso/natural-earth-vector/commit/ca96624a56bd078437bca8184e78163e5039ad19), converted to TopoJSON without attributes.
-- [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) — structured data, including item labels and coordinates, are CC0.
+- [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) — structured data, including item labels and coordinates, are CC0. Korean polity names use Wikidata Korean labels and Korean Wikipedia sitelink titles from the 2026-12-14 snapshot.
 - [historical-basemaps LICENSE](https://github.com/aourednik/historical-basemaps/blob/master/LICENSE) — GNU GPL v3.0. [Honil policy](../CLAUDE.md) applies here — reference only, not bundled.
 
 ## Implications for Honil
