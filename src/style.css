@@ -65,6 +65,27 @@ main {
   pointer-events: auto;
 }
 
+.about {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  padding: 0 0.875rem;
+  border-radius: 1rem;
+  background: #10223a;
+  color: #93d6ff;
+  font-size: 0.875rem;
+  line-height: 44px;
+  text-underline-offset: 0.2em;
+  pointer-events: auto;
+}
+
+@media (width > 640px) {
+  .panels .theories {
+    margin-top: calc(44px + 0.75rem);
+    max-height: calc(100% - 44px - 0.75rem);
+  }
+}
+
 .panels {
   flex: 1;
   display: flex;

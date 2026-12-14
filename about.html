@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>혼일 소개 — 한눈에 보는 세계사 지구본</title>
+    <link rel="stylesheet" href="./src/about.css" />
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">← 지구본으로</a>
+      <h1>혼일 소개</h1>
+      <p>
+        혼일은 같은 시기 세계 여러 나라의 영토와 사건을 한눈에 살펴보는 3D
+        세계사 지구본입니다.
+      </p>
+      <h2>사용 방법</h2>
+      <ul>
+        <li>아래쪽 슬라이더를 움직여 연도를 고르세요.</li>
+        <li>
+          지구본에서 나라나 세력을 누르면 존속 시기와 경계의 출처를 볼 수
+          있어요.
+        </li>
+        <li>
+          ‘이 시기에는 학설이 나뉩니다’가 보이면 학설을 바꿔 가며 경계를 비교해
+          보세요.
+        </li>
+        <li>
+          ‘사건’을 열면 선택한 연도 전후 25년 동안의 사건이 나와요. 사건을
+          누르면 해당 연도와 장소로 이동해요.
+        </li>
+      </ul>
+      <h2>이름의 유래</h2>
+      <p>
+        혼일은 1402년 조선에서 만든 세계 지도
+        <a href="https://encykorea.aks.ac.kr/Article/E0063914"
+          >『혼일강리역대국도지도』</a
+        >에서 따온 이름입니다.
+        <a
+          href="https://www.fnmk.org/page/data/file/news_magazine_en/168483581_idHpVM1Y_1b0bcb88887e5a9fbe6963916d4b8fd902308f11.pdf#page=13"
+          >‘혼일(混一)’</a
+        >은 ‘하나로 아우른다’는 뜻입니다.
+      </p>
+      <h2>경계에 대한 안내</h2>
+      <p><strong>옛 국경은 추정이며, 학설에 따라 다릅니다.</strong></p>
+      <p>
+        기본 경계는 Cliopatria 자료를 쓰고, 동아시아 일부 경계는 한국 교육과정과
+        검정 교과서의 공통 서술을 기준으로 출처를 밝힌 자료에 따라 그립니다.
+        점선은 근거가 약한 구간이며, 경계의 확실성은 ‘확실·보통·추정’으로
+        표시합니다. 학설이 나뉘면 교과서의 설명을 먼저 보여 주며, 다른 학설도
+        선택할 수 있습니다. 한반도 동쪽 바다는 동해로, 독도는 대한민국 영토로
+        표시합니다.
+      </p>
+      <h2>자료 출처와 사용 조건</h2>
+      <p>
+        세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의
+        <a
+          href="https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+          >Cliopatria v0.2.2</a
+        >(<a
+          href="https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/README.md"
+          >Seshat Global History Databank</a
+        >,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)를
+        사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로
+        변환했습니다.
+        <a href="https://zenodo.org/records/24518977">자료 인용 정보</a> ·
+        <a href="https://doi.org/10.1038/s41597-025-04516-9">연구 논문</a>
+      </p>
+      <p>
+        자연 지형은
+        <a href="https://www.naturalearthdata.com/about/terms-of-use/"
+          >Natural Earth</a
+        >(퍼블릭 도메인), 한국어 명칭과 장소 좌표는
+        <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a
+        >(CC0)를 사용했습니다.
+      </p>
+      <p>
+        사건과 동아시아 경계를 설명할 때 참고한
+        우리역사넷·한국민족문화대백과사전 등의 자료는 서지 정보와 링크만
+        제공합니다.
+      </p>
+      <p>
+        혼일이 직접 만든 데이터는
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>을
+        따릅니다. 사용할 때 다음과 같이 출처를 밝혀 주세요.
+      </p>
+      <blockquote>
+        혼일 (Honil), CC BY 4.0,
+        <a href="https://github.com/ChunSam/honil"
+          >https://github.com/ChunSam/honil</a
+        >
+      </blockquote>
+      <p>
+        코드는
+        <a href="https://github.com/ChunSam/honil/blob/main/LICENSE"
+          >MIT 라이선스</a
+        >를 따릅니다.
+      </p>
+      <h2>오류 신고</h2>
+      <p>
+        잘못된 내용을 발견하면
+        <a href="https://github.com/ChunSam/honil/issues/new"
+          >GitHub에 오류를 신고해 주세요</a
+        >. GitHub 계정이 필요합니다.
+      </p>
+    </main>
+    <script type="module">
+      import { viewHref } from "./src/view-href.ts";
+      document.querySelector(".back").href = viewHref(
+        "./",
+        new URLSearchParams(location.search),
+      );
+    </script>
+  </body>
+</html>
