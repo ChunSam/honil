@@ -1,0 +1,141 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { Polygon, MultiPolygon, Position } from "geojson";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import { feature } from "topojson-client";
+import { findEpoch, type Epoch } from "../../src/data/epochs.ts";
+import { toPolities } from "../../src/data/loader.ts";
+import type { Overlay } from "../build-overlay.ts";
+import type { Layers, Point } from "./assemble.ts";
+
+type Area = Polygon | MultiPolygon;
+type Comparison = { properties: { wikidata: string }; geometry: Area };
+const escape = (s: string) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+export function reviewSvg(
+  overlay: Overlay,
+  layers: Layers,
+  places: Record<string, Point>,
+  land: Area[],
+  polities: Comparison[],
+) {
+  const {
+    properties: p,
+    geometry: {
+      coordinates: [ring],
+    },
+  } = overlay;
+  let west = Infinity,
+    east = -Infinity,
+    south = Infinity,
+    north = -Infinity;
+  for (const [x, y] of ring) {
+    west = Math.min(west, x);
+    east = Math.max(east, x);
+    south = Math.min(south, y);
+    north = Math.max(north, y);
+  }
+  const scale = Math.min(780 / (east - west), 520 / (north - south));
+  const cx = (east + west) / 2,
+    cy = (north + south) / 2;
+  const x = (v: number) => (480 + (v - cx) * scale).toFixed(2);
+  const y = (v: number) => (340 - (v - cy) * scale).toFixed(2);
+  const xy = ([u, v]: Position) => x(u) + "," + y(v);
+  const path = (points: Position[]) => "M" + points.map(xy).join("L");
+  const area = (g: Area) =>
+    (g.type === "Polygon" ? g.coordinates : g.coordinates.flat())
+      .map((r) => path(r) + "Z")
+      .join("");
+  // Keep edges crossing the frame even when both vertices are outside it.
+  function context(lines: Point[][]) {
+    const dx = 480 / scale,
+      dy = 300 / scale;
+    let d = "";
+    for (const line of lines) {
+      let drawing = false;
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1],
+          b = line[i];
+        if (
+          Math.max(a[0], b[0]) < cx - dx ||
+          Math.min(a[0], b[0]) > cx + dx ||
+          Math.max(a[1], b[1]) < cy - dy ||
+          Math.min(a[1], b[1]) > cy + dy
+        ) {
+          drawing = false;
+          continue;
+        }
+        if (!drawing) d += "M" + xy(a);
+        d += "L" + xy(b);
+        drawing = true;
+      }
+    }
+    return d;
+  }
+  const outlines = polities.filter((f) =>
+    p.replaces.includes(f.properties.wikidata),
+  );
+  const labels = p.anchors.map((a, i) => {
+    if (a.kind === "gap") return "";
+    const segment = p.segments.find((s) => s.anchor === i && !s.unsupported);
+    let point: Position | undefined;
+    if (a.kind === "place") point = places[a.wikidata];
+    else if (segment) {
+      const mid = (segment.start + segment.end) / 2;
+      const left = ring[Math.floor(mid)],
+        right = ring[Math.ceil(mid)];
+      point = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
+    }
+    if (!point) return "";
+    return `<g transform="translate(${xy(point)})"><circle r="4"/><text x="7" y="-6" paint-order="stroke" stroke="white" stroke-width="3">${escape(a.name_ko ?? "해안")}</text></g>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif" font-size="14">
+<rect width="960" height="760" fill="white"/>
+<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · 초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria</text>
+<svg y="40" width="960" height="600" viewBox="0 40 960 600" overflow="hidden">
+<rect y="40" width="960" height="600" fill="#e1f2ff"/>
+<g fill="#f4efde" fill-rule="evenodd">${land.map((g) => `<path d="${area(g)}"/>`).join("")}</g>
+<g fill="none">
+<path stroke="#495c66" d="${context(layers.coasts)}"/>
+<path stroke="#399dd6" d="${context(layers.rivers.flatMap((r) => r.lines))}"/>
+${outlines.map((f) => `<path stroke="#9553ba" stroke-width="5" opacity=".65" d="${area(f.geometry)}"><title>${escape(f.properties.wikidata)}</title></path>`).join("")}
+${p.segments.map((s) => `<path stroke-width="3" ${s.unsupported ? 'stroke="red" stroke-dasharray="7 5"' : 'stroke="#08653a"'} d="${path(ring.slice(s.start, s.end + 1))}"/>`).join("")}
+</g>${labels.join("")}</svg>
+<g font-size="12">
+<text x="16" y="665">세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 <a href="https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256">Cliopatria v0.2.2</a>(<a href="https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/README.md">Seshat Global History Databank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)를 사용했습니다.</text>
+<text x="16" y="686">혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. <a href="https://zenodo.org/records/24518977">자료 인용 정보</a> · <a href="https://doi.org/10.1038/s41597-025-04516-9">연구 논문</a></text>
+<text x="16" y="707">자연 지형은 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>(CC0)를 사용했습니다.</text>
+<text x="16" y="728">비교 대상의 경계선을 골라 등거리 원통 도법으로 표시했습니다. 혼일 (Honil), CC BY 4.0, https://github.com/ChunSam/honil</text>
+</g></svg>`;
+}
+
+export async function writeReviews(
+  root: string,
+  features: Overlay[],
+  layers: Layers,
+  places: Record<string, Point>,
+) {
+  const read = async (file: string) =>
+    JSON.parse(await readFile(join(root, "public/data/base", file), "utf8"));
+  const epochs: (Epoch & { file: string })[] = await read("epochs.json");
+  const topology: Topology<{ land: GeometryCollection }> =
+    await read("land.topojson");
+  const land = feature(topology, topology.objects.land);
+  const dir = join(root, "docs/review/overlay");
+  await mkdir(dir, { recursive: true });
+  for (const f of features) {
+    const epoch = findEpoch(epochs, f.properties.from);
+    if (!epoch && f.properties.replaces.length)
+      throw new Error("No comparison epoch for " + f.properties.id);
+    const polities = epoch ? toPolities(await read(epoch.file)) : [];
+    const svg = reviewSvg(
+      f,
+      layers,
+      places,
+      land.features.map((f) => f.geometry as Area),
+      polities,
+    );
+    await writeFile(join(dir, f.properties.id + ".svg"), svg);
+  }
+}

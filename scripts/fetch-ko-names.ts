@@ -13,7 +13,16 @@ type Properties = {
 };
 type Polity = { id: string; en: string; wikipedia: string; area: number };
 type Redirect = { from: string; to: string };
-type Entity = {
+export type Entity = {
+  claims?: {
+    P625?: {
+      mainsnak: {
+        datavalue?: {
+          value: { longitude: number; latitude: number; globe?: string };
+        };
+      };
+    }[];
+  };
   redirects?: Redirect;
   labels?: { ko?: { value: string }; en?: { value: string } };
   sitelinks?: { kowiki?: { title: string } };
@@ -54,12 +63,16 @@ export function topMissing(
     .slice(0, limit);
 }
 
-export function resolveName(id: string, batch: Batch) {
+export function resolveEntity(id: string, batch: Batch) {
   const target =
     batch.entities[id]?.redirects?.to ??
     batch.redirects?.find((r) => r.from === id)?.to ??
     id;
-  const entity = batch.entities[target] ?? batch.entities[id];
+  return batch.entities[target] ?? batch.entities[id];
+}
+
+export function resolveName(id: string, batch: Batch) {
+  const entity = resolveEntity(id, batch);
   if (entity && entity.missing === undefined) {
     const label = entity.labels?.ko?.value;
     if (label) return { ko: label, source: "label" } as const;
@@ -82,13 +95,13 @@ export function retryDelay(
   return Number.isFinite(delay) ? Math.max(backoff, delay) : backoff;
 }
 
-async function fetchBatch(ids: string[]): Promise<Batch> {
+async function fetchBatch(ids: string[], claims: boolean): Promise<Batch> {
   const url = new URL("https://www.wikidata.org/w/api.php");
   url.search = new URLSearchParams({
     action: "wbgetentities",
     format: "json",
     ids: ids.join("|"),
-    props: "labels|sitelinks",
+    props: claims ? "claims" : "labels|sitelinks",
     languages: "ko|en",
     sitefilter: "kowiki",
     redirects: "yes",
@@ -119,9 +132,13 @@ async function fetchBatch(ids: string[]): Promise<Batch> {
 }
 
 const raw = join(import.meta.dirname, "../data-raw");
-async function snapshot(ids: string[]): Promise<Snapshot> {
-  const dir = join(raw, "wikidata");
-  const path = join(dir, "ko.json");
+export async function snapshot(
+  ids: string[],
+  kind: "ko" | "places" = "ko",
+  directory = raw,
+): Promise<Snapshot> {
+  const dir = join(directory, "wikidata");
+  const path = join(dir, kind + ".json");
   if (!process.argv.includes("--force")) {
     try {
       const cached: Snapshot = JSON.parse(await readFile(path, "utf8"));
@@ -135,7 +152,10 @@ async function snapshot(ids: string[]): Promise<Snapshot> {
   for (let i = 0; i < ids.length; i += 50) {
     const group = ids.slice(i, i + 50);
     if (i) await sleep(300);
-    batches.push({ ids: group, response: await fetchBatch(group) });
+    batches.push({
+      ids: group,
+      response: await fetchBatch(group, kind === "places"),
+    });
     console.log(`Fetched ${i + group.length}/${ids.length}`);
   }
   const result = { fetchedAt: new Date().toISOString(), batches };
