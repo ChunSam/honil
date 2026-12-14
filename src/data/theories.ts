@@ -1,18 +1,38 @@
+import type { OverlayFeature } from "./merge";
 import type { z } from "zod";
 import type { theoryRegistry } from "../../scripts/overlay/validate";
 import { isActive } from "./epochs.ts";
 
 export type Theory = z.infer<typeof theoryRegistry>[number];
 
-export function activeGroups(theories: Theory[], year: number) {
+export function activeGroups(
+  theories: Theory[],
+  year: number,
+  overlays?: OverlayFeature[],
+) {
   const groups = new Map<string, Theory[]>();
   for (const theory of theories) {
     const rows = groups.get(theory.group);
     if (rows) rows.push(theory);
     else groups.set(theory.group, [theory]);
   }
-  return [...groups.values()].filter((group) =>
+  const active = [...groups.values()].filter((group) =>
     group.some((t) => isActive(t.from, t.to, year)),
+  );
+  if (!overlays) return active;
+  // A shared draft URL must still select the default in a reviewed-only build.
+  const available = new Set(
+    overlays
+      .filter(({ properties: p }) => isActive(p.from, p.to, year))
+      .map((f) => f.properties.theory),
+  );
+  return active.map((group) =>
+    group.some((t) => available.has(t.id))
+      ? group.filter(
+          (t) =>
+            t.default || available.has(t.id) || !isActive(t.from, t.to, year),
+        )
+      : group,
   );
 }
 

@@ -135,9 +135,10 @@ async function start() {
       globe.pinEvent(null);
     }
     showEvents?.(year, pinned);
-    const groups = activeGroups(theories, year);
-    sheets.setTheoryAvailability(groups.length > 0);
-    showTheories(groups);
+    const groups = activeGroups(theories, year, overlays);
+    const questions = groups.filter((group) => group.length > 1);
+    sheets.setTheoryAvailability(questions.length > 0);
+    showTheories(questions);
     theoryIds = new Set(
       groups.map((group) => effectiveTheory(group, choices).id),
     );
