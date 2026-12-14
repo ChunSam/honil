@@ -291,7 +291,7 @@ honil/
 
 ### Phase 6 — Polish and deploy (1 day)
 - [x] **6-1** Mobile layout (panels become bottom sheets)
-- [ ] **6-2** Loading: load the first-screen epoch first, lazy-load the rest
+- [x] **6-2** Loading: load the first-screen epoch first, lazy-load the rest
 - [ ] **6-3** About page: data sources and license attribution, notice that "historical borders
   are approximate and vary by theory", error report link, origin of the name
 - [ ] **6-4** GitHub Actions: tests + overlay validation + build + deploy to GitHub Pages

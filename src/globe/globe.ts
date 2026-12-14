@@ -53,7 +53,6 @@ export function createGlobe(
   container: HTMLElement,
   land: Feature[],
   names: Names,
-  seas: SeaLabel[],
   onSelect: (feature: PolityFeature | null) => void,
   onCamera: (camera: string) => void,
 ) {
@@ -81,7 +80,7 @@ export function createGlobe(
     onSelect(feature);
   }
 
-  const labels = [...seas, ...places];
+  let labels: object[] = [...places];
   const globe = new Globe(container, { animateIn: false })
     .backgroundColor("#070f1d")
     .globeMaterial(new MeshPhongMaterial({ color: "#1b5076", shininess: 8 }))
@@ -222,6 +221,10 @@ export function createGlobe(
   globe.onZoom((position) => onCamera(formatCamera(position)));
 
   return {
+    setSeas(seas: SeaLabel[]) {
+      labels = [...seas, ...places];
+      globe.htmlElementsData(labels);
+    },
     pinEvent(event: HistoryEvent | null) {
       globe.htmlElementsData(event ? [...labels, event] : labels);
       if (!event) return;
