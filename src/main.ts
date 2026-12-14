@@ -5,6 +5,7 @@ import {
   writeTheoryChoices,
 } from "./data/theories";
 import { setupTheories } from "./panel/theories";
+import { isNearbyEvent, type HistoryEvent } from "./data/events";
 import { setupEvents } from "./panel/events";
 import { setupPanel } from "./panel/panel";
 import {
@@ -46,11 +47,41 @@ async function start() {
       loadEvents(),
     ]);
   const container = document.querySelector("main")!;
-  const showEvents = setupEvents(events);
   const panel = setupPanel(container, names, theories);
-  const globe = createGlobe(container, land, names, seas, panel.select);
-  panel.bindClose(globe.clearSelection);
   const url = new URL(location.href);
+  let timer: number;
+  let lastSave = -Infinity;
+  function saveUrl() {
+    lastSave = performance.now();
+    history.replaceState(history.state, "", url);
+  }
+  function scheduleSave() {
+    // Coalesce continuous input to avoid browser history rate limits.
+    clearTimeout(timer);
+    const delay = lastSave + 350 - performance.now();
+    if (delay <= 0) saveUrl();
+    else timer = window.setTimeout(saveUrl, delay);
+  }
+
+  const globe = createGlobe(
+    container,
+    land,
+    names,
+    seas,
+    panel.select,
+    (camera) => {
+      url.searchParams.set("camera", camera);
+      scheduleSave();
+    },
+  );
+  panel.bindClose(globe.clearSelection);
+
+  let pinned: HistoryEvent | null = null;
+  const showEvents = setupEvents(events, (event) => {
+    pinned = event;
+    setYear(event.year);
+    globe.pinEvent(event);
+  });
   const choices = parseTheoryChoices(url.searchParams, theories);
   let theoryIds = new Set<string>();
   const select = createEpochSwitcher(
@@ -65,12 +96,6 @@ async function start() {
     (year) =>
       activeOverlays(overlays, year, theoryIds).map((f) => f.properties.id),
   );
-  let timer: number;
-  let lastSave = -Infinity;
-  function saveUrl() {
-    lastSave = performance.now();
-    history.replaceState(history.state, "", url);
-  }
   let currentYear = parseYear(url.search);
   const showTheories = setupTheories(choices, (theory) => {
     choices.set(theory.group, theory.id);
@@ -78,7 +103,11 @@ async function start() {
   });
 
   function render(year: number) {
-    showEvents(year);
+    if (pinned && !isNearbyEvent(pinned, year)) {
+      pinned = null;
+      globe.pinEvent(null);
+    }
+    showEvents(year, pinned);
     const groups = activeGroups(theories, year);
     showTheories(groups);
     theoryIds = new Set(
@@ -89,14 +118,10 @@ async function start() {
 
     url.searchParams.set("year", String(year));
     writeTheoryChoices(url.searchParams, theories, choices);
-    // Coalesce continuous input to avoid browser history rate limits.
-    clearTimeout(timer);
-    const delay = lastSave + 350 - performance.now();
-    if (delay <= 0) saveUrl();
-    else timer = window.setTimeout(saveUrl, delay);
+    scheduleSave();
   }
 
-  setupSlider(currentYear, (year) => {
+  const setYear = setupSlider(currentYear, (year) => {
     currentYear = year;
     render(year);
   });

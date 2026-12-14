@@ -1,5 +1,6 @@
 import { borderPaths, dashCount } from "./borders";
-import { parseCamera } from "./camera";
+import type { HistoryEvent } from "../data/events";
+import { eventCamera, formatCamera, parseCamera } from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
 import {
@@ -26,8 +27,15 @@ function borderColor(p: PolityFeature["properties"]) {
 }
 
 function geographicLabel(data: object) {
-  const label = data as SeaLabel | (typeof places)[number];
+  const label = data as SeaLabel | (typeof places)[number] | HistoryEvent;
   const element = document.createElement("span");
+  if ("title_ko" in label) {
+    element.className = "event-pin";
+    const title = document.createElement("span");
+    title.textContent = label.title_ko;
+    element.append(title);
+    return element;
+  }
   element.textContent = label.ko;
   if ("rank" in label) {
     element.className = "sea-label";
@@ -46,6 +54,7 @@ export function createGlobe(
   names: Names,
   seas: SeaLabel[],
   onSelect: (feature: PolityFeature | null) => void,
+  onCamera: (camera: string) => void,
 ) {
   const base = new Set<object>(land);
   const reuse = createPolityReuse();
@@ -71,6 +80,7 @@ export function createGlobe(
     onSelect(feature);
   }
 
+  const labels = [...seas, ...places];
   const globe = new Globe(container, { animateIn: false })
     .backgroundColor("#070f1d")
     .globeMaterial(new MeshPhongMaterial({ color: "#1b5076", shininess: 8 }))
@@ -79,7 +89,7 @@ export function createGlobe(
     // Static labels use three-globe's built-in far-side culling.
     .htmlElement(geographicLabel)
     .htmlTransitionDuration(0)
-    .htmlElementsData([...seas, ...places])
+    .htmlElementsData(labels)
     .enablePointerInteraction(true)
     .pointerEventsFilter(
       (_, data) => !data || (!base.has(data) && !("points" in data)),
@@ -202,7 +212,18 @@ export function createGlobe(
     },
   );
 
+  globe.onZoom((position) => onCamera(formatCamera(position)));
+
   return {
+    pinEvent(event: HistoryEvent | null) {
+      globe.htmlElementsData(event ? [...labels, event] : labels);
+      if (!event) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      globe.pointOfView(
+        eventCamera(event, globe.pointOfView().altitude),
+        reduced.matches ? 0 : 650,
+      );
+    },
     clearSelection: () => select(null),
     setPolities(polities: PolityFeature[]) {
       const features = reuse(polities);

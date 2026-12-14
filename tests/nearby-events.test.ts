@@ -1,5 +1,9 @@
 import { expect, it } from "vitest";
-import { nearbyEvents, type HistoryEvent } from "../src/data/events";
+import {
+  isNearbyEvent,
+  nearbyEvents,
+  type HistoryEvent,
+} from "../src/data/events";
 import data from "../data-src/events/events.json";
 
 function row(
@@ -36,3 +40,18 @@ it.each([
     other: [],
   });
 });
+
+it.each([
+  [476, 451, 501],
+  [-1, -26, 25],
+  [1, -25, 26],
+])(
+  "keeps the pin for %i only within the inclusive event window",
+  (year, first, last) => {
+    const pin = row(year);
+    expect(isNearbyEvent(pin, first - 1)).toBe(false);
+    expect(isNearbyEvent(pin, first)).toBe(true);
+    expect(isNearbyEvent(pin, last)).toBe(true);
+    expect(isNearbyEvent(pin, last + 1)).toBe(false);
+  },
+);
