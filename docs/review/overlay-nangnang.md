@@ -1,4 +1,4 @@
-**Hold for human review.** The peninsula draft uses later county identifications to approximate the early commandery. The Liaodong draft removes one obsolete row and draws nothing. Both drafts have confidence **1** and `reviewed: false`.
+**Approved by the human reviewer on 2026-12-14 (`reviewed: true`), including the theory texts.** The peninsula draft uses later county identifications to approximate the early commandery. The Liaodong draft removes one obsolete row and draws nothing. Both drafts have confidence **1**.
 
 # Lelang review · 100 BCE
 
