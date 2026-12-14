@@ -488,6 +488,23 @@
     ]
   },
   {
+    "id": "founding-of-balhae",
+    "year": 698,
+    "region": "east",
+    "title_ko": "발해 건국",
+    "summary_ko": "대조영은 고구려와 말갈 군사를 이끌고 천문령에서 당군을 물리쳤다. 이후 동쪽으로 이동해 동모산에서 발해를 세웠다.",
+    "lat": 43.366667,
+    "lng": 128.233333,
+    "place_ko": "동모산(둔화 일대)",
+    "place_wikidata": "Q713307",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 발해",
+        "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+      }
+    ]
+  },
+  {
     "id": "nara-capital",
     "year": 710,
     "region": "east",
@@ -573,6 +590,27 @@
     ]
   },
   {
+    "id": "founding-of-goryeo",
+    "year": 918,
+    "region": "east",
+    "title_ko": "고려 건국",
+    "summary_ko": "궁예가 정치를 잘못하자 태봉의 신하들이 왕건을 새 왕으로 추대했다. 왕건은 철원에서 왕위에 올라 나라 이름을 고려로 정했다.",
+    "lat": 38.25,
+    "lng": 127.18333,
+    "place_ko": "철원 일대",
+    "place_wikidata": "Q12619041",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 태조",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 도시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015742"
+      }
+    ]
+  },
+  {
     "id": "goryeo-songak",
     "year": 919,
     "region": "east",
@@ -586,6 +624,23 @@
       {
         "title": "한국민족문화대백과사전 · 도시",
         "url": "https://encykorea.aks.ac.kr/Article/E0015742"
+      }
+    ]
+  },
+  {
+    "id": "later-three-kingdoms-unification",
+    "year": 936,
+    "region": "east",
+    "title_ko": "후삼국 통일",
+    "summary_ko": "신라가 고려에 항복한 이듬해, 왕건이 이끄는 고려군은 일리천 전투에서 후백제군을 물리쳤다. 이로써 고려가 후삼국을 통일했다.",
+    "lat": 36.21,
+    "lng": 128.354444,
+    "place_ko": "일리천(구미 일대)",
+    "place_wikidata": "Q42073",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 일리천전투",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047180"
       }
     ]
   },
@@ -1763,23 +1818,6 @@
       {
         "title": "유엔 기후변화협약",
         "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
-      }
-    ]
-  },
-  {
-    "id": "paris-olympics",
-    "year": 2024,
-    "region": "west",
-    "title_ko": "파리 올림픽 개막",
-    "summary_ko": "7월 26일 파리 올림픽 개회식이 센강에서 열렸다. 각국 선수들은 배를 타고 강을 따라 행진했다.",
-    "lat": 48.856667,
-    "lng": 2.352222,
-    "place_ko": "파리",
-    "place_wikidata": "Q90",
-    "sources": [
-      {
-        "title": "파리시",
-        "url": "https://www.paris.fr/pages/la-seine-superstar-de-la-ceremonie-d-ouverture-des-jeux-de-paris-2024-19965"
       }
     ]
   }
