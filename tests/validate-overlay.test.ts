@@ -283,3 +283,40 @@ it("attaches the full base span to matched overlays only", () => {
     polityTo: 10,
   });
 });
+
+it("uses the whole enclosing coast for a place + coast island without a connector", () => {
+  const island = recipe({
+    anchors: [anchors[0], { kind: "coast", source: sources[0].url }],
+    replaces: [],
+  });
+  const run = (coasts: Point[][]) =>
+    validate(
+      parseRecipes([{ file: "island.json", text: JSON.stringify(island) }]),
+      places,
+      { ...layers, coasts },
+      polities,
+    );
+  const ring: Point[] = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+  ];
+  for (const coast of [ring, ring.slice().reverse()]) {
+    const result = run([coast]);
+    expect(result.issues).toEqual([]);
+    expect(result.features[0].geometry.coordinates).toEqual([coast]);
+    expect(result.features[0].properties).toMatchObject({
+      unsupportedShare: 0,
+      segments: [{ anchor: 1, start: 0, end: 4, unsupported: false }],
+    });
+  }
+  expect(run([ring.slice(1)]).issues[0].message).toMatch(/closed/);
+  expect(run([ring.map(([x, y]) => [x + 3, y])]).issues[0].message).toMatch(
+    /inside/,
+  );
+  expect(
+    check(recipe({ anchors: [anchors[0], anchors[2]] }))[0].message,
+  ).toMatch(/three/);
+});

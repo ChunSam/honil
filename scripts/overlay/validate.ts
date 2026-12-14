@@ -32,7 +32,7 @@ const anchors = z
       z.object({ kind: z.literal("gap"), note: text }),
     ]),
   )
-  .min(3);
+  .min(2);
 const period = z.object({
   from: year,
   to: year,
