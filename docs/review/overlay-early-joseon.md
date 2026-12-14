@@ -1,4 +1,4 @@
-**Hold for human review.** Check the long mountain joins and review each mainland with its matching Jeju recipe before approving either. The later outline also leaves the Musan area blank. Neither draft changes any neighboring polity.
+**Approved by the human reviewer on 2026-12-14 (`reviewed: true`), all four recipes.** The long mountain joins stay visible as unsupported dashed segments. The later outline also leaves the Musan area blank. Neither draft changes any neighboring polity.
 
 # Early Joseon review · 1400 and 1449
 

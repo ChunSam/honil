@@ -254,11 +254,12 @@ honil/
   polygons
 - [x] **3-4** Merge logic: if an overlay exists for the current year, hide the Cliopatria
   polities in `replaces` and draw the overlay. With unit tests (tests first)
-- [ ] **3-5** First override data: Three Kingdoms (Goguryeo, Baekje, Silla, Gaya),
+- [x] **3-5** First override data: Three Kingdoms (Goguryeo, Baekje, Silla, Gaya),
   Balhae / Unified Silla, Goryeo, early Joseon. 2–3 representative borders per period.
   Claude builds each from evidence (textbook-common description → anchors → polygon) with
   `reviewed: false`; the human checks the review screenshots and sets `reviewed: true`.
-  One period per PR keeps reviews small
+  One period per PR keeps reviews small. Balhae was withdrawn for thin evidence (see
+  `docs/review/overlay-balhae-unified-silla.md`) and stays on the Cliopatria base for now
 - [x] **3-6** Polity panel shows `note_ko`, `confidence`, and source links. Borders with
   confidence 1 are drawn dashed
 - ✅ Validation passes in CI. At each period's representative year, the Korean peninsula and
