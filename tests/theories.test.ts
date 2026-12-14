@@ -1,4 +1,9 @@
-import { activeGroups, effectiveTheory } from "../src/data/theories.ts";
+import {
+  activeGroups,
+  effectiveTheory,
+  parseTheoryChoices,
+  writeTheoryChoices,
+} from "../src/data/theories.ts";
 import { it, expect } from "vitest";
 import {
   parseRecipes,
@@ -155,4 +160,56 @@ it("resolves independent choices and falls back to the group default", () => {
     features[1],
     extra,
   ]);
+});
+
+it("uses the textbook theory when the query has no theory parameter", () => {
+  const group = [other, main];
+  const choices = parseTheoryChoices(new URLSearchParams("year=-100"), group);
+  expect(effectiveTheory(group, choices)).toBe(main);
+});
+
+it("ignores malformed and unknown ids and uses the last valid choice per group", () => {
+  const group = [main, other];
+  const params = new URLSearchParams(
+    `theory=,${main.id},unknown,${other.id},%ZZ,%20${main.id},`,
+  );
+  const choices = parseTheoryChoices(params, group);
+  expect(effectiveTheory(group, choices)).toBe(other);
+  writeTheoryChoices(params, group, choices);
+  expect(params.getAll("theory")).toEqual([other.id]);
+
+  params.set("theory", `${other.id},${main.id}`);
+  const reset = parseTheoryChoices(params, group);
+  expect(effectiveTheory(group, reset)).toBe(main);
+  writeTheoryChoices(params, group, reset);
+  expect(params.has("theory")).toBe(false);
+});
+
+it("keeps independent choices in a shared link outside the active years", () => {
+  const second = { ...main, group: "second", id: "second-default" };
+  const alternate = { ...second, id: "second-other", default: false };
+  const theories = [main, other, second, alternate];
+  const params = new URLSearchParams("year=-100&camera=39,125,1");
+  const choices = new Map([
+    [main.group, other.id],
+    [second.group, alternate.id],
+  ]);
+  params.set("year", "476");
+  expect(activeGroups(theories, 476)).toEqual([]);
+  writeTheoryChoices(params, theories, choices);
+  expect(params.getAll("theory")).toEqual([`${other.id},${alternate.id}`]);
+  expect(params.get("year")).toBe("476");
+  expect(params.get("camera")).toBe("39,125,1");
+  const restored = parseTheoryChoices(
+    new URLSearchParams(params.toString()),
+    theories,
+  );
+  expect(
+    activeGroups(theories, -100).map((group) =>
+      effectiveTheory(group, restored),
+    ),
+  ).toEqual([other, alternate]);
+  restored.set(main.group, main.id);
+  writeTheoryChoices(params, theories, restored);
+  expect(params.get("theory")).toBe(alternate.id);
 });
