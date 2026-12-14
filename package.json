@@ -6,7 +6,7 @@
   "scripts": {
     "fetch:cliopatria": "node scripts/fetch-cliopatria.ts",
     "fetch:ko-names": "node scripts/fetch-ko-names.ts",
-    "build:data": "npm run fetch:cliopatria && npm run fetch:ko-names && node scripts/build-epochs.ts && node scripts/build-land.ts",
+    "build:data": "npm run fetch:cliopatria && npm run fetch:ko-names && node scripts/build-epochs.ts && node scripts/build-land.ts && node scripts/build-seas.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

@@ -7,6 +7,7 @@ body {
 }
 
 main {
+  isolation: isolate;
   height: 100dvh;
 }
 
@@ -128,4 +129,41 @@ main {
   height: 2rem;
   accent-color: #93d6ff;
   cursor: pointer;
+}
+
+.sea-label,
+.place-label {
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 3px #07192e,
+    0 0 4px #07192e;
+}
+
+.sea-label {
+  font-size: 11px;
+  font-style: italic;
+  color: #b6dbee;
+}
+
+.sea-label[data-rank="1"] {
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.sea-label[data-rank="2"] {
+  font-size: 13px;
+}
+
+.place-label {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1px #102b47;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 2.7;
+  text-indent: -0.7em;
 }
