@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "fictional",
+    "name_ko": "가상국",
+    "name_en": "Fiction",
+    "from": 1,
+    "to": 2,
+    "replaces": ["Q999999990"],
+    "theory": null,
+    "confidence": 1,
+    "reviewed": false,
+    "note_ko": "시험용 가상 자료",
+    "sources": [
+      {
+        "title": "Synthetic",
+        "url": "https://example.invalid/",
+        "license": "CC0"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "wikidata": "Q999999991",
+        "name_ko": "가성",
+        "source": "https://example.invalid/"
+      },
+      {
+        "kind": "river",
+        "name_en": "Test",
+        "name_ko": "모형강",
+        "source": "https://example.invalid/"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q999999992",
+        "name_ko": "나성",
+        "source": "https://example.invalid/"
+      },
+      { "kind": "coast", "name_ko": "가상 해안" },
+      {
+        "kind": "place",
+        "wikidata": "Q999999993",
+        "name_ko": "다성",
+        "source": "https://example.invalid/"
+      },
+      { "kind": "gap", "note": "Synthetic gap" }
+    ]
+  }
+}

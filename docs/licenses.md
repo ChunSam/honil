@@ -31,6 +31,12 @@ The [Zenodo v0.2.2 record][release] also lists CC BY 4.0. Its default citation i
 - [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) — structured data, including item labels and coordinates, are CC0. Korean polity names use Wikidata Korean labels and Korean Wikipedia sitelink titles from the 2026-12-14 snapshot. The [Dokdo coordinates](https://www.wikidata.org/wiki/Q20317#P625) in `data-src/places-ko.json` use P625.
 - [historical-basemaps LICENSE](https://github.com/aourednik/historical-basemaps/blob/master/LICENSE) — GNU GPL v3.0. [Honil policy](../CLAUDE.md) applies here — reference only, not bundled.
 
+### Overlay tooling
+
+The public-domain Natural Earth [1:10m river and lake centerlines](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson) and [1:10m coastline](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson) use the same pin as land. Each download has a separate SHA-256 pin and source record. Honil projects anchors onto these lines and extracts oriented sections. Place coordinates use Wikidata P625 (CC0). The dated response cache is `data-raw/wikidata/places.json`.
+
+Review SVGs also filter and project the simplified Cliopatria boundaries for comparison. Each SVG carries the credit, license and change notice below.
+
 ## Implications for Honil
 
 The [free, non-commercial MVP][plan] and future commercial use are both permitted under [Cliopatria’s license][license] and the [CC BY terms][by], provided the conditions above are met. Check any new overlay or event sources separately. Keep these credits with standalone exports as well as on the [Task 6-3 About page][plan].

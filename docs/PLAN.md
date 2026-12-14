@@ -105,41 +105,65 @@ public/data/
 
 ### 4.3 East Asia override schema
 
+Each `data-src/overlay/*.json` holds a Feature or FeatureCollection of recipes.
+Geometry is always generated, never hand-written. See the synthetic
+[fixture](../tests/fixtures/overlay.json) for a complete example.
+
 ```jsonc
 {
   "type": "Feature",
-  "geometry": { "type": "Polygon", "coordinates": [] },  // built from `anchors` only
+  "geometry": null,
   "properties": {
-    "id": "goguryeo-0475",
-    "name_ko": "고구려",
-    "name_en": "Goguryeo",
-    "from": 427,              // first year this border is valid
-    "to": 551,
-    "replaces": ["Q28405"],   // Wikidata IDs of Cliopatria polities hidden for this year range/area (illustrative ID)
-    "theory": null,           // theory ID if part of a theory toggle, else null
-    "confidence": 2,          // 1 = conjectural, 2 = moderate, 3 = certain (max 2 while reviewed = false)
+    "id": "fictional",
+    "name_ko": "가상국",
+    "name_en": "Fiction",
+    "from": 1,                // inclusive
+    "to": 2,                  // inclusive
+    "replaces": [],           // Cliopatria Wikidata IDs
+    "theory": null,           // theory ID for a toggle
+    "confidence": 1,          // 1 conjectural, 2 moderate, 3 certain
     "sources": [
-      { "title": "Document/source name", "url": "https://...", "license": "공공누리 1유형" }
+      { "title": "Document/source name", "url": "https://...", "license": "..." }
     ],
-    "anchors": [              // evidence for the geometry, in boundary order
-      { "kind": "place", "name_ko": "국내성", "wikidata": "Q…", "source": "https://..." },
-      { "kind": "feature", "name_ko": "청천강", "dataset": "naturalearth/rivers_lake_centerlines", "source": "https://..." },
-      { "kind": "gap", "unsupported": true, "note": "no evidence between the two anchors; straight join" }
+    "anchors": [
+      { "kind": "place", "name_ko": "가성", "wikidata": "Q…", "source": "https://..." },
+      { "kind": "river", "name_en": "Test", "name_ko": "모형강", "source": "https://..." },
+      { "kind": "place", "name_ko": "나성", "wikidata": "Q…", "source": "https://..." },
+      { "kind": "coast", "name_ko": "가상 해안" },
+      { "kind": "place", "name_ko": "다성", "wikidata": "Q…", "source": "https://..." },
+      { "kind": "gap", "note": "No evidence for this join" }
     ],
-    "reviewed": false,        // only a human sets true; unreviewed polygons are dev-only
-    "note_ko": "장수왕 평양 천도 이후 최대 판도 기준"
+    "reviewed": false,
+    "note_ko": "시험용 가상 자료"
   }
 }
 ```
 
 **Rules**
-- Every override polygon must have at least one entry in `sources` and in `anchors`
-  (enforced by the validation script).
-- Geometry is built by Claude from evidence: documentary description → anchors (place
-  coordinates from Wikidata, natural features from Natural Earth) → polygon. Never guess, and
-  never trace textbook, published, or any other map image.
-- `reviewed` is set to `true` only by a human. Production builds drop `reviewed: false`
-  polygons; the dev server shows them (marked as unreviewed).
+- Start with cited documentary descriptions. Include at least one source. Never guess
+  coordinates or trace maps. Only a human can set `reviewed` to true. Until then,
+  confidence is at most 2.
+- One Polygon exterior per recipe. Order at least three anchors cyclically. Closure
+  is automatic. Every river, coast or gap must have a place immediately before and
+  after it, including across the end of the list.
+- A place resolves to one distinct Wikidata P625 point. Missing or conflicting
+  coordinates stop the build. Natural Earth lines are sliced between the two
+  nearest projections in travel order. Both must lie on the same LineString
+  (including within a MultiLineString). Closed coasts use the shorter arc.
+  Coast `name_ko` and `source` are optional.
+- Match rivers by exact `name_en`. If ambiguous, specify `ne_id` from the error's
+  candidate list. The pinned river GeoJSON lacks native IDs, so use `"row:N"`
+  (zero-based feature index in this pin). Recheck pins on dataset updates.
+- Only line slices are supported. Explicit gaps, adjacent places and connectors
+  between places and projections use densified great circles and count as unsupported.
+  Output properties add `unsupportedShare` (unsupported length / total spherical
+  length) and `segments` with `unsupported`, inclusive ring vertex indices `start`
+  and `end`, and zero-based `anchor` (the line, gap or destination of a direct join).
+- `npm run build:data` writes `public/data/overlay/east-asia.geojson`.
+  `NODE_ENV=production`, `node scripts/build-overlay.ts --production` and
+  `npm run build` include only explicitly reviewed features. Rebuild data for dev.
+  After building base data, `npm run review:overlay` plots all recipes in
+  `docs/review/overlay/{id}.svg` against the Cliopatria epoch at `from`.
 - Baseline follows Korean public education: curriculum documents and writing guidelines first,
   then content common to the authorized 『한국사』 textbooks. Where textbooks disagree, use a
   theory toggle or `confidence: 1`.
@@ -215,10 +239,10 @@ honil/
 - [x] **3-1** Audit how Cliopatria draws East Asia: screenshots at 100 BCE, 400, 700, 1000, 1400
   plus an issue list in `docs/east-asia-audit.md` (e.g. Goguryeo extent, the Four Han
   Commanderies, Balhae, Goryeo's northern border)
-- [ ] **3-2** Anchor tooling: fetch Natural Earth physical layers (rivers, coastlines) into
+- [x] **3-2** Anchor tooling: fetch Natural Earth physical layers (rivers, coastlines) into
   `data-raw/`, plus a script that resolves place anchors (Wikidata coordinates) and assembles
   a polygon from an ordered `anchors` list. Per-period files go in `data-src/overlay/`.
-  Also a review aid: render each polygon over the anchors as a screenshot for the human reviewer
+  Also a review aid: render each polygon and its anchors as an SVG for the human reviewer
 - [ ] **3-3** `validate-overlay.ts`: required fields, ≥ 1 `sources`, ≥ 1 `anchors`,
   `from ≤ to`, valid polygons (no self-intersection), no overlap within the same theory in the
   same year, `confidence ≤ 2` when `reviewed` is false. Production build drops unreviewed
