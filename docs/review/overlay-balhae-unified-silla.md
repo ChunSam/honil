@@ -1,4 +1,4 @@
-**Hold for human review.** The 676 draft double-fills much of former Baekje with Tang. The 740 comparison leaves a large blank around Pyongyang and **60.98% of Balhae's perimeter is unsupported**. Neither draft is ready for production.
+**Approved by the human reviewer on 2026-12-14 (`reviewed: true`) for the two Silla recipes.** The Balhae 732–740 draft was withdrawn: five widely spaced anchors (60.98% unsupported) rendered as a coarse quadrilateral that would mislead students. The base Balhae stays until stronger evidence is gathered. Its section below is kept as research notes.
 
 # Balhae and Unified Silla review · 676, 700 and 740
 
@@ -32,9 +32,9 @@ The table applies to both. [삼국의 통일][school] gives the Daedong–Wonsan
 | 7     | [덕원 일대 · 문천](https://www.wikidata.org/wiki/Q494606) 127.3560, 39.2590   | [의주][east] places Deogwon in the Munchon area and describes the 675 fortification and probable frontier. This proxy is north of central Wonsan. Q109374 has two coordinates.                                                                     |
 | 8     | 동해·남해·서해 연안                                                           | [School account][school] and [war narrative][war] support mainland control south of the line including former Baekje. Follow the Natural Earth 10m mainland back to Eunyul. No island claims follow from this slice.                               |
 
-## [740 · balhae-732](overlay/balhae-732.svg)
+## 740 · balhae-732 (withdrawn, research notes only)
 
-[Recipe](../../data-src/overlay/balhae-732.json) · 732–740 · replaces `Q28322` · confidence **1** · **60.98% unsupported (validator warning)** · unreviewed.
+Recipe removed · 732–740 · replaces `Q28322` · confidence **1** · **60.98% unsupported (validator warning)** · unreviewed.
 
 The 740 base has Balhae but misses even Dunhua (Q713307, 128.2333, 43.3667). Default point tests at Dunhua, Jilin (Q92277) and Changchun (Q92161) returned no polity in 700 and 740 before replacement. All three fall inside this draft in 740. [발해의 역사와 문화][nahf] places King Mu's expansion beyond Jilin and Changchun and on the southern Primorye coast. [대외적 팽창][expansion] distinguishes northern groups still acting independently. Keep the northern join dashed and well short of a claim to the Amur.
 
