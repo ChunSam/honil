@@ -23,7 +23,7 @@ type SourceFeature = Feature<
 >;
 
 export function selectPolities(features: SourceFeature[]) {
-  return features
+  const rows = features
     .filter((f) => f.properties.Type === "POLITY")
     .map(({ geometry, properties: p }) => {
       const wikidata = p.Wikidata ?? "";
@@ -45,6 +45,22 @@ export function selectPolities(features: SourceFeature[]) {
         },
       };
     });
+
+  const spans = new Map<string, { polityFrom: number; polityTo: number }>();
+  for (const {
+    properties: { id, from, to },
+  } of rows) {
+    const span = spans.get(id);
+    spans.set(id, {
+      polityFrom: Math.min(span?.polityFrom ?? from, from),
+      polityTo: Math.max(span?.polityTo ?? to, to),
+    });
+  }
+  return rows.map(({ properties, geometry, type }) => ({
+    type,
+    geometry,
+    properties: { ...properties, ...spans.get(properties.id)! },
+  }));
 }
 
 type Polity = ReturnType<typeof selectPolities>[number]["properties"];

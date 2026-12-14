@@ -45,6 +45,8 @@ test("only POLITY features survive, with geometry and selected properties", () =
         name: "North & South",
         from: -4,
         to: 2,
+        polityFrom: -4,
+        polityTo: 2,
         wikidata: "Q123",
         wikipedia: "North_and_South",
       },
@@ -118,4 +120,41 @@ test("epoch topology drops unused arcs and preserves shared and reversed referen
     },
   });
   expect(polygon.arcs).toEqual([[2]]);
+});
+
+test("all border rows share their ID's full span, including fallback slugs", () => {
+  function row(
+    Wikidata: string,
+    Name: string,
+    FromYear: number,
+    ToYear: number,
+    Type = "POLITY",
+  ) {
+    return {
+      ...feature,
+      properties: {
+        ...feature.properties,
+        Wikidata,
+        Name,
+        FromYear,
+        ToYear,
+        Type,
+      },
+    };
+  }
+  const rows = selectPolities([
+    row("Q1", "A", 4, 9),
+    row("", "North & South", -3, 1),
+    row("Q1", "B", -8, 2),
+    row("", "north south", 2, 6),
+    row("Q1", "A", -20, 20, "RELATION"),
+  ]);
+  expect(
+    rows.map(({ properties: p }) => [p.id, p.polityFrom, p.polityTo]),
+  ).toEqual([
+    ["Q1", -8, 9],
+    ["north-south", -3, 6],
+    ["Q1", -8, 9],
+    ["north-south", -3, 6],
+  ]);
 });

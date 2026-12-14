@@ -199,7 +199,7 @@ honil/
   (stable across epochs: color = hash of Wikidata ID)
 - [x] **1-4** Bottom year slider (3000 BCE – 2024), labels "기원전 108년" / "476년".
   While dragging, reload only when the epoch changes
-- [ ] **1-5** Hover a polity → name tooltip; click → side panel with name and span
+- [x] **1-5** Hover a polity → name tooltip; click → side panel with name and span
 - ✅ Dragging the slider end to end changes borders without stutter (epoch switch ≤ 200 ms).
   Average epoch file ≤ 300 KB
 

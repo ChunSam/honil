@@ -1,25 +1,70 @@
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
-import { Color, MeshPhongMaterial } from "three";
+import {
+  Color,
+  DoubleSide,
+  Raycaster,
+  Vector2,
+  MeshBasicMaterial,
+  MeshPhongMaterial,
+} from "three";
 import type { PolityFeature } from "../data/loader";
 import { polityColor } from "./colors";
 import { createPolityReuse } from "./reuse";
 
 const landColor = "#b4b8a3";
 
-export function createGlobe(container: HTMLElement, land: Feature[]) {
+export function createGlobe(
+  container: HTMLElement,
+  land: Feature[],
+  onSelect: (feature: PolityFeature | null) => void,
+) {
   const base = new Set<object>(land);
   const reuse = createPolityReuse();
+  const landCap = new MeshBasicMaterial({ color: landColor, side: DoubleSide });
+  const caps = new Map<string, MeshBasicMaterial>();
+  const white = new Color("white");
+  let hovered: string | undefined;
+  let selected: string | undefined;
+
+  // Update only the affected materials, leaving globe.gl's polygon meshes intact.
+  function paint(id?: string) {
+    if (!id) return;
+    const strength = (id === selected ? 0.35 : 0) + (id === hovered ? 0.25 : 0);
+    caps.get(id)?.color.set(polityColor(id)).lerp(white, strength);
+  }
+
+  function select(feature: PolityFeature | null) {
+    const previous = selected;
+    selected = feature?.properties.id;
+    paint(previous);
+    paint(selected);
+    onSelect(feature);
+  }
+
   const globe = new Globe(container, { animateIn: false })
     .backgroundColor("#070f1d")
     .globeMaterial(new MeshPhongMaterial({ color: "#1b5076", shininess: 8 }))
     .atmosphereColor("#80cfff")
     .atmosphereAltitude(0.13)
-    .enablePointerInteraction(false)
+    .enablePointerInteraction(true)
+    .pointerEventsFilter((_, data) => !data || !base.has(data))
+    .polygonLabel((d) => {
+      const label = document.createElement("span");
+      label.textContent = (d as PolityFeature).properties.name;
+      return label;
+    })
+    .onPolygonHover((d) => {
+      container.style.cursor = d ? "pointer" : "";
+      const previous = hovered;
+      hovered = (d as PolityFeature | null)?.properties.id;
+      paint(previous);
+      paint(hovered);
+    })
     .polygonCapCurvatureResolution(3)
     .polygonAltitude((d) => (base.has(d) ? 0.002 : 0.006))
-    .polygonCapColor((d) =>
-      base.has(d) ? landColor : polityColor((d as PolityFeature).properties.id),
+    .polygonCapMaterial((d) =>
+      base.has(d) ? landCap : caps.get((d as PolityFeature).properties.id)!,
     )
     .polygonSideColor((d) =>
       base.has(d)
@@ -31,6 +76,60 @@ export function createGlobe(container: HTMLElement, land: Feature[]) {
     .polygonStrokeColor((d) => (base.has(d) ? null : "#172b40"))
     .polygonsTransitionDuration(0);
 
+  // globe.gl clicks use the last throttled hover hit, which can precede a quick tap.
+  // Cast at release coordinates and stop at the sphere to exclude the far side.
+  const ray = new Raycaster();
+  const canvas = globe.renderer().domElement;
+  let press: PointerEvent | null = null;
+  canvas.addEventListener("pointerdown", (event) => {
+    press = event.isPrimary && event.button === 0 ? event : null;
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (
+      press &&
+      Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) >
+        5
+    )
+      press = null;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    press = null;
+  });
+  // Handle click after the synthetic mouse events from a tap so panel focus sticks.
+  canvas.addEventListener("click", (event) => {
+    if (!press) return;
+    press = null;
+    const rect = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      new Vector2(
+        (2 * (event.clientX - rect.left)) / rect.width - 1,
+        1 - (2 * (event.clientY - rect.top)) / rect.height,
+      ),
+      globe.camera(),
+    );
+    for (const { object } of ray.intersectObjects(globe.scene().children)) {
+      // three-globe binds the source polygon to the parent of both cap and stroke.
+      const group = object.parent as {
+        __globeObjType?: string;
+        __data?: { data: PolityFeature };
+      };
+      if (
+        group.__globeObjType === "polygon" &&
+        group.__data &&
+        !base.has(group.__data.data)
+      ) {
+        select(group.__data.data);
+        return;
+      }
+      if (
+        group.__globeObjType === "globe" ||
+        ("material" in object && object.material === globe.globeMaterial())
+      )
+        break;
+    }
+    select(null);
+  });
+
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
     globe.width(width).height(height);
@@ -40,8 +139,21 @@ export function createGlobe(container: HTMLElement, land: Feature[]) {
   globe.pointOfView({ lat: 35, lng: 112, altitude: 2.1 });
 
   return {
+    clearSelection: () => select(null),
     setPolities(polities: PolityFeature[]) {
       const features = reuse(polities);
+      const ids = new Set(features.map((f) => f.properties.id));
+      for (const [id, material] of caps) {
+        if (!ids.has(id)) {
+          material.dispose();
+          caps.delete(id);
+        }
+      }
+      for (const id of ids) {
+        if (caps.has(id)) continue;
+        caps.set(id, new MeshBasicMaterial({ side: DoubleSide }));
+        paint(id);
+      }
       globe.polygonsData([...land, ...features]);
     },
   };

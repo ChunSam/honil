@@ -1,0 +1,23 @@
+import type { PolityFeature } from "../data/loader";
+import { formatYear } from "../timeline/year";
+
+type Row = PolityFeature["properties"];
+
+export function selectionInEpoch(selected: Row | null, rows: Row[]) {
+  if (!selected) return null;
+  const matches = rows.filter((row) => row.id === selected.id);
+  const same = matches.find(
+    (row) =>
+      row.name === selected.name &&
+      row.from === selected.from &&
+      row.to === selected.to,
+  );
+  return { row: same ?? matches[0] ?? selected, present: matches.length > 0 };
+}
+
+export function spanText(row: Row) {
+  return {
+    lifespan: `존속 기간: ${formatYear(row.polityFrom)} ~ ${formatYear(row.polityTo)}`,
+    border: `이 경계: ${formatYear(row.from)} ~ ${formatYear(row.to)}`,
+  };
+}
