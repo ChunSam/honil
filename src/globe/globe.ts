@@ -1,11 +1,12 @@
 import { borderPaths, dashCount } from "./borders";
 import type { HistoryEvent } from "../data/events";
-import { eventCamera, formatCamera, parseCamera } from "./camera";
+import { eventCamera, formatCamera, parseCamera, viewportZoom } from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
 import {
   Color,
   DoubleSide,
+  PerspectiveCamera,
   Raycaster,
   Vector2,
   MeshBasicMaterial,
@@ -200,10 +201,16 @@ export function createGlobe(
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
+    if (!width || !height) return;
     globe.width(width).height(height);
+    const camera = globe.camera();
+    if (camera instanceof PerspectiveCamera) {
+      camera.zoom = viewportZoom(width, height);
+      camera.updateProjectionMatrix();
+    }
   }
   resize();
-  window.addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(container);
   globe.pointOfView(
     parseCamera(new URLSearchParams(location.search).get("camera")) ?? {
       lat: 35,

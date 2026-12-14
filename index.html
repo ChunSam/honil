@@ -2,7 +2,10 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>혼일 — 한눈에 보는 세계사 지구본</title>
   </head>
   <body>
@@ -10,8 +13,13 @@
     <div class="controls">
       <div class="panels">
         <section class="theories" aria-labelledby="theory-heading" hidden>
-          <h2 id="theory-heading">이 시기에는 학설이 나뉩니다</h2>
-          <div class="groups"></div>
+          <h2 id="theory-heading">
+            <span>이 시기에는 학설이 나뉩니다</span>
+            <button aria-controls="theory-groups" aria-expanded="false">
+              이 시기에는 학설이 나뉩니다
+            </button>
+          </h2>
+          <div class="groups" id="theory-groups"></div>
         </section>
         <div class="right-panels">
           <details class="events" hidden>
@@ -24,8 +32,10 @@
             tabindex="-1"
             hidden
           >
-            <button aria-label="닫기">×</button>
-            <h2 id="polity-name"></h2>
+            <header>
+              <button aria-label="닫기">×</button>
+              <h2 id="polity-name"></h2>
+            </header>
             <small lang="en"></small>
             <p class="lifespan"></p>
             <p class="border"></p>

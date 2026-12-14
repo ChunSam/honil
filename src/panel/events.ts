@@ -56,11 +56,6 @@ export function setupEvents(
 ) {
   const panel = document.querySelector<HTMLDetailsElement>(".events")!;
   const content = panel.querySelector(".event-columns")!;
-  const mobile = window.matchMedia("(max-width: 640px)");
-  panel.open = !mobile.matches;
-  mobile.addEventListener("change", () => {
-    panel.open = !mobile.matches;
-  });
   panel.hidden = false;
 
   // Reuse visible items so their disclosure state survives changes to the window.

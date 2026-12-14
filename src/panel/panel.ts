@@ -127,7 +127,9 @@ export function setupPanel(
     if (!selected) return;
     selected = null;
     panel.hidden = true;
-    returnFocus.focus();
+    returnFocus.focus({ preventScroll: true });
+    if (document.activeElement !== returnFocus)
+      container.focus({ preventScroll: true });
   }
 
   return {
@@ -142,7 +144,8 @@ export function setupPanel(
       selected = feature.properties;
       render(true);
       panel.hidden = false;
-      panel.focus();
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
     },
     update(features: PolityFeature[]) {
       const selection = selectionInEpoch(
