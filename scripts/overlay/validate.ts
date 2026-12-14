@@ -64,8 +64,10 @@ type Span = { polityFrom: number; polityTo: number };
 export type Overlay = Feature<
   Polygon,
   Properties &
-    Partial<Span> &
-    Pick<ReturnType<typeof assemble>, "segments" | "unsupportedShare">
+    Partial<Span> & { unsupportedSegments: Point[][] } & Pick<
+      ReturnType<typeof assemble>,
+      "segments" | "unsupportedShare"
+    >
 >;
 type Location = { file: string; id: string };
 type Issue = Location & { level: "error" | "warning"; message: string };
@@ -220,6 +222,9 @@ export function validate(
               ? polities.get(properties.wikidata)
               : undefined),
             segments,
+            unsupportedSegments: segments
+              .filter((s) => s.unsupported)
+              .map(({ start, end }) => ring.slice(start, end + 1)),
             unsupportedShare,
           },
         });

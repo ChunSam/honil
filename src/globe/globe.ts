@@ -1,3 +1,4 @@
+import { borderPaths, dashCount } from "./borders";
 import { parseCamera } from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
@@ -15,7 +16,14 @@ import type { PolityFeature, SeaLabel } from "../data/loader";
 import { polityColor } from "./colors";
 import { createPolityReuse } from "./reuse";
 
+const overlayAltitude = 0.009;
 const landColor = "#b4b8a3";
+
+function borderColor(p: PolityFeature["properties"]) {
+  return import.meta.env.DEV && p.source === "overlay" && !p.reviewed
+    ? "#ffce79"
+    : "#172b40";
+}
 
 function geographicLabel(data: object) {
   const label = data as SeaLabel | (typeof places)[number];
@@ -44,6 +52,7 @@ export function createGlobe(
   const landCap = new MeshBasicMaterial({ color: landColor, side: DoubleSide });
   const caps = new Map<string, MeshBasicMaterial>();
   const white = new Color("white");
+  let previousOverlays: PolityFeature[] = [];
   let hovered: string | undefined;
   let selected: string | undefined;
 
@@ -72,7 +81,9 @@ export function createGlobe(
     .htmlTransitionDuration(0)
     .htmlElementsData([...seas, ...places])
     .enablePointerInteraction(true)
-    .pointerEventsFilter((_, data) => !data || !base.has(data))
+    .pointerEventsFilter(
+      (_, data) => !data || (!base.has(data) && !("points" in data)),
+    )
     .polygonLabel((d) => {
       const label = document.createElement("span");
       const { id, name } = (d as PolityFeature).properties;
@@ -91,7 +102,7 @@ export function createGlobe(
       base.has(d)
         ? 0.002
         : (d as PolityFeature).properties.source === "overlay"
-          ? 0.009
+          ? overlayAltitude
           : 0.006,
     )
     .polygonCapMaterial((d) =>
@@ -107,11 +118,21 @@ export function createGlobe(
     .polygonStrokeColor((d) => {
       if (base.has(d)) return null;
       const p = (d as PolityFeature).properties;
-      return import.meta.env.DEV && p.source === "overlay" && !p.reviewed
-        ? "#ffce79"
-        : "#172b40";
+      if (p.confidence === 1 || p.unsupportedSegments?.length) return null;
+      return borderColor(p);
     })
-    .polygonsTransitionDuration(0);
+    .polygonsTransitionDuration(0)
+    .pathPoints("points")
+    .pathPointLng((point) => point[0])
+    .pathPointLat((point) => point[1])
+    .pathPointAlt(overlayAltitude + 0.001)
+    .pathResolution(1)
+    .pathColor("color")
+    .pathStroke("stroke")
+    .pathDashLength("dash")
+    .pathDashGap("gap")
+    .pathDashAnimateTime(0)
+    .pathTransitionDuration(0);
 
   // globe.gl clicks use the last throttled hover hit, which can precede a quick tap.
   // Cast at release coordinates and stop at the sphere to exclude the far side.
@@ -198,6 +219,31 @@ export function createGlobe(
         paint(id);
       }
       globe.polygonsData([...land, ...features]);
+      // Mesh reuse also gives unchanged overlays stable identities across epochs.
+      const overlays = features.filter(
+        (f) => f.properties.source === "overlay",
+      );
+      if (
+        overlays.length === previousOverlays.length &&
+        overlays.every((f, i) => f === previousOverlays[i])
+      )
+        return;
+      previousOverlays = overlays;
+      globe.pathsData(
+        overlays.flatMap((f) => {
+          const color = borderColor(f.properties);
+          return borderPaths(f).map(({ points, dashed }) => {
+            const count = dashed ? dashCount(points) : 1;
+            return {
+              points,
+              color,
+              stroke: dashed ? 2 : 1,
+              dash: 0.6 / count,
+              gap: dashed ? 0.4 / count : 0,
+            };
+          });
+        }),
+      );
     },
   };
 }

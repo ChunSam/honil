@@ -219,6 +219,15 @@ it("builds a cached synthetic recipe, plots it and excludes it in production", a
     const [feature] = (await output()).features;
     expect(feature.geometry.type).toEqual("Polygon");
     expect(feature.properties.unsupportedShare).toBeCloseTo(0.414, 3);
+    const { note_ko, confidence, sources } = JSON.parse(
+      await readFile(fixture, "utf8"),
+    ).properties;
+    expect(feature.properties).toMatchObject({
+      note_ko,
+      confidence,
+      sources,
+      unsupportedSegments: [feature.geometry.coordinates[0].slice(2)],
+    });
     const base = join(root, "public/data/base");
     await mkdir(base, { recursive: true });
     await writeFile(

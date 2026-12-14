@@ -21,3 +21,13 @@ export function spanText(row: Row) {
     border: `이 경계: ${formatYear(row.from)} ~ ${formatYear(row.to)}`,
   };
 }
+
+export function confidenceText(level: number) {
+  return ["", "추정", "보통", "확실"][level];
+}
+
+export function sourceUrl(value: string) {
+  if (!URL.canParse(value)) return;
+  const url = new URL(value);
+  if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+}

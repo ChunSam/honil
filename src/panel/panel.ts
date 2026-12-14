@@ -1,6 +1,69 @@
 import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
-import { selectionInEpoch, spanText } from "./selection";
+import {
+  confidenceText,
+  sourceUrl,
+  selectionInEpoch,
+  spanText,
+} from "./selection";
+
+function sourceLink(title: string, url: string) {
+  const href = sourceUrl(url);
+  if (!href) return document.createTextNode(title);
+  const link = document.createElement("a");
+  link.textContent = title;
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderEvidence(container: Element, row: PolityFeature["properties"]) {
+  container.replaceChildren();
+  function paragraph(text: string) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    container.append(p);
+    return p;
+  }
+  if (row.source !== "overlay") {
+    paragraph("출처: ").append(
+      sourceLink(
+        "Cliopatria",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256",
+      ),
+      " (",
+      sourceLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+      ")",
+    );
+    return;
+  }
+  if (row.note_ko) paragraph(row.note_ko);
+  const confidence = paragraph("확실성: " + confidenceText(row.confidence!));
+  if (import.meta.env.DEV && row.reviewed === false) {
+    const badge = document.createElement("span");
+    badge.className = "unreviewed";
+    badge.textContent = "검토 전";
+    confidence.append(" ", badge);
+  }
+  if (row.unsupportedShare && row.unsupportedShare > 0)
+    paragraph(
+      `근거 없는 경계 비율: ${Math.round(row.unsupportedShare * 100)}%`,
+    );
+  paragraph("출처");
+  const list = document.createElement("ul");
+  for (const { title, url, license } of row.sources ?? []) {
+    const item = document.createElement("li");
+    item.append(sourceLink(title, url));
+    if (license) {
+      const small = document.createElement("small");
+      small.textContent = license;
+      item.append(" ", small);
+    }
+    list.append(item);
+  }
+  container.append(list);
+}
 
 export function setupPanel(container: HTMLElement, names: Names) {
   const panel = document.querySelector<HTMLElement>(".polity")!;
@@ -8,6 +71,7 @@ export function setupPanel(container: HTMLElement, names: Names) {
   const original = panel.querySelector("small")!;
   const lifespan = panel.querySelector(".lifespan")!;
   const border = panel.querySelector(".border")!;
+  const evidence = panel.querySelector(".evidence")!;
   const absent = panel.querySelector<HTMLElement>("[role=status]")!;
   let selected: PolityFeature["properties"] | null = null;
   let returnFocus = container;
@@ -38,6 +102,7 @@ export function setupPanel(container: HTMLElement, names: Names) {
       (Object.hasOwn(names, selected.id) ? selected.name : "");
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
+    renderEvidence(evidence, selected);
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";
   }
 

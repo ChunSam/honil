@@ -259,7 +259,7 @@ honil/
   Claude builds each from evidence (textbook-common description → anchors → polygon) with
   `reviewed: false`; the human checks the review screenshots and sets `reviewed: true`.
   One period per PR keeps reviews small
-- [ ] **3-6** Polity panel shows `note_ko`, `confidence`, and source links. Borders with
+- [x] **3-6** Polity panel shows `note_ko`, `confidence`, and source links. Borders with
   confidence 1 are drawn dashed
 - ✅ Validation passes in CI. At each period's representative year, the Korean peninsula and
   Manchuria render from reviewed overlay polygons
