@@ -1,0 +1,59 @@
+import type { Feature, MultiPolygon, Polygon } from "geojson";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import type { Epoch } from "./epochs";
+
+type EpochEntry = Epoch & { file: string };
+type Polity = {
+  id: string;
+  name: string;
+  from: number;
+  to: number;
+  wikidata: string;
+  wikipedia: string;
+};
+export type PolityTopology = Topology<{ polities: GeometryCollection<Polity> }>;
+export type PolityFeature = Feature<Polygon | MultiPolygon, Polity>;
+
+export function toPolities(topology: PolityTopology): PolityFeature[] {
+  // build-epochs validates that this collection contains only polygon geometries.
+  return feature(topology, topology.objects.polities)
+    .features as PolityFeature[];
+}
+
+async function fetchData<T>(file: string): Promise<T> {
+  const response = await fetch(`${import.meta.env.BASE_URL}data/base/${file}`);
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+  return response.json();
+}
+
+let index: Promise<EpochEntry[]> | undefined;
+const cache = new Map<string, Promise<PolityFeature[]>>();
+
+export function loadEpochs() {
+  return (index ??= fetchData<EpochEntry[]>("epochs.json").catch((error) => {
+    index = undefined;
+    throw error;
+  }));
+}
+
+export function loadEpoch({ file }: EpochEntry) {
+  const cached = cache.get(file);
+  if (cached) return cached;
+  const request = fetchData<PolityTopology>(file)
+    .then(toPolities)
+    .catch((error) => {
+      cache.delete(file);
+      throw error;
+    });
+  cache.set(file, request);
+  return request;
+}
+
+export async function loadLand() {
+  const topology =
+    await fetchData<Topology<{ land: GeometryCollection }>>("land.topojson");
+  return feature(topology, topology.objects.land).features as Feature<
+    Polygon | MultiPolygon
+  >[];
+}

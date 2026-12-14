@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "fetch:cliopatria": "node scripts/fetch-cliopatria.ts",
-    "build:data": "npm run fetch:cliopatria && node scripts/build-epochs.ts",
+    "build:data": "npm run fetch:cliopatria && node scripts/build-epochs.ts && node scripts/build-land.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -20,6 +20,8 @@
     "@eslint/js": "^10.0.1",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "@types/yauzl": "^3.4.0",
     "eslint": "^10.17.0",
@@ -31,5 +33,10 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "yauzl": "^3.4.0"
+  },
+  "dependencies": {
+    "globe.gl": "^2.46.2",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0"
   }
 }

@@ -55,3 +55,8 @@ test("each year has the same active ranges as its epoch's start", () => {
     expect(activeAt(year)).toEqual(activeAt(epoch.start));
   }
 });
+
+test("lookup preserves the epoch file from the index", () => {
+  const entry = { start: 1, end: 5, file: "1.topojson" };
+  expect(findEpoch([entry], 3)?.file).toBe(entry.file);
+});
