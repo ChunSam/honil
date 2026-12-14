@@ -41,12 +41,9 @@ Use this exact linked About text for the [planned transformations][plan] of [v0.
 >
 > 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다.
 
-## Decision needed
+## Honil's own data
 
-The [overlay and event license remains open][plan]. Apply the choice only to rights Honil holds. Keep the [Cliopatria attribution and change history][code] on any derived material regardless of the choice.
-
-- **Recommend [CC BY 4.0][by]** for both layers. It preserves credit for Honil’s research, allows commercial reuse and gives downstream users the same attribution rules as the base layer. [§3(a)(4)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3a4) leaves the choice open.
-- **Alternative — [CC0](https://creativecommons.org/publicdomain/zero/1.0/)** for independent contributions. It simplifies reuse by waiving Honil’s rights where possible, but gives up mandatory credit for those contributions. It cannot waive [Cliopatria’s terms][license].
+**Decided 2026-12-14: [CC BY 4.0][by]** for Honil's own data (the East Asia overlay in `data-src/overlay/`, events in `data-src/events/`, manual name translations, and theory descriptions). It applies only to rights Honil holds; third-party inputs keep their own terms, and the [Cliopatria attribution and change notice][code] stays on any derived material. Credit line for reusers: "혼일 (Honil), CC BY 4.0, https://github.com/ChunSam/honil".
 
 [plan]: ./PLAN.md
 [head]: https://api.github.com/repos/Seshat-Global-History-Databank/cliopatria/commits/HEAD

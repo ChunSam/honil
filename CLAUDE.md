@@ -48,10 +48,10 @@ override layer for East Asia. The plan and task list live in `docs/PLAN.md`.
 - Events (`data-src/events/`) and manual name translations: Claude drafts with sources, a human
   reviews in the PR before merge.
 - The repo is public (required for GitHub Pages on the free plan): never commit secrets.
-  Code is MIT; the data license is decided after Task 0-2.
+  Code is MIT; our own data (`data-src/`) is CC BY 4.0 (see `docs/licenses.md`).
 - `historical-basemaps` is GPL-3.0: reference only, never bundle it into the app.
-- Commercial use depends on the Cliopatria license; until Task 0-2 records it in
-  `docs/licenses.md`, do not assume it is allowed.
+- Cliopatria is CC BY 4.0: any use incl. commercial is fine, but every derived output must keep
+  its attribution, license link, and change notice (exact text in `docs/licenses.md`).
 
 ## Principles
 - Contested areas are never settled by us: show each theory as a toggle with its sources.
