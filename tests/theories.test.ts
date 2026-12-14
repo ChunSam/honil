@@ -1,3 +1,4 @@
+import { activeGroups, effectiveTheory } from "../src/data/theories.ts";
 import { it, expect } from "vitest";
 import {
   parseRecipes,
@@ -118,6 +119,40 @@ it("filters competing drafts at 100 BCE and removes only the stale row", () => {
   expect(
     mergeYear(base, features, -100, other.id).map((f) => f.properties.id),
   ).toEqual(["Q7209"]);
+  const defaultId = effectiveTheory([other, main], new Map()).id;
+  const rows = mergeYear(base, features, -100, new Set([defaultId]));
+  expect(rows.map((f) => f.properties.id)).toEqual(["Q7209", polygon.id]);
+  expect(rows[1].properties.theory).toBe(main.id);
   expect(features[1].geometry).toBeNull();
   expect(reviewSvg(features[1], layers, places, [], base)).toContain("삭제");
+});
+
+it("activates the whole group over the union of inclusive theory ranges", () => {
+  const later = { ...other, from: -80, to: -70 };
+  const groups = (year: number) => activeGroups([main, later], year);
+  for (const year of [-107, -83, -80, -70])
+    expect(groups(year)).toEqual([[main, later]]);
+  for (const year of [-108, -81, -69]) expect(groups(year)).toEqual([]);
+});
+
+it("resolves independent choices and falls back to the group default", () => {
+  const second = { ...main, group: "second", id: "second-default" };
+  const choices = new Map([
+    [main.group, other.id],
+    [second.group, main.id],
+  ]);
+  const groups = activeGroups([other, second, main], -100);
+  const ids = new Set(
+    groups.map((group) => effectiveTheory(group, choices).id),
+  );
+  expect(ids).toEqual(new Set([other.id, second.id]));
+  const { features } = check(polygon, removal);
+  const extra = {
+    ...features[0],
+    properties: { ...features[0].properties, theory: second.id },
+  };
+  expect(activeOverlays([...features, extra], -100, ids)).toEqual([
+    features[1],
+    extra,
+  ]);
 });

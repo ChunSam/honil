@@ -34,15 +34,20 @@ export function runtimeOverlays(features: OverlayFeature[], dev: boolean) {
     : features.filter((f) => f.properties.reviewed === true);
 }
 
+type TheoryIds = ReadonlySet<string> | string | null;
+
 export function activeOverlays(
   features: OverlayFeature[],
   year: number,
-  theory: string | null,
+  theories: TheoryIds,
 ) {
   return features.filter(
     ({ properties: p }) =>
       isActive(p.from, p.to, year) &&
-      (p.theory === null || p.theory === theory),
+      (p.theory === null ||
+        (typeof theories === "string"
+          ? theories === p.theory
+          : theories?.has(p.theory))),
   );
 }
 
@@ -68,9 +73,9 @@ export function mergeYear(
   base: PolityFeature[],
   overlays: OverlayFeature[],
   year: number,
-  theory: string | null,
+  theories: TheoryIds,
 ): PolityFeature[] {
-  const active = activeOverlays(overlays, year, theory);
+  const active = activeOverlays(overlays, year, theories);
   const rows = normalizeBase(base);
   if (!active.length) return rows;
   const hidden = new Set(active.flatMap((f) => f.properties.replaces));
@@ -106,6 +111,7 @@ export function mergeYear(
                 )
             : undefined,
         overlayId: p.id,
+        theory: p.theory,
         id: p.wikidata ?? p.id,
         name: p.name_ko,
         originalName: p.name_en,

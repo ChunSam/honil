@@ -1,3 +1,4 @@
+import type { Theory } from "../data/theories";
 import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import {
@@ -18,7 +19,11 @@ function sourceLink(title: string, url: string) {
   return link;
 }
 
-function renderEvidence(container: Element, row: PolityFeature["properties"]) {
+function renderEvidence(
+  container: Element,
+  row: PolityFeature["properties"],
+  theories: Theory[],
+) {
   container.replaceChildren();
   function paragraph(text: string) {
     const p = document.createElement("p");
@@ -38,6 +43,8 @@ function renderEvidence(container: Element, row: PolityFeature["properties"]) {
     );
     return;
   }
+  const theory = theories.find((t) => t.id === row.theory);
+  if (theory) paragraph("학설: " + theory.name_ko);
   if (row.note_ko) paragraph(row.note_ko);
   const confidence = paragraph("확실성: " + confidenceText(row.confidence!));
   if (import.meta.env.DEV && row.reviewed === false) {
@@ -51,8 +58,14 @@ function renderEvidence(container: Element, row: PolityFeature["properties"]) {
       `근거 없는 경계 비율: ${Math.round(row.unsupportedShare * 100)}%`,
     );
   paragraph("출처");
+  container.append(sourceList(row.sources ?? []));
+}
+
+export function sourceList(
+  sources: { title: string; url: string; license?: string }[],
+) {
   const list = document.createElement("ul");
-  for (const { title, url, license } of row.sources ?? []) {
+  for (const { title, url, license } of sources) {
     const item = document.createElement("li");
     item.append(sourceLink(title, url));
     if (license) {
@@ -62,10 +75,14 @@ function renderEvidence(container: Element, row: PolityFeature["properties"]) {
     }
     list.append(item);
   }
-  container.append(list);
+  return list;
 }
 
-export function setupPanel(container: HTMLElement, names: Names) {
+export function setupPanel(
+  container: HTMLElement,
+  names: Names,
+  theories: Theory[],
+) {
   const panel = document.querySelector<HTMLElement>(".polity")!;
   const title = panel.querySelector("h2")!;
   const original = panel.querySelector("small")!;
@@ -102,7 +119,7 @@ export function setupPanel(container: HTMLElement, names: Names) {
       (Object.hasOwn(names, selected.id) ? selected.name : "");
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
-    renderEvidence(evidence, selected);
+    renderEvidence(evidence, selected, theories);
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";
   }
 

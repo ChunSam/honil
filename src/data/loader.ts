@@ -7,12 +7,14 @@ import {
   type OverlayFeature,
 } from "./merge.ts";
 import type { Names } from "./names";
+import type { Theory } from "./theories";
 import type { Epoch } from "./epochs";
 
 type EpochEntry = Epoch & { file: string };
 type Polity = Partial<
   Pick<
     OverlayFeature["properties"],
+    | "theory"
     | "note_ko"
     | "confidence"
     | "sources"
@@ -63,6 +65,10 @@ export async function loadOverlays() {
     "overlay/east-asia.geojson",
   );
   return runtimeOverlays(features, import.meta.env.DEV);
+}
+
+export function loadTheories() {
+  return fetchData<Theory[]>("theories.json");
 }
 
 export function loadSeas() {
