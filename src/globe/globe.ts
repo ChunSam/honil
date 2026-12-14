@@ -3,11 +3,13 @@ import Globe from "globe.gl";
 import { Color, MeshPhongMaterial } from "three";
 import type { PolityFeature } from "../data/loader";
 import { polityColor } from "./colors";
+import { createPolityReuse } from "./reuse";
 
 const landColor = "#b4b8a3";
 
 export function createGlobe(container: HTMLElement, land: Feature[]) {
   const base = new Set<object>(land);
+  const reuse = createPolityReuse();
   const globe = new Globe(container, { animateIn: false })
     .backgroundColor("#070f1d")
     .globeMaterial(new MeshPhongMaterial({ color: "#1b5076", shininess: 8 }))
@@ -38,7 +40,8 @@ export function createGlobe(container: HTMLElement, land: Feature[]) {
   globe.pointOfView({ lat: 35, lng: 112, altitude: 2.1 });
 
   return {
-    setPolities(features: PolityFeature[]) {
+    setPolities(polities: PolityFeature[]) {
+      const features = reuse(polities);
       globe.polygonsData([...land, ...features]);
     },
   };
