@@ -309,3 +309,46 @@ it("preserves recipe diagnostics when source data is unavailable", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
+
+it("moves a crowded review label to the left without moving its marker", async () => {
+  const { reviewSvg } = await import("../scripts/overlay/review.ts");
+  const recipe = JSON.parse(await readFile(fixture, "utf8"));
+  const { ring, segments } = assemble(anchors, places, layers);
+  recipe.geometry = { type: "Polygon", coordinates: [ring] };
+  recipe.properties.segments = segments;
+  const svg = reviewSvg(
+    recipe,
+    layers,
+    { ...places, Q999999992: [0.05, 0] },
+    [],
+    [],
+  );
+  expect(svg).toContain(
+    'translate(233.00,600.00)"><circle r="4"/><text x="-7"',
+  );
+  expect(svg).toMatch(/text-anchor="end"[^>]*>나성</);
+  const above = reviewSvg(
+    recipe,
+    layers,
+    { ...places, Q999999992: [0.08, 0.05] },
+    [],
+    [],
+  );
+  expect(above).toMatch(/text-anchor="end"[^>]*>가성</);
+  // A river midpoint can also cover a label.
+  recipe.geometry.coordinates = [
+    [
+      [0, 0],
+      [0.08, 0.05],
+      [2, 0],
+      [2, 2],
+      [0, 0],
+    ],
+  ];
+  recipe.properties.segments = [
+    { anchor: 1, start: 0, end: 2, unsupported: false },
+  ];
+  expect(reviewSvg(recipe, layers, places, [], [])).toMatch(
+    /text-anchor="end"[^>]*>가성</,
+  );
+});

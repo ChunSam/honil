@@ -76,8 +76,8 @@ export function reviewSvg(
   const outlines = polities.filter((f) =>
     p.replaces.includes(f.properties.wikidata),
   );
-  const labels = p.anchors.map((a, i) => {
-    if (a.kind === "gap") return "";
+  const markers = p.anchors.flatMap((a, i) => {
+    if (a.kind === "gap") return [];
     const segment = p.segments.find((s) => s.anchor === i && !s.unsupported);
     let point: Position | undefined;
     if (a.kind === "place") point = places[a.wikidata];
@@ -87,8 +87,53 @@ export function reviewSvg(
         right = ring[Math.ceil(mid)];
       point = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
     }
-    if (!point) return "";
-    return `<g transform="translate(${xy(point)})"><circle r="4"/><text x="7" y="-6" paint-order="stroke" stroke="white" stroke-width="3">${escape(a.name_ko ?? "해안")}</text></g>`;
+    if (!point) return [];
+    return [
+      {
+        point,
+        name: a.name_ko ?? "해안",
+        x: Number(x(point[0])),
+        y: Number(y(point[1])),
+      },
+    ];
+  });
+  const occupied: { left: number; right: number; baseline: number }[] = [];
+  const labels = markers.map(({ point, name, x: px, y: py }) => {
+    // Approximate ink bounds at 14px. Try the other corners before accepting a collision.
+    const width = 14 * name.length - 3;
+    const corners = [
+      [7, -6],
+      [-7, -6],
+      [7, 18],
+      [-7, 18],
+    ].map(([dx, dy]) => {
+      const left = px + dx - (dx < 0 ? width : 0);
+      return { dx, dy, left, right: left + width, baseline: py + dy };
+    });
+    const label =
+      corners.find(
+        (c) =>
+          c.left >= 0 &&
+          c.right <= 960 &&
+          c.baseline >= 54 &&
+          c.baseline <= 636 &&
+          markers.every(
+            (m) =>
+              m.x < c.left - 4 ||
+              m.x > c.right + 4 ||
+              m.y < c.baseline - 17 ||
+              m.y > c.baseline + 5,
+          ) &&
+          occupied.every(
+            (b) =>
+              Math.abs(b.baseline - c.baseline) >= 17 ||
+              b.right <= c.left ||
+              b.left >= c.right,
+          ),
+      ) ?? corners[0];
+    occupied.push(label);
+    const align = label.dx < 0 ? ' text-anchor="end"' : "";
+    return `<g transform="translate(${xy(point)})"><circle r="4"/><text x="${label.dx}" y="${label.dy}"${align} paint-order="stroke" stroke="white" stroke-width="3">${escape(name)}</text></g>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif" font-size="14">
 <rect width="960" height="760" fill="white"/>
