@@ -6,7 +6,8 @@
   "scripts": {
     "fetch:cliopatria": "node scripts/fetch-cliopatria.ts",
     "fetch:ko-names": "node scripts/fetch-ko-names.ts",
-    "build:data": "npm run fetch:cliopatria && npm run fetch:ko-names && node scripts/build-epochs.ts && node scripts/build-land.ts && node scripts/build-seas.ts && node scripts/build-overlay.ts",
+    "build:data": "npm run fetch:cliopatria && npm run fetch:ko-names && node scripts/build-epochs.ts && node scripts/build-land.ts && node scripts/build-seas.ts && node scripts/build-overlay.ts && node scripts/build-events.ts",
+    "validate:events": "node scripts/build-events.ts --validate",
     "validate:overlay": "node scripts/validate-overlay.ts",
     "review:overlay": "node scripts/build-overlay.ts --review",
     "review:ko-names": "node scripts/review-ko-names.ts",

@@ -24,9 +24,10 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: data-raw/
-          key: raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-${{ hashFiles('data-src/overlay/*.json') }}
+          key: raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-${{ hashFiles('data-src/overlay/*.json', 'data-src/events/events.json') }}
           restore-keys: |
             raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-
       - run: npm run build:data
       - run: npm run validate:overlay
+      - run: npm run validate:events
       - run: npm run build
