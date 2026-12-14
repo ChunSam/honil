@@ -183,7 +183,7 @@ honil/
 ## 6. Phases and Tasks
 
 ### Phase 0 — Setup (0.5 day)
-- [ ] **0-1** `git init` + **public** GitHub repo with an MIT `LICENSE` (code only). Vite + TS project, ESLint/Prettier, Vitest. `.gitignore`
+- [x] **0-1** `git init` + **public** GitHub repo with an MIT `LICENSE` (code only). Vite + TS project, ESLint/Prettier, Vitest. `.gitignore`
   covers `data-raw/`, `node_modules/`, `.DS_Store`, `*.bak-*`
 - [ ] **0-2** Read Cliopatria's `LICENSE.md` → record in `docs/licenses.md`: commercial use,
   redistribution of modified data, and the exact attribution text
