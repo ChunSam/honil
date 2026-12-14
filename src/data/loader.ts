@@ -1,6 +1,7 @@
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
+import type { Names } from "./names";
 import type { Epoch } from "./epochs";
 
 type EpochEntry = Epoch & { file: string };
@@ -24,25 +25,35 @@ export function toPolities(topology: PolityTopology): PolityFeature[] {
 }
 
 async function fetchData<T>(file: string): Promise<T> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/base/${file}`);
+  const response = await fetch(`${import.meta.env.BASE_URL}data/${file}`);
   if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
   return response.json();
+}
+
+let names: Promise<Names> | undefined;
+export function loadNames() {
+  return (names ??= fetchData<Names>("names/ko.json").catch((error) => {
+    console.warn("Could not load Korean names", error);
+    return {};
+  }));
 }
 
 let index: Promise<EpochEntry[]> | undefined;
 const cache = new Map<string, Promise<PolityFeature[]>>();
 
 export function loadEpochs() {
-  return (index ??= fetchData<EpochEntry[]>("epochs.json").catch((error) => {
-    index = undefined;
-    throw error;
-  }));
+  return (index ??= fetchData<EpochEntry[]>("base/epochs.json").catch(
+    (error) => {
+      index = undefined;
+      throw error;
+    },
+  ));
 }
 
 export function loadEpoch({ file }: EpochEntry) {
   const cached = cache.get(file);
   if (cached) return cached;
-  const request = fetchData<PolityTopology>(file)
+  const request = fetchData<PolityTopology>(`base/${file}`)
     .then(toPolities)
     .catch((error) => {
       cache.delete(file);
@@ -54,7 +65,9 @@ export function loadEpoch({ file }: EpochEntry) {
 
 export async function loadLand() {
   const topology =
-    await fetchData<Topology<{ land: GeometryCollection }>>("land.topojson");
+    await fetchData<Topology<{ land: GeometryCollection }>>(
+      "base/land.topojson",
+    );
   return feature(topology, topology.objects.land).features as Feature<
     Polygon | MultiPolygon
   >[];
