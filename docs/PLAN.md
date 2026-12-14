@@ -272,7 +272,7 @@ honil/
 ### Phase 4 — Theory toggle (2 days)
 - [x] **4-1** `data-src/theories.json`: theory ID, name, description, sources
   (e.g. `nangnang-peninsula` peninsula theory, `nangnang-liaodong` Liaodong theory)
-- [ ] **4-2** Toggle UI that appears only within the relevant year range
+- [x] **4-2** Toggle UI that appears only within the relevant year range
   ("이 시기에는 학설이 나뉩니다")
 - [ ] **4-3** Default is the textbook theory. Store the selection in the URL query so it can be
   shared

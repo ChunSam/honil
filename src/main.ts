@@ -1,3 +1,5 @@
+import { activeGroups, effectiveTheory } from "./data/theories";
+import { setupTheories } from "./panel/theories";
 import { setupPanel } from "./panel/panel";
 import {
   loadEpoch,
@@ -6,6 +8,7 @@ import {
   loadNames,
   loadOverlays,
   loadSeas,
+  loadTheories,
 } from "./data/loader";
 import { activeOverlays, mergeYear } from "./data/merge";
 import { createGlobe } from "./globe/globe";
@@ -25,29 +28,31 @@ function reportError(error: unknown) {
 }
 
 async function start() {
-  const [land, epochs, names, seas, overlays] = await Promise.all([
+  const [land, epochs, names, seas, theories, overlays] = await Promise.all([
     loadLand(),
     loadEpochs(),
     loadNames(),
     loadSeas(),
+    loadTheories(),
     loadOverlays(),
   ]);
   const container = document.querySelector("main")!;
-  const panel = setupPanel(container, names);
+  const panel = setupPanel(container, names, theories);
   const globe = createGlobe(container, land, names, seas, panel.select);
   panel.bindClose(globe.clearSelection);
-  const theory = null;
+  const choices = new Map<string, string>();
+  let theoryIds = new Set<string>();
   const select = createEpochSwitcher(
     epochs,
     loadEpoch,
     (base, year) => {
-      const features = mergeYear(base, overlays, year, theory);
+      const features = mergeYear(base, overlays, year, theoryIds);
       globe.setPolities(features);
       container.dataset.ready = "true";
       panel.update(features);
     },
     (year) =>
-      activeOverlays(overlays, year, theory).map((f) => f.properties.id),
+      activeOverlays(overlays, year, theoryIds).map((f) => f.properties.id),
   );
   const url = new URL(location.href);
   let timer: number;
@@ -56,9 +61,25 @@ async function start() {
     lastSave = performance.now();
     history.replaceState(history.state, "", url);
   }
-  setupSlider(parseYear(url.search), (year) => {
+  let currentYear = parseYear(url.search);
+  const showTheories = setupTheories(choices, (theory) => {
+    choices.set(theory.group, theory.id);
+    render(currentYear);
+  });
+
+  function render(year: number) {
+    const groups = activeGroups(theories, year);
+    showTheories(groups);
+    theoryIds = new Set(
+      groups.map((group) => effectiveTheory(group, choices).id),
+    );
     message.remove();
     select(year).catch(reportError);
+  }
+
+  setupSlider(currentYear, (year) => {
+    currentYear = year;
+    render(year);
     url.searchParams.set("year", String(year));
     // Coalesce continuous input to avoid browser history rate limits.
     clearTimeout(timer);

@@ -34,9 +34,19 @@ main {
   pointer-events: auto;
 }
 
-.polity {
-  align-self: flex-end;
-  margin: 0 1rem 0 0;
+.panels {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: calc(100% - 2rem);
+  min-height: 0;
+  pointer-events: none;
+}
+
+.panels > section {
+  pointer-events: auto;
+  max-height: 100%;
   box-sizing: border-box;
   width: 21rem;
   padding: 1rem;
@@ -45,6 +55,56 @@ main {
   border-radius: 1rem;
   overflow: auto;
   overflow-wrap: anywhere;
+}
+
+.polity {
+  margin-left: auto;
+}
+
+.theories h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.theories fieldset {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+
+.theories legend {
+  padding: 0;
+  color: #93d6ff;
+  font-weight: 650;
+}
+
+.theories label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+
+.theories input {
+  margin: 0;
+  accent-color: #93d6ff;
+}
+
+.theories .evidence {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.theories p {
+  margin: 0 0 0.5rem;
+}
+
+.theories summary {
+  cursor: pointer;
+  color: #93d6ff;
 }
 
 .polity button {
@@ -94,16 +154,19 @@ main {
 }
 
 @media (max-width: 640px) {
-  .polity {
-    align-self: center;
-    margin: auto 0 0;
+  .panels {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panels > section {
     width: 90vw;
     max-height: 40dvh;
   }
-}
 
-.polity[hidden] + .timeline {
-  margin-top: auto;
+  .polity {
+    margin: auto 0 0;
+  }
 }
 
 .timeline:not([hidden]) {

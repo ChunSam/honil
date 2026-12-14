@@ -8,20 +8,26 @@
   <body>
     <main tabindex="-1" aria-label="지구본"></main>
     <div class="controls">
-      <section
-        class="polity"
-        aria-labelledby="polity-name"
-        tabindex="-1"
-        hidden
-      >
-        <button aria-label="닫기">×</button>
-        <h2 id="polity-name"></h2>
-        <small lang="en"></small>
-        <p class="lifespan"></p>
-        <p class="border"></p>
-        <p role="status"></p>
-        <div class="evidence"></div>
-      </section>
+      <div class="panels">
+        <section class="theories" aria-labelledby="theory-heading" hidden>
+          <h2 id="theory-heading">이 시기에는 학설이 나뉩니다</h2>
+          <div class="groups"></div>
+        </section>
+        <section
+          class="polity"
+          aria-labelledby="polity-name"
+          tabindex="-1"
+          hidden
+        >
+          <button aria-label="닫기">×</button>
+          <h2 id="polity-name"></h2>
+          <small lang="en"></small>
+          <p class="lifespan"></p>
+          <p class="border"></p>
+          <p role="status"></p>
+          <div class="evidence"></div>
+        </section>
+      </div>
       <div class="timeline" hidden>
         <button aria-label="1년 전">−</button>
         <output for="year"></output>
