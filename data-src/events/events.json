@@ -1,0 +1,1786 @@
+[
+  {
+    "id": "uruk-city",
+    "year": -3000,
+    "region": "other",
+    "title_ko": "메소포타미아 도시 우루크의 번성",
+    "summary_ko": "기원전 3000년 무렵까지 우루크는 메소포타미아의 큰 도시로 번성했다. 이곳은 교역과 행정의 중심지였으며 일찍부터 문자가 쓰였다.",
+    "lat": 31.3259,
+    "lng": 45.6374,
+    "place_ko": "우루크",
+    "place_wikidata": "Q168518",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Uruk: The First Great City",
+        "url": "https://www.worldhistory.org/Uruk/"
+      }
+    ]
+  },
+  {
+    "id": "great-pyramid",
+    "year": -2570,
+    "region": "other",
+    "title_ko": "이집트의 대피라미드 건설",
+    "summary_ko": "기원전 2570년 무렵 이집트의 쿠푸왕은 기자에 거대한 피라미드를 짓게 했다. 오늘날 학자들은 대체로 이 건축물을 쿠푸왕의 무덤으로 본다.",
+    "lat": 29.97915,
+    "lng": 31.13422,
+    "place_ko": "기자 대피라미드",
+    "place_wikidata": "Q37200",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Great Pyramid of Giza",
+        "url": "https://www.worldhistory.org/Great_Pyramid_of_Giza/"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-rome",
+    "year": -753,
+    "region": "west",
+    "title_ko": "로마 건국 전설",
+    "summary_ko": "로마의 건국 전설에는 쌍둥이 형제 로물루스와 레무스가 등장한다. 전통적으로 로마인들은 기원전 753년을 로마가 세워진 해로 여겼다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Ancient Rome",
+        "url": "https://www.worldhistory.org/timeline/Rome/"
+      }
+    ]
+  },
+  {
+    "id": "roman-republic",
+    "year": -509,
+    "region": "west",
+    "title_ko": "로마 공화정의 시작",
+    "summary_ko": "전해지는 기록에 따르면 로마인들은 마지막 왕을 몰아냈다. 왕정이 끝나고 귀족들이 정치를 주도하는 공화정이 시작되었다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Rome",
+        "url": "https://www.worldhistory.org/timeline/Rome/"
+      },
+      {
+        "title": "World History Encyclopedia · Patrician",
+        "url": "https://www.worldhistory.org/Patrician/"
+      }
+    ]
+  },
+  {
+    "id": "athenian-democracy",
+    "year": -508,
+    "region": "west",
+    "title_ko": "클레이스테네스의 개혁",
+    "summary_ko": "아테네에서 클레이스테네스가 시민의 지지를 얻기 위해 정치 개혁을 추진했다. 이 개혁은 아테네 민주 정치의 기초가 되었다.",
+    "lat": 37.984167,
+    "lng": 23.728056,
+    "place_ko": "아테네",
+    "place_wikidata": "Q1524",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Democracy",
+        "url": "https://www.worldhistory.org/timeline/democracy/"
+      },
+      {
+        "title": "World History Encyclopedia · Cleisthenes",
+        "url": "https://www.worldhistory.org/Cleisthenes/"
+      }
+    ]
+  },
+  {
+    "id": "marathon",
+    "year": -490,
+    "region": "west",
+    "title_ko": "마라톤 전투",
+    "summary_ko": "페르시아의 다리우스 1세가 보낸 군대가 그리스를 침략했다. 아테네를 중심으로 한 그리스군은 마라톤 평야에서 페르시아군을 물리쳤다.",
+    "lat": 38.153333,
+    "lng": 23.961944,
+    "place_ko": "마라톤",
+    "place_wikidata": "Q212150",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Battle of Marathon",
+        "url": "https://www.worldhistory.org/Marathon/"
+      }
+    ]
+  },
+  {
+    "id": "peloponnesian-war",
+    "year": -431,
+    "region": "west",
+    "title_ko": "펠로폰네소스 전쟁 발발",
+    "summary_ko": "아테네와 스파르타를 중심으로 한 두 세력이 그리스에서 전쟁을 벌였다. 오랜 싸움 끝에 페르시아의 자금 지원을 받은 스파르타가 승리했다.",
+    "lat": 37.984167,
+    "lng": 23.728056,
+    "place_ko": "아테네",
+    "place_wikidata": "Q1524",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Peloponnesian War",
+        "url": "https://www.worldhistory.org/Peloponnesian_War/"
+      }
+    ]
+  },
+  {
+    "id": "alexandria",
+    "year": -331,
+    "region": "west",
+    "title_ko": "알렉산드리아 건설",
+    "summary_ko": "알렉산드로스 대왕이 이집트 북부에 알렉산드리아를 세웠다. 이 도시는 지중해 연안의 항구로 자리 잡았다.",
+    "lat": 31.1975,
+    "lng": 29.8925,
+    "place_ko": "알렉산드리아",
+    "place_wikidata": "Q87",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Alexandria",
+        "url": "https://www.worldhistory.org/timeline/alexandria/"
+      }
+    ]
+  },
+  {
+    "id": "qin-unification",
+    "year": -221,
+    "region": "east",
+    "title_ko": "진의 중국 통일",
+    "summary_ko": "진이 여러 나라로 나뉘어 있던 중국을 통일했다. 진의 왕 영정은 중국 최초의 황제인 진시황이 되었다.",
+    "lat": 34.329722,
+    "lng": 108.709167,
+    "place_ko": "셴양",
+    "place_wikidata": "Q497341",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Shi Huangdi",
+        "url": "https://www.worldhistory.org/timeline/Shi_Huangdi/"
+      }
+    ]
+  },
+  {
+    "id": "han-emperor",
+    "year": -202,
+    "region": "east",
+    "title_ko": "유방의 황제 즉위",
+    "summary_ko": "진이 무너진 뒤 유방은 항우와 중국의 지배권을 두고 다투었다. 싸움에서 이긴 유방은 한의 첫 황제인 고조가 되었다.",
+    "lat": 34.261111,
+    "lng": 108.942222,
+    "place_ko": "장안(시안)",
+    "place_wikidata": "Q5826",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Han Dynasty",
+        "url": "https://www.worldhistory.org/timeline/Han_Dynasty/"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-carthage",
+    "year": -146,
+    "region": "west",
+    "title_ko": "카르타고 멸망",
+    "summary_ko": "로마와 카르타고의 마지막 포에니 전쟁이 로마의 승리로 끝났다. 로마는 카르타고를 파괴하고 그 땅을 아프리카 속주로 삼았다.",
+    "lat": 36.855,
+    "lng": 10.330556,
+    "place_ko": "카르타고",
+    "place_wikidata": "Q28151514",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Carthage",
+        "url": "https://www.worldhistory.org/timeline/Carthage/"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-gojoseon",
+    "year": -108,
+    "region": "east",
+    "title_ko": "고조선 멸망",
+    "summary_ko": "한 무제의 군대가 쳐들어오자 고조선은 왕검성에서 맞섰다. 우거왕이 살해되고 왕검성이 함락되면서 고조선이 멸망했다. 왕검성의 정확한 위치에 대해서는 여러 견해가 있다.",
+    "lat": 39.016667,
+    "lng": 125.7475,
+    "place_ko": "평양 일대",
+    "place_wikidata": "Q18808",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 성기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0029217"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 왕검성",
+        "url": "https://encykorea.aks.ac.kr/Article/E0039028"
+      }
+    ]
+  },
+  {
+    "id": "caesar-assassination",
+    "year": -44,
+    "region": "west",
+    "title_ko": "카이사르 암살",
+    "summary_ko": "로마의 일부 원로원 의원들은 카이사르의 권력이 지나치게 커지는 것을 두려워했다. 이들은 3월 15일 카이사르를 암살했다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Julius Caesar",
+        "url": "https://www.worldhistory.org/timeline/Julius_Caesar/"
+      }
+    ]
+  },
+  {
+    "id": "augustus",
+    "year": -27,
+    "region": "west",
+    "title_ko": "로마 제정의 시작",
+    "summary_ko": "로마 원로원은 옥타비아누스에게 아우구스투스라는 칭호를 주었다. 그는 로마의 첫 황제로 꼽힌다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Augustus",
+        "url": "https://www.worldhistory.org/timeline/Augustus/"
+      }
+    ]
+  },
+  {
+    "id": "edict-of-milan",
+    "year": 313,
+    "region": "west",
+    "title_ko": "밀라노 칙령",
+    "summary_ko": "로마 제국에서 밀라노 칙령으로 크리스트교 신앙이 공인되었다. 크리스트교도들은 체포될 걱정 없이 합법적으로 모일 수 있게 되었다.",
+    "lat": 45.466944,
+    "lng": 9.19,
+    "place_ko": "밀라노",
+    "place_wikidata": "Q490",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Early Christianity",
+        "url": "https://www.worldhistory.org/article/1205/early-christianity/"
+      }
+    ]
+  },
+  {
+    "id": "constantinople",
+    "year": 330,
+    "region": "west",
+    "title_ko": "콘스탄티노폴리스 건설",
+    "summary_ko": "콘스탄티누스 황제는 옛 비잔티움 자리에 새 수도를 세웠다. 새로운 로마를 표방한 이 도시는 콘스탄티노폴리스로 불렸다.",
+    "lat": 41.01,
+    "lng": 28.960278,
+    "place_ko": "콘스탄티노폴리스(이스탄불)",
+    "place_wikidata": "Q406",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Constantinople",
+        "url": "https://www.worldhistory.org/timeline/Constantinople/"
+      }
+    ]
+  },
+  {
+    "id": "sack-of-rome",
+    "year": 410,
+    "region": "west",
+    "title_ko": "서고트족의 로마 약탈",
+    "summary_ko": "알라리크가 이끄는 서고트족이 로마를 약탈했다. 로마는 당시 행정의 중심지는 아니었지만 제국을 상징하는 도시였기에 충격이 컸다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Sack of Rome",
+        "url": "https://www.worldhistory.org/timeline/Sack_of_Rome/"
+      }
+    ]
+  },
+  {
+    "id": "goguryeo-pyongyang",
+    "year": 427,
+    "region": "east",
+    "title_ko": "고구려의 평양 천도",
+    "summary_ko": "장수왕이 고구려의 도읍을 국내성에서 평양으로 옮겼다. 압록강 유역에 있던 정치의 중심지가 대동강 유역으로 내려왔다.",
+    "lat": 39.016667,
+    "lng": 125.7475,
+    "place_ko": "평양",
+    "place_wikidata": "Q18808",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 평양천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071979"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-hanseong",
+    "year": 475,
+    "region": "east",
+    "title_ko": "고구려의 한성 함락",
+    "summary_ko": "장수왕이 이끈 고구려군이 백제의 수도 한성을 함락했다. 백제의 문주왕은 그해 웅진으로 도읍을 옮겼다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "한성(서울)",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 웅진천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071958"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-western-rome",
+    "year": 476,
+    "region": "west",
+    "title_ko": "서로마 제국 멸망",
+    "summary_ko": "라벤나 전투에서 승리한 오도아케르는 서로마 황제 로물루스 아우구스툴루스를 폐위했다. 일반적으로 이 사건을 서로마 제국의 끝으로 본다.",
+    "lat": 44.416111,
+    "lng": 12.201667,
+    "place_ko": "라벤나",
+    "place_wikidata": "Q13364",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Odoacer",
+        "url": "https://www.worldhistory.org/Odoacer/"
+      }
+    ]
+  },
+  {
+    "id": "justinian-code",
+    "year": 529,
+    "region": "west",
+    "title_ko": "유스티니아누스 법전 공포",
+    "summary_ko": "비잔티움 제국의 유스티니아누스 황제는 로마의 법을 정리하도록 했다. 이 작업의 첫 성과인 황제의 법령 모음이 공포되어 제국 전역에 적용되었다.",
+    "lat": 41.01,
+    "lng": 28.960278,
+    "place_ko": "콘스탄티노폴리스(이스탄불)",
+    "place_wikidata": "Q406",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Byzantine Empire",
+        "url": "https://www.worldhistory.org/timeline/Byzantine_Empire/"
+      }
+    ]
+  },
+  {
+    "id": "baekje-sabi",
+    "year": 538,
+    "region": "east",
+    "title_ko": "백제의 사비 천도",
+    "summary_ko": "성왕은 왕권을 강화하고 나라의 제도를 정비하려 했다. 이를 위해 도읍을 웅진에서 미리 준비해 둔 사비로 옮겼다.",
+    "lat": 36.281944,
+    "lng": 126.9125,
+    "place_ko": "사비(부여)",
+    "place_wikidata": "Q491098",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 사비천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071959"
+      }
+    ]
+  },
+  {
+    "id": "sui-reunification",
+    "year": 589,
+    "region": "east",
+    "title_ko": "수의 중국 재통일",
+    "summary_ko": "수의 군대가 남쪽으로 진격해 지금의 난징인 건강을 점령했다. 남북으로 갈라졌던 중국은 장안을 수도로 하는 하나의 나라로 다시 합쳐졌다.",
+    "lat": 32.060833,
+    "lng": 118.778889,
+    "place_ko": "건강(난징)",
+    "place_wikidata": "Q16666",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Sui Dynasty",
+        "url": "https://www.worldhistory.org/Sui_Dynasty/"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-tang",
+    "year": 618,
+    "region": "east",
+    "title_ko": "당 건국",
+    "summary_ko": "수의 장수였던 이연이 반란을 일으켜 당을 세웠다. 당 고조가 된 이연은 여러 해에 걸쳐 중국 각지를 장악했다.",
+    "lat": 34.261111,
+    "lng": 108.942222,
+    "place_ko": "장안(시안)",
+    "place_wikidata": "Q5826",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Emperor Gaozu of Tang",
+        "url": "https://www.worldhistory.org/Emperor_Gaozu_of_Tang/"
+      }
+    ]
+  },
+  {
+    "id": "hijra",
+    "year": 622,
+    "region": "other",
+    "title_ko": "무함마드의 헤지라",
+    "summary_ko": "무함마드가 메카를 떠나 메디나로 이주했다. 헤지라라고 부르는 이 사건이 일어난 해가 이슬람력의 첫해가 되었다.",
+    "lat": 24.47,
+    "lng": 39.61,
+    "place_ko": "메디나",
+    "place_wikidata": "Q35484",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Islam",
+        "url": "https://www.worldhistory.org/timeline/islam/"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-baekje",
+    "year": 660,
+    "region": "east",
+    "title_ko": "백제 멸망",
+    "summary_ko": "신라와 당의 연합군이 백제의 수도 사비를 공격하자 의자왕은 웅진성으로 피했다. 백제가 멸망한 뒤에도 왕족과 군인들은 나라를 되찾으려는 부흥 운동을 벌였다.",
+    "lat": 36.281944,
+    "lng": 126.9125,
+    "place_ko": "사비(부여)",
+    "place_wikidata": "Q491098",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 백제 부흥운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022364"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-goguryeo",
+    "year": 668,
+    "region": "east",
+    "title_ko": "고구려 멸망",
+    "summary_ko": "신라와 당의 연합군이 고구려의 수도 평양성을 함락했다. 장수왕 때부터 평양을 수도로 삼았던 고구려는 이로써 멸망했다.",
+    "lat": 39.016667,
+    "lng": 125.7475,
+    "place_ko": "평양",
+    "place_wikidata": "Q18808",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 평양시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059979"
+      }
+    ]
+  },
+  {
+    "id": "gibolpo",
+    "year": 676,
+    "region": "east",
+    "title_ko": "신라의 삼국 통일",
+    "summary_ko": "신라군은 기벌포에서 당군의 상륙을 막고 승리했다. 신라는 당과의 전쟁을 마무리하고 삼국 통일을 이루었다.",
+    "lat": 36.080278,
+    "lng": 126.691389,
+    "place_ko": "기벌포(서천)",
+    "place_wikidata": "Q50249",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 삼국통일",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026483"
+      }
+    ]
+  },
+  {
+    "id": "nara-capital",
+    "year": 710,
+    "region": "east",
+    "title_ko": "일본의 나라 시대 시작",
+    "summary_ko": "일본이 후지와라쿄에서 헤이조쿄로 수도를 옮겼다. 이 도시의 오늘날 이름을 따서 이 시기를 나라 시대라고 부른다.",
+    "lat": 34.685,
+    "lng": 135.804778,
+    "place_ko": "헤이조쿄(나라)",
+    "place_wikidata": "Q169134",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Nara Period",
+        "url": "https://www.worldhistory.org/Nara_Period/"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-baghdad",
+    "year": 762,
+    "region": "other",
+    "title_ko": "바그다드 건설",
+    "summary_ko": "아바스 왕조의 칼리프 알만수르가 바그다드를 세웠다. 처음에 붙인 이름은 평화의 도시라는 뜻의 마디나트 앗살람이었다.",
+    "lat": 33.315278,
+    "lng": 44.366111,
+    "place_ko": "바그다드",
+    "place_wikidata": "Q1530",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Baghdad",
+        "url": "https://www.worldhistory.org/timeline/Baghdad/"
+      }
+    ]
+  },
+  {
+    "id": "heian-capital",
+    "year": 794,
+    "region": "east",
+    "title_ko": "일본의 헤이안쿄 천도",
+    "summary_ko": "간무 천황이 헤이안쿄를 새 수도로 정했다. 중국의 도시를 본떠 설계한 이곳에는 넓은 길과 큰 궁궐이 들어섰다.",
+    "lat": 35.011611,
+    "lng": 135.768111,
+    "place_ko": "헤이안쿄(교토)",
+    "place_wikidata": "Q34600",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Heiankyo",
+        "url": "https://www.worldhistory.org/timeline/Heiankyo/"
+      }
+    ]
+  },
+  {
+    "id": "charlemagne-coronation",
+    "year": 800,
+    "region": "west",
+    "title_ko": "카롤루스 대제의 황제 대관식",
+    "summary_ko": "프랑크 왕국의 카롤루스 대제가 성탄절에 로마에서 황제의 관을 받았다. 교황 레오 3세가 직접 그의 머리에 관을 씌웠다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Charlemagne",
+        "url": "https://www.worldhistory.org/Charlemagne/"
+      }
+    ]
+  },
+  {
+    "id": "verdun-treaty",
+    "year": 843,
+    "region": "west",
+    "title_ko": "베르됭 조약 체결",
+    "summary_ko": "프랑크 왕국의 내전이 베르됭 조약으로 끝났다. 왕국의 영토는 동프랑크와 중프랑크, 서프랑크로 나뉘었다.",
+    "lat": 49.159722,
+    "lng": 5.382778,
+    "place_ko": "베르됭",
+    "place_wikidata": "Q154748",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Carolingian Dynasty",
+        "url": "https://www.worldhistory.org/timeline/Carolingian_Dynasty/"
+      }
+    ]
+  },
+  {
+    "id": "goryeo-songak",
+    "year": 919,
+    "region": "east",
+    "title_ko": "고려의 송악 천도",
+    "summary_ko": "고려가 세워진 곳은 태봉의 수도였던 철원이었다. 태조는 즉위 이듬해에 도읍을 송악으로 옮겼다.",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "place_ko": "송악(개성)",
+    "place_wikidata": "Q109079",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 도시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015742"
+      }
+    ]
+  },
+  {
+    "id": "goryeo-exams",
+    "year": 958,
+    "region": "east",
+    "title_ko": "고려의 과거제 시행",
+    "summary_ko": "광종은 중국에서 고려로 건너온 쌍기의 건의를 받아들였다. 이에 따라 시험을 치러 관리를 뽑는 과거제가 처음 시행되었다.",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "place_ko": "개경(개성)",
+    "place_wikidata": "Q109079",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 고려",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-song",
+    "year": 960,
+    "region": "east",
+    "title_ko": "송 건국",
+    "summary_ko": "후주의 장군 조광윤이 군대의 추대를 받아 황제에 올랐다. 그가 세운 송은 카이펑을 수도로 삼았다.",
+    "lat": 34.795,
+    "lng": 114.345,
+    "place_ko": "카이펑",
+    "place_wikidata": "Q208471",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Song Dynasty",
+        "url": "https://www.worldhistory.org/Song_Dynasty/"
+      }
+    ]
+  },
+  {
+    "id": "otto-coronation",
+    "year": 962,
+    "region": "west",
+    "title_ko": "오토 1세의 황제 즉위",
+    "summary_ko": "독일 왕 오토 1세가 이탈리아로 진출해 황제의 관을 받았다. 흔히 이 대관식을 신성 로마 제국의 출발점으로 본다.",
+    "lat": 41.893056,
+    "lng": 12.482778,
+    "place_ko": "로마",
+    "place_wikidata": "Q220",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Holy Roman Empire",
+        "url": "https://www.worldhistory.org/Holy_Roman_Empire/"
+      }
+    ]
+  },
+  {
+    "id": "east-west-schism",
+    "year": 1054,
+    "region": "west",
+    "title_ko": "동서 교회의 분열",
+    "summary_ko": "로마 교회와 비잔티움 교회 사이에 쌓인 갈등이 분열로 이어졌다. 이후 서방 교회와 동방 교회는 서로 독립된 조직으로 발전했다.",
+    "lat": 41.01,
+    "lng": 28.960278,
+    "place_ko": "콘스탄티노폴리스(이스탄불)",
+    "place_wikidata": "Q406",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Investiture Controversy",
+        "url": "https://www.worldhistory.org/Investiture_Controversy/"
+      }
+    ]
+  },
+  {
+    "id": "hastings",
+    "year": 1066,
+    "region": "west",
+    "title_ko": "헤이스팅스 전투",
+    "summary_ko": "노르망디 공작 윌리엄이 잉글랜드를 침공했다. 헤이스팅스 전투에서 잉글랜드 왕 해럴드 2세가 전사하고 승리한 윌리엄이 왕위에 올랐다.",
+    "lat": 50.855,
+    "lng": 0.583333,
+    "place_ko": "헤이스팅스",
+    "place_wikidata": "Q29245",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Battle of Hastings",
+        "url": "https://www.worldhistory.org/Battle_of_Hastings/"
+      }
+    ]
+  },
+  {
+    "id": "first-crusade",
+    "year": 1099,
+    "region": "west",
+    "title_ko": "제1차 십자군의 예루살렘 점령",
+    "summary_ko": "서유럽에서 출발한 제1차 십자군은 예루살렘을 차지하는 것을 목표로 삼았다. 원정군은 7월 15일 예루살렘을 점령했다.",
+    "lat": 31.776667,
+    "lng": 35.234167,
+    "place_ko": "예루살렘 구시가지",
+    "place_wikidata": "Q213274",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: First Crusade",
+        "url": "https://www.worldhistory.org/timeline/First_Crusade/"
+      }
+    ]
+  },
+  {
+    "id": "military-revolt",
+    "year": 1170,
+    "region": "east",
+    "title_ko": "무신 정변",
+    "summary_ko": "정중부와 이의방 등은 문신을 우대하는 정치에 반발해 군사를 일으켰다. 무신들은 개경을 장악하고 의종을 왕위에서 몰아냈다.",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "place_ko": "개경(개성)",
+    "place_wikidata": "Q109079",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 무신란",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019113"
+      }
+    ]
+  },
+  {
+    "id": "magna-carta",
+    "year": 1215,
+    "region": "west",
+    "title_ko": "마그나 카르타 승인",
+    "summary_ko": "잉글랜드 귀족들은 존 왕에게 마그나 카르타라는 문서를 받아들이도록 요구했다. 왕이 이를 승인하면서 마음대로 재산을 빼앗거나 세금을 부과하는 데 제약이 생겼다.",
+    "lat": 51.444511,
+    "lng": -0.565369,
+    "place_ko": "러니미드",
+    "place_wikidata": "Q1483542",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Magna Carta",
+        "url": "https://www.worldhistory.org/Magna_Carta/"
+      }
+    ]
+  },
+  {
+    "id": "ganghwa-capital",
+    "year": 1232,
+    "region": "east",
+    "title_ko": "고려의 강화 천도",
+    "summary_ko": "몽골이 고려를 침략하자 고려 조정은 도읍을 개경에서 강화도로 옮겼다. 새 도읍을 지키기 위해 섬에 성을 쌓았다.",
+    "lat": 37.71,
+    "lng": 126.44,
+    "place_ko": "강화도",
+    "place_wikidata": "Q494786",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 강화천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001532"
+      }
+    ]
+  },
+  {
+    "id": "return-to-gaegyeong",
+    "year": 1270,
+    "region": "east",
+    "title_ko": "고려의 개경 환도",
+    "summary_ko": "몽골은 강화도에 있던 고려 조정에 육지로 나올 것을 거듭 요구했다. 원종 때 고려 조정은 옛 수도 개경으로 돌아왔다.",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "place_ko": "개경(개성)",
+    "place_wikidata": "Q109079",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 출륙환도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071052"
+      }
+    ]
+  },
+  {
+    "id": "yuan-dynasty",
+    "year": 1271,
+    "region": "east",
+    "title_ko": "쿠빌라이 칸의 원 건국",
+    "summary_ko": "몽골의 쿠빌라이 칸은 나라 이름을 원으로 정했다. 그는 오늘날의 베이징인 대도를 통치의 중심지로 삼았다.",
+    "lat": 39.90403,
+    "lng": 116.407526,
+    "place_ko": "대도(베이징)",
+    "place_wikidata": "Q956",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Kublai Khan",
+        "url": "https://www.worldhistory.org/Kublai_Khan/"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-ming",
+    "year": 1368,
+    "region": "east",
+    "title_ko": "명 건국",
+    "summary_ko": "주원장이 황제에 올라 명을 세우고 연호를 홍무로 정했다. 몽골인이 세운 원을 대신해 명이 중국을 다스리게 되었다.",
+    "lat": 32.060833,
+    "lng": 118.778889,
+    "place_ko": "난징",
+    "place_wikidata": "Q16666",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Hongwu Emperor",
+        "url": "https://www.worldhistory.org/timeline/Hongwu_Emperor/"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-joseon",
+    "year": 1392,
+    "region": "east",
+    "title_ko": "조선 건국",
+    "summary_ko": "이성계는 신진 사대부의 지지를 받아 공양왕을 몰아내고 새 왕조를 열었다. 이듬해부터 나라 이름을 조선으로 쓰기 시작했다.",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "place_ko": "개경(개성)",
+    "place_wikidata": "Q109079",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 태조",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+      }
+    ]
+  },
+  {
+    "id": "hanyang-capital",
+    "year": 1394,
+    "region": "east",
+    "title_ko": "한양 천도 결정",
+    "summary_ko": "태조는 한양으로 도읍을 옮기기로 결정했다. 조선은 새 수도에 궁궐을 짓는 일을 맡을 임시 관청을 설치했다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "한양(서울)",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 신도궁궐조성도감",
+        "url": "https://encykorea.aks.ac.kr/Article/E0032776"
+      }
+    ]
+  },
+  {
+    "id": "hunminjeongeum",
+    "year": 1446,
+    "region": "east",
+    "title_ko": "훈민정음 반포",
+    "summary_ko": "세종은 백성이 쉽게 익혀 쓸 수 있도록 만든 문자 훈민정음을 세상에 알렸다. 당시 훈민정음은 스물여덟 글자였다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "한양(서울)",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 한글",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061508"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-constantinople",
+    "year": 1453,
+    "region": "west",
+    "title_ko": "콘스탄티노폴리스 함락",
+    "summary_ko": "오스만 제국의 메흐메트 2세가 대포를 동원해 콘스탄티노폴리스를 공격했다. 수도가 함락되면서 비잔티움 제국이 멸망했다.",
+    "lat": 41.01,
+    "lng": 28.960278,
+    "place_ko": "콘스탄티노폴리스(이스탄불)",
+    "place_wikidata": "Q406",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · 1453: The Fall of Constantinople",
+        "url": "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/"
+      }
+    ]
+  },
+  {
+    "id": "da-gama-india",
+    "year": 1498,
+    "region": "west",
+    "title_ko": "바스쿠 다 가마의 인도 도착",
+    "summary_ko": "포르투갈의 바스쿠 다 가마는 아프리카 동쪽 해안의 말린디를 떠나 인도양을 건넜다. 한 달도 지나기 전에 인도 서해안의 캘리컷에 도착했다.",
+    "lat": 11.247778,
+    "lng": 75.780278,
+    "place_ko": "캘리컷(코지코드)",
+    "place_wikidata": "Q28729",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · The Portuguese Conquest of India",
+        "url": "https://www.worldhistory.org/article/2025/the-portuguese-conquest-of-india/"
+      }
+    ]
+  },
+  {
+    "id": "luther-theses",
+    "year": 1517,
+    "region": "west",
+    "title_ko": "루터의 95개조 반박문 발표",
+    "summary_ko": "마르틴 루터는 교회의 면벌부 판매에 의문을 제기했다. 그는 95개 조항으로 자신의 견해를 정리해 토론을 제안했다.",
+    "lat": 51.8671,
+    "lng": 12.6484,
+    "place_ko": "비텐베르크",
+    "place_wikidata": "Q6837",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Martin Luther",
+        "url": "https://www.worldhistory.org/Martin_Luther/"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-tenochtitlan",
+    "year": 1521,
+    "region": "west",
+    "title_ko": "아스테카 제국 멸망",
+    "summary_ko": "코르테스가 이끄는 에스파냐군과 동맹 세력이 아스테카의 수도 테노치티틀란을 점령했다. 수도를 잃은 아스테카 제국은 무너졌다.",
+    "lat": 19.353773,
+    "lng": -99.13589,
+    "place_ko": "테노치티틀란(멕시코시티)",
+    "place_wikidata": "Q1489",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Tenochtitlan",
+        "url": "https://www.worldhistory.org/Tenochtitlan/"
+      }
+    ]
+  },
+  {
+    "id": "first-panipat",
+    "year": 1526,
+    "region": "east",
+    "title_ko": "무굴 제국 성립",
+    "summary_ko": "중앙아시아 출신의 바부르가 인도 북부로 진출했다. 그는 파니파트 전투에서 이브라힘 로디를 물리치고 무굴 제국의 기틀을 마련했다.",
+    "lat": 29.3875,
+    "lng": 76.97,
+    "place_ko": "파니파트",
+    "place_wikidata": "Q139706",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Map of the Mughal Empire at Its Greatest Extent, c. 1707: Expansion, provinces, and contested frontiers",
+        "url": "https://www.worldhistory.org/image/16429/map-of-the-mughal-empire-at-its-greatest-extent-c/"
+      }
+    ]
+  },
+  {
+    "id": "spanish-armada",
+    "year": 1588,
+    "region": "west",
+    "title_ko": "에스파냐 무적함대의 패배",
+    "summary_ko": "에스파냐의 펠리페 2세가 잉글랜드를 침공하기 위해 함대를 보냈다. 잉글랜드 해군의 공격과 악천후로 패한 함대는 스코틀랜드 쪽으로 돌아가야 했다.",
+    "lat": 50,
+    "lng": -2,
+    "place_ko": "영국 해협",
+    "place_wikidata": "Q34640",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Spanish Armada",
+        "url": "https://www.worldhistory.org/Spanish_Armada/"
+      }
+    ]
+  },
+  {
+    "id": "imjin-war",
+    "year": 1592,
+    "region": "east",
+    "title_ko": "임진왜란 발발",
+    "summary_ko": "일본군이 부산포로 쳐들어오면서 임진왜란이 시작되었다. 곽재우와 고경명 등은 의병을 일으켜 일본군에 맞섰다.",
+    "lat": 35.18,
+    "lng": 129.075,
+    "place_ko": "부산포(부산)",
+    "place_wikidata": "Q16520",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 임진왜란",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047674"
+      }
+    ]
+  },
+  {
+    "id": "edo-shogunate",
+    "year": 1603,
+    "region": "east",
+    "title_ko": "에도 막부 성립",
+    "summary_ko": "도쿠가와 이에야스가 천황으로부터 쇼군에 임명되었다. 이후 도쿠가와 가문은 에도를 중심으로 일본을 다스렸다.",
+    "lat": 35.688322,
+    "lng": 139.754389,
+    "place_ko": "에도(도쿄)",
+    "place_wikidata": "Q865913",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Edo Period",
+        "url": "https://www.worldhistory.org/Edo_Period/"
+      }
+    ]
+  },
+  {
+    "id": "daedong-law",
+    "year": 1608,
+    "region": "east",
+    "title_ko": "경기도에 대동법 시행",
+    "summary_ko": "조선은 경기도에서 선혜법이라는 이름으로 대동법을 처음 시행했다. 지역 특산물을 공물로 내던 백성들은 그 대신 쌀 등을 낼 수 있게 되었다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "한양(서울)",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 대동법",
+        "url": "https://encykorea.aks.ac.kr/Article/E0014246"
+      }
+    ]
+  },
+  {
+    "id": "thirty-years-war",
+    "year": 1618,
+    "region": "west",
+    "title_ko": "30년 전쟁 발발",
+    "summary_ko": "보헤미아의 신교도 귀족들이 프라하성에서 황제의 관리들을 창밖으로 던졌다. 이 사건을 계기로 유럽에서 30년 전쟁이 시작되었다.",
+    "lat": 50.0875,
+    "lng": 14.421389,
+    "place_ko": "프라하",
+    "place_wikidata": "Q1085",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Thirty Years War",
+        "url": "https://www.worldhistory.org/timeline/Thirty_Years_War/"
+      }
+    ]
+  },
+  {
+    "id": "qing-invasion",
+    "year": 1636,
+    "region": "east",
+    "title_ko": "병자호란 발발",
+    "summary_ko": "청이 조선에 군신 관계를 요구하면서 두 나라의 갈등이 깊어졌다. 청군이 쳐들어오자 인조는 세자와 신하들을 데리고 남한산성으로 들어갔다.",
+    "lat": 37.478028,
+    "lng": 127.184194,
+    "place_ko": "남한산성",
+    "place_wikidata": "Q562529",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 병자호란",
+        "url": "https://encykorea.aks.ac.kr/Article/E0023151"
+      }
+    ]
+  },
+  {
+    "id": "peace-of-westphalia",
+    "year": 1648,
+    "region": "west",
+    "title_ko": "베스트팔렌 조약 체결",
+    "summary_ko": "유럽 각국의 대표들은 뮌스터와 오스나브뤼크 두 도시에서 평화 협상을 벌였다. 협상 끝에 베스트팔렌 조약이 체결되어 30년 전쟁이 끝났다.",
+    "lat": 51.9625,
+    "lng": 7.625556,
+    "place_ko": "뮌스터",
+    "place_wikidata": "Q2742",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Peace of Westphalia",
+        "url": "https://www.worldhistory.org/Peace_of_Westphalia/"
+      }
+    ]
+  },
+  {
+    "id": "bill-of-rights",
+    "year": 1689,
+    "region": "west",
+    "title_ko": "영국 권리 장전 제정",
+    "summary_ko": "잉글랜드 의회는 윌리엄과 메리의 동의를 받아 권리 선언을 법률로 만들었다. 권리 장전은 의회를 자주 열고 의원들이 자유롭게 발언할 권리를 명시했다.",
+    "lat": 51.507222,
+    "lng": -0.1275,
+    "place_ko": "런던",
+    "place_wikidata": "Q84",
+    "sources": [
+      {
+        "title": "영국 의회",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/billofrights/"
+      }
+    ]
+  },
+  {
+    "id": "us-independence",
+    "year": 1776,
+    "region": "west",
+    "title_ko": "미국 독립 선언",
+    "summary_ko": "북아메리카의 영국 식민지 대표들이 7월 4일 독립 선언서를 채택했다. 이들은 영국과의 정치적 관계를 끊고 독립하겠다고 밝혔다.",
+    "lat": 39.952778,
+    "lng": -75.163611,
+    "place_ko": "필라델피아",
+    "place_wikidata": "Q1345",
+    "sources": [
+      {
+        "title": "미국 국립문서기록관리청",
+        "url": "https://www.archives.gov/milestone-documents/declaration-of-independence"
+      }
+    ]
+  },
+  {
+    "id": "bastille",
+    "year": 1789,
+    "region": "west",
+    "title_ko": "바스티유 감옥 습격",
+    "summary_ko": "7월 14일 파리 시민들이 바스티유 감옥을 습격해 점령했다. 국가가 운영하던 이 감옥은 파리의 서민들이 모여 살던 지역에 있었다.",
+    "lat": 48.856667,
+    "lng": 2.352222,
+    "place_ko": "파리",
+    "place_wikidata": "Q90",
+    "sources": [
+      {
+        "title": "파리시",
+        "url": "https://parcoursrevolution.paris.fr/fr/quartiers/1-la-bastille"
+      }
+    ]
+  },
+  {
+    "id": "napoleon-coronation",
+    "year": 1804,
+    "region": "west",
+    "title_ko": "나폴레옹의 황제 대관식",
+    "summary_ko": "나폴레옹이 12월 2일 파리 노트르담 대성당에서 황제 대관식을 열었다. 프랑스의 옛 왕실 의식을 본뜬 이 행사에는 황후 조제핀도 참석했다.",
+    "lat": 48.856667,
+    "lng": 2.352222,
+    "place_ko": "파리",
+    "place_wikidata": "Q90",
+    "sources": [
+      {
+        "title": "나폴레옹 재단",
+        "url": "https://www.napoleon.org/en/history-of-the-two-empires/paintings/the-oath-napoleons-coronation-2-december-1804/"
+      }
+    ]
+  },
+  {
+    "id": "congress-of-vienna",
+    "year": 1815,
+    "region": "west",
+    "title_ko": "빈 회의 마무리",
+    "summary_ko": "나폴레옹이 패배하자 유럽 각국의 군주와 외교관들은 빈에 모였다. 이들은 나폴레옹의 정복 이전을 기준으로 영토를 조정하고 새로운 충돌을 막을 방안을 논의했다.",
+    "lat": 48.208333,
+    "lng": 16.3725,
+    "place_ko": "빈",
+    "place_wikidata": "Q1741",
+    "sources": [
+      {
+        "title": "오스트리아 연방총리실",
+        "url": "https://www.bundeskanzleramt.gv.at/en/federal-chancellery/visit-us/history/the-congress-of-vienna.html"
+      }
+    ]
+  },
+  {
+    "id": "nanjing-treaty",
+    "year": 1842,
+    "region": "east",
+    "title_ko": "난징 조약 체결",
+    "summary_ko": "청과 영국이 난징 조약을 맺어 제1차 아편 전쟁이 끝났다. 청은 홍콩섬을 영국에 넘기고 상하이 등 다섯 항구를 열었다.",
+    "lat": 32.060833,
+    "lng": 118.778889,
+    "place_ko": "난징",
+    "place_wikidata": "Q16666",
+    "sources": [
+      {
+        "title": "National Army Museum",
+        "url": "https://www.nam.ac.uk/explore/first-china-war-1839-1842"
+      }
+    ]
+  },
+  {
+    "id": "kingdom-of-italy",
+    "year": 1861,
+    "region": "west",
+    "title_ko": "이탈리아 왕국 성립",
+    "summary_ko": "사르데냐 왕국을 중심으로 이탈리아 왕국이 세워졌다. 사르데냐를 다스리던 비토리오 에마누엘레 2세가 이탈리아의 왕이 되었다.",
+    "lat": 45.079167,
+    "lng": 7.676111,
+    "place_ko": "토리노",
+    "place_wikidata": "Q495",
+    "sources": [
+      {
+        "title": "미국 국무부 역사실",
+        "url": "https://history.state.gov/countries/piedmont-sardinia"
+      }
+    ]
+  },
+  {
+    "id": "emancipation-proclamation",
+    "year": 1863,
+    "region": "west",
+    "title_ko": "미국의 노예 해방 선언",
+    "summary_ko": "남북 전쟁 중 링컨 대통령이 노예 해방 선언을 발표했다. 이 선언은 당시 연방에 맞서 싸우던 남부 지역의 노예들을 자유인으로 선포했다.",
+    "lat": 38.895,
+    "lng": -77.036667,
+    "place_ko": "워싱턴",
+    "place_wikidata": "Q61",
+    "sources": [
+      {
+        "title": "미국 국립문서기록관리청",
+        "url": "https://www.archives.gov/milestone-documents/emancipation-proclamation"
+      }
+    ]
+  },
+  {
+    "id": "meiji-restoration",
+    "year": 1868,
+    "region": "east",
+    "title_ko": "메이지 유신",
+    "summary_ko": "도쿠가와 가문이 이끌던 막부의 통치가 끝났다. 일본에서는 천황을 중심으로 하는 새로운 정부가 들어섰다.",
+    "lat": 35.011611,
+    "lng": 135.768111,
+    "place_ko": "교토",
+    "place_wikidata": "Q34600",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Meiji Restoration",
+        "url": "https://www.worldhistory.org/Meiji_Restoration/"
+      }
+    ]
+  },
+  {
+    "id": "german-empire",
+    "year": 1871,
+    "region": "west",
+    "title_ko": "독일 제국 성립",
+    "summary_ko": "프로이센과의 전쟁에서 프랑스가 패배했다. 비스마르크는 프랑스 베르사유궁의 거울의 방에서 독일 제국의 성립을 선포했다.",
+    "lat": 48.804722,
+    "lng": 2.120278,
+    "place_ko": "베르사유궁",
+    "place_wikidata": "Q2946",
+    "sources": [
+      {
+        "title": "베르사유궁",
+        "url": "https://en.chateauversailles.fr/discover/history/key-dates/proclamation-german-empire-1871"
+      }
+    ]
+  },
+  {
+    "id": "ganghwa-treaty",
+    "year": 1876,
+    "region": "east",
+    "title_ko": "강화도 조약 체결",
+    "summary_ko": "운요호 사건을 계기로 일본이 군사적 압력을 가하자 조선은 일본과 강화도 조약을 맺었다. 일본이 조선의 해안을 측량할 수 있도록 허용한 불평등 조약이었다.",
+    "lat": 37.71,
+    "lng": 126.44,
+    "place_ko": "강화도",
+    "place_wikidata": "Q494786",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 강화도조약",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001508"
+      }
+    ]
+  },
+  {
+    "id": "gapsin-coup",
+    "year": 1884,
+    "region": "east",
+    "title_ko": "갑신정변",
+    "summary_ko": "김옥균과 박영효 등 급진 개화파는 청의 간섭에서 벗어나 조선을 개혁하려고 정변을 일으켰다. 청이 군대를 보내고 민중의 지지도 얻지 못해 정변은 사흘 만에 끝났다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "한성(서울)",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 갑신정변",
+        "url": "https://encykorea.aks.ac.kr/Article/E0000922"
+      }
+    ]
+  },
+  {
+    "id": "donghak-uprising",
+    "year": 1894,
+    "region": "east",
+    "title_ko": "동학 농민 운동",
+    "summary_ko": "전라도 고부에서 농민들이 군수 조병갑의 수탈에 항의해 들고일어났다. 전봉준 등을 중심으로 동학 교도와 농민들이 함께 싸웠다.",
+    "lat": 35.565278,
+    "lng": 126.856111,
+    "place_ko": "고부(정읍)",
+    "place_wikidata": "Q42141",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 동학운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016865"
+      }
+    ]
+  },
+  {
+    "id": "korean-empire",
+    "year": 1897,
+    "region": "east",
+    "title_ko": "대한 제국 수립",
+    "summary_ko": "고종은 대한 제국의 황제로 즉위했다. 서울에 마련한 환구단에서 황제의 자격으로 하늘에 제사를 지냈다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 환구단",
+        "url": "https://encykorea.aks.ac.kr/Article/E0040617"
+      }
+    ]
+  },
+  {
+    "id": "eulsa-treaty",
+    "year": 1905,
+    "region": "east",
+    "title_ko": "을사늑약 강요",
+    "summary_ko": "일본은 대한 제국에 을사늑약을 강요해 외교권을 빼앗았다. 이 조약에는 서울에 일본인 통감을 두어 외교를 관리한다는 내용이 담겼다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 을사늑약",
+        "url": "https://encykorea.aks.ac.kr/Article/E0042958"
+      }
+    ]
+  },
+  {
+    "id": "annexation-of-korea",
+    "year": 1910,
+    "region": "east",
+    "title_ko": "일제의 국권 강탈",
+    "summary_ko": "일제는 대한 제국의 사법권과 경찰권을 장악한 뒤 병합 조약을 강요했다. 이로써 대한 제국은 국권을 잃었다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 한일합병",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061925"
+      }
+    ]
+  },
+  {
+    "id": "xinhai-revolution",
+    "year": 1911,
+    "region": "east",
+    "title_ko": "신해혁명 시작",
+    "summary_ko": "중국 우창에서 봉기가 일어나 신해혁명이 시작되었다. 이 혁명으로 중국의 마지막 왕조인 청이 무너졌다.",
+    "lat": 30.595,
+    "lng": 114.2975,
+    "place_ko": "우창(우한)",
+    "place_wikidata": "Q11746",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Timeline: Qing Dynasty",
+        "url": "https://www.worldhistory.org/timeline/Qing_Dynasty/"
+      }
+    ]
+  },
+  {
+    "id": "sarajevo",
+    "year": 1914,
+    "region": "west",
+    "title_ko": "사라예보 사건",
+    "summary_ko": "오스트리아의 황위 계승자 프란츠 페르디난트 부부가 사라예보를 방문했다. 두 사람은 6월 28일 가브릴로 프린치프의 총격으로 숨졌다.",
+    "lat": 43.856389,
+    "lng": 18.413056,
+    "place_ko": "사라예보",
+    "place_wikidata": "Q11194",
+    "sources": [
+      {
+        "title": "빈 군사사박물관",
+        "url": "https://www.hgm.at/en/visit-our-museums/museum-of-military-history/exhibitions/the-sarajevo-assassination"
+      }
+    ]
+  },
+  {
+    "id": "october-revolution",
+    "year": 1917,
+    "region": "west",
+    "title_ko": "러시아 10월 혁명",
+    "summary_ko": "레닌이 이끄는 볼셰비키가 러시아 수도 페트로그라드의 주요 정부 기관을 장악했다. 이들은 임시 정부를 무너뜨리고 새 정부를 세웠다.",
+    "lat": 59.95,
+    "lng": 30.316667,
+    "place_ko": "페트로그라드(상트페테르부르크)",
+    "place_wikidata": "Q656",
+    "sources": [
+      {
+        "title": "미국 홀로코스트 기념관",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-russian-revolution-1917"
+      }
+    ]
+  },
+  {
+    "id": "march-first",
+    "year": 1919,
+    "region": "east",
+    "title_ko": "3·1 운동",
+    "summary_ko": "3월 1일 서울 태화관에 모인 민족 대표들이 독립을 선언했다. 전국 각지에서 다양한 계층의 사람들이 독립 만세를 외쳤다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 3·1운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+      }
+    ]
+  },
+  {
+    "id": "korean-provisional-government",
+    "year": 1919,
+    "region": "east",
+    "title_ko": "대한민국 임시 정부 수립",
+    "summary_ko": "중국 상하이에서 독립운동가들이 대한민국 임시 정부를 세웠다. 임시 헌장에는 대한민국이 민주 공화국이라고 명시했다.",
+    "lat": 31.2325,
+    "lng": 121.469167,
+    "place_ko": "상하이",
+    "place_wikidata": "Q8686",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 대한민국 임시정부",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+      }
+    ]
+  },
+  {
+    "id": "versailles-treaty",
+    "year": 1919,
+    "region": "west",
+    "title_ko": "베르사유 조약 체결",
+    "summary_ko": "6월 28일 독일과 연합국이 베르사유 조약에 서명했다. 이로써 독일과 연합국 사이에서 제1차 세계 대전이 공식적으로 끝났다.",
+    "lat": 48.804722,
+    "lng": 2.120278,
+    "place_ko": "베르사유궁",
+    "place_wikidata": "Q2946",
+    "sources": [
+      {
+        "title": "미국 의회도서관",
+        "url": "https://guides.loc.gov/treaty-of-versailles"
+      }
+    ]
+  },
+  {
+    "id": "wall-street-crash",
+    "year": 1929,
+    "region": "west",
+    "title_ko": "뉴욕 주식 시장 폭락",
+    "summary_ko": "10월 28일 미국의 대표적인 주가 지수인 다우 지수가 하루 만에 약 13퍼센트 떨어졌다. 이튿날에도 주가가 약 12퍼센트 더 떨어졌다.",
+    "lat": 40.712778,
+    "lng": -74.006111,
+    "place_ko": "뉴욕",
+    "place_wikidata": "Q60",
+    "sources": [
+      {
+        "title": "미국 연방준비제도",
+        "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+      }
+    ]
+  },
+  {
+    "id": "salt-march",
+    "year": 1930,
+    "region": "east",
+    "title_ko": "간디의 소금 행진",
+    "summary_ko": "간디는 영국의 소금법에 항의해 동료들과 아마다바드에서 출발했다. 4월 6일 간디는 단디 해변에서 소금이 섞인 흙을 집어 들어 소금법을 어겼다.",
+    "lat": 20.890571,
+    "lng": 72.805908,
+    "place_ko": "단디",
+    "place_wikidata": "Q1026197",
+    "sources": [
+      {
+        "title": "라지 가트 기념 위원회",
+        "url": "https://rajghat.gov.in/chronology"
+      },
+      {
+        "title": "마하라슈트라주 연대기",
+        "url": "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/VOL-III-PART-III/chronological.pdf#page=3"
+      }
+    ]
+  },
+  {
+    "id": "hitler-chancellor",
+    "year": 1933,
+    "region": "west",
+    "title_ko": "히틀러의 독일 총리 취임",
+    "summary_ko": "힌덴부르크 대통령이 나치당 지도자 히틀러를 독일 총리로 임명했다. 히틀러는 총리 자리에 오른 뒤 독재 체제를 구축해 나갔다.",
+    "lat": 52.516667,
+    "lng": 13.383333,
+    "place_ko": "베를린",
+    "place_wikidata": "Q64",
+    "sources": [
+      {
+        "title": "미국 홀로코스트 기념관",
+        "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1933-1938/hitler-appointed-chancellor"
+      }
+    ]
+  },
+  {
+    "id": "invasion-of-poland",
+    "year": 1939,
+    "region": "west",
+    "title_ko": "독일의 폴란드 침공",
+    "summary_ko": "독일이 폴란드를 침공하면서 유럽에서 제2차 세계 대전이 시작되었다. 영국과 프랑스가 독일에 선전 포고를 하면서 전쟁이 확대되었다.",
+    "lat": 52.23,
+    "lng": 21.011111,
+    "place_ko": "바르샤바",
+    "place_wikidata": "Q270",
+    "sources": [
+      {
+        "title": "미국 홀로코스트 기념관",
+        "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1939-1941/german-invasion-of-poland"
+      }
+    ]
+  },
+  {
+    "id": "liberation-of-korea",
+    "year": 1945,
+    "region": "east",
+    "title_ko": "광복",
+    "summary_ko": "8월 15일 우리나라는 일본의 식민 지배에서 벗어났다. 이후 이날을 기념하기 위해 광복절을 국경일로 정했다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 광복절",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005138"
+      }
+    ]
+  },
+  {
+    "id": "hiroshima",
+    "year": 1945,
+    "region": "east",
+    "title_ko": "히로시마 원자 폭탄 투하",
+    "summary_ko": "8월 6일 미국이 일본 히로시마에 원자 폭탄을 떨어뜨려 수많은 사람이 목숨을 잃었다. 폭격으로 무너진 산업 장려관의 잔해는 희생자를 기억하는 기념물로 남았다.",
+    "lat": 34.395556,
+    "lng": 132.453611,
+    "place_ko": "히로시마 원폭 돔",
+    "place_wikidata": "Q231140",
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Hiroshima after the Atomic Bomb Attack",
+        "url": "https://www.worldhistory.org/image/20092/hiroshima-after-the-atomic-bomb-attack/"
+      }
+    ]
+  },
+  {
+    "id": "un-charter",
+    "year": 1945,
+    "region": "west",
+    "title_ko": "국제 연합 헌장 서명",
+    "summary_ko": "6월 26일 각국 대표들이 샌프란시스코에서 국제 연합 헌장에 서명했다. 헌장은 같은 해 10월 24일에 효력을 발휘하기 시작했다.",
+    "lat": 37.775,
+    "lng": -122.419444,
+    "place_ko": "샌프란시스코",
+    "place_wikidata": "Q62",
+    "sources": [
+      {
+        "title": "국제 연합",
+        "url": "https://www.un.org/en/about-us/un-charter/"
+      }
+    ]
+  },
+  {
+    "id": "partition-of-india",
+    "year": 1947,
+    "region": "east",
+    "title_ko": "인도와 파키스탄의 분리 독립",
+    "summary_ko": "영국의 지배를 받던 인도는 인도와 파키스탄 두 나라로 나뉘어 독립했다. 분할 과정에서 많은 사람이 살던 곳을 떠나야 했다.",
+    "lat": 28.613889,
+    "lng": 77.208889,
+    "place_ko": "뉴델리",
+    "place_wikidata": "Q987",
+    "sources": [
+      {
+        "title": "National Army Museum",
+        "url": "https://www.nam.ac.uk/explore/independence-and-partition-1947"
+      }
+    ]
+  },
+  {
+    "id": "founding-of-prc",
+    "year": 1949,
+    "region": "east",
+    "title_ko": "중화인민공화국 수립",
+    "summary_ko": "제2차 세계 대전이 끝난 뒤 중국에서는 국민당과 공산당 사이에 내전이 벌어졌다. 10월 1일 공산당 지도자 마오쩌둥이 중화인민공화국 수립을 선포했다.",
+    "lat": 39.90403,
+    "lng": 116.407526,
+    "place_ko": "베이징",
+    "place_wikidata": "Q956",
+    "sources": [
+      {
+        "title": "미국 국무부 역사실",
+        "url": "https://history.state.gov/milestones/1945-1952/chinese-rev"
+      }
+    ]
+  },
+  {
+    "id": "korean-war",
+    "year": 1950,
+    "region": "east",
+    "title_ko": "6·25 전쟁 발발",
+    "summary_ko": "6월 25일 새벽 북한군이 38선을 넘어 남침하면서 전쟁이 시작되었다. 전쟁 초기 북한군은 서울을 점령했다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 한국전쟁",
+        "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+      }
+    ]
+  },
+  {
+    "id": "korean-armistice",
+    "year": 1953,
+    "region": "east",
+    "title_ko": "정전 협정 체결",
+    "summary_ko": "오랜 휴전 회담 끝에 판문점에서 정전 협정이 체결되었다. 유엔군과 북한군·중국 인민지원군이 전투를 중단하기로 합의했다.",
+    "lat": 37.955556,
+    "lng": 126.677778,
+    "place_ko": "판문점",
+    "place_wikidata": "Q495167",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 판문점",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059650"
+      }
+    ]
+  },
+  {
+    "id": "april-revolution",
+    "year": 1960,
+    "region": "east",
+    "title_ko": "4·19 혁명",
+    "summary_ko": "3·15 부정 선거에 항의해 학생과 시민들이 거리로 나섰다. 시위가 확산되자 이승만 대통령은 4월 26일 사임을 발표했다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 4·19혁명",
+        "url": "https://encykorea.aks.ac.kr/Article/E0025902"
+      }
+    ]
+  },
+  {
+    "id": "berlin-wall",
+    "year": 1961,
+    "region": "west",
+    "title_ko": "베를린 장벽 건설 시작",
+    "summary_ko": "8월 13일 동독이 베를린의 동서 경계를 따라 장벽을 쌓기 시작했다. 장벽은 동베를린과 서베를린 사이의 통행을 가로막았다.",
+    "lat": 52.516667,
+    "lng": 13.383333,
+    "place_ko": "베를린",
+    "place_wikidata": "Q64",
+    "sources": [
+      {
+        "title": "베를린시",
+        "url": "https://www.berlin.de/en/history/8481782-8619314-berlin-after-1945.en.html"
+      }
+    ]
+  },
+  {
+    "id": "gwangju-movement",
+    "year": 1980,
+    "region": "east",
+    "title_ko": "5·18 민주화 운동",
+    "summary_ko": "광주에서 학생과 시민들이 계엄군의 폭력적인 진압에 맞서 민주화를 요구했다. 5월 27일 계엄군은 전남도청에 있던 시민군을 무력으로 진압했다.",
+    "lat": 35.166667,
+    "lng": 126.916667,
+    "place_ko": "광주",
+    "place_wikidata": "Q41283",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 5·18광주민주화운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0038496"
+      }
+    ]
+  },
+  {
+    "id": "june-movement",
+    "year": 1987,
+    "region": "east",
+    "title_ko": "6월 민주 항쟁",
+    "summary_ko": "학생과 시민들은 대통령을 국민이 직접 뽑게 해 달라고 요구하며 시위를 벌였다. 이 항쟁을 계기로 대통령 직선제를 담은 헌법 개정이 이루어졌다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 6월항쟁",
+        "url": "https://encykorea.aks.ac.kr/Article/E0068343"
+      }
+    ]
+  },
+  {
+    "id": "seoul-olympics",
+    "year": 1988,
+    "region": "east",
+    "title_ko": "서울 올림픽 개막",
+    "summary_ko": "9월 17일 서울에서 제24회 여름 올림픽이 막을 열었다. 그리스에서 출발한 성화가 서울시청 앞 광장을 거쳐 잠실 주경기장에 도착했다.",
+    "lat": 37.56,
+    "lng": 126.99,
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 서울올림픽대회",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028046"
+      }
+    ]
+  },
+  {
+    "id": "fall-of-berlin-wall",
+    "year": 1989,
+    "region": "west",
+    "title_ko": "베를린 장벽 개방",
+    "summary_ko": "11월 9일 동독 당국이 새로운 여행 규정을 발표하자 시민들이 국경 검문소로 몰려갔다. 그날 밤 검문소들이 잇따라 열리면서 시민들은 장벽 너머로 건너갈 수 있게 되었다.",
+    "lat": 52.516667,
+    "lng": 13.383333,
+    "place_ko": "베를린",
+    "place_wikidata": "Q64",
+    "sources": [
+      {
+        "title": "베를린시",
+        "url": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html"
+      }
+    ]
+  },
+  {
+    "id": "german-reunification",
+    "year": 1990,
+    "region": "west",
+    "title_ko": "독일 통일",
+    "summary_ko": "10월 3일 통일 조약이 발효되면서 동독과 서독이 한 나라가 되었다. 서독의 헌법인 기본법이 옛 동독 지역에도 적용되기 시작했다.",
+    "lat": 52.516667,
+    "lng": 13.383333,
+    "place_ko": "베를린",
+    "place_wikidata": "Q64",
+    "sources": [
+      {
+        "title": "독일 연방정부",
+        "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/die-einheit-ist-wirklichkeit-432814"
+      }
+    ]
+  },
+  {
+    "id": "dissolution-of-ussr",
+    "year": 1991,
+    "region": "west",
+    "title_ko": "소련 해체",
+    "summary_ko": "12월 25일 모스크바 크렘린궁에서 소련 국기가 마지막으로 내려갔다. 소련이 해체되면서 그 자리에 러시아의 삼색기가 올라갔다.",
+    "lat": 55.750556,
+    "lng": 37.6175,
+    "place_ko": "모스크바",
+    "place_wikidata": "Q649",
+    "sources": [
+      {
+        "title": "미국 국무부 역사실",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    ]
+  },
+  {
+    "id": "paris-agreement",
+    "year": 2015,
+    "region": "west",
+    "title_ko": "파리 협정 채택",
+    "summary_ko": "파리에서 열린 유엔 기후 변화 회의에서 각국이 파리 협정을 채택했다. 산업화 이전과 비교해 지구 평균 기온 상승 폭을 2도보다 훨씬 낮게 유지하는 것이 목표다. 각국은 상승 폭을 1.5도 이내로 제한하기 위해 노력하기로 했다.",
+    "lat": 48.856667,
+    "lng": 2.352222,
+    "place_ko": "파리",
+    "place_wikidata": "Q90",
+    "sources": [
+      {
+        "title": "유엔 기후변화협약",
+        "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+      }
+    ]
+  },
+  {
+    "id": "paris-olympics",
+    "year": 2024,
+    "region": "west",
+    "title_ko": "파리 올림픽 개막",
+    "summary_ko": "7월 26일 파리 올림픽 개회식이 센강에서 열렸다. 각국 선수들은 배를 타고 강을 따라 행진했다.",
+    "lat": 48.856667,
+    "lng": 2.352222,
+    "place_ko": "파리",
+    "place_wikidata": "Q90",
+    "sources": [
+      {
+        "title": "파리시",
+        "url": "https://www.paris.fr/pages/la-seine-superstar-de-la-ceremonie-d-ouverture-des-jeux-de-paris-2024-19965"
+      }
+    ]
+  }
+]
