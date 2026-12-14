@@ -4,8 +4,10 @@ import {
   loadEpochs,
   loadLand,
   loadNames,
+  loadOverlays,
   loadSeas,
 } from "./data/loader";
+import { activeOverlays, mergeYear } from "./data/merge";
 import { createGlobe } from "./globe/globe";
 import { setupSlider } from "./timeline/slider";
 import { createEpochSwitcher } from "./timeline/switcher";
@@ -23,21 +25,30 @@ function reportError(error: unknown) {
 }
 
 async function start() {
-  const [land, epochs, names, seas] = await Promise.all([
+  const [land, epochs, names, seas, overlays] = await Promise.all([
     loadLand(),
     loadEpochs(),
     loadNames(),
     loadSeas(),
+    loadOverlays(),
   ]);
   const container = document.querySelector("main")!;
   const panel = setupPanel(container, names);
   const globe = createGlobe(container, land, names, seas, panel.select);
   panel.bindClose(globe.clearSelection);
-  const select = createEpochSwitcher(epochs, loadEpoch, (features) => {
-    globe.setPolities(features);
-    container.dataset.ready = "true";
-    panel.update(features);
-  });
+  const theory = null;
+  const select = createEpochSwitcher(
+    epochs,
+    loadEpoch,
+    (base, year) => {
+      const features = mergeYear(base, overlays, year, theory);
+      globe.setPolities(features);
+      container.dataset.ready = "true";
+      panel.update(features);
+    },
+    (year) =>
+      activeOverlays(overlays, year, theory).map((f) => f.properties.id),
+  );
   const url = new URL(location.href);
   let timer: number;
   let lastSave = -Infinity;

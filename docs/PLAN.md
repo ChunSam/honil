@@ -115,6 +115,7 @@ Geometry is always generated, never hand-written. See the synthetic
   "geometry": null,
   "properties": {
     "id": "fictional",
+    "wikidata": "Q999999990", // optional polity identity (Q followed by digits)
     "name_ko": "가상국",
     "name_en": "Fiction",
     "from": 1,                // inclusive
@@ -143,6 +144,10 @@ Geometry is always generated, never hand-written. See the synthetic
 - Start with cited documentary descriptions. Include at least one source. Never guess
   coordinates or trace maps. Only a human can set `reviewed` to true. Until then,
   confidence is at most 2.
+- Optional `wikidata` links color, Korean name lookup, selection and the full
+  Cliopatria polity span across border changes. Fall back to the recipe ID,
+  `name_ko` and its own dates when unavailable. Only `replaces` hides base rows.
+  The view changes with the epoch or the set of active recipe IDs.
 - One Polygon exterior per recipe. Order at least three anchors cyclically. Closure
   is automatic. Every river, coast or gap must have a place immediately before and
   after it, including across the end of the list.
@@ -247,7 +252,7 @@ honil/
   `from ≤ to`, valid polygons (no self-intersection), no overlap within the same theory in the
   same year, `confidence ≤ 2` when `reviewed` is false. Production build drops unreviewed
   polygons
-- [ ] **3-4** Merge logic: if an overlay exists for the current year, hide the Cliopatria
+- [x] **3-4** Merge logic: if an overlay exists for the current year, hide the Cliopatria
   polities in `replaces` and draw the overlay. With unit tests (tests first)
 - [ ] **3-5** First override data: Three Kingdoms (Goguryeo, Baekje, Silla, Gaya),
   Balhae / Unified Silla, Goryeo, early Joseon. 2–3 representative borders per period.

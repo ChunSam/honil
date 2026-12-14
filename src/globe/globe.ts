@@ -87,7 +87,13 @@ export function createGlobe(
       paint(hovered);
     })
     .polygonCapCurvatureResolution(3)
-    .polygonAltitude((d) => (base.has(d) ? 0.002 : 0.006))
+    .polygonAltitude((d) =>
+      base.has(d)
+        ? 0.002
+        : (d as PolityFeature).properties.source === "overlay"
+          ? 0.009
+          : 0.006,
+    )
     .polygonCapMaterial((d) =>
       base.has(d) ? landCap : caps.get((d as PolityFeature).properties.id)!,
     )
@@ -98,7 +104,13 @@ export function createGlobe(
             .multiplyScalar(0.65)
             .getStyle(),
     )
-    .polygonStrokeColor((d) => (base.has(d) ? null : "#172b40"))
+    .polygonStrokeColor((d) => {
+      if (base.has(d)) return null;
+      const p = (d as PolityFeature).properties;
+      return import.meta.env.DEV && p.source === "overlay" && !p.reviewed
+        ? "#ffce79"
+        : "#172b40";
+    })
     .polygonsTransitionDuration(0);
 
   // globe.gl clicks use the last throttled hover hit, which can precede a quick tap.

@@ -41,6 +41,10 @@ const period = z.object({
 });
 const properties = period.extend({
   id: z.string().regex(/^[\w-]+$/),
+  wikidata: z
+    .string()
+    .regex(/^Q\d+$/)
+    .optional(),
   name_ko: text,
   name_en: text,
   note_ko: z.string(),
@@ -56,9 +60,11 @@ const recipe = z.object({
   properties,
 });
 type Properties = z.infer<typeof properties>;
+type Span = { polityFrom: number; polityTo: number };
 export type Overlay = Feature<
   Polygon,
   Properties &
+    Partial<Span> &
     Pick<ReturnType<typeof assemble>, "segments" | "unsupportedShare">
 >;
 type Location = { file: string; id: string };
@@ -135,7 +141,7 @@ export function validate(
   input: ReturnType<typeof parseRecipes>,
   places: Record<string, Point>,
   layers: Layers | Error,
-  polities: ReadonlySet<string> | Error,
+  polities: ReadonlyMap<string, Span> | Error,
   placeErrors: ReadonlyMap<string, string> = new Map(),
 ) {
   const issues = [...input.issues];
@@ -208,7 +214,14 @@ export function validate(
         features.push({
           type: "Feature",
           geometry: { type: "Polygon", coordinates: [ring] },
-          properties: { ...properties, segments, unsupportedShare },
+          properties: {
+            ...properties,
+            ...(properties.wikidata && !(polities instanceof Error)
+              ? polities.get(properties.wikidata)
+              : undefined),
+            segments,
+            unsupportedShare,
+          },
         });
     } catch (e) {
       error(String(e));
