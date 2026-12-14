@@ -1,0 +1,61 @@
+# Honil data licenses
+
+## Cliopatria
+
+Checked on 2026-12-14. The [GitHub HEAD API][head] returned [`04b4e06bb4cce4f4834a057efbd23d4453619256`][commit]. The [raw LICENSE.md][license] explicitly licenses the data under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+
+For [Task 0-3][plan], use the [pinned ZIP download][zip]. The [repository tree][tree] places `cliopatria.geojson.zip` at the root. The [archive][zip] contains only `cliopatria.geojson`, also at the root.
+
+### Permissions and conditions
+
+- **Commercial use is allowed.** The [CC BY deed][by] permits sharing and adaptation “for any purpose, even commercially.”
+- **Modified data may be redistributed.** The [data license][license] permits “sharing, adaptation, distribution and reproduction”. This covers simplified geometry and epoch exports. The [legal code, §§2(a)(1) and 4][code] also covers reuse of substantial database contents where database rights apply.
+- **Credit and changes are required.** The [data license][license] says “give appropriate credit to the original author(s) and the source” and “indicate if changes were made”. Link the license and original dataset. Keep supplied copyright, license and disclaimer notices and prior change indications. Honor attribution removal requests where reasonably practicable. [§3(a)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3a)
+- **No ShareAlike requirement.** Under [§3(a)(4)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3a4), an adapter’s license “must not prevent recipients of the Adapted Material from complying with this Public License.” Avoid restrictive terms or technical barriers on the source material and do not imply endorsement. [§2(a)(5–6)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s2a5)
+
+### Citation checks
+
+The [README][readme] links the paper and [an earlier Zenodo release](https://zenodo.org/records/13363121). I found no additional license or prescribed credit line in the README, [ZIP or GeoJSON][zip]. The [paper][paper] cites an [earlier dataset](https://www.nature.com/articles/s41597-025-04516-9#ref-CR28). Its [CC BY 4.0 notice](https://www.nature.com/articles/s41597-025-04516-9#rightslink) covers the article, subject to separate third-party credits. It adds no dataset conditions.
+
+The publisher’s [“Cite this article”](https://www.nature.com/articles/s41597-025-04516-9#citeas) text reads
+
+> Bennett, J.S., Mutch, E., Tollefson, A. et al. Cliopatria - A geospatial database of world-wide political entities from 3400BCE to 2024CE. Sci Data 12, 247 (2025). https://doi.org/10.1038/s41597-025-04516-9
+
+The [Zenodo v0.2.2 record][release] also lists CC BY 4.0. Its default citation identifies the repository release as software. Use this citation for the release and the one above for the paper.
+
+> Ed Chalstrey, & James Bennett. (2026). Seshat-Global-History-Databank/cliopatria: Updates to polities, dates, wiki links, and seshatids. (Version v0.2.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24518977
+
+## Other sources
+
+- [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/) — raster and vector map data are public domain.
+- [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) — structured data, including item labels and coordinates, are CC0.
+- [historical-basemaps LICENSE](https://github.com/aourednik/historical-basemaps/blob/master/LICENSE) — GNU GPL v3.0. [Honil policy](../CLAUDE.md) applies here — reference only, not bundled.
+
+## Implications for Honil
+
+The [free, non-commercial MVP][plan] and future commercial use are both permitted under [Cliopatria’s license][license] and the [CC BY terms][by], provided the conditions above are met. Check any new overlay or event sources separately. Keep these credits with standalone exports as well as on the [Task 6-3 About page][plan].
+
+Use this exact linked About text for the [planned transformations][plan] of [v0.2.2][release]. Update it if the inputs or processing change.
+
+> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper]
+>
+> 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다.
+
+## Decision needed
+
+The [overlay and event license remains open][plan]. Apply the choice only to rights Honil holds. Keep the [Cliopatria attribution and change history][code] on any derived material regardless of the choice.
+
+- **Recommend [CC BY 4.0][by]** for both layers. It preserves credit for Honil’s research, allows commercial reuse and gives downstream users the same attribution rules as the base layer. [§3(a)(4)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3a4) leaves the choice open.
+- **Alternative — [CC0](https://creativecommons.org/publicdomain/zero/1.0/)** for independent contributions. It simplifies reuse by waiving Honil’s rights where possible, but gives up mandatory credit for those contributions. It cannot waive [Cliopatria’s terms][license].
+
+[plan]: ./PLAN.md
+[head]: https://api.github.com/repos/Seshat-Global-History-Databank/cliopatria/commits/HEAD
+[commit]: https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256
+[tree]: https://api.github.com/repos/Seshat-Global-History-Databank/cliopatria/git/trees/04b4e06bb4cce4f4834a057efbd23d4453619256?recursive=1
+[license]: https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/LICENSE.md
+[readme]: https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/README.md
+[zip]: https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip
+[release]: https://zenodo.org/records/24518977
+[paper]: https://doi.org/10.1038/s41597-025-04516-9
+[by]: https://creativecommons.org/licenses/by/4.0/
+[code]: https://creativecommons.org/licenses/by/4.0/legalcode.en

@@ -185,7 +185,7 @@ honil/
 ### Phase 0 — Setup (0.5 day)
 - [x] **0-1** `git init` + **public** GitHub repo with an MIT `LICENSE` (code only). Vite + TS project, ESLint/Prettier, Vitest. `.gitignore`
   covers `data-raw/`, `node_modules/`, `.DS_Store`, `*.bak-*`
-- [ ] **0-2** Read Cliopatria's `LICENSE.md` → record in `docs/licenses.md`: commercial use,
+- [x] **0-2** Read Cliopatria's `LICENSE.md` → record in `docs/licenses.md`: commercial use,
   redistribution of modified data, and the exact attribution text
 - [ ] **0-3** `fetch-cliopatria.ts`: download the zip → extract into `data-raw/`
 - ✅ `npm run dev` shows an empty page, the source GeoJSON is local, and the license is documented
