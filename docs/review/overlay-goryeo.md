@@ -1,4 +1,4 @@
-**Approved by the human reviewer on 2026-12-14 (`reviewed: true`).** Both Goryeo drafts overlap retained Liao, including well east of the six prefectures. Do not approve either outline for classroom use until that conflict and the mountain joins have been reviewed.
+**Approved by the human reviewer on 2026-12-14 (`reviewed: true`).** Both Goryeo drafts overlap retained Liao, including well east of the six prefectures. The reviewer accepted the Liao overlap (the overlay draws above the base) and the inferred mountain joins, which stay visible as unsupported dashed segments.
 
 # Goryeo review · 992 and 1000
 
