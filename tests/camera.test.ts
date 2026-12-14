@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { parseCamera } from "../src/globe/camera";
+import { eventCamera, formatCamera, parseCamera } from "../src/globe/camera";
 
 it("accepts decimal camera values and geographic limits", () => {
   expect(parseCamera("40,125,.35")).toEqual({
@@ -27,4 +27,23 @@ it.each([
   "1,2,100",
 ])("ignores invalid camera %s", (raw) => {
   expect(parseCamera(raw)).toBeUndefined();
+});
+
+it("keeps the current zoom for events and brings distant views closer", () => {
+  const place = { lat: 35, lng: -120 };
+  for (const altitude of [0.35, 2.1, 3])
+    expect(eventCamera(place, altitude)).toEqual({ ...place, altitude });
+  expect(eventCamera(place, 99)).toEqual({ ...place, altitude: 3 });
+});
+
+it("round-trips camera positions including near-zero coordinates", () => {
+  expect(
+    parseCamera(
+      formatCamera({ lat: 1e-10, lng: -179.123456, altitude: 0.00055 }),
+    ),
+  ).toEqual({
+    lat: 0,
+    lng: -179.123456,
+    altitude: 0.00055,
+  });
 });

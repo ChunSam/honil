@@ -37,6 +37,8 @@ export function setupSlider(initial: number, onYear: (year: number) => void) {
     event.preventDefault();
     update(slider.valueAsNumber + delta);
   };
-  update(yearToSlider(initial));
+  const setYear = (year: number) => update(yearToSlider(year));
+  setYear(initial);
   controls.hidden = false;
+  return setYear;
 }

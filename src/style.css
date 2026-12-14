@@ -348,3 +348,31 @@ main {
   line-height: 2.7;
   text-indent: -0.7em;
 }
+
+.event-pin {
+  pointer-events: none;
+  user-select: none;
+  width: 10px;
+  height: 10px;
+  background: #ffb442;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #091528;
+}
+
+.event-pin span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0.4rem;
+  width: max-content;
+  max-width: min(15rem, 75vw);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4rem;
+  background: #091528;
+  color: #ffcf88;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
