@@ -7,6 +7,7 @@ import {
 import { setupTheories } from "./panel/theories";
 import { isNearbyEvent, type HistoryEvent } from "./data/events";
 import { setupEvents } from "./panel/events";
+import { setupSheets } from "./panel/sheets";
 import { setupPanel } from "./panel/panel";
 import {
   loadEvents,
@@ -48,6 +49,7 @@ async function start() {
     ]);
   const container = document.querySelector("main")!;
   const panel = setupPanel(container, names, theories);
+  const sheets = setupSheets(() => globe.clearSelection());
   const url = new URL(location.href);
   let timer: number;
   let lastSave = -Infinity;
@@ -68,7 +70,10 @@ async function start() {
     land,
     names,
     seas,
-    panel.select,
+    (feature) => {
+      if (feature) sheets.openPolity();
+      panel.select(feature);
+    },
     (camera) => {
       url.searchParams.set("camera", camera);
       scheduleSave();
@@ -109,6 +114,7 @@ async function start() {
     }
     showEvents(year, pinned);
     const groups = activeGroups(theories, year);
+    sheets.setTheoryAvailability(groups.length > 0);
     showTheories(groups);
     theoryIds = new Set(
       groups.map((group) => effectiveTheory(group, choices).id),

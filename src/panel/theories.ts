@@ -54,7 +54,6 @@ export function setupTheories(
     )
       return;
     previous = groups;
-    panel.hidden = !groups.length;
     content.replaceChildren(...groups.map(fieldset));
   };
 }

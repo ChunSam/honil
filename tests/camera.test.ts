@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { eventCamera, formatCamera, parseCamera } from "../src/globe/camera";
+import {
+  eventCamera,
+  formatCamera,
+  parseCamera,
+  viewportZoom,
+} from "../src/globe/camera";
 
 it("accepts decimal camera values and geographic limits", () => {
   expect(parseCamera("40,125,.35")).toEqual({
@@ -46,4 +51,13 @@ it("round-trips camera positions including near-zero coordinates", () => {
     lng: -179.123456,
     altitude: 0.00055,
   });
+});
+
+it("fits the mobile globe to the shorter side without changing desktop framing", () => {
+  expect(viewportZoom(375, 740)).toBeCloseTo(375 / 740);
+  expect(viewportZoom(390, 844)).toBeCloseTo(390 / 844);
+  expect(viewportZoom(640, 800)).toBe(0.8);
+  expect(viewportZoom(600, 375)).toBe(1);
+  expect(viewportZoom(768, 1024)).toBe(1);
+  expect(viewportZoom(1280, 800)).toBe(1);
 });

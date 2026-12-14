@@ -290,7 +290,7 @@ honil/
   contemporary events (e.g. King Jangsu of Goguryeo)
 
 ### Phase 6 — Polish and deploy (1 day)
-- [ ] **6-1** Mobile layout (panels become bottom sheets)
+- [x] **6-1** Mobile layout (panels become bottom sheets)
 - [ ] **6-2** Loading: load the first-screen epoch first, lazy-load the rest
 - [ ] **6-3** About page: data sources and license attribution, notice that "historical borders
   are approximate and vary by theory", error report link, origin of the name

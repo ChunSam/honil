@@ -1,0 +1,60 @@
+export function setupSheets(clearSelection: () => void) {
+  const mobile = window.matchMedia("(max-width: 640px)");
+  const events = document.querySelector<HTMLDetailsElement>(".events")!;
+  const summary = events.querySelector("summary")!;
+  const theories = document.querySelector<HTMLElement>(".theories")!;
+  const toggle = theories.querySelector("button")!;
+  const groups = theories.querySelector<HTMLElement>(".groups")!;
+
+  function showTheories(open: boolean) {
+    groups.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function reset() {
+    events.open = !mobile.matches;
+    showTheories(!mobile.matches);
+  }
+  reset();
+  mobile.addEventListener("change", reset);
+
+  toggle.onclick = () => {
+    const opening = Boolean(groups.hidden);
+    if (opening) {
+      events.open = false;
+      clearSelection();
+      theories.scrollTop = 0;
+    }
+    showTheories(opening);
+    toggle.focus({ preventScroll: true });
+  };
+
+  // Close the previous sheet before the summary's native click opens events.
+  summary.onclick = () => {
+    if (!mobile.matches || events.open) return;
+    showTheories(false);
+    clearSelection();
+    summary.focus({ preventScroll: true });
+  };
+
+  window.addEventListener("keydown", (event) => {
+    if (!mobile.matches || event.key !== "Escape") return;
+    if (events.open) {
+      events.open = false;
+      summary.focus({ preventScroll: true });
+    } else if (!theories.hidden && !groups.hidden) {
+      showTheories(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
+
+  return {
+    setTheoryAvailability(available: boolean) {
+      theories.hidden = !available;
+      if (!available && mobile.matches) showTheories(false);
+    },
+    openPolity() {
+      if (mobile.matches) reset();
+    },
+  };
+}

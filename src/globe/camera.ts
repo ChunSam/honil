@@ -30,3 +30,9 @@ export function formatCamera({
   // Keep tiny coordinates in decimal notation for parseCamera.
   return [lat, lng, altitude].map((value) => value.toFixed(6)).join(",");
 }
+
+// Perspective projection normally scales with height. Keep the same field of
+// view across the shorter dimension on phones, independent of saved altitude.
+export function viewportZoom(width: number, height: number) {
+  return width <= 640 ? Math.min(1, width / height) : 1;
+}
