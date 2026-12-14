@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "Q1277895",
+    "en": "Türgesh",
+    "ko": "돌기시",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://en.wikipedia.org/wiki/Türgesh",
+    "note": "Korean reading of 突騎施."
+  },
+  {
+    "id": "Q3057606",
+    "en": "Muhammad Ali Dynasty",
+    "ko": "무함마드 알리 왕조",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/무함마드_알리_왕조"
+  },
+  {
+    "id": "Q5551337",
+    "en": "German Africa",
+    "ko": "독일령 아프리카",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/독일_식민제국"
+  },
+  {
+    "id": "Q5866720",
+    "en": "Republic of Sudan",
+    "ko": "수단 공화국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/수단"
+  },
+  {
+    "id": "Q20437507",
+    "en": "Median Kingdom",
+    "ko": "메디아",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/메디아"
+  },
+  {
+    "id": "Q2249661",
+    "en": "New Granada",
+    "ko": "누에바그라나다 연합주",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2249661",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q28411",
+    "en": "Avar Khaganate",
+    "ko": "아바르 카간국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/아바르"
+  },
+  {
+    "id": "Q15953263",
+    "en": "Eastern Moghulistan",
+    "ko": "투르판 칸국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/모굴_칸국"
+  },
+  {
+    "id": "Q3300409",
+    "en": "Kingdom of Sweden",
+    "ko": "스웨덴 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/스웨덴"
+  },
+  {
+    "id": "Q10543737",
+    "en": "Pro-Swedish Poland",
+    "ko": "폴란드 친스웨덴파",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q10543737"
+  },
+  {
+    "id": "Q5316729",
+    "en": "Durrani Dynasty",
+    "ko": "두라니 왕조",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/두라니_왕조"
+  },
+  {
+    "id": "Q2625228",
+    "en": "Federal League",
+    "ko": "연방 동맹(남아메리카)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q2625228"
+  },
+  {
+    "id": "Q104880990",
+    "en": "Kannauj-Varman Dynasty",
+    "ko": "카나우지 바르만 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q104880990",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q19569014",
+    "en": "Talpur Dynasty",
+    "ko": "탈푸르 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q19569014",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q837187",
+    "en": "Hamdanid Emirates",
+    "ko": "함단 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q837187",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q16056854",
+    "en": "Kingdom of Hungary",
+    "ko": "헝가리 왕국",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/헝가리_왕국"
+  },
+  {
+    "id": "Q1931074",
+    "en": "Sarbadars",
+    "ko": "사르바다르 정권",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1931074",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q12183875",
+    "en": "Sharifian Empire",
+    "ko": "모로코 샤리프 제국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q12183875",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q4765854",
+    "en": "Shan States",
+    "ko": "샨족 제후국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q4765854",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2132267",
+    "en": "Rasulid Dynasty",
+    "ko": "라술 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2132267",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2342941",
+    "en": "Tahirid Sultanate",
+    "ko": "예멘 타히르 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://en.wikipedia.org/wiki/Tahirid_Sultanate",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q5261548",
+    "en": "Qasimids",
+    "ko": "카심 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://en.wikipedia.org/wiki/Qasimid_State",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1381504",
+    "en": "Provisional Priamurye Government",
+    "ko": "프리아무리예 임시 정부",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1381504",
+    "note": "외래어 표기법 제3장 러시아어 표기 세칙"
+  },
+  {
+    "id": "Q2560470",
+    "en": "Nalyvaiko Uprising",
+    "ko": "날리바이코 봉기",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2560470",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1132786",
+    "en": "Wadai Empire",
+    "ko": "와다이 제국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1132786",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q18331029",
+    "en": "Hungarian Nationalists",
+    "ko": "헝가리 민족주의 세력",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q18331029",
+    "note": "Cliopatria reuses the ID for separate episodes. Keep the collective label instead of assigning one government to both."
+  },
+  {
+    "id": "Q465960",
+    "en": "Jesuit Reducciones",
+    "ko": "과라니 예수회 선교촌",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q465960",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q5949588",
+    "en": "Hussain Shahi Dynasty",
+    "ko": "후사인 샤 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5949588",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q943191",
+    "en": "Lakhmid Kingdom",
+    "ko": "라흠 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q943191",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q5448100",
+    "en": "Fihrids",
+    "ko": "피흐르 가문",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5448100",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1068371",
+    "en": "Chauhan Dynasty",
+    "ko": "차우한 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1068371",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q6553448",
+    "en": "State of Buenos Aires",
+    "ko": "부에노스아이레스국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q6553448",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q5555325",
+    "en": "Ghana",
+    "ko": "가나 자치령",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q5555325"
+  },
+  {
+    "id": "Q5636647",
+    "en": "Sind-Habbari Dynasty",
+    "ko": "신드 하바리 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5636647",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q617219",
+    "en": "English Colonial Empire",
+    "ko": "잉글랜드 해외 식민지",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q617219"
+  },
+  {
+    "id": "Q1315339",
+    "en": "Lohara Dynasty",
+    "ko": "로하라 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1315339",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2984183",
+    "en": "(Duchies of Poland)",
+    "ko": "폴란드의 여러 공국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/폴란드의_역사"
+  },
+  {
+    "id": "Q3591854",
+    "en": "Cundinamarca",
+    "ko": "쿤디나마르카 자유독립국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3591854",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q1324889",
+    "en": "Germiyanids",
+    "ko": "게르미얀 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1324889",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q207017",
+    "en": "Ziyadid Dynasty",
+    "ko": "지야드 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q207017",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1411866",
+    "en": "Najahid Dynasty",
+    "ko": "나자흐 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1411866",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1177379",
+    "en": "Minaeans",
+    "ko": "마인 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1177379",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1884830",
+    "en": "Mahdids",
+    "ko": "마흐디 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1884830",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q5622720",
+    "en": "Guyana",
+    "ko": "가이아나",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/가이아나"
+  },
+  {
+    "id": "Q13099593",
+    "en": "Sosso Empire",
+    "ko": "소소 제국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q13099593",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q19805959",
+    "en": "Golconda Sultanate",
+    "ko": "골콘다 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q19805959",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q406684",
+    "en": "Khanates of the Caucasus",
+    "ko": "캅카스의 여러 칸국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q406684",
+    "note": "외래어 표기법 제3장 러시아어 표기 세칙"
+  },
+  {
+    "id": "Q3446205",
+    "en": "Myinsaing Kingdom",
+    "ko": "민사인 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3446205",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q3446213",
+    "en": "Kingdom of Pinya",
+    "ko": "핀야 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3446213",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q489289",
+    "en": "Ankhwennefer",
+    "ko": "안크웬네페르 정권",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://en.wikipedia.org/wiki/Ankhwennefer_(pharaoh)",
+    "note": "외래어 표기법 제3장 영어 표기 세칙"
+  },
+  {
+    "id": "Q1617123",
+    "en": "Utpala Dynasty",
+    "ko": "우트팔라 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1617123",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1297894",
+    "en": "County of Ribagorza",
+    "ko": "리바고르사 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1297894",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q2361927",
+    "en": "Duchy of Masovia",
+    "ko": "마조프셰 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2361927",
+    "note": "외래어 표기법 제3장 폴란드어 표기 세칙"
+  },
+  {
+    "id": "Q7314427",
+    "en": "Republic of Baja California",
+    "ko": "바하칼리포르니아 공화국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q7314427",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q167134",
+    "en": "Jaunpur Sultanate",
+    "ko": "자운푸르 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q167134",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q400998",
+    "en": "Ahmadnagar Sultanate",
+    "ko": "아마드나가르 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q400998",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q568523",
+    "en": "Nobatia",
+    "ko": "노바티아 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q568523",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q11180205",
+    "en": "Qi Kingdom",
+    "ko": "제(초한전쟁)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/초한전쟁",
+    "note": "Use the state in the Chu–Han conflict per the ID, not the later Han fief linked by Cliopatria."
+  },
+  {
+    "id": "Q625380",
+    "en": "Eastern Hungarian Kingdom",
+    "ko": "동헝가리 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q625380"
+  },
+  {
+    "id": "Q255931",
+    "en": "Haripuñjaya",
+    "ko": "하리푼차이 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q255931",
+    "note": "외래어 표기법 제3장 타이어 표기 세칙"
+  },
+  {
+    "id": "Q16933165",
+    "en": "Duchy of Sandomierz",
+    "ko": "산도미에시 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q16933165",
+    "note": "외래어 표기법 제3장 폴란드어 표기 세칙"
+  },
+  {
+    "id": "Q3277580",
+    "en": "Carnatic Sultanate",
+    "ko": "카르나틱 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3277580",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q862404",
+    "en": "Sultanate of Hobyo",
+    "ko": "호비오 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q862404",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q568638",
+    "en": "Duchy of Silesia",
+    "ko": "실레시아 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q568638",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q449639",
+    "en": "Alodia",
+    "ko": "알로디아 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q449639",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q13590051",
+    "en": "Burgundian Kingdom",
+    "ko": "부르군트 제1왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/부르군트_왕국",
+    "note": "The first kingdom listed on the Korean disambiguation page."
+  },
+  {
+    "id": "Q1752110",
+    "en": "Yarubid Dynasty",
+    "ko": "야루브 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1752110",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q17765809",
+    "en": "Third Hellenic Republic",
+    "ko": "그리스 제3공화국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q17765809"
+  },
+  {
+    "id": "Q157727",
+    "en": "Ifat Sultanate",
+    "ko": "이파트 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q157727",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2829270",
+    "en": "Duchy of Spoleto",
+    "ko": "스폴레토 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2829270",
+    "note": "외래어 표기법 제3장 이탈리아어 표기 세칙"
+  },
+  {
+    "id": "Q1515009",
+    "en": "Duchy of Greater Poland",
+    "ko": "대폴란드 공국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q1515009"
+  },
+  {
+    "id": "Q2614237",
+    "en": "Nawab of Awadh",
+    "ko": "아와드 나와브령",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2614237",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1796223",
+    "en": "Kingdom of Lunda",
+    "ko": "룬다 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1796223",
+    "note": "외래어 표기법 제3장 포르투갈어 표기 세칙"
+  },
+  {
+    "id": "Q276841",
+    "en": "Taifa of Badajoz",
+    "ko": "바다호스 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q276841",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q17036011",
+    "en": "Yan",
+    "ko": "연(초한전쟁)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/항우"
+  },
+  {
+    "id": "Q635394",
+    "en": "Massina Empire",
+    "ko": "마시나 제국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q635394",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q762084",
+    "en": "Bamana Empire",
+    "ko": "바마나 제국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q762084",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q3503553",
+    "en": "Riau-Lingga Sultanate",
+    "ko": "리아우링가 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3503553",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q2342282",
+    "en": "Imamate of Oman",
+    "ko": "오만 이맘국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/오만"
+  },
+  {
+    "id": "Q10791211",
+    "en": "Kingdom of Mrauk U",
+    "ko": "먀우 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q10791211",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q56376885",
+    "en": "Bani Khalid Emirate",
+    "ko": "바니 칼리드 토후국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q56376885",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2662372",
+    "en": "Principality of Minsk",
+    "ko": "민스크 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2662372",
+    "note": "외래어 표기법 제3장 러시아어 표기 세칙"
+  },
+  {
+    "id": "Q3446223",
+    "en": "Sagaing Kingdom",
+    "ko": "사가잉 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3446223",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q369778",
+    "en": "Hadhramaut",
+    "ko": "하드라마우트 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q369778"
+  },
+  {
+    "id": "Q85816686",
+    "en": "Imamate of Yemen",
+    "ko": "예멘 이맘국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q85816686"
+  },
+  {
+    "id": "Q276951",
+    "en": "Taifa of Seville",
+    "ko": "세비야 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q276951",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q661980",
+    "en": "Duchy of Opole",
+    "ko": "오폴레 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q661980",
+    "note": "외래어 표기법 제3장 폴란드어 표기 세칙"
+  },
+  {
+    "id": "Q2257830",
+    "en": "Majeerteen Sultanate",
+    "ko": "마제르텐 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2257830",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q6398879",
+    "en": "Khadga Dynasty",
+    "ko": "카드가 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q6398879",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q13534654",
+    "en": "Taifa of Toledo",
+    "ko": "톨레도 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q13534654",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q104834466",
+    "en": "Thracian Kingdom",
+    "ko": "트라키아 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q104834466"
+  },
+  {
+    "id": "Q10878917",
+    "en": "Jiujiang",
+    "ko": "구강국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/초한전쟁"
+  },
+  {
+    "id": "Q17030053",
+    "en": "Hán",
+    "ko": "한(韓, 초한전쟁)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/항우",
+    "note": "Use 韓 to distinguish this state from the contemporary 漢 of Liu Bang."
+  },
+  {
+    "id": "Q1929987",
+    "en": "Karamanli Dynasty",
+    "ko": "카라만리 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1929987",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q11938308",
+    "en": "Nabhani Dynasty",
+    "ko": "나브한 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q11938308",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q95408244",
+    "en": "Republic of Haiti",
+    "ko": "아이티 공화국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q95408244"
+  },
+  {
+    "id": "Q712564",
+    "en": "Gao Kaidao",
+    "ko": "고개도의 연",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://en.wikipedia.org/wiki/Gao_Kaidao",
+    "note": "The ID names the ruler 高開道, who took the title Prince of Yan."
+  },
+  {
+    "id": "Q12491034",
+    "en": "Kahuripan",
+    "ko": "카후리판 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q12491034",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q818666",
+    "en": "Berar Sultanate",
+    "ko": "베라르 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q818666",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q3715874",
+    "en": "Norman Italy",
+    "ko": "노르만령 남이탈리아",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q3715874"
+  },
+  {
+    "id": "Q921067",
+    "en": "Taifa of Murcia",
+    "ko": "무르시아 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q921067",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q2273304",
+    "en": "Moravian Serbia",
+    "ko": "모라바 세르비아",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2273304",
+    "note": "외래어 표기법 제3장 세르보크로아트어 표기 세칙"
+  },
+  {
+    "id": "Q3503555",
+    "en": "Sultanate of Palembang",
+    "ko": "팔렘방 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3503555",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q2364248",
+    "en": "Sulayhid Dynasty",
+    "ko": "술라이흐 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2364248",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q5306909",
+    "en": "Éire",
+    "ko": "아일랜드",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/아일랜드"
+  },
+  {
+    "id": "Q14920623",
+    "en": "Sierra Leone",
+    "ko": "시에라리온",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/시에라리온"
+  },
+  {
+    "id": "Q3633213",
+    "en": "Balasagan",
+    "ko": "발라사간",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3633213",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2272880",
+    "en": "Takrur",
+    "ko": "타크루르",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2272880",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q12229205",
+    "en": "Uyunid Emirate",
+    "ko": "우윤 토후국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q12229205",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q17061755",
+    "en": "(Bahrain)",
+    "ko": "바레인",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/바레인"
+  },
+  {
+    "id": "Q13639109",
+    "en": "Jarwanid Dynasty",
+    "ko": "자르완 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q13639109",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q3818611",
+    "en": "Usfurids",
+    "ko": "우스푸르 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3818611",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q4116181",
+    "en": "Jabrids",
+    "ko": "자브르 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q4116181",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q6806847",
+    "en": "Ceylon kingdoms",
+    "ko": "실론의 여러 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/스리랑카의_역사"
+  },
+  {
+    "id": "Q15902270",
+    "en": "Liaodong",
+    "ko": "요동국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/항우"
+  },
+  {
+    "id": "Q2658979",
+    "en": "Albanian Principalities",
+    "ko": "알바니아의 여러 공국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q2658979"
+  },
+  {
+    "id": "Q7245120",
+    "en": "Principality of Upper Hungary",
+    "ko": "상헝가리 공국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q7245120"
+  },
+  {
+    "id": "Q4202331",
+    "en": "Nakhon Chiang Mai",
+    "ko": "치앙마이 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q4202331",
+    "note": "외래어 표기법 제3장 타이어 표기 세칙"
+  },
+  {
+    "id": "Q2816439",
+    "en": "Dabuyid Dynasty",
+    "ko": "다부야 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2816439",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q669317",
+    "en": "Bidar Sultanate",
+    "ko": "비다르 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q669317",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2247225",
+    "en": "Tarumanagara",
+    "ko": "타루마나가라 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2247225",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q4350658",
+    "en": "Principality of Peremyshl",
+    "ko": "페레미실 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q4350658",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q1709007",
+    "en": "Portuguese Ceylon",
+    "ko": "포르투갈령 실론",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q1709007"
+  },
+  {
+    "id": "Q939200",
+    "en": "Capetian House of Anjou",
+    "ko": "카페계 앙주가",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/앙주가"
+  },
+  {
+    "id": "Q17059107",
+    "en": "Wei",
+    "ko": "서위(초한전쟁)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/초한전쟁",
+    "note": "Western Wei among the Eighteen Kingdoms, distinct from the later Northern dynasty."
+  },
+  {
+    "id": "Q1841483",
+    "en": "Dutch Ceylon",
+    "ko": "네덜란드령 실론",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q1841483"
+  },
+  {
+    "id": "Q3432153",
+    "en": "Sajid Dynasty",
+    "ko": "사지드 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3432153",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2410637",
+    "en": "Beylik of Hamid",
+    "ko": "하미드 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2410637",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q680530",
+    "en": "Principality of Terebovlia",
+    "ko": "테레보블랴 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q680530",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q282475",
+    "en": "Kingdom of Kartli-Kakheti",
+    "ko": "카르틀리카헤티 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q282475",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q676811",
+    "en": "Taifa of Valencia",
+    "ko": "발렌시아 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q676811",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q1334322",
+    "en": "County of Toulouse",
+    "ko": "툴루즈 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1334322",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q17034723",
+    "en": "Jiaodong Kingdom",
+    "ko": "교동국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/항우"
+  },
+  {
+    "id": "Q16084290",
+    "en": "Illyrian Kingdom",
+    "ko": "일리리아 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/일리리아",
+    "note": "The Korean article with this title is about the Austrian kingdom. This record is ancient Illyria."
+  },
+  {
+    "id": "Q1530838",
+    "en": "Nayaks of Madurai",
+    "ko": "마두라이 나야크 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1530838",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q252323",
+    "en": "Taifa of Dénia",
+    "ko": "데니아 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q252323",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q267816",
+    "en": "Duchy of Benevento",
+    "ko": "베네벤토 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q267816",
+    "note": "외래어 표기법 제3장 이탈리아어 표기 세칙"
+  },
+  {
+    "id": "Q1990528",
+    "en": "Zaydi Alid dynasties",
+    "ko": "이란 북부 자이드파 알리 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1990528",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2390716",
+    "en": "Kingdom of Pajang",
+    "ko": "파장 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2390716",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q49322",
+    "en": "Demak Sultanate",
+    "ko": "드막 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q49322",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q1481436",
+    "en": "County of Foix",
+    "ko": "푸아 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1481436",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q316860",
+    "en": "Ripuarian Franks",
+    "ko": "리푸아리 프랑크족",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q316860",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2029317",
+    "en": "Samtskhe-Saatabago",
+    "ko": "삼츠헤 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2029317",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q5228183",
+    "en": "Kingdom of Vaspurakan",
+    "ko": "바스푸라칸 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5228183",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q48724193",
+    "en": "Pahang Kingdom",
+    "ko": "파항 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q48724193",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q11141501",
+    "en": "Kingdom of Henan",
+    "ko": "하남국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/항우"
+  },
+  {
+    "id": "Q268562",
+    "en": "Kingdom of Thuringia",
+    "ko": "튀링겐 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://en.wikipedia.org/wiki/Thuringii",
+    "note": "외래어 표기법 제3장 독일어 표기 세칙. The supplied ID points to Basina. The source describes the kingdom directly."
+  },
+  {
+    "id": "Q5311389",
+    "en": "Duchy of Thuringia",
+    "ko": "튀링겐 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5311389",
+    "note": "외래어 표기법 제3장 독일어 표기 세칙"
+  },
+  {
+    "id": "Q207044",
+    "en": "Ziyarid Dynasty",
+    "ko": "지야르 왕조",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q207044",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q3932090",
+    "en": "Kingdom of Africa",
+    "ko": "아프리카 왕국(시칠리아령)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q3932090"
+  },
+  {
+    "id": "Q33061",
+    "en": "Taifa of Zaragoza",
+    "ko": "사라고사 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q33061",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q1660566",
+    "en": "Sultanate of Banjar",
+    "ko": "반자르 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1660566",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q19336869",
+    "en": "County of Blôis",
+    "ko": "블루아 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q19336869",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q5519387",
+    "en": "Galuh Kingdom",
+    "ko": "갈루 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q5519387",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q168352",
+    "en": "House of Ascania",
+    "ko": "아스카니아가",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q168352",
+    "note": "외래어 표기법 제3장 독일어 표기 세칙"
+  },
+  {
+    "id": "Q199389",
+    "en": "Principality of Iberia",
+    "ko": "이베리아 공국(캅카스)",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q199389"
+  },
+  {
+    "id": "Q11060334",
+    "en": "Changshan",
+    "ko": "상산국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/초한전쟁"
+  },
+  {
+    "id": "Q2338980",
+    "en": "Second Athenian League",
+    "ko": "제2차 아테네 동맹",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q2338980"
+  },
+  {
+    "id": "Q2621010",
+    "en": "Principality of Vitebsk",
+    "ko": "비텝스크 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2621010",
+    "note": "외래어 표기법 제3장 러시아어 표기 세칙"
+  },
+  {
+    "id": "Q13093931",
+    "en": "Kingdom of Janggala",
+    "ko": "장갈라 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q13093931",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q42345047",
+    "en": "Catalonia",
+    "ko": "카탈루냐 공화국",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/카탈루냐_공화국"
+  },
+  {
+    "id": "Q606377",
+    "en": "Itza Mayans",
+    "ko": "이차 마야인",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q606377",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q3532152",
+    "en": "Early Pandyas",
+    "ko": "초기 판디아 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3532152",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2979717",
+    "en": "Second Empire of Haiti",
+    "ko": "아이티 제2제국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q2979717"
+  },
+  {
+    "id": "Q5864743",
+    "en": "Republic of Haiti",
+    "ko": "아이티 공화국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q5864743"
+  },
+  {
+    "id": "Q97704156",
+    "en": "Republic of Haiti",
+    "ko": "아이티 공화국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q97704156"
+  },
+  {
+    "id": "Q373988",
+    "en": "Beylik of Teke",
+    "ko": "테케 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q373988",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2077648",
+    "en": "Sultanate of Cirebon",
+    "ko": "치르본 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2077648",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q3762571",
+    "en": "Kingdom of Bithynia",
+    "ko": "비티니아 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/비티니아"
+  },
+  {
+    "id": "Q941887",
+    "en": "Beylik of Karasi",
+    "ko": "카라시 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q941887",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q696640",
+    "en": "Duchy of Pomerania",
+    "ko": "포메라니아 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q696640",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q590016",
+    "en": "County of Rouergue",
+    "ko": "루에르그 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q590016",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q546266",
+    "en": "County of Champagne",
+    "ko": "샹파뉴 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q546266",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q287996",
+    "en": "Blambangan Kingdom",
+    "ko": "블람방안 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q287996",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q1679856",
+    "en": "Sultanate of Jambi",
+    "ko": "잠비 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1679856",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q837326",
+    "en": "Principality of Nitra",
+    "ko": "니트라 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q837326",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2991084",
+    "en": "County of Anjou",
+    "ko": "앙주 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2991084",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q1241847",
+    "en": "Giudicato of Arborea",
+    "ko": "아르보레아 재판관국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1241847",
+    "note": "외래어 표기법 제3장 이탈리아어 표기 세칙"
+  },
+  {
+    "id": "Q1142049",
+    "en": "North West Company",
+    "ko": "노스웨스트 회사",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1142049",
+    "note": "외래어 표기법 제3장 영어 표기 세칙"
+  },
+  {
+    "id": "Q205708",
+    "en": "Taifa of Granada",
+    "ko": "그라나다 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q205708",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q582779",
+    "en": "Sikhs",
+    "ko": "시크교도",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/시크교"
+  },
+  {
+    "id": "Q6412664",
+    "en": "Kingdom of Syrmia",
+    "ko": "시르미아 왕국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q6412664",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q2649311",
+    "en": "Sultanate of Perak",
+    "ko": "페락 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2649311",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q2991374",
+    "en": "County of Poitou",
+    "ko": "푸아투 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2991374",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q1411349",
+    "en": "County of Armagnac",
+    "ko": "아르마냐크 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1411349",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q1687929",
+    "en": "Principality of Jersika",
+    "ko": "예르시카 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q1687929",
+    "note": "외래어 표기법 제4장 제1절 제2항 원지음 원칙 및 제2장 표 1 국제 음성 기호와 한글 대조표"
+  },
+  {
+    "id": "Q118780154",
+    "en": "Emirate of Sicily",
+    "ko": "시칠리아 토후국",
+    "kind": "missing",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/시칠리아_토후국"
+  },
+  {
+    "id": "Q542165",
+    "en": "Despotate of Dobruja",
+    "ko": "도브루자 전제군주국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q542165",
+    "note": "외래어 표기법 제3장 루마니아어 표기 세칙"
+  },
+  {
+    "id": "Q17515160",
+    "en": "Kingdom of Fiji",
+    "ko": "피지 왕국",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://www.wikidata.org/wiki/Q17515160"
+  },
+  {
+    "id": "Q6093359",
+    "en": "Italian Nationalists",
+    "ko": "이탈리아 민족주의 세력",
+    "kind": "missing",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/리소르지멘토"
+  },
+  {
+    "id": "Q2580032",
+    "en": "Taifa of Almería",
+    "ko": "알메리아 타이파",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2580032",
+    "note": "외래어 표기법 제3장 에스파냐어 표기 세칙"
+  },
+  {
+    "id": "Q3136880",
+    "en": "County of Auvergne",
+    "ko": "오베르뉴 백국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3136880",
+    "note": "외래어 표기법 제3장 프랑스어 표기 세칙"
+  },
+  {
+    "id": "Q3503548",
+    "en": "Kingdom of Bulungan",
+    "ko": "불룽안 술탄국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q3503548",
+    "note": "외래어 표기법 제3장 말레이인도네시아어 표기 세칙"
+  },
+  {
+    "id": "Q2991012",
+    "en": "Earldom of Desmond",
+    "ko": "데즈먼드 백작령",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q2991012",
+    "note": "외래어 표기법 제3장 영어 표기 세칙"
+  },
+  {
+    "id": "Q704288",
+    "en": "Duchy of Holstein",
+    "ko": "홀슈타인 공국",
+    "kind": "missing",
+    "method": "transliteration",
+    "source": "https://www.wikidata.org/wiki/Q704288",
+    "note": "외래어 표기법 제3장 독일어 표기 세칙"
+  },
+  {
+    "id": "Q1141471",
+    "en": "Northern Han",
+    "ko": "북한(北漢)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/북한_(십국)",
+    "note": "Retain the characters to distinguish this kingdom from modern Korea."
+  },
+  {
+    "id": "Q1198071",
+    "en": "Southern Han",
+    "ko": "남한(南漢)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/남한_(십국)",
+    "note": "Retain the characters to distinguish this kingdom from modern Korea."
+  },
+  {
+    "id": "Q7352",
+    "en": "Western Jin",
+    "ko": "서진·동진",
+    "kind": "override",
+    "method": "encykorea",
+    "source": "https://encykorea.aks.ac.kr/Article/E0053702",
+    "note": "Cliopatria calls every row Western Jin. The shared dynasty ID covers both Western and Eastern Jin, so the label names both."
+  },
+  {
+    "id": "Q6201794",
+    "en": "Former Jin",
+    "ko": "진(오대 십국)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/진_(오대_십국)",
+    "note": "The predecessor of Later Tang, distinct from Former Qin."
+  },
+  {
+    "id": "Q912043",
+    "en": "Jin",
+    "ko": "진(晉)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/진나라_(춘추시대)"
+  },
+  {
+    "id": "Q34756",
+    "en": "Qin",
+    "ko": "진(秦)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/진_(영성)"
+  },
+  {
+    "id": "Q62454",
+    "en": "Chen Dynasty",
+    "ko": "남진",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/진_(남조)"
+  },
+  {
+    "id": "Q49697",
+    "en": "Liu Song Dynasty",
+    "ko": "유송(남조 송)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/송_(남조)"
+  },
+  {
+    "id": "Q1065073",
+    "en": "Song",
+    "ko": "송(춘추 전국)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/송_(춘추_전국)",
+    "note": "The Zhou vassal state. Northern and Southern Song share the separate ID Q7462."
+  },
+  {
+    "id": "Q1574130",
+    "en": "Han",
+    "ko": "한(韓)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/한_(전국)"
+  },
+  {
+    "id": "Q1147897",
+    "en": "Wey",
+    "ko": "위(衛)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/위_(춘추_전국)"
+  },
+  {
+    "id": "Q912052",
+    "en": "Wei",
+    "ko": "위(魏)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/위_(전국)"
+  },
+  {
+    "id": "Q320930",
+    "en": "Cao Wei",
+    "ko": "조위",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/위_(삼국)"
+  },
+  {
+    "id": "Q210688",
+    "en": "Asuka Japan",
+    "ko": "일본(아스카 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/아스카_시대"
+  },
+  {
+    "id": "Q193292",
+    "en": "Heian Japan",
+    "ko": "일본(헤이안 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/헤이안_시대"
+  },
+  {
+    "id": "Q189178",
+    "en": "Nara Japan",
+    "ko": "일본(나라 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/나라_시대"
+  },
+  {
+    "id": "Q204023",
+    "en": "Warring States Japan",
+    "ko": "일본(센고쿠 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/센고쿠_시대"
+  },
+  {
+    "id": "Q319531",
+    "en": "Warring States Japan",
+    "ko": "일본(아즈치모모야마 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/아즈치모모야마_시대"
+  },
+  {
+    "id": "Q62456",
+    "en": "Southern Qi",
+    "ko": "남제",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/남제"
+  },
+  {
+    "id": "Q837855",
+    "en": "Qi",
+    "ko": "제나라",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/제나라"
+  },
+  {
+    "id": "Q912068",
+    "en": "Wu",
+    "ko": "오(춘추)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/오_(춘추)"
+  },
+  {
+    "id": "Q274488",
+    "en": "Eastern Wu",
+    "ko": "동오",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/오_(삼국)"
+  },
+  {
+    "id": "Q1323195",
+    "en": "Southern Wu",
+    "ko": "오(십국)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/오_(십국)"
+  },
+  {
+    "id": "Q185047",
+    "en": "(Spring and Autumn States)",
+    "ko": "춘추 시대 제후국",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/춘추_시대"
+  },
+  {
+    "id": "Q521263",
+    "en": "Tibet",
+    "ko": "티베트",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/티베트"
+  },
+  {
+    "id": "Q2118293",
+    "en": "Oghuz Turks",
+    "ko": "오구즈 튀르크",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/오구즈_튀르크",
+    "note": "Use the people named by Cliopatria. The linked Wikidata item names their legendary ruler."
+  },
+  {
+    "id": "Q184536",
+    "en": "Mali Empire",
+    "ko": "말리 제국",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/말리_제국"
+  },
+  {
+    "id": "Q1627675",
+    "en": "Pyu City-States",
+    "ko": "쀼 도시국가",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/쀼_시국"
+  },
+  {
+    "id": "Q216068",
+    "en": "Sabaeans",
+    "ko": "사바 왕국",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/사바_왕국"
+  },
+  {
+    "id": "Q227007",
+    "en": "Zhu",
+    "ko": "주(邾)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/주_(춘추)"
+  },
+  {
+    "id": "Q1275225",
+    "en": "Scandinavian minor kingdoms",
+    "ko": "스칸디나비아 소왕국(벤델 시대)",
+    "kind": "override",
+    "method": "textbook-convention",
+    "source": "https://ko.wikipedia.org/wiki/벤델_시대"
+  }
+]

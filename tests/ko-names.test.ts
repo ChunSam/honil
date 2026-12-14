@@ -89,3 +89,10 @@ test("displays Korean or the original polity name", () => {
   expect(displayName("Q2", "B", {})).toBe("B");
   expect(displayName("constructor", "C", {})).toBe("C");
 });
+
+test("includes slug IDs for the manual layer only, using the epoch slug", () => {
+  expect([...collectPolities([row(null, 5), row("Q1")], true).keys()]).toEqual([
+    "example-5",
+    "Q1",
+  ]);
+});

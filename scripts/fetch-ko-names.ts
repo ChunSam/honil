@@ -1,6 +1,8 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { ambiguities, mergeNames, type ManualName } from "./manual-names.ts";
+import { polityId } from "./polity-id.ts";
 
 type Properties = {
   Type: string;
@@ -26,10 +28,13 @@ type Snapshot = {
   batches: { ids: string[]; response: Batch }[];
 };
 
-export function collectPolities(features: { properties: Properties }[]) {
+export function collectPolities(
+  features: { properties: Properties }[],
+  includeSlugs = false,
+) {
   const rows = new Map<string, Polity>();
   for (const { properties: p } of features) {
-    const id = p.Wikidata;
+    const id = includeSlugs ? polityId(p) : p.Wikidata;
     if (p.Type !== "POLITY" || !id) continue;
     const previous = rows.get(id);
     if (!previous || p.Area > previous.area)
@@ -140,23 +145,64 @@ async function snapshot(ids: string[]): Promise<Snapshot> {
   return result;
 }
 
-async function main() {
+export async function resolvePolities() {
   const input = join(raw, "cliopatria/cliopatria.geojson");
-  const rows = collectPolities(
-    JSON.parse(await readFile(input, "utf8")).features,
+  const features: {
+    properties: Properties & { FromYear: number; ToYear: number };
+  }[] = JSON.parse(await readFile(input, "utf8")).features;
+  const spans = features
+    .filter((f) => f.properties.Type === "POLITY")
+    .map(({ properties: p }) => ({
+      id: polityId(p),
+      from: p.FromYear,
+      to: p.ToYear,
+      area: p.Area,
+    }));
+  const rows = collectPolities(features, true);
+  const { fetchedAt, batches } = await snapshot(
+    [...collectPolities(features).keys()].sort(),
   );
-  const { fetchedAt, batches } = await snapshot([...rows.keys()].sort());
-  const names: Record<string, string> = {};
-  const sources: Record<string, ReturnType<typeof resolveName>["source"]> = {};
+  const base: Record<string, string> = {};
+  const sources: Record<
+    string,
+    ReturnType<typeof resolveName>["source"] | ManualName["method"]
+  > = {};
   const counts = { label: 0, kowiki: 0, missing: 0 };
   for (const { ids, response } of batches) {
     for (const id of ids) {
       const { ko, source } = resolveName(id, response);
       sources[id] = source;
       counts[source]++;
-      if (ko) names[id] = ko;
+      if (ko) base[id] = ko;
     }
   }
+  const manual: ManualName[] = JSON.parse(
+    await readFile(
+      join(import.meta.dirname, "../data-src/names-ko-manual.json"),
+      "utf8",
+    ),
+  );
+  const names = mergeNames(base, manual, new Set(rows.keys()));
+  for (const id of rows.keys()) sources[id] ??= "missing";
+  for (const { id, method } of manual) sources[id] = method;
+  return {
+    rows,
+    spans,
+    manual,
+    names,
+    sources,
+    fetchedAt,
+    counts,
+    before: Object.keys(base).length,
+  };
+}
+
+async function main() {
+  const { rows, spans, names, sources, fetchedAt, counts, before } =
+    await resolvePolities();
+  const issues = ambiguities(names, spans);
+  console.log("Korean name ambiguities:", issues.length);
+  for (const { ko, ids } of issues) console.warn(ko, ids.join(", "));
   const missing = topMissing(rows, names, rows.size);
   const output = join(import.meta.dirname, "../public/data/names");
   await mkdir(output, { recursive: true });
@@ -170,7 +216,14 @@ async function main() {
     join(raw, "names/missing-ko.json"),
     JSON.stringify(missing, null, 2) + "\n",
   );
-  console.log({ fetchedAt, total: rows.size, ...counts });
+  console.log({
+    fetchedAt,
+    total: rows.size,
+    wikidata: counts,
+    before,
+    after: Object.keys(names).length,
+    remaining: missing.length,
+  });
   console.table(missing.slice(0, 200));
 }
 
