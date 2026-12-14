@@ -193,7 +193,7 @@ honil/
 ### Phase 1 — Globe + year slider (2 days)
 - [ ] **1-1** `build-epochs.ts`: collect all FromYear/ToYear boundaries into an epoch list →
   extract polities per epoch → simplify with mapshaper → write TopoJSON
-- [ ] **1-2** Unit tests: arbitrary year → correct epoch; boundary inclusion (FromYear/ToYear);
+- [x] **1-2** Unit tests: arbitrary year → correct epoch; boundary inclusion (FromYear/ToYear);
   negative (BCE) years. *(Write these before 1-1's lookup code — see CLAUDE.md.)*
 - [ ] **1-3** Render the globe with globe.gl; color current-epoch polygons per polity
   (stable across epochs: color = hash of Wikidata ID)
