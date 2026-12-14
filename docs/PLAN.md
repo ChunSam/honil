@@ -172,8 +172,12 @@ Geometry is always generated, never hand-written. See the synthetic
 - Baseline follows Korean public education: curriculum documents and writing guidelines first,
   then content common to the authorized 『한국사』 textbooks. Where textbooks disagree, use a
   theory toggle or `confidence: 1`.
-- For a theory toggle, put several polygons with different `theory` values in the same
-  year range/area; the UI shows only the selected theory.
+- Register each non-null `theory` in `data-src/theories.json`. The validated array is
+  published as `public/data/theories.json`. Each group shares a Korean label and has
+  one default. Each theory's inclusive years must cover its recipes.
+- If only the removal is supported, a theory recipe may set `removeOnly: true`,
+  `anchors: []`, confidence 1, a nonempty note and replacements, and no polity ID.
+  It keeps null geometry. The review SVG frames the removed base outline.
 
 ### 4.4 Event data (`events.json`)
 
@@ -266,7 +270,7 @@ honil/
   Manchuria render from reviewed overlay polygons
 
 ### Phase 4 — Theory toggle (2 days)
-- [ ] **4-1** `data-src/theories.json`: theory ID, name, description, sources
+- [x] **4-1** `data-src/theories.json`: theory ID, name, description, sources
   (e.g. `nangnang-peninsula` peninsula theory, `nangnang-liaodong` Liaodong theory)
 - [ ] **4-2** Toggle UI that appears only within the relevant year range
   ("이 시기에는 학설이 나뉩니다")

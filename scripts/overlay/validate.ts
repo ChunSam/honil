@@ -8,6 +8,51 @@ const text = z.string().regex(/\S/);
 const url = z.url({ protocol: /^https?$/ }).regex(/^https?:\/\/[^/\s]/i);
 const qid = z.string().regex(/^Q[1-9]\d*$/);
 const year = z.int().min(SLIDER_MIN_YEAR).max(SLIDER_MAX_YEAR);
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const sentences = new Intl.Segmenter("ko", { granularity: "sentence" });
+export const theoryRegistry = z
+  .array(
+    z.strictObject({
+      id: slug,
+      group: slug,
+      group_name_ko: text,
+      name_ko: text,
+      description_ko: text.refine((value) => {
+        const count = [...sentences.segment(value.trim())].length;
+        return count >= 2 && count <= 3;
+      }, "Expected 2–3 sentences"),
+      default: z.boolean(),
+      from: year,
+      to: year,
+      sources: z.array(z.strictObject({ title: text, url })).min(1),
+    }),
+  )
+  .min(1)
+  .superRefine((rows, ctx) => {
+    const ids = new Set<string>();
+    const groups = new Map<string, { name: string; defaults: number }>();
+    for (const [i, row] of rows.entries()) {
+      const error = (key: string, message: string) =>
+        ctx.addIssue({ code: "custom", path: [i, key], message });
+      if (ids.has(row.id)) error("id", "Duplicate theory " + row.id);
+      ids.add(row.id);
+      if (row.from > row.to) error("from", "from must be <= to");
+      const group = groups.get(row.group) ?? {
+        name: row.group_name_ko,
+        defaults: 0,
+      };
+      if (group.name !== row.group_name_ko)
+        error("group_name_ko", "Inconsistent group name for " + row.group);
+      if (row.default) group.defaults++;
+      groups.set(row.group, group);
+    }
+    for (const [key, group] of groups)
+      if (group.defaults !== 1)
+        ctx.addIssue({
+          code: "custom",
+          message: key + " needs exactly one default",
+        });
+  });
 const anchors = z
   .array(
     z.discriminatedUnion("kind", [
@@ -36,7 +81,6 @@ const anchors = z
 const period = z.object({
   from: year,
   to: year,
-  // TODO(Phase 4): check string IDs against the theory registry.
   theory: z.string().nullable(),
 });
 const properties = period.extend({
@@ -53,16 +97,26 @@ const properties = period.extend({
   reviewed: z.boolean(),
   sources: z.array(z.object({ title: text, url, license: text })).min(1),
   anchors,
+  removeOnly: z.literal(false).optional(),
+});
+const removal = properties.extend({
+  removeOnly: z.literal(true),
+  theory: slug,
+  replaces: z.array(qid).min(1),
+  confidence: z.literal(1),
+  note_ko: text,
+  anchors: z.tuple([]),
+  wikidata: z.never().optional(),
 });
 const recipe = z.object({
   type: z.literal("Feature"),
   geometry: z.null(),
-  properties,
+  properties: z.discriminatedUnion("removeOnly", [properties, removal]),
 });
-type Properties = z.infer<typeof properties>;
+type Properties = z.infer<typeof recipe>["properties"];
 type Span = { polityFrom: number; polityTo: number };
 export type Overlay = Feature<
-  Polygon,
+  Polygon | null,
   Properties &
     Partial<Span> & { unsupportedSegments: Point[][] } & Pick<
       ReturnType<typeof assemble>,
@@ -145,6 +199,7 @@ export function validate(
   layers: Layers | Error,
   polities: ReadonlyMap<string, Span> | Error,
   placeErrors: ReadonlyMap<string, string> = new Map(),
+  theories: readonly { id: string; from: number; to: number }[] = [],
 ) {
   const issues = [...input.issues];
   const features: Overlay[] = [];
@@ -161,12 +216,31 @@ export function validate(
     function error(message: string) {
       issues.push({ file, id, level: "error", message });
     }
+    if (period && period.theory !== null) {
+      const theory = theories.find((t) => t.id === period.theory);
+      if (!theory) error("Unknown theory: " + period.theory);
+      else if (period.from < theory.from || period.to > theory.to)
+        error("Overlay outside theory years: " + period.theory);
+    }
     if (polities instanceof Error) {
       if (replaces.length) error("Cannot verify replaces: " + polities.message);
     } else
       for (const key of replaces)
         if (!polities.has(key))
           error("Unknown Cliopatria POLITY in replaces: " + key);
+    if (properties?.removeOnly) {
+      features.push({
+        type: "Feature",
+        geometry: null,
+        properties: {
+          ...properties,
+          segments: [],
+          unsupportedSegments: [],
+          unsupportedShare: 0,
+        },
+      });
+      continue;
+    }
     if (!anchors) continue;
     let missing = false;
     for (const a of anchors)

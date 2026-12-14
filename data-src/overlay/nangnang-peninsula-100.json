@@ -1,0 +1,132 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "nangnang-peninsula-100",
+    "name_ko": "낙랑군",
+    "name_en": "Lelang Commandery",
+    "from": -107,
+    "to": -92,
+    "replaces": ["Q28405"],
+    "theory": "nangnang-peninsula",
+    "confidence": 1,
+    "reviewed": false,
+    "note_ko": "낙랑군은 지금의 평양을 중심으로 평안남도와 황해도 북부에 걸쳐 있었다고 봐요. 기원전 100년 무렵의 경계는 분명하지 않아 기원전 82년 군현 개편 뒤의 기록과 유적을 참고해 대략적인 범위를 그렸어요. 서해안은 오늘날의 해안선을 따랐고, 내륙의 점선은 옛 현의 위치로 추정되는 곳을 이은 선이에요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 낙랑군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011576",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061664",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 고조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 위만조선 멸망 후 군현의 설치와 전개",
+        "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 한사군의 성격과 변천",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "국사편찬위원회 · 삼국사기 고구려본기 · 수의 군대가 압록수 서쪽에 주둔하다 · 증지 주석",
+        "url": "https://db.history.go.kr/item/compareViewer.do?levelId=sg_020_0020_0270",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 증산군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0054024",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 용강군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0039357",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 점제현 신사비",
+        "url": "https://encykorea.aks.ac.kr/Article/E0049854",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 광량만",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005091",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "국사편찬위원회 · 삼국사기 신라본기 · 낙랑이 침략하다 · 둔유현 주석",
+        "url": "https://db.history.go.kr/common/compareViewer.do?levelId=sg_001r_0020_0140&type=ancient",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 낙랑토성",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011577",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "안주 (증지현 추정)",
+        "wikidata": "Q196236",
+        "source": "https://db.history.go.kr/item/compareViewer.do?levelId=sg_020_0020_0270"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "평안남도 서해안",
+        "source": "https://encykorea.aks.ac.kr/Article/E0054024"
+      },
+      {
+        "kind": "place",
+        "name_ko": "증산군 연안 일대",
+        "wikidata": "Q715964",
+        "source": "https://encykorea.aks.ac.kr/Article/E0054024"
+      },
+      {
+        "kind": "gap",
+        "note": "증산군과 온천군 사이의 옛 해안선은 알기 어려워 두 지역을 직접 이었다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "온천군 (점제현 일대)",
+        "wikidata": "Q704814",
+        "source": "https://encykorea.aks.ac.kr/Article/E0039357"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "대동강 하구와 광량만",
+        "source": "https://encykorea.aks.ac.kr/Article/E0005091"
+      },
+      {
+        "kind": "place",
+        "name_ko": "황주 (둔유현 추정)",
+        "wikidata": "Q705723",
+        "source": "https://db.history.go.kr/common/compareViewer.do?levelId=sg_001r_0020_0140&type=ancient"
+      },
+      {
+        "kind": "gap",
+        "note": "황주에서 평양까지 동쪽으로 어디까지 다스렸는지는 분명하지 않다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "평양 (조선현 일대)",
+        "wikidata": "Q18808",
+        "source": "https://encykorea.aks.ac.kr/Article/E0011577"
+      },
+      {
+        "kind": "gap",
+        "note": "평양과 안주 사이의 내륙 경계는 확인할 수 없다."
+      }
+    ]
+  }
+}

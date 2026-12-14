@@ -20,17 +20,24 @@ export function reviewSvg(
   land: Area[],
   polities: Comparison[],
 ) {
-  const {
-    properties: p,
-    geometry: {
-      coordinates: [ring],
-    },
-  } = overlay;
+  const { properties: p, geometry } = overlay;
+  const outlines = polities.filter((f) =>
+    p.replaces.includes(f.properties.wikidata),
+  );
+  const ring = geometry?.coordinates[0] ?? [];
+  const bounds = geometry
+    ? ring
+    : outlines.flatMap(({ geometry: g }) =>
+        g.type === "Polygon"
+          ? g.coordinates[0]
+          : g.coordinates.flatMap((poly) => poly[0]),
+      );
+  if (!bounds.length) throw new Error("Missing comparison outline for " + p.id);
   let west = Infinity,
     east = -Infinity,
     south = Infinity,
     north = -Infinity;
-  for (const [x, y] of ring) {
+  for (const [x, y] of bounds) {
     west = Math.min(west, x);
     east = Math.max(east, x);
     south = Math.min(south, y);
@@ -73,9 +80,6 @@ export function reviewSvg(
     }
     return d;
   }
-  const outlines = polities.filter((f) =>
-    p.replaces.includes(f.properties.wikidata),
-  );
   const markers = p.anchors.flatMap((a, i) => {
     if (a.kind === "gap") return [];
     const segment = p.segments.find((s) => s.anchor === i && !s.unsupported);
@@ -137,7 +141,7 @@ export function reviewSvg(
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif" font-size="14">
 <rect width="960" height="760" fill="white"/>
-<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · 초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria</text>
+<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · ${geometry ? `초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria` : "보라색 Cliopatria 영역만 삭제 · 새 경계 없음"}</text>
 <svg y="40" width="960" height="600" viewBox="0 40 960 600" overflow="hidden">
 <rect y="40" width="960" height="600" fill="#e1f2ff"/>
 <g fill="#f4efde" fill-rule="evenodd">${land.map((g) => `<path d="${area(g)}"/>`).join("")}</g>

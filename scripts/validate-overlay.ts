@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import type { Layers } from "./overlay/assemble.ts";
 import { loadLayers, loadPlaces } from "./overlay/sources.ts";
-import { parseRecipes, validate } from "./overlay/validate.ts";
+import { parseRecipes, theoryRegistry, validate } from "./overlay/validate.ts";
 
 function asError(error: unknown) {
   return error instanceof Error ? error : new Error(String(error));
@@ -26,6 +26,9 @@ export async function validateOverlay(
   layers?: Layers,
   review = false,
 ) {
+  const theories = theoryRegistry.parse(
+    JSON.parse(await readFile(join(root, "data-src/theories.json"), "utf8")),
+  );
   const dir = join(root, "data-src/overlay");
   const raw = join(root, "data-raw");
   const names = await readdir(dir).catch((error: NodeJS.ErrnoException) => {
@@ -68,6 +71,7 @@ export async function validateOverlay(
     physical,
     polities,
     errors,
+    theories,
   );
 
   for (const { file, id, level, message } of issues) {
@@ -77,7 +81,7 @@ export async function validateOverlay(
   }
   if (failures.length) throw new Error(failures.join("\n"));
   if (physical instanceof Error) throw physical;
-  return { features, places, layers: physical };
+  return { theories, features, places, layers: physical };
 }
 
 if (import.meta.main) {
