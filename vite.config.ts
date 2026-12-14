@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: process.env.BASE_PATH ?? "/",
   // The packaged WebGPU module alone minifies to 720 kB. Use the matching
   // source entries together so both renderers share one Three.js core.
   resolve: {

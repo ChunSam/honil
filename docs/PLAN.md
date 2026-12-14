@@ -68,7 +68,7 @@ Before finalizing (tracked in §9):
 | Globe | **globe.gl** (three.js) | Polygon layers, labels, rotation built in. If blocked, consider MapLibre GL's globe projection |
 | UI | Plain TS + minimal CSS (no framework at first) | Simple screen. Consider Svelte if it grows |
 | Preprocessing | Node scripts + mapshaper (simplification) | Source data is large; shrink it to static files before build |
-| Deploy | **GitHub Pages** (decided 2026-12-14) | Static files only; repo, CI, and hosting all in GitHub keeps Task 6-4 simple. Revisit Cloudflare Pages only if traffic grows or a need appears (custom domain on Cloudflare, Korea latency, per-PR previews) |
+| Deploy | **GitHub Pages** (decided 2026-12-14) | GitHub Actions deploys to https://chunsam.github.io/honil/ on pushes to `main` or manual dispatch after checks pass. Revisit Cloudflare Pages only if traffic grows or a need appears (custom domain on Cloudflare, Korea latency, per-PR previews) |
 | Tests | Vitest (data transform and year lookup logic) | Bugs cluster in data logic more than in rendering |
 
 ## 4. Data design
@@ -294,8 +294,8 @@ honil/
 - [x] **6-2** Loading: load the first-screen epoch first, lazy-load the rest
 - [x] **6-3** About page: data sources and license attribution, notice that "historical borders
   are approximate and vary by theory", error report link, origin of the name
-- [ ] **6-4** GitHub Actions: tests + overlay validation + build + deploy to GitHub Pages
-  (set Vite `base` to the repo path, e.g. `/honil/`, unless a custom domain is used)
+- [x] **6-4** GitHub Actions: tests + overlay validation + build + deploy to GitHub Pages
+  (CI sets `BASE_PATH=/honil/` for the build; local builds default to `/`)
 - ✅ Works on desktop and mobile at the public URL. Attribution meets the license requirements
 
 ## 7. Risks and mitigations
