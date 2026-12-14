@@ -61,6 +61,30 @@ main {
   margin: 0.75rem 0 0;
 }
 
+.evidence a {
+  color: #93d6ff;
+  text-underline-offset: 0.2em;
+}
+
+.evidence ul {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.6;
+}
+
+.evidence small {
+  color: #c3d2e4;
+}
+
+.unreviewed {
+  margin-inline-start: 0.5rem;
+  padding: 0.125rem 0.4rem;
+  border: 1px solid;
+  border-radius: 0.4rem;
+  color: #ffcf88;
+  font-size: 0.875rem;
+}
+
 .polity [role="status"] {
   color: #ffcf88;
 }

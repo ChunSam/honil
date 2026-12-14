@@ -17,6 +17,12 @@ export type OverlayFeature = Feature<
     | "theory"
     | "replaces"
     | "reviewed"
+    | "note_ko"
+    | "confidence"
+    | "sources"
+    | "unsupportedShare"
+    | "unsupportedSegments"
+    | "segments"
     | "polityFrom"
     | "polityTo"
   >
@@ -84,6 +90,20 @@ export function mergeYear(
       properties: {
         source: "overlay",
         reviewed: p.reviewed,
+        note_ko: p.note_ko,
+        confidence: p.confidence,
+        sources: p.sources,
+        unsupportedShare: p.unsupportedShare,
+        unsupportedSegments: p.unsupportedSegments,
+        // Provenance indices refer to the original ring, before D3 winding.
+        supportedSegments:
+          p.confidence !== 1 && p.unsupportedSegments.length
+            ? p.segments
+                .filter((s) => !s.unsupported)
+                .map(({ start, end }) =>
+                  geometry.coordinates[0].slice(start, end + 1),
+                )
+            : undefined,
         overlayId: p.id,
         id: p.wikidata ?? p.id,
         name: p.name_ko,

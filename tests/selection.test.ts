@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { selectionInEpoch, spanText } from "../src/panel/selection";
+import {
+  confidenceText,
+  sourceUrl,
+  selectionInEpoch,
+  spanText,
+} from "../src/panel/selection";
 
 const row = {
   id: "q",
@@ -34,4 +39,20 @@ test("formats both inclusive ranges separately", () => {
     lifespan: "존속 기간: 기원전 8년 ~ 6년",
     border: "이 경계: 기원전 4년 ~ 1년",
   });
+});
+
+test("labels each confidence level in Korean", () => {
+  expect([1, 2, 3].map(confidenceText)).toEqual(["추정", "보통", "확실"]);
+});
+
+test("only links absolute web sources", () => {
+  for (const bad of [
+    "javascript:alert(1)",
+    "data:text/html,hello",
+    "//example.invalid",
+    "https://",
+  ])
+    expect(sourceUrl(bad)).toBeUndefined();
+  for (const url of ["https://example.invalid/", "http://example.invalid/"])
+    expect(sourceUrl(url)).toBe(url);
 });

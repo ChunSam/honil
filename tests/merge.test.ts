@@ -1,3 +1,4 @@
+import { borderPaths, dashCount } from "../src/globe/borders";
 import { expect, it } from "vitest";
 import fixture from "./fixtures/overlay.json";
 import type { PolityFeature } from "../src/data/loader";
@@ -10,11 +11,31 @@ import { selectionInEpoch } from "../src/panel/selection";
 import { displayName } from "../src/data/names";
 import { createPolityReuse } from "../src/globe/reuse";
 
-const geometry = { type: "Polygon" as const, coordinates: [] };
+const ring: [number, number][] = [
+  [0, 0],
+  [2, 0],
+  [2, 2],
+  [0, 0],
+];
+const geometry = { type: "Polygon" as const, coordinates: [ring] };
+const evidence = {
+  note_ko: fixture.properties.note_ko,
+  confidence: 1,
+  sources: fixture.properties.sources,
+  unsupportedShare: 0.414,
+  unsupportedSegments: [ring.slice(2)],
+};
 const overlay: OverlayFeature = {
   type: "Feature",
   geometry,
-  properties: fixture.properties,
+  properties: {
+    ...fixture.properties,
+    ...evidence,
+    segments: [
+      { anchor: 1, start: 0, end: 2, unsupported: false },
+      { anchor: 3, start: 2, end: 3, unsupported: true },
+    ],
+  },
 };
 const q = fixture.properties.wikidata;
 function row(id: string, wikidata = id): PolityFeature {
@@ -148,4 +169,70 @@ it("winds the globe cap around the small area without changing the recipe ring",
 it("keeps cached base objects on the empty overlay path", () => {
   const cached = mergeYear([row(q)], [], 1, null);
   expect(mergeYear(cached, [], 2, null)).toBe(cached);
+});
+
+it("keeps overlay evidence separate from base rows", () => {
+  const [base, feature] = mergeYear([row("other")], [overlay], 1, null);
+  expect(feature.properties).toMatchObject(evidence);
+  for (const key of Object.keys(evidence) as (keyof typeof evidence)[])
+    expect(base.properties[key]).toBeUndefined();
+});
+
+it("dashes the whole conjectural outline once, or just unsupported joins", () => {
+  const [base, feature] = mergeYear([row("other")], [overlay], 1, null);
+  expect(borderPaths(base)).toEqual([]);
+  expect(borderPaths(feature)).toEqual([
+    { points: feature.geometry.coordinates[0], dashed: true },
+  ]);
+  const [moderate] = mergeYear(
+    [],
+    [{ ...overlay, properties: { ...overlay.properties, confidence: 2 } }],
+    1,
+    null,
+  );
+  expect(borderPaths(moderate)).toEqual([
+    { points: ring.slice(0, 3), dashed: false },
+    { points: ring.slice(2), dashed: true },
+  ]);
+});
+
+it("leaves supported moderate borders on the regular stroke", () => {
+  const [feature] = mergeYear(
+    [],
+    [
+      {
+        ...overlay,
+        properties: {
+          ...overlay.properties,
+          confidence: 2,
+          unsupportedShare: 0,
+          unsupportedSegments: [],
+        },
+      },
+    ],
+    1,
+    null,
+  );
+  expect(borderPaths(feature)).toEqual([]);
+});
+
+it("keeps short joins legible and spaces longer dashes consistently", () => {
+  expect(
+    dashCount([
+      [0, 0],
+      [0.1, 0],
+    ]),
+  ).toBe(3);
+  expect(
+    dashCount([
+      [0, 0],
+      [12, 0],
+    ]),
+  ).toBe(
+    2 *
+      dashCount([
+        [0, 0],
+        [6, 0],
+      ]),
+  );
 });

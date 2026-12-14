@@ -1,4 +1,4 @@
-import type { Feature, MultiPolygon, Polygon } from "geojson";
+import type { Feature, MultiPolygon, Polygon, Position } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import {
@@ -10,7 +10,17 @@ import type { Names } from "./names";
 import type { Epoch } from "./epochs";
 
 type EpochEntry = Epoch & { file: string };
-type Polity = {
+type Polity = Partial<
+  Pick<
+    OverlayFeature["properties"],
+    | "note_ko"
+    | "confidence"
+    | "sources"
+    | "unsupportedShare"
+    | "unsupportedSegments"
+  >
+> & {
+  supportedSegments?: Position[][];
   id: string;
   name: string;
   from: number;
