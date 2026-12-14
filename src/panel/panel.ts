@@ -30,6 +30,8 @@ export function setupPanel(container: HTMLElement, names: Names) {
   function render(present: boolean) {
     if (!selected) return;
     const text = spanText(selected);
+    // Until every polity has a Korean name, fall back to the source name and
+    // show the source name under a Korean one so reviewers can cross-check.
     title.textContent = displayName(selected.id, selected.name, names);
     original.textContent = Object.hasOwn(names, selected.id)
       ? selected.name

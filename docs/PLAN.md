@@ -208,7 +208,7 @@ honil/
   `names/ko.json`. Missing labels fall back to English and are listed in a `missing_ko` report
 - [ ] **2-2** For the top 200 `missing_ko` polities by area, add manual translations in
   `data-src/names-ko-manual.json`
-- [ ] **2-3** Whole UI in Korean, including a "동해" sea label
+- [x] **2-3** Whole UI in Korean, including a "동해" sea label
 - ✅ At 500 BCE, 500, 1000, and 1500, all major polity names show in Korean
 
 ### Phase 3 — East Asia override (longest: 1–2 weeks)

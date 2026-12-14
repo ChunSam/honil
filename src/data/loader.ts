@@ -30,6 +30,18 @@ async function fetchData<T>(file: string): Promise<T> {
   return response.json();
 }
 
+export type SeaLabel = {
+  key: string;
+  ko: string;
+  lat: number;
+  lng: number;
+  rank: number;
+};
+
+export function loadSeas() {
+  return fetchData<SeaLabel[]>("base/seas.json");
+}
+
 let names: Promise<Names> | undefined;
 export function loadNames() {
   return (names ??= fetchData<Names>("names/ko.json").catch((error) => {

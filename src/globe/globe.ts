@@ -9,16 +9,33 @@ import {
   MeshPhongMaterial,
 } from "three";
 import { displayName, type Names } from "../data/names";
-import type { PolityFeature } from "../data/loader";
+import places from "../../data-src/places-ko.json";
+import type { PolityFeature, SeaLabel } from "../data/loader";
 import { polityColor } from "./colors";
 import { createPolityReuse } from "./reuse";
 
 const landColor = "#b4b8a3";
 
+function geographicLabel(data: object) {
+  const label = data as SeaLabel | (typeof places)[number];
+  const element = document.createElement("span");
+  element.textContent = label.ko;
+  if ("rank" in label) {
+    element.className = "sea-label";
+    element.dataset.rank = String(label.rank);
+  } else {
+    element.className = "place-label";
+    element.setAttribute("role", "img");
+    element.setAttribute("aria-label", `${label.country_ko} ${label.ko}`);
+  }
+  return element;
+}
+
 export function createGlobe(
   container: HTMLElement,
   land: Feature[],
   names: Names,
+  seas: SeaLabel[],
   onSelect: (feature: PolityFeature | null) => void,
 ) {
   const base = new Set<object>(land);
@@ -49,6 +66,10 @@ export function createGlobe(
     .globeMaterial(new MeshPhongMaterial({ color: "#1b5076", shininess: 8 }))
     .atmosphereColor("#80cfff")
     .atmosphereAltitude(0.13)
+    // Static labels use three-globe's built-in far-side culling.
+    .htmlElement(geographicLabel)
+    .htmlTransitionDuration(0)
+    .htmlElementsData([...seas, ...places])
     .enablePointerInteraction(true)
     .pointerEventsFilter((_, data) => !data || !base.has(data))
     .polygonLabel((d) => {
