@@ -3,6 +3,7 @@ import {
   effectiveTheory,
   parseTheoryChoices,
   writeTheoryChoices,
+  type Theory,
 } from "./data/theories";
 import { setupTheories } from "./panel/theories";
 import { isNearbyEvent, type HistoryEvent } from "./data/events";
@@ -10,17 +11,14 @@ import { setupEvents } from "./panel/events";
 import { setupSheets } from "./panel/sheets";
 import { setupPanel } from "./panel/panel";
 import {
-  loadEvents,
+  loadExtras,
   loadEpoch,
   loadEpochs,
   loadLand,
   loadNames,
-  loadOverlays,
-  loadSeas,
-  loadTheories,
 } from "./data/loader";
-import { activeOverlays, mergeYear } from "./data/merge";
-import { createGlobe } from "./globe/globe";
+import { activeOverlays, mergeYear, type OverlayFeature } from "./data/merge";
+import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
 import { createEpochSwitcher } from "./timeline/switcher";
 import { parseYear } from "./timeline/year";
@@ -31,25 +29,13 @@ message.setAttribute("role", "alert");
 
 function reportError(error: unknown) {
   console.error(error);
+  document.querySelector(".loading")?.remove();
   message.textContent =
     "지도 데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요.";
   document.body.append(message);
 }
 
 async function start() {
-  const [land, epochs, names, seas, theories, overlays, events] =
-    await Promise.all([
-      loadLand(),
-      loadEpochs(),
-      loadNames(),
-      loadSeas(),
-      loadTheories(),
-      loadOverlays(),
-      loadEvents(),
-    ]);
-  const container = document.querySelector("main")!;
-  const panel = setupPanel(container, names, theories);
-  const sheets = setupSheets(() => globe.clearSelection());
   const url = new URL(location.href);
   let timer: number;
   let lastSave = -Infinity;
@@ -65,11 +51,38 @@ async function start() {
     else timer = window.setTimeout(saveUrl, delay);
   }
 
+  let currentYear = parseYear(url.search);
+  let initialized = false;
+  const setYear = setupSlider(currentYear, (year) => {
+    currentYear = year;
+    url.searchParams.set("year", String(year));
+    scheduleSave();
+    if (initialized) render(year);
+  });
+  window.addEventListener("pagehide", saveUrl);
+
+  // Start the selected epoch as soon as the index arrives. The switcher
+  // shares this cached request and owns display, retries and neighbor loads.
+  const index = loadEpochs().then((epochs) => {
+    const first = findEpoch(epochs, currentYear);
+    if (first) void loadEpoch(first).catch(() => {});
+    return epochs;
+  });
+  const [epochs, land, names, { createGlobe }] = await Promise.all([
+    index,
+    loadLand(),
+    loadNames(),
+    import("./globe/globe"),
+  ]);
+  const container = document.querySelector("main")!;
+  const theories: Theory[] = [];
+  let overlays: OverlayFeature[] = [];
+  const panel = setupPanel(container, names, theories);
+  const sheets = setupSheets(() => globe.clearSelection());
   const globe = createGlobe(
     container,
     land,
     names,
-    seas,
     (feature) => {
       if (feature) sheets.openPolity();
       panel.select(feature);
@@ -82,12 +95,8 @@ async function start() {
   panel.bindClose(globe.clearSelection);
 
   let pinned: HistoryEvent | null = null;
-  const showEvents = setupEvents(events, (event) => {
-    pinned = event;
-    setYear(event.year);
-    globe.pinEvent(event);
-  });
-  const choices = parseTheoryChoices(url.searchParams, theories);
+  let showEvents: ReturnType<typeof setupEvents> | undefined;
+  const choices = new Map<string, string>();
   let theoryIds = new Set<string>();
   const select = createEpochSwitcher(
     epochs,
@@ -95,15 +104,20 @@ async function start() {
     (base, year) => {
       const features = mergeYear(base, overlays, year, theoryIds);
       globe.setPolities(features);
-      container.dataset.ready = "true";
+      if (!container.dataset.ready) {
+        container.dataset.ready = "true";
+        document.querySelector(".loading")?.remove();
+        void addLayers().catch(reportLayerError);
+      }
       panel.update(features);
     },
     (year) =>
       activeOverlays(overlays, year, theoryIds).map((f) => f.properties.id),
   );
-  let currentYear = parseYear(url.search);
   const showTheories = setupTheories(choices, (theory) => {
     choices.set(theory.group, theory.id);
+    writeTheoryChoices(url.searchParams, theories, choices);
+    scheduleSave();
     render(currentYear);
   });
 
@@ -112,7 +126,7 @@ async function start() {
       pinned = null;
       globe.pinEvent(null);
     }
-    showEvents(year, pinned);
+    showEvents?.(year, pinned);
     const groups = activeGroups(theories, year);
     sheets.setTheoryAvailability(groups.length > 0);
     showTheories(groups);
@@ -121,16 +135,40 @@ async function start() {
     );
     message.remove();
     select(year).catch(reportError);
-
-    url.searchParams.set("year", String(year));
-    writeTheoryChoices(url.searchParams, theories, choices);
-    scheduleSave();
   }
 
-  const setYear = setupSlider(currentYear, (year) => {
-    currentYear = year;
-    render(year);
-  });
-  window.addEventListener("pagehide", saveUrl);
+  function reportLayerError(error: unknown) {
+    console.warn(error);
+    if (document.querySelector(".extra-error")) return;
+    const notice = document.createElement("p");
+    notice.className = "extra-error";
+    notice.setAttribute("role", "status");
+    notice.textContent = "일부 추가 정보를 불러오지 못했습니다.";
+    document.body.append(notice);
+  }
+
+  async function addLayers() {
+    const extra = await loadExtras(reportLayerError);
+    globe.setSeas(extra.seas);
+    if (extra.events) {
+      showEvents = setupEvents(extra.events, (event) => {
+        pinned = event;
+        setYear(event.year);
+        globe.pinEvent(event);
+      });
+    }
+    if (extra.theories) {
+      theories.push(...extra.theories);
+      for (const [group, id] of parseTheoryChoices(url.searchParams, theories))
+        choices.set(group, id);
+      writeTheoryChoices(url.searchParams, theories, choices);
+      scheduleSave();
+    }
+    overlays = extra.overlays;
+    render(currentYear);
+  }
+
+  initialized = true;
+  render(currentYear);
 }
 start().catch(reportError);

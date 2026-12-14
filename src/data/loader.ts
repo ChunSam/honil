@@ -122,3 +122,25 @@ export async function loadLand() {
     Polygon | MultiPolygon
   >[];
 }
+
+// Keep failed registries distinct from empty ones so URL choices survive a retry.
+export async function loadExtras(onError: (error: unknown) => void) {
+  async function optional<T>(request: Promise<T[]>): Promise<T[] | null> {
+    try {
+      const rows = await request;
+      if (!Array.isArray(rows)) throw new Error("Expected a data array");
+      return rows;
+    } catch (error) {
+      onError(error);
+      return null;
+    }
+  }
+
+  const [seas, theories, overlays, events] = await Promise.all([
+    optional(loadSeas()),
+    optional(loadTheories()),
+    optional(loadOverlays()),
+    optional(loadEvents()),
+  ]);
+  return { seas: seas ?? [], theories, overlays: overlays ?? [], events };
+}

@@ -1,0 +1,82 @@
+import { afterEach, expect, test, vi } from "vitest";
+
+const mock = vi.hoisted(() => ({
+  slider: vi.fn(),
+  setPolities: vi.fn(),
+  showEvents: vi.fn(),
+  showTheories: vi.fn(),
+  loadExtras: vi.fn(),
+}));
+
+vi.mock("../src/timeline/slider", () => ({ setupSlider: mock.slider }));
+vi.mock("../src/panel/panel", () => ({
+  setupPanel: () => ({ bindClose() {}, update() {} }),
+}));
+vi.mock("../src/panel/sheets", () => ({
+  setupSheets: () => ({ setTheoryAvailability() {} }),
+}));
+vi.mock("../src/panel/events", () => ({ setupEvents: () => mock.showEvents }));
+vi.mock("../src/panel/theories", () => ({
+  setupTheories: () => mock.showTheories,
+}));
+vi.mock("../src/globe/globe", () => ({
+  createGlobe: () => ({ setPolities: mock.setPolities, setSeas() {} }),
+}));
+vi.mock("../src/data/loader", () => ({
+  loadNames: async () => ({}),
+  loadLand: async () => [],
+  loadEpochs: async () => [
+    { start: -110, end: -92 },
+    { start: 476, end: 479 },
+  ],
+  loadEpoch: async () => [],
+  loadExtras: mock.loadExtras,
+}));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+test("shows the URL year before the globe and applies late layers once at the latest year", async () => {
+  const container = { dataset: {}, remove() {} };
+  const history = { replaceState: vi.fn() };
+  vi.stubGlobal("history", history);
+  vi.stubGlobal("location", {
+    href: "https://example.org/?year=476&theory=other",
+  });
+  vi.stubGlobal("document", {
+    querySelector: () => container,
+    createElement: () => ({ setAttribute() {}, remove() {} }),
+  });
+  vi.stubGlobal("window", { addEventListener() {}, setTimeout: vi.fn() });
+  mock.slider.mockImplementation((year, onYear) => {
+    expect(year).toBe(476);
+    expect(mock.setPolities).not.toHaveBeenCalled();
+    onYear(year);
+    return onYear;
+  });
+  let finish!: (data: unknown) => void;
+  mock.loadExtras.mockImplementation(() => {
+    expect(mock.setPolities).toHaveBeenCalledOnce();
+    return new Promise((resolve) => {
+      finish = resolve;
+    });
+  });
+  await import("../src/main");
+  await vi.waitFor(() => expect(mock.loadExtras).toHaveBeenCalledOnce());
+  expect(mock.showEvents).not.toHaveBeenCalled();
+  mock.slider.mock.calls[0][1](-100);
+  const group = { group: "location", from: -107, to: -92 };
+  const theories = [
+    { ...group, id: "main", default: true },
+    { ...group, id: "other", default: false },
+  ];
+  finish({ seas: [], events: [], theories, overlays: [] });
+  await vi.waitFor(() =>
+    expect(mock.showEvents.mock.calls).toEqual([[-100, null]]),
+  );
+  expect(mock.showTheories).toHaveBeenLastCalledWith([theories]);
+  const url: URL = history.replaceState.mock.calls[0][2];
+  expect(url.searchParams.get("theory")).toBe("other");
+  expect(url.searchParams.get("year")).toBe("-100");
+});

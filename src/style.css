@@ -12,6 +12,36 @@ main {
   height: 100dvh;
 }
 
+.loading {
+  position: fixed;
+  inset: 38% 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+.loading h1 {
+  margin: 0;
+  letter-spacing: 0.15em;
+}
+
+.loading p {
+  color: #c3d2e4;
+}
+
+.extra-error {
+  position: fixed;
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 80%;
+  background: #481f29;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
 [role="alert"] {
   position: fixed;
   inset: 1rem 1rem auto;

@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
 import {
   loadNames,
+  loadExtras,
   loadEpoch,
   loadEpochs,
   toPolities,
@@ -100,4 +101,19 @@ test("loads Korean names once under the Vite base", async () => {
     { Q1: "가" },
   ]);
   expect(fetch.mock.calls).toEqual([["/honil/data/names/ko.json"]]);
+});
+
+test("optional data failures leave other layers available and preserve unknown theory choices", async () => {
+  const seas = [{ key: "east", ko: "동해", rank: 1, lat: 38, lng: 131 }];
+  vi.stubGlobal("fetch", async (url: string) => {
+    if (url.endsWith("seas.json")) return Response.json(seas);
+    if (url.endsWith("theories.json"))
+      return new Response(null, { status: 503 });
+    if (url.endsWith("events.json")) return new Response("invalid JSON");
+    return Response.json({});
+  });
+  const failed = vi.fn();
+  const result = await loadExtras(failed);
+  expect(result).toEqual({ seas, theories: null, events: null, overlays: [] });
+  expect(failed).toHaveBeenCalledTimes(3);
 });
