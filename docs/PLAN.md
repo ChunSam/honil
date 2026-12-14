@@ -243,7 +243,7 @@ honil/
   `data-raw/`, plus a script that resolves place anchors (Wikidata coordinates) and assembles
   a polygon from an ordered `anchors` list. Per-period files go in `data-src/overlay/`.
   Also a review aid: render each polygon and its anchors as an SVG for the human reviewer
-- [ ] **3-3** `validate-overlay.ts`: required fields, ≥ 1 `sources`, ≥ 1 `anchors`,
+- [x] **3-3** `validate-overlay.ts`: required fields, ≥ 1 `sources`, ≥ 1 `anchors`,
   `from ≤ to`, valid polygons (no self-intersection), no overlap within the same theory in the
   same year, `confidence ≤ 2` when `reviewed` is false. Production build drops unreviewed
   polygons

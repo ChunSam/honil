@@ -203,6 +203,17 @@ it("builds a cached synthetic recipe, plots it and excludes it in production", a
     await buildOverlay(root, false, layers);
     expect((await output()).features).toEqual([]);
     await mkdir(dir, { recursive: true });
+    const raw = join(root, "data-raw/cliopatria");
+    await mkdir(raw, { recursive: true });
+    await writeFile(
+      join(raw, "cliopatria.geojson"),
+      JSON.stringify({
+        features: [
+          { properties: { Type: "POLITY", Wikidata: "Q999999990" } },
+          { properties: { Type: "OTHER", Wikidata: "Q999999989" } },
+        ],
+      }),
+    );
     await copyFile(fixture, join(dir, "example.json"));
     await buildOverlay(root, false, layers);
     const [feature] = (await output()).features;
@@ -259,6 +270,31 @@ it("builds a cached synthetic recipe, plots it and excludes it in production", a
     ).toBeTruthy();
     await buildOverlay(root, true, layers);
     expect((await output()).features).toEqual([]);
+    const other = JSON.parse(await readFile(fixture, "utf8"));
+    other.properties.replaces = ["Q999999989"];
+    await writeFile(join(dir, "other.json"), JSON.stringify(other));
+    await writeFile(join(dir, "broken.json"), "{");
+    await expect(buildOverlay(root, false, layers)).rejects.toThrow(
+      /broken.json[\s\S]*other.json.*fictional.*Duplicate[\s\S]*Q999999989/,
+    );
+    expect((await output()).features).toEqual([]);
+  } finally {
+    vi.unstubAllGlobals();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it("preserves recipe diagnostics when source data is unavailable", async () => {
+  const root = await mkdtemp(join(tmpdir(), "honil-"));
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+  try {
+    const dir = join(root, "data-src/overlay");
+    await mkdir(dir, { recursive: true });
+    await copyFile(fixture, join(dir, "example.json"));
+    await writeFile(join(dir, "broken.json"), "{");
+    await expect(buildOverlay(root, false, layers)).rejects.toThrow(
+      /broken.json[\s\S]*example.json.*fictional.*cliopatria[\s\S]*offline/,
+    );
   } finally {
     vi.unstubAllGlobals();
     await rm(root, { recursive: true, force: true });

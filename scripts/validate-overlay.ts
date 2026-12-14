@@ -1,0 +1,83 @@
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { collectPolities } from "./fetch-ko-names.ts";
+import type { Layers } from "./overlay/assemble.ts";
+import { loadLayers, loadPlaces } from "./overlay/sources.ts";
+import { parseRecipes, validate } from "./overlay/validate.ts";
+
+function asError(error: unknown) {
+  return error instanceof Error ? error : new Error(String(error));
+}
+
+async function polityIds(raw: string) {
+  const path = join(raw, "cliopatria/cliopatria.geojson");
+  const data = JSON.parse(await readFile(path, "utf8"));
+  return new Set(collectPolities(data.features).keys());
+}
+
+export async function validateOverlay(
+  root: string,
+  layers?: Layers,
+  review = false,
+) {
+  const dir = join(root, "data-src/overlay");
+  const raw = join(root, "data-raw");
+  const names = await readdir(dir).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  const files = [];
+  const failures: string[] = [];
+  for (const file of names.sort()) {
+    if (!file.endsWith(".json")) continue;
+    try {
+      files.push({ file, text: await readFile(join(dir, file), "utf8") });
+    } catch (error) {
+      failures.push(`${file} [-] error: ${error}`);
+    }
+  }
+  const input = parseRecipes(files);
+  const polities = input.rows.some((r) => r.replaces.length)
+    ? await polityIds(raw).catch(asError)
+    : new Set<string>();
+  const anchors = input.rows.flatMap((r) => r.anchors ?? []);
+  const ids = anchors.flatMap((a) => (a.kind === "place" ? [a.wikidata] : []));
+  const { places, errors } = await loadPlaces(raw, ids).catch((error) => ({
+    places: {},
+    errors: new Map(ids.map((id) => [id, `Wikidata ${id}: ${error}`])),
+  }));
+  const needLayers =
+    (review && anchors.length > 0) ||
+    anchors.some((a) => a.kind === "river" || a.kind === "coast");
+  const physical =
+    layers ??
+    (needLayers
+      ? await loadLayers(raw).catch(asError)
+      : { rivers: [], coasts: [] });
+  const { issues, features } = validate(
+    input,
+    places,
+    physical,
+    polities,
+    errors,
+  );
+
+  for (const { file, id, level, message } of issues) {
+    const line = `${file} [${id}] ${level}: ${message}`;
+    if (level === "warning") console.warn(line);
+    else failures.push(line);
+  }
+  if (failures.length) throw new Error(failures.join("\n"));
+  if (physical instanceof Error) throw physical;
+  return { features, places, layers: physical };
+}
+
+if (import.meta.main) {
+  try {
+    const { features } = await validateOverlay(join(import.meta.dirname, ".."));
+    console.log(`Validated ${features.length} overlay features`);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  }
+}
