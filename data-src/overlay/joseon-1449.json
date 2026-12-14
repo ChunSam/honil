@@ -1,0 +1,165 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "joseon-1449",
+    "wikidata": "Q28179",
+    "name_ko": "조선",
+    "name_en": "Joseon",
+    "from": 1449,
+    "to": 1454,
+    "replaces": ["Q28179"],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "압록강 상류에는 1443년까지 4군이, 두만강 쪽에는 1449년까지 6진이 모두 들어섰어요. 1455년부터 4군을 차례로 없앴지만 조선이 그 땅을 포기한 것은 아니에요. 북쪽에는 경계가 불확실해 비어 있거나 기본 지도의 명나라와 겹치는 곳이 있어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 강역",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001279",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0025393",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 육진",
+        "url": "https://encykorea.aks.ac.kr/Article/E0042168",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 압록강 상류유역의 개척과 4군의 설치",
+        "url": "https://contents.history.go.kr/front/nh/view.do?levelId=nh_022_0020_0040_0020_0010",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 6진의 설치와 국경선의 획정",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_022_0020_0040_0030_0020",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 압록강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035176",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 신의주시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0033278",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 삭주군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026170",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 벽동군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022823",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 경흥군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003029",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 부령군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024141",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 혜산군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0063598",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 두만강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016995",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 무산군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019068",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "신의주 일대",
+        "wikidata": "Q156243",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 하류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "place",
+        "name_ko": "삭주 수풍",
+        "wikidata": "Q16181704",
+        "source": "https://encykorea.aks.ac.kr/Article/E0026170"
+      },
+      {
+        "kind": "gap",
+        "note": "수풍과 벽동 사이에서 자료의 강줄기가 나뉘어 물길을 그대로 이을 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "벽동",
+        "wikidata": "Q706030",
+        "source": "https://encykorea.aks.ac.kr/Article/E0022823"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 중·상류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0001279"
+      },
+      {
+        "kind": "place",
+        "name_ko": "혜산",
+        "wikidata": "Q489829",
+        "source": "https://encykorea.aks.ac.kr/Article/E0063598"
+      },
+      {
+        "kind": "gap",
+        "note": "혜산과 회령 사이 백두산 일대에서 두 강의 상류를 잇는 당시 경로는 확인할 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "회령",
+        "wikidata": "Q48888",
+        "source": "https://encykorea.aks.ac.kr/Article/E0042168"
+      },
+      {
+        "kind": "river",
+        "name_en": "Tumen",
+        "name_ko": "두만강",
+        "source": "https://encykorea.aks.ac.kr/Article/E0042168"
+      },
+      {
+        "kind": "place",
+        "name_ko": "경흥 일대",
+        "wikidata": "Q5352709",
+        "source": "https://encykorea.aks.ac.kr/Article/E0003029"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "동해·남해·서해 연안",
+        "source": "https://encykorea.aks.ac.kr/Article/E0051904"
+      }
+    ]
+  }
+}

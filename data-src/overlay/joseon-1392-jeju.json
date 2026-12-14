@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "joseon-1392-jeju",
+    "wikidata": "Q28179",
+    "name_ko": "조선",
+    "name_en": "Joseon",
+    "from": 1392,
+    "to": 1408,
+    "replaces": [],
+    "theory": null,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "제주도는 조선이 세워질 때부터 조선의 영토였어요. 1402년에는 제주에서 쓰던 성주와 왕자라는 칭호가 바뀌었어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 제주시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051447",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Wikidata · 제주도 (P625)",
+        "url": "https://www.wikidata.org/wiki/Q29151",
+        "license": "CC0"
+      },
+      {
+        "title": "Natural Earth · 1:10m Coastline",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson",
+        "license": "Public domain"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "제주도",
+        "wikidata": "Q29151",
+        "source": "https://encykorea.aks.ac.kr/Article/E0051447"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "제주도 해안",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      }
+    ]
+  }
+}

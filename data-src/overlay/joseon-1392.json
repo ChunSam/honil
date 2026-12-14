@@ -1,0 +1,155 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "joseon-1392",
+    "wikidata": "Q28179",
+    "name_ko": "조선",
+    "name_en": "Joseon",
+    "from": 1392,
+    "to": 1408,
+    "replaces": ["Q28208", "Q28179"],
+    "theory": null,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "1392년에 세워진 조선은 고려 말부터 지켜 온 강계와 갑주, 두만강 하류의 공주 일대에 거점을 두었어요. 여진 사람들이 살던 북쪽 산지에서 조선이 어디까지 다스렸는지는 분명하지 않아요. 경계가 불확실한 북쪽에는 빈 곳이 있어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 강역",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001279",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 사군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0025393",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 육진",
+        "url": "https://encykorea.aks.ac.kr/Article/E0042168",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 압록강 상류유역의 개척과 4군의 설치",
+        "url": "https://contents.history.go.kr/front/nh/view.do?levelId=nh_022_0020_0040_0020_0010",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 신편 한국사 · 6진의 설치와 국경선의 획정",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_022_0020_0040_0030_0020",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 압록강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035176",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 신의주시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0033278",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 삭주군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026170",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 벽동군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022823",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 경흥군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003029",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 부령군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024141",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "신의주 일대",
+        "wikidata": "Q156243",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 하류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0025393"
+      },
+      {
+        "kind": "place",
+        "name_ko": "삭주 수풍",
+        "wikidata": "Q16181704",
+        "source": "https://encykorea.aks.ac.kr/Article/E0026170"
+      },
+      {
+        "kind": "gap",
+        "note": "수풍과 벽동 사이에서 자료의 강줄기가 나뉘어 물길을 그대로 이을 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "벽동",
+        "wikidata": "Q706030",
+        "source": "https://encykorea.aks.ac.kr/Article/E0022823"
+      },
+      {
+        "kind": "gap",
+        "note": "벽동과 강계 사이에서 강변을 따라 어디까지 지켰는지 분명하지 않다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "강계",
+        "wikidata": "Q489825",
+        "source": "https://encykorea.aks.ac.kr/Article/E0025393"
+      },
+      {
+        "kind": "gap",
+        "note": "여진과 조선의 활동이 겹친 압록강 상류에서 강계와 갑주 사이의 경계를 확인하기 어렵다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "갑주(갑산)",
+        "wikidata": "Q705082",
+        "source": "https://encykorea.aks.ac.kr/Article/E0001279"
+      },
+      {
+        "kind": "gap",
+        "note": "갑주에서 석막으로 넘어가는 산지의 경계를 알 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "석막(부령)",
+        "wikidata": "Q16184298",
+        "source": "https://encykorea.aks.ac.kr/Article/E0024141"
+      },
+      {
+        "kind": "gap",
+        "note": "석막에서 공주까지 해안 쪽 거점들이 내륙 어디까지 미쳤는지 알 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "공주 일대",
+        "wikidata": "Q5352709",
+        "source": "https://encykorea.aks.ac.kr/Article/E0003029"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "동해·남해·서해 연안",
+        "source": "https://encykorea.aks.ac.kr/Article/E0051904"
+      }
+    ]
+  }
+}

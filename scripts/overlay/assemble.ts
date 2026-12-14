@@ -1,4 +1,4 @@
-import { geoDistance, geoInterpolate } from "d3-geo";
+import { geoArea, geoContains, geoDistance, geoInterpolate } from "d3-geo";
 
 export type Point = [number, number];
 type Evidence = { name_ko: string; source: string };
@@ -105,6 +105,26 @@ export function assemble(
   layers: Layers,
 ) {
   const n = anchors.length;
+  // A lone place locates an island. It is not a boundary vertex.
+  if (n === 2 && anchors[0].kind === "place" && anchors[1].kind === "coast") {
+    const location = point(0);
+    const { line: ring } = project(location, layers.coasts);
+    if (ring.length < 4 || !same(ring[0], ring[ring.length - 1]))
+      throw new Error("Island needs a closed coastline");
+    // D3 interprets the opposite winding as the complement of the island.
+    const polygon = { type: "Polygon" as const, coordinates: [ring] };
+    if (geoArea(polygon) > 2 * Math.PI)
+      polygon.coordinates = [ring.slice().reverse()];
+    if (!geoContains(polygon, location))
+      throw new Error("Island place must be inside the nearest coastline");
+    return {
+      ring,
+      segments: [
+        { anchor: 1, start: 0, end: ring.length - 1, unsupported: false },
+      ],
+      unsupportedShare: 0,
+    };
+  }
   if (n < 3) throw new Error("Need at least three anchors");
   for (const a of anchors)
     if (!["place", "river", "coast", "gap"].includes(a.kind))
