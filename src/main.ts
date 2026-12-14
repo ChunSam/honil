@@ -35,6 +35,7 @@ async function start() {
   panel.bindClose(globe.clearSelection);
   const select = createEpochSwitcher(epochs, loadEpoch, (features) => {
     globe.setPolities(features);
+    container.dataset.ready = "true";
     panel.update(features);
   });
   const url = new URL(location.href);

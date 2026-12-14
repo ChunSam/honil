@@ -212,7 +212,7 @@ honil/
 - ✅ At 500 BCE, 500, 1000, and 1500, all major polity names show in Korean
 
 ### Phase 3 — East Asia override (longest: 1–2 weeks)
-- [ ] **3-1** Audit how Cliopatria draws East Asia: screenshots at 100 BCE, 400, 700, 1000, 1400
+- [x] **3-1** Audit how Cliopatria draws East Asia: screenshots at 100 BCE, 400, 700, 1000, 1400
   plus an issue list in `docs/east-asia-audit.md` (e.g. Goguryeo extent, the Four Han
   Commanderies, Balhae, Goryeo's northern border)
 - [ ] **3-2** Anchor tooling: fetch Natural Earth physical layers (rivers, coastlines) into

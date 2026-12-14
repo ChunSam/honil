@@ -1,3 +1,4 @@
+import { parseCamera } from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
 import {
@@ -160,7 +161,13 @@ export function createGlobe(
   }
   resize();
   window.addEventListener("resize", resize);
-  globe.pointOfView({ lat: 35, lng: 112, altitude: 2.1 });
+  globe.pointOfView(
+    parseCamera(new URLSearchParams(location.search).get("camera")) ?? {
+      lat: 35,
+      lng: 112,
+      altitude: 2.1,
+    },
+  );
 
   return {
     clearSelection: () => select(null),
