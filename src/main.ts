@@ -17,7 +17,12 @@ import {
   loadLand,
   loadNames,
 } from "./data/loader";
-import { activeOverlays, mergeYear, type OverlayFeature } from "./data/merge";
+import {
+  activeOverlays,
+  recipeVersion,
+  mergeYear,
+  type OverlayFeature,
+} from "./data/merge";
 import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
 import { createEpochSwitcher } from "./timeline/switcher";
@@ -111,16 +116,17 @@ async function start() {
     loadEpoch,
     (base, year) => {
       const features = mergeYear(base, overlays, year, theoryIds);
-      globe.setPolities(features);
+      globe.setPolities(features, panel.update(features));
       if (!container.dataset.ready) {
         container.dataset.ready = "true";
         document.querySelector(".loading")?.remove();
         void addLayers().catch(reportLayerError);
       }
-      panel.update(features);
     },
     (year) =>
-      activeOverlays(overlays, year, theoryIds).map((f) => f.properties.id),
+      activeOverlays(overlays, year, theoryIds).map((f) =>
+        recipeVersion(f.properties, year),
+      ),
   );
   const showTheories = setupTheories(choices, (theory) => {
     choices.set(theory.group, theory.id);

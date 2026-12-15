@@ -25,6 +25,14 @@ type Polity = Partial<
     | "unsupportedSegments"
   >
 > & {
+  // Zero-based row in the pinned source, before filtering RELATION records.
+  row?: number;
+  // Empty means fully covered. An absent residual means the cut failed.
+  group?: { members: number[]; residual?: MultiPolygon["coordinates"] };
+  parents?: PolityFeature[];
+  residualKey?: string;
+  // Source rows explicitly replaced by this overlay fragment.
+  lineage?: number[];
   supportedSegments?: Position[][];
   id: string;
   name: string;

@@ -37,7 +37,7 @@ export function exteriorBorders(features: PolityFeature[]) {
   const result = new Map<PolityFeature, BorderPath[]>();
   for (const f of features) {
     const id = f.properties.wikidata;
-    if (!id) continue;
+    if (!id || f.properties.group) continue;
     const group = groups.get(id) ?? [];
     group.push(f);
     groups.set(id, group);
@@ -95,4 +95,12 @@ export function exteriorBorders(features: PolityFeature[]) {
     });
   }
   return result;
+}
+
+export function contextPaths(parents: PolityFeature[]) {
+  return parents.flatMap(({ geometry: g }) =>
+    (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map(
+      ([points]) => ({ points, color: "#fff4bd", stroke: 2, dash: 1, gap: 0 }),
+    ),
+  );
 }
