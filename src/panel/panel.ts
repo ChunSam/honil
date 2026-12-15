@@ -3,6 +3,7 @@ import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import {
   confidenceText,
+  membershipText,
   sourceUrl,
   selectionInEpoch,
   spanText,
@@ -23,6 +24,7 @@ function renderEvidence(
   container: Element,
   row: PolityFeature["properties"],
   theories: Theory[],
+  memberships: string[],
 ) {
   container.replaceChildren();
   function paragraph(text: string) {
@@ -31,6 +33,7 @@ function renderEvidence(
     container.append(p);
     return p;
   }
+  for (const label of memberships) paragraph(membershipText(label));
   if (row.source !== "overlay") {
     paragraph("출처: ").append(
       sourceLink(
@@ -121,7 +124,12 @@ export function setupPanel(
       (Object.hasOwn(names, selected.id) ? selected.name : "");
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
-    renderEvidence(evidence, selected, theories);
+    const memberships = present
+      ? (selected.parents ?? []).map(({ properties: p }) =>
+          displayName(p.id, p.name, names),
+        )
+      : [];
+    renderEvidence(evidence, selected, theories, [...new Set(memberships)]);
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";
   }
 
@@ -152,11 +160,15 @@ export function setupPanel(
     update(features: PolityFeature[]) {
       const selection = selectionInEpoch(
         selected,
-        features.map((f) => f.properties),
+        [
+          ...features,
+          ...new Set(features.flatMap((f) => f.properties.parents ?? [])),
+        ].map((f) => f.properties),
       );
       if (!selection) return;
       selected = selection.row;
       render(selection.present);
+      return selection.present ? selected : undefined;
     },
   };
 }

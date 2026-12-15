@@ -1,3 +1,6 @@
+import { prepareGroups, type Links } from "./groups.ts";
+import { feature } from "topojson-client";
+import type { PolityFeature } from "../src/data/loader.ts";
 import { polityId } from "./polity-id.ts";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -13,7 +16,7 @@ import {
 
 type SourceFeature = Feature<
   Polygon | MultiPolygon,
-  {
+  Links & {
     Type: string;
     Name: string;
     FromYear: number;
@@ -24,24 +27,24 @@ type SourceFeature = Feature<
 >;
 
 export function selectPolities(features: SourceFeature[]) {
-  const rows = features
-    .filter((f) => f.properties.Type === "POLITY")
-    .map(({ geometry, properties: p }) => {
-      const wikidata = p.Wikidata ?? "";
-      const id = polityId(p);
-      return {
-        type: "Feature" as const,
-        geometry,
-        properties: {
-          id,
-          name: p.Name,
-          from: p.FromYear,
-          to: p.ToYear,
-          wikidata,
-          wikipedia: p.Wikipedia,
-        },
-      };
-    });
+  const rows = features.flatMap(({ geometry, properties: p }, row) => {
+    if (p.Type !== "POLITY") return [];
+    const wikidata = p.Wikidata ?? "";
+    const id = polityId(p);
+    return {
+      type: "Feature" as const,
+      geometry,
+      properties: {
+        row,
+        id,
+        name: p.Name,
+        from: p.FromYear,
+        to: p.ToYear,
+        wikidata,
+        wikipedia: p.Wikipedia,
+      },
+    };
+  });
 
   const spans = new Map<string, { polityFrom: number; polityTo: number }>();
   for (const {
@@ -112,9 +115,11 @@ async function simplify() {
     import.meta.dirname,
     "../data-raw/cliopatria/cliopatria.geojson",
   );
-  const features = selectPolities(
-    JSON.parse(await readFile(path, "utf8")).features,
-  );
+  const raw: SourceFeature[] = JSON.parse(
+    await readFile(path, "utf8"),
+  ).features;
+  const features = selectPolities(raw);
+  const links = raw.map((f) => f.properties);
   // Overlapping borders from different centuries must simplify independently.
   const output = await mapshaper.applyCommands(
     "-i polities.geojson no-topology -simplify 65% keep-shapes no-repair -o format=topojson quantization=100000",
@@ -131,11 +136,11 @@ async function simplify() {
   ) {
     throw new Error("Simplification lost polity geometry");
   }
-  return { topology, shapes: layer.geometries as Shape[] };
+  return { topology, links, shapes: layer.geometries as Shape[] };
 }
 
 async function main() {
-  const { topology, shapes } = await simplify();
+  const { topology, shapes, links } = await simplify();
   const output = join(import.meta.dirname, "../public/data/base");
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
@@ -147,12 +152,23 @@ async function main() {
     to: shape.properties.to,
   }));
   for (const { active, ...epoch } of partitionEpochs(ranges)) {
-    const json = JSON.stringify(
-      epochTopology(
-        topology,
-        active.map((r) => r.shape),
-      ),
+    const local = epochTopology(
+      topology,
+      active.map(({ shape }) => ({
+        ...shape,
+        properties: { ...shape.properties },
+      })),
     );
+    // topojson-client shares properties with the local topology. Keep the
+    // original arcs for selected outlines and overlay recomputation.
+    const collection = feature(
+      local,
+      local.objects.polities as Topo.GeometryCollection,
+    );
+    prepareGroups(collection.features as PolityFeature[], links, (message) =>
+      console.warn(epoch.start, message),
+    );
+    const json = JSON.stringify(local);
     await writeFile(join(output, epoch.file), json);
     epochs.push(epoch);
     sizes.push(Buffer.byteLength(json));

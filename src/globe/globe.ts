@@ -1,4 +1,9 @@
-import { borderPaths, dashCount, exteriorBorders } from "./borders";
+import {
+  contextPaths,
+  borderPaths,
+  dashCount,
+  exteriorBorders,
+} from "./borders";
 import type { HistoryEvent } from "../data/events";
 import { eventCamera, formatCamera, parseCamera, viewportZoom } from "./camera";
 import type { Feature } from "geojson";
@@ -16,9 +21,11 @@ import { displayName, type Names } from "../data/names";
 import places from "../../data-src/places-ko.json";
 import type { PolityFeature, SeaLabel } from "../data/loader";
 import { polityColor } from "./colors";
-import { createPolityReuse } from "./reuse";
+import { createPolityReuse, materialKey } from "./reuse";
 
 const overlayAltitude = 0.009;
+const fillColor = (key: string) =>
+  key.startsWith("group:") ? "#9aabb3" : polityColor(key);
 const landColor = "#b4b8a3";
 
 function borderColor(p: PolityFeature["properties"]) {
@@ -70,14 +77,28 @@ export function createGlobe(
   function paint(id?: string) {
     if (!id) return;
     const strength = (id === selected ? 0.35 : 0) + (id === hovered ? 0.25 : 0);
-    caps.get(id)?.color.set(polityColor(id)).lerp(white, strength);
+    caps.get(id)?.color.set(fillColor(id)).lerp(white, strength);
   }
 
-  function select(feature: PolityFeature | null) {
+  let paths: ReturnType<typeof contextPaths> = [];
+  let context: PolityFeature[] = [];
+  function highlight(row?: PolityFeature["properties"], pathsChanged = false) {
     const previous = selected;
-    selected = feature?.properties.id;
+    selected = row && materialKey(row);
     paint(previous);
     paint(selected);
+    const parents = row?.parents ?? [];
+    if (
+      pathsChanged ||
+      parents.length !== context.length ||
+      parents.some((f, i) => f !== context[i])
+    ) {
+      context = parents;
+      globe.pathsData([...paths, ...contextPaths(context)]);
+    }
+  }
+  function select(feature: PolityFeature | null) {
+    highlight(feature?.properties);
     onSelect(feature);
   }
 
@@ -92,6 +113,8 @@ export function createGlobe(
     .htmlTransitionDuration(0)
     .htmlElementsData(labels)
     .enablePointerInteraction(true)
+    // A stroke's hit radius can swallow narrow residuals. Pick the caps.
+    .lineHoverPrecision(0)
     .pointerEventsFilter(
       (_, data) => !data || (!base.has(data) && !("points" in data)),
     )
@@ -104,7 +127,7 @@ export function createGlobe(
     .onPolygonHover((d) => {
       container.style.cursor = d ? "pointer" : "";
       const previous = hovered;
-      hovered = (d as PolityFeature | null)?.properties.id;
+      hovered = d ? materialKey((d as PolityFeature).properties) : undefined;
       paint(previous);
       paint(hovered);
     })
@@ -118,19 +141,22 @@ export function createGlobe(
           : 0.006,
     )
     .polygonCapMaterial((d) =>
-      base.has(d) ? landCap : caps.get((d as PolityFeature).properties.id)!,
+      base.has(d)
+        ? landCap
+        : caps.get(materialKey((d as PolityFeature).properties))!,
     )
     .polygonSideColor((d) =>
       base.has(d)
         ? landColor
-        : new Color(polityColor((d as PolityFeature).properties.id))
+        : new Color(fillColor(materialKey((d as PolityFeature).properties)))
             .multiplyScalar(0.65)
             .getStyle(),
     )
     .polygonStrokeColor((d) => {
       if (base.has(d) || exteriors.has(d as PolityFeature)) return null;
       const p = (d as PolityFeature).properties;
-      if (p.confidence === 1 || p.unsupportedSegments?.length) return null;
+      if (p.group || p.confidence === 1 || p.unsupportedSegments?.length)
+        return null;
       return borderColor(p);
     })
     .polygonsTransitionDuration(0)
@@ -149,6 +175,7 @@ export function createGlobe(
   // globe.gl clicks use the last throttled hover hit, which can precede a quick tap.
   // Cast at release coordinates and stop at the sphere to exclude the far side.
   const ray = new Raycaster();
+  ray.params.Line.threshold = 0;
   const canvas = globe.renderer().domElement;
   let press: PointerEvent | null = null;
   canvas.addEventListener("pointerdown", (event) => {
@@ -237,9 +264,12 @@ export function createGlobe(
       );
     },
     clearSelection: () => select(null),
-    setPolities(polities: PolityFeature[]) {
+    setPolities(
+      polities: PolityFeature[],
+      selection?: PolityFeature["properties"],
+    ) {
       const features = reuse(polities);
-      const ids = new Set(features.map((f) => f.properties.id));
+      const ids = new Set(features.map((f) => materialKey(f.properties)));
       for (const [id, material] of caps) {
         if (!ids.has(id)) {
           material.dispose();
@@ -261,25 +291,24 @@ export function createGlobe(
         overlays.length === previousOverlays.length &&
         overlays.every((f, i) => f === previousOverlays[i])
       )
-        return;
+        return highlight(selection);
       previousOverlays = overlays;
-      globe.pathsData(
-        overlays.flatMap((f) => {
-          const color = borderColor(f.properties);
-          return (exteriors.get(f) ?? borderPaths(f)).map(
-            ({ points, dashed }) => {
-              const count = dashed ? dashCount(points) : 1;
-              return {
-                points,
-                color,
-                stroke: dashed ? 2 : 1,
-                dash: 0.6 / count,
-                gap: dashed ? 0.4 / count : 0,
-              };
-            },
-          );
-        }),
-      );
+      paths = overlays.flatMap((f) => {
+        const color = borderColor(f.properties);
+        return (exteriors.get(f) ?? borderPaths(f)).map(
+          ({ points, dashed }) => {
+            const count = dashed ? dashCount(points) : 1;
+            return {
+              points,
+              color,
+              stroke: dashed ? 2 : 1,
+              dash: 0.6 / count,
+              gap: dashed ? 0.4 / count : 0,
+            };
+          },
+        );
+      });
+      highlight(selection, true);
     },
   };
 }

@@ -5,14 +5,24 @@ type Row = PolityFeature["properties"];
 
 export function selectionInEpoch(selected: Row | null, rows: Row[]) {
   if (!selected) return null;
-  const matches = rows.filter((row) => row.id === selected.id);
+  const matches = rows.filter(
+    (row) => row.id === selected.id && !!row.group === !!selected.group,
+  );
+
   const same = matches.find(
     (row) =>
       row.name === selected.name &&
       row.from === selected.from &&
       row.to === selected.to,
   );
-  return { row: same ?? matches[0] ?? selected, present: matches.length > 0 };
+  return {
+    row:
+      same ??
+      matches.find((r) => r.name === selected.name) ??
+      matches[0] ??
+      selected,
+    present: matches.length > 0,
+  };
 }
 
 export function spanText(row: Row) {
@@ -30,4 +40,10 @@ export function sourceUrl(value: string) {
   if (!URL.canParse(value)) return;
   const url = new URL(value);
   if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+}
+
+export function membershipText(name: string) {
+  return name.endsWith("시대")
+    ? name + "에 속해요."
+    : "기본 지도에서는 ‘" + name + "’으로 함께 묶여 있어요.";
 }

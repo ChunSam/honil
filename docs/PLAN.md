@@ -311,6 +311,22 @@ honil/
   other misleading spot; fix the small ones, and record border work (e.g. 간도) as deferred
 - ✅ At 1946, 1920, and 1960 the peninsula reads correctly to a student; no new border polygons
 
+### Phase 8 — Overlapping fills (decided 2026-12-15)
+Survey: docs/review/overlap-survey.md (7,499 overlapping row pairs; 99.9% of the overlap area is a
+Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 시대 under 후진, 오월 …).
+- [x] **8-1** Groupings: members keep their fills; a grouping is drawn only where its members do
+  not cover it (group minus union of members, computed at build time), in a subdued fill that
+  stays clickable. Clicks on member land select the member; the panel says which grouping it
+  belongs to ("오대 십국 시대에 속해요"); selecting a member shows the grouping's outline. Update
+  the Cliopatria change notice
+- [ ] **8-2** Overlay vs base on the peninsula (신라 × 당 676–681, 고려 × 요 983–993 / 996–1009):
+  a reviewed overlay is not drawn over by other base rows; the panel notes that the base map
+  draws that land as the other polity. Human review of the changed base display
+- [ ] **8-3** Review the remaining grouping-vs-non-member and polity-vs-polity overlaps (East Asia
+  first, then the largest worldwide); fix only with sources, never by area or draw order
+- ✅ 946 shows the eight member states with no double fill; no new blank land; slider timings stay
+  within the Phase 1 targets
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |

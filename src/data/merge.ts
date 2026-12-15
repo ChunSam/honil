@@ -1,3 +1,4 @@
+import { visibleGroups } from "./groups.ts";
 import clipping from "polygon-clipping";
 import { geoArea, geoDistance } from "d3-geo";
 import type { Feature, Polygon } from "geojson";
@@ -201,6 +202,8 @@ function relabel(
   );
   const key = JSON.stringify([
     row.id,
+    row.properties.row,
+    wholeParts(p, year),
     p.id,
     row.properties.id,
     row.properties.from,
@@ -212,6 +215,7 @@ function relabel(
     properties: {
       ...overlayProperties(p),
       relabel: true,
+      lineage: row.properties.row === undefined ? [] : [row.properties.row],
       overlayId: key,
       unsupportedShare: unsupported / total,
       ...paths,
@@ -350,6 +354,10 @@ function overlayProperties(
   };
 }
 
+export function recipeVersion(p: Recipe, year: number) {
+  return JSON.stringify([p.id, wholeParts(p, year)]);
+}
+
 export function mergeYear(
   base: PolityFeature[],
   overlays: OverlayFeature[],
@@ -358,7 +366,7 @@ export function mergeYear(
 ): PolityFeature[] {
   const active = activeOverlays(overlays, year, theories);
   const rows = normalizeBase(base);
-  if (!active.length) return rows;
+  if (!active.length) return visibleGroups(rows, rows, "");
   const hidden = new Set(
     active.flatMap((f) =>
       f.properties.clipOnly || f.properties.relabel
@@ -395,6 +403,12 @@ export function mergeYear(
       geometry: globePolygon(geometry),
       properties: {
         ...overlayProperties(p, span),
+        lineage: rows.flatMap(({ properties: b }) =>
+          b.row !== undefined &&
+          (p.replaces.includes(b.id) || p.replaces.includes(b.wikidata))
+            ? [b.row]
+            : [],
+        ),
         // Provenance indices refer to the original ring, before D3 winding.
         supportedSegments:
           p.confidence !== 1 && p.unsupportedSegments.length
@@ -407,5 +421,9 @@ export function mergeYear(
       },
     });
   }
-  return result;
+  return visibleGroups(
+    rows,
+    result,
+    JSON.stringify(active.map((f) => recipeVersion(f.properties, year))),
+  );
 }

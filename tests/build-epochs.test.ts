@@ -41,6 +41,7 @@ test("only POLITY features survive, with geometry and selected properties", () =
       type: "Feature",
       geometry: feature.geometry,
       properties: {
+        row: 1,
         id: "Q123",
         name: "North & South",
         from: -4,
