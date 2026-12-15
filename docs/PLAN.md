@@ -302,6 +302,15 @@ honil/
   (CI sets `BASE_PATH=/honil/` for the build; local builds default to `/`)
 - ✅ Works on desktop and mobile at the public URL. Attribution meets the license requirements
 
+### Phase 7 — Late Joseon – modern era, misleading spots only
+- [ ] **7-1** 1945–1948: the base map labels southern Korea as the USA and northern Korea as the
+  USSR. Show these as 미군정 / 소련군정 (or equivalent) with sources, not as US / Soviet territory
+- [ ] **7-2** 1910–1945: the peninsula shows as the Empire of Japan. Add a `note_ko` that this is
+  일제 강점기 (forced annexation), with sources
+- [ ] **7-3** Survey the rest of 1455–2024 on the peninsula (labels, names, notes) and list any
+  other misleading spot; fix the small ones, and record border work (e.g. 간도) as deferred
+- ✅ At 1946, 1920, and 1960 the peninsula reads correctly to a student; no new border polygons
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |
@@ -326,7 +335,10 @@ honil/
 - [x] Overlay authoring: Claude builds from evidence, human reviews (decided 2026-12-14; replaces the geojson.io vs. QGIS question)
 - [x] Repo and code license: public repo, MIT for code (decided 2026-12-14)
 - [x] Data license for our overlay and event data: CC BY 4.0 (decided 2026-12-14, see `docs/licenses.md`)
-- [ ] When to extend to late Joseon – modern era
+- [x] When to extend to late Joseon – modern era (decided 2026-12-15: fix only what misleads
+  students now, as Phase 7; new border overrides for 1455 onward wait for user feedback. The
+  Cliopatria base already runs 조선 → 대한제국 → 일본 제국 → 대한민국 / 북한 along the
+  Yalu–Tumen line, and 독도 is a fixed Korean label in every year)
 
 ## References
 
