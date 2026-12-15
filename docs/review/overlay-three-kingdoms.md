@@ -14,7 +14,7 @@ I read the linked prose and tables. The places mark the outer localities of the 
 
 ## [400 · gaya-400](overlay/gaya-400.svg)
 
-[Recipe](../../data-src/overlay/gaya-400.json) · 400–449 · replaces `Q28084` · confidence **1** · **42.59% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/gaya-400.json) · 400–449 · replaces `Q28084` · confidence **1** · **42.59% unsupported** · unreviewed when drafted.
 
 This takes the early distribution at the transition. [금관가야][gold] dates the disruption around "김해" to 400. [가야][aks] describes the eastward reach and subsequent realignment over a wider period. The exact timing of the change at "밀양" and "부산" is a toggle candidate. [Early extent][early] does describe a possible third–fourth century river frontier. Its Hwangsanha runs from Wondong in Yangsan toward Eulsukdo, between Yangsan and Gimhae. That is downstream of the requested Goryeong–Miryang stretch. [가야][aks] allows early reach east of the river and describes a Nakdong frontier at the later peak. Keep gap 2. Neither account supports projecting the early join onto Natural Earth `Nakdong`.
 
@@ -35,7 +35,7 @@ This takes the early distribution at the transition. [금관가야][gold] dates 
 
 ## [476 · gaya-476](overlay/gaya-476.svg)
 
-[Recipe](../../data-src/overlay/gaya-476.json) · 450–512 · replaces `Q28084` · confidence **1** · **26.74% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/gaya-476.json) · 450–512 · replaces `Q28084` · confidence **1** · **26.74% unsupported** · unreviewed when drafted.
 
 [가야][aks] describes a late fifth to early sixth century peak. [Late extent][late] distinguishes archaeological distributions from later written lists. The timing and extent of influence beyond "섬진강" versus control of the western uplands are toggle candidates. No maximum expansion or specific annexation is assigned to 476.
 

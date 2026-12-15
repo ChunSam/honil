@@ -16,11 +16,11 @@ The question is how far Silla exercised control after the war. The default follo
 
 ## [676 · unified-silla-676-yeseong](overlay/unified-silla-676-yeseong.svg)
 
-[Recipe](../../data-src/overlay/unified-silla-676-yeseong.json) · 676–681 · replaces `Q28456` and `Q28370` · confidence **1** · **5.89% unsupported** · unreviewed. Compare the [default](overlay/unified-silla-676.svg).
+[Recipe](../../data-src/overlay/unified-silla-676-yeseong.json) · 676–681 · replaces `Q28456` and `Q28370` · confidence **1** · **5.89% unsupported** · unreviewed when drafted. Compare the [default](overlay/unified-silla-676.svg).
 
 ## [700 · unified-silla-682-yeseong](overlay/unified-silla-682-yeseong.svg)
 
-[Recipe](../../data-src/overlay/unified-silla-682-yeseong.json) · 682–734 · replaces `Q715257` · confidence **1** · **5.89% unsupported** · unreviewed. Compare the [default](overlay/unified-silla-682.svg). SVGs show the first year of each interval.
+[Recipe](../../data-src/overlay/unified-silla-682-yeseong.json) · 682–734 · replaces `Q715257` · confidence **1** · **5.89% unsupported** · unreviewed when drafted. Compare the [default](overlay/unified-silla-682.svg). SVGs show the first year of each interval.
 
 ### Shared anchors and limits
 

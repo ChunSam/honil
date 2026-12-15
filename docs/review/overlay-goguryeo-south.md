@@ -14,7 +14,7 @@ The switch compares the western sector between the lower Han and the bays. It le
 
 ## [500 · goguryeo-south-han](overlay/goguryeo-south-han.svg)
 
-[Recipe](../../data-src/overlay/goguryeo-south-han.json) · 479–500 · clips Q28370 and Q28428 · confidence **1** · **63.71% unsupported** · unreviewed. The SVG shows the subtraction perimeter over both base outlines in 479. Green measures physical feature coverage only.
+[Recipe](../../data-src/overlay/goguryeo-south-han.json) · 479–500 · clips Q28370 and Q28428 · confidence **1** · **63.71% unsupported** · unreviewed when drafted. The SVG shows the subtraction perimeter over both base outlines in 479. Green measures physical feature coverage only.
 
 ### Anchors and limits
 

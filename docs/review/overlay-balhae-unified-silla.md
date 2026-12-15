@@ -13,11 +13,11 @@ I used the prose in [우리역사넷's older school text][school], [신편 한�
 
 ## [676 · unified-silla-676](overlay/unified-silla-676.svg)
 
-[Recipe](../../data-src/overlay/unified-silla-676.json) · 676–681 · replaces `Q28456`, `Q28370` · confidence **1** · **5.34% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/unified-silla-676.json) · 676–681 · replaces `Q28456`, `Q28370` · confidence **1** · **5.34% unsupported** · unreviewed when drafted.
 
 ## [700 · unified-silla-682](overlay/unified-silla-682.svg)
 
-[Recipe](../../data-src/overlay/unified-silla-682.json) · 682–747 · replaces `Q715257` · confidence **1** · **5.34% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/unified-silla-682.json) · 682–747 · replaces `Q715257` · confidence **1** · **5.34% unsupported** · unreviewed when drafted.
 
 The table applies to both. [삼국의 통일][school] gives the Daedong–Wonsan Bay shorthand. [강역][extent] specifies the estuary, Chunghwa, Sangwon, Koksan and Deogwon. The mainland coast accounts for the high physical coverage. **Every inland connection is a gap.** The pinned Natural Earth rivers lack the Daedong, Cheongcheon, Imjin and Geum. No substitute river data were used.
 
@@ -34,7 +34,7 @@ The table applies to both. [삼국의 통일][school] gives the Daedong–Wonsan
 
 ## 740 · balhae-732 (withdrawn, research notes only)
 
-Recipe removed · 732–740 · replaces `Q28322` · confidence **1** · **60.98% unsupported (validator warning)** · unreviewed.
+Recipe removed · 732–740 · replaces `Q28322` · confidence **1** · **60.98% unsupported (validator warning)** · unreviewed when drafted.
 
 The 740 base has Balhae but misses even Dunhua (Q713307, 128.2333, 43.3667). Default point tests at Dunhua, Jilin (Q92277) and Changchun (Q92161) returned no polity in 700 and 740 before replacement. All three fall inside this draft in 740. [발해의 역사와 문화][nahf] places King Mu's expansion beyond Jilin and Changchun and on the southern Primorye coast. [대외적 팽창][expansion] distinguishes northern groups still acting independently. Keep the northern join dashed and well short of a claim to the Amur.
 

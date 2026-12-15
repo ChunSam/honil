@@ -15,7 +15,7 @@ I used the prose in [우리역사넷 · 서희][seo] and the linked encyclopedia
 
 ## [992 · goryeo-983](overlay/goryeo-983.svg)
 
-[Recipe](../../data-src/overlay/goryeo-983.json) · 983–993 · replaces `Q28208` · **5.94% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/goryeo-983.json) · 983–993 · replaces `Q28208` · **5.94% unsupported** · unreviewed when drafted.
 
 | Order | Anchor                                                                           | Evidence and limits                                                                                                                                                                                                                            |
 | ----- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ I used the prose in [우리역사넷 · 서희][seo] and the linked encyclopedia
 
 ## [1000 · goryeo-996](overlay/goryeo-996.svg)
 
-[Recipe](../../data-src/overlay/goryeo-996.json) · 996–1009 · replaces `Q28208` · **7.61% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/goryeo-996.json) · 996–1009 · replaces `Q28208` · **7.61% unsupported** · unreviewed when drafted.
 
 [흥화진][fort] distinguishes the coastal route through 곽주, 통주, 철주 and 용주 from the inland route through 귀주 and 흥화진. A single exterior cannot follow both roads and the shore. I checked [곽주 · 곽산](https://www.wikidata.org/wiki/Q705761) 125.0833, 39.6667 and [통주 · 선천](https://www.wikidata.org/wiki/Q705831) 124.9173, 39.7991 as interior controls, each with one Earth P625. [북계][north] identifies the districts. [강동육주][six] places Tongju northwest of Seoncheon. Both points resolve to Liao alone in 992 and to both Liao and Goryeo in 1000. Bending the coastline inland to those two centers would cut away the coastal strip.
 
