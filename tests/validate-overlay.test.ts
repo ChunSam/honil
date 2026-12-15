@@ -57,6 +57,23 @@ it("accepts the full fixture, slider endpoints, inclusive single years and confi
     [],
   );
 });
+it("accepts optional inclusive lifespan bounds", () => {
+  expect(check(recipe({ polityFrom: 1 }))).toEqual([]);
+  expect(check(recipe({ polityTo: 2 }))).toEqual([]);
+});
+it.each([
+  { polityFrom: 2 },
+  { polityTo: 1 },
+  { polityFrom: 0.5 },
+  { polityTo: 2.5 },
+])("rejects invalid lifespan bounds %o", (bounds) => {
+  expect(check(recipe(bounds))).toContainEqual(
+    expect.objectContaining({
+      level: "error",
+      message: expect.stringContaining(Object.keys(bounds)[0]),
+    }),
+  );
+});
 it("preserves the optional polity Wikidata ID", () => {
   expect(check(recipe({ wikidata: undefined }))).toEqual([]);
   const input = parseRecipes([
@@ -326,4 +343,59 @@ it("uses the whole enclosing coast for a place + coast island without a connecto
   expect(
     check(recipe({ anchors: [anchors[0], anchors[2]] }))[0].message,
   ).toMatch(/three/);
+});
+
+it("requires relabel targets, evidence and a mask and forbids mixed modes", () => {
+  for (const change of [
+    { replaces: [] },
+    { sources: [] },
+    { anchors: [] },
+    { clipOnly: true, theory: "x", wikidata: undefined },
+    { removeOnly: true, theory: "x", anchors: [], wikidata: undefined },
+  ]) {
+    expect(
+      check(recipe({ relabel: true, ...change })).some(
+        (i) => i.level === "error",
+      ),
+    ).toBe(true);
+  }
+  expect(check(recipe({ relabel: true }))).toEqual([]);
+});
+
+it("compares clipped footprints even when the masks overlap", async () => {
+  const { relabelConflicts } = await import("../scripts/overlay/validate");
+  const build = (second: string) => {
+    const input = parseRecipes(
+      [
+        recipe({ relabel: true }),
+        recipe({ id: "second", relabel: true, replaces: [second] }),
+      ].map((r, i) => ({ file: String(i), text: JSON.stringify(r) })),
+    );
+    const result = validate(
+      input,
+      places,
+      layers,
+      new Map([...polities, ["Q30", { polityFrom: 1, polityTo: 2 }]]),
+    );
+    expect(result.issues).toEqual([]);
+    return result.features;
+  };
+  const row = (id: string, left: number) => ({
+    properties: { id, wikidata: id },
+    geometry: {
+      type: "Polygon" as const,
+      coordinates: [
+        [
+          [left, 0],
+          [left, 2],
+          [left + 1, 2],
+          [left + 1, 0],
+          [left, 0],
+        ],
+      ],
+    },
+  });
+  const base = [row("Q999999990", 0), row("Q30", 1)];
+  expect(relabelConflicts(build("Q30"), base)).toEqual([]);
+  expect(relabelConflicts(build("Q999999990"), base)).toHaveLength(1);
 });

@@ -16,6 +16,7 @@ type Polity = Partial<
   Pick<
     OverlayFeature["properties"],
     | "clipOnly"
+    | "relabel"
     | "theory"
     | "note_ko"
     | "confidence"

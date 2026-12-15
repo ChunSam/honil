@@ -96,8 +96,8 @@ export function createGlobe(
     )
     .polygonLabel((d) => {
       const label = document.createElement("span");
-      const { id, name } = (d as PolityFeature).properties;
-      label.textContent = displayName(id, name, names);
+      const { id, name, relabel } = (d as PolityFeature).properties;
+      label.textContent = relabel ? name : displayName(id, name, names);
       return label;
     })
     .onPolygonHover((d) => {

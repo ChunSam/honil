@@ -1,0 +1,121 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "soviet-1946",
+    "wikidata": "Q15242873",
+    "name_ko": "소련군정",
+    "name_en": "Soviet Civil Administration",
+    "from": 1946,
+    "to": 1947,
+    "polityFrom": 1945,
+    "polityTo": 1948,
+    "relabel": true,
+    "replaces": ["Q15180"],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "광복 뒤 소련군이 북위 38도선 북쪽을 점령하고 군정을 실시했어요. 1946년 2월에 북조선 임시 인민 위원회가 세워졌고, 1947년 2월에는 북조선 인민 위원회로 바뀌었어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 미소군정기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 북조선임시인민위원회",
+        "url": "https://encykorea.aks.ac.kr/Article/E0070131",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 압록강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035176",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 두만강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016995",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Cliopatria v0.2.2 · 한반도 군정 지역 분리",
+        "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "wikidata": "Q706910",
+        "name_ko": "황금평",
+        "source": "https://www.wikidata.org/wiki/Q706910"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 하류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q16181704",
+        "name_ko": "삭주 수풍",
+        "source": "https://www.wikidata.org/wiki/Q16181704"
+      },
+      {
+        "kind": "gap",
+        "note": "수풍과 벽동 사이에서 자료의 강줄기가 나뉘어 물길을 그대로 이을 수 없다."
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q706030",
+        "name_ko": "벽동",
+        "source": "https://www.wikidata.org/wiki/Q706030"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 중·상류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q714023",
+        "name_ko": "백두산 천지",
+        "source": "https://www.wikidata.org/wiki/Q714023"
+      },
+      {
+        "kind": "river",
+        "name_en": "Tumen",
+        "name_ko": "두만강",
+        "source": "https://encykorea.aks.ac.kr/Article/E0016995"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q712037",
+        "name_ko": "녹둔도",
+        "source": "https://www.wikidata.org/wiki/Q712037"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q41172",
+        "name_ko": "울릉도",
+        "source": "https://www.wikidata.org/wiki/Q41172"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q487510",
+        "name_ko": "소청도",
+        "source": "https://www.wikidata.org/wiki/Q487510"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q52059",
+        "name_ko": "서한만",
+        "source": "https://www.wikidata.org/wiki/Q52059"
+      }
+    ]
+  }
+}

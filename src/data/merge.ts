@@ -1,5 +1,5 @@
 import clipping from "polygon-clipping";
-import { geoArea } from "d3-geo";
+import { geoArea, geoDistance } from "d3-geo";
 import type { Feature, Polygon } from "geojson";
 import type { Overlay } from "../../scripts/overlay/validate";
 import { isActive } from "./epochs.ts";
@@ -17,6 +17,7 @@ export type OverlayFeature = Feature<
     | "to"
     | "theory"
     | "clipOnly"
+    | "relabel"
     | "replaces"
     | "reviewed"
     | "note_ko"
@@ -71,24 +72,138 @@ export function normalizeBase(base: PolityFeature[]): PolityFeature[] {
   }));
 }
 
-// Local masks subtract disputed land without assigning it to a neighbor.
-// Clipping returns CCW shells and CW holes. D3 needs the reverse of both.
+type Area = PolityFeature["geometry"];
+type Recipe = OverlayFeature["properties"];
+
+// Reverse both shells and holes from polygon-clipping's winding for D3.
+function wind(parts: clipping.MultiPolygon) {
+  for (const part of parts) for (const ring of part) ring.reverse();
+  return parts;
+}
+
+function asArea(parts: clipping.MultiPolygon): Area {
+  return parts.length === 1
+    ? { type: "Polygon", coordinates: parts[0] }
+    : { type: "MultiPolygon", coordinates: parts };
+}
+
+export function maskIntersection(geometry: Area, mask: Polygon) {
+  return clipping.intersection(
+    geometry.coordinates as clipping.MultiPolygon | clipping.Polygon,
+    mask.coordinates as clipping.Polygon,
+  );
+}
+
+// Match even partial edges at a crossing. Both coordinates are in the
+// clipping plane, so test collinearity there, before spherical measurement.
+function covers(paths: number[][][], a: clipping.Pair, b: clipping.Pair) {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1];
+  const epsilon = 1e-10 * Math.hypot(dx, dy);
+  const x = (a[0] + b[0]) / 2,
+    y = (a[1] + b[1]) / 2;
+  return paths.some((path) =>
+    path.some(([u, v], i) => {
+      if (!i) return false;
+      const [w, z] = path[i - 1];
+      return (
+        x >= Math.min(u, w) - 1e-10 &&
+        x <= Math.max(u, w) + 1e-10 &&
+        y >= Math.min(v, z) - 1e-10 &&
+        y <= Math.max(v, z) + 1e-10 &&
+        Math.abs(dx * (v - y) - dy * (u - x)) <= epsilon &&
+        Math.abs(dx * (z - y) - dy * (w - x)) <= epsilon
+      );
+    }),
+  );
+}
+
+function relabel(
+  row: PolityFeature,
+  mask: Polygon,
+  p: Recipe,
+): PolityFeature[] {
+  const outside: clipping.MultiPolygon = [],
+    inside: clipping.MultiPolygon = [];
+  const original = (
+    row.geometry.type === "Polygon"
+      ? [row.geometry.coordinates]
+      : row.geometry.coordinates
+  ) as clipping.MultiPolygon;
+  // Clip each touched component directly against the same mask. Passing the
+  // entire multipart row to difference can dissolve unrelated islands.
+  for (const part of original) {
+    const cut = maskIntersection({ type: "Polygon", coordinates: part }, mask);
+    if (!cut.length) {
+      outside.push(part);
+      continue;
+    }
+    inside.push(...wind(cut));
+    outside.push(
+      ...wind(clipping.difference(part, mask.coordinates as clipping.Polygon)),
+    );
+  }
+  if (!inside.length) return [row];
+  const inherited = original.flat();
+  let total = 0,
+    unsupported = 0;
+  // polygon-clipping removes collinear vertices, including transitions
+  // between a supported river and an unsupported straight continuation.
+  const transitions = p.unsupportedSegments.flatMap((path) => [
+    path[0],
+    path[path.length - 1],
+  ]);
+  const paths = outline(
+    inside,
+    (a, b) => {
+      const dashed =
+        covers(p.unsupportedSegments, a, b) && !covers(inherited, a, b);
+      const length = geoDistance(a, b);
+      total += length;
+      if (dashed) unsupported += length;
+      return dashed;
+    },
+    transitions,
+  );
+  const key = JSON.stringify([
+    row.id,
+    p.id,
+    row.properties.id,
+    row.properties.from,
+    row.properties.to,
+  ]);
+  const feature: PolityFeature = {
+    type: "Feature",
+    geometry: asArea(inside),
+    properties: {
+      ...overlayProperties(p),
+      relabel: true,
+      overlayId: key,
+      unsupportedShare: unsupported / total,
+      ...paths,
+      supportedSegments:
+        unsupported || p.confidence === 1 ? paths.supportedSegments : undefined,
+    },
+  };
+  return outside.length
+    ? [{ ...row, id: key, geometry: asArea(outside) }, feature]
+    : [feature];
+}
+
 function subtractMask(
   row: PolityFeature,
   mask: Polygon,
-  p: OverlayFeature["properties"],
+  p: Recipe,
 ): PolityFeature[] {
   const b = row.properties;
-  const parts = clipping.difference(
-    row.geometry.coordinates as clipping.MultiPolygon | clipping.Polygon,
-    mask.coordinates as clipping.Polygon,
+  const parts = wind(
+    clipping.difference(
+      row.geometry.coordinates as clipping.MultiPolygon | clipping.Polygon,
+      mask.coordinates as clipping.Polygon,
+    ),
   );
   if (!parts.length) return [];
-  for (const part of parts) for (const ring of part) ring.reverse();
-  const geometry: PolityFeature["geometry"] =
-    parts.length === 1
-      ? { type: "Polygon", coordinates: parts[0] }
-      : { type: "MultiPolygon", coordinates: parts };
+  const geometry = asArea(parts);
   // Keep inherited edges solid, including the distant northern frontier.
   const original =
     row.geometry.type === "Polygon"
@@ -99,21 +214,10 @@ function subtractMask(
       r.slice(1).map((v, i) => JSON.stringify([r[i], v])),
     ),
   );
-  const supportedSegments: clipping.Ring[] = [],
-    unsupportedSegments: clipping.Ring[] = [];
-  for (const ring of parts.flat()) {
-    let previous: clipping.Ring[] | undefined;
-    for (let i = 1; i < ring.length; i++) {
-      const a = ring[i - 1],
-        b = ring[i];
-      const paths = edges.has(JSON.stringify([a, b]))
-        ? supportedSegments
-        : unsupportedSegments;
-      if (paths !== previous) paths.push([a]);
-      paths[paths.length - 1].push(b);
-      previous = paths;
-    }
-  }
+  const { supportedSegments, unsupportedSegments } = outline(
+    parts,
+    (a, b) => !edges.has(JSON.stringify([a, b])),
+  );
   return [
     {
       ...row,
@@ -138,6 +242,81 @@ function subtractMask(
   ];
 }
 
+function splitEdges(ring: clipping.Ring, points: clipping.Pair[]) {
+  const result = [ring[0]];
+  for (let i = 1; i < ring.length; i++) {
+    const [x, y] = ring[i - 1],
+      b = ring[i],
+      dx = b[0] - x,
+      dy = b[1] - y;
+    const length = Math.hypot(dx, dy);
+    const distance = ([u, v]: clipping.Pair) =>
+      ((u - x) * dx + (v - y) * dy) / length;
+    const interior = points.filter(
+      (p) =>
+        Math.abs((p[0] - x) * dy - (p[1] - y) * dx) < 1e-10 * length &&
+        distance(p) > 1e-10 &&
+        distance(p) < length - 1e-10,
+    );
+    for (const p of interior.sort((a, b) => distance(a) - distance(b))) {
+      const last = result[result.length - 1];
+      if (p[0] !== last[0] || p[1] !== last[1]) result.push(p);
+    }
+    result.push(b);
+  }
+  return result;
+}
+
+function outline(
+  parts: clipping.MultiPolygon,
+  dashed: (a: clipping.Pair, b: clipping.Pair) => boolean,
+  transitions: clipping.Pair[] = [],
+) {
+  const supportedSegments: clipping.Ring[] = [],
+    unsupportedSegments: clipping.Ring[] = [];
+  for (const original of parts.flat()) {
+    const ring = transitions.length
+      ? splitEdges(original, transitions)
+      : original;
+    let previous: clipping.Ring[] | undefined;
+    for (let i = 1; i < ring.length; i++) {
+      const a = ring[i - 1],
+        b = ring[i];
+      const paths = !dashed(a, b) ? supportedSegments : unsupportedSegments;
+      if (paths !== previous) paths.push([a]);
+      paths[paths.length - 1].push(b);
+      previous = paths;
+    }
+  }
+  return { supportedSegments, unsupportedSegments };
+}
+
+function overlayProperties(
+  p: Recipe,
+  span?: PolityFeature["properties"],
+): PolityFeature["properties"] {
+  return {
+    source: "overlay",
+    reviewed: p.reviewed,
+    note_ko: p.note_ko,
+    confidence: p.confidence,
+    sources: p.sources,
+    unsupportedShare: p.unsupportedShare,
+    unsupportedSegments: p.unsupportedSegments,
+    overlayId: p.id,
+    theory: p.theory,
+    id: p.wikidata ?? p.id,
+    name: p.name_ko,
+    originalName: p.name_en,
+    wikidata: p.wikidata ?? "",
+    wikipedia: "",
+    from: p.from,
+    to: p.to,
+    polityFrom: span?.polityFrom ?? p.polityFrom ?? p.from,
+    polityTo: span?.polityTo ?? p.polityTo ?? p.to,
+  };
+}
+
 export function mergeYear(
   base: PolityFeature[],
   overlays: OverlayFeature[],
@@ -148,22 +327,27 @@ export function mergeYear(
   const rows = normalizeBase(base);
   if (!active.length) return rows;
   const hidden = new Set(
-    active.flatMap((f) => (f.properties.clipOnly ? [] : f.properties.replaces)),
+    active.flatMap((f) =>
+      f.properties.clipOnly || f.properties.relabel
+        ? []
+        : f.properties.replaces,
+    ),
   );
   let result = rows.filter(
     ({ properties: p }) => !hidden.has(p.id) && !hidden.has(p.wikidata),
   );
   for (const { geometry, properties: p } of active) {
-    if (!p.clipOnly || !geometry) continue;
+    if ((!p.clipOnly && !p.relabel) || !geometry) continue;
     result = result.flatMap((row) =>
-      p.replaces.includes(row.properties.id) ||
-      p.replaces.includes(row.properties.wikidata)
-        ? subtractMask(row, geometry, p)
+      (row.properties.source === "cliopatria" || row.properties.clipOnly) &&
+      (p.replaces.includes(row.properties.id) ||
+        p.replaces.includes(row.properties.wikidata))
+        ? (p.relabel ? relabel : subtractMask)(row, geometry, p)
         : [row],
     );
   }
   for (const { geometry, properties: p } of active) {
-    if (p.clipOnly) continue;
+    if (p.clipOnly || p.relabel) continue;
     if (!geometry) continue; // A removal has already taken effect above.
     const span = p.wikidata
       ? base.find(
@@ -175,13 +359,7 @@ export function mergeYear(
       type: "Feature",
       geometry: globePolygon(geometry),
       properties: {
-        source: "overlay",
-        reviewed: p.reviewed,
-        note_ko: p.note_ko,
-        confidence: p.confidence,
-        sources: p.sources,
-        unsupportedShare: p.unsupportedShare,
-        unsupportedSegments: p.unsupportedSegments,
+        ...overlayProperties(p, span),
         // Provenance indices refer to the original ring, before D3 winding.
         supportedSegments:
           p.confidence !== 1 && p.unsupportedSegments.length
@@ -191,17 +369,6 @@ export function mergeYear(
                   geometry.coordinates[0].slice(start, end + 1),
                 )
             : undefined,
-        overlayId: p.id,
-        theory: p.theory,
-        id: p.wikidata ?? p.id,
-        name: p.name_ko,
-        originalName: p.name_en,
-        wikidata: p.wikidata ?? "",
-        wikipedia: "",
-        from: p.from,
-        to: p.to,
-        polityFrom: span?.polityFrom ?? p.polityFrom ?? p.from,
-        polityTo: span?.polityTo ?? p.polityTo ?? p.to,
       },
     });
   }

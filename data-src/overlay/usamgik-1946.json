@@ -1,0 +1,93 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "usamgik-1946",
+    "wikidata": "Q484104",
+    "name_ko": "미군정",
+    "name_en": "United States Army Military Government in Korea",
+    "from": 1946,
+    "to": 1947,
+    "polityFrom": 1945,
+    "polityTo": 1948,
+    "relabel": true,
+    "replaces": ["Q30"],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "광복 뒤 미국과 소련은 북위 38도선을 기준으로 한반도를 나누어 점령했어요. 남쪽에서는 미군이 미군정청을 세워 1948년 대한민국 정부가 수립될 때까지 행정을 맡았어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 미군정청",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019891",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 미소군정기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Cliopatria v0.2.2 · 한반도 군정 지역 분리",
+        "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "wikidata": "Q52059",
+        "name_ko": "서한만",
+        "source": "https://www.wikidata.org/wiki/Q52059"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q27092",
+        "name_ko": "동해",
+        "source": "https://www.wikidata.org/wiki/Q27092"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q41172",
+        "name_ko": "울릉도",
+        "source": "https://www.wikidata.org/wiki/Q41172"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q52052",
+        "name_ko": "대한해협",
+        "source": "https://www.wikidata.org/wiki/Q52052"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q490572",
+        "name_ko": "태종대",
+        "source": "https://www.wikidata.org/wiki/Q490572"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q12625354",
+        "name_ko": "통영 홍도",
+        "source": "https://www.wikidata.org/wiki/Q12625354"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q624569",
+        "name_ko": "남해",
+        "source": "https://www.wikidata.org/wiki/Q624569"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q27010",
+        "name_ko": "이어도",
+        "source": "https://www.wikidata.org/wiki/Q27010"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q37960",
+        "name_ko": "황해",
+        "source": "https://www.wikidata.org/wiki/Q37960"
+      }
+    ]
+  }
+}

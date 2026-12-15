@@ -303,7 +303,7 @@ honil/
 - ✅ Works on desktop and mobile at the public URL. Attribution meets the license requirements
 
 ### Phase 7 — Late Joseon – modern era, misleading spots only
-- [ ] **7-1** 1945–1948: the base map labels southern Korea as the USA and northern Korea as the
+- [x] **7-1** 1945–1948: the base map labels southern Korea as the USA and northern Korea as the
   USSR. Show these as 미군정 / 소련군정 (or equivalent) with sources, not as US / Soviet territory
 - [ ] **7-2** 1910–1945: the peninsula shows as the Empire of Japan. Add a `note_ko` that this is
   일제 강점기 (forced annexation), with sources

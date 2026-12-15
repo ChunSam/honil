@@ -9,7 +9,12 @@ export function borderPaths({
   properties: p,
 }: PolityFeature): BorderPath[] {
   if (p.source !== "overlay") return [];
-  if (p.confidence === 1 && !p.clipOnly && geometry.type === "Polygon")
+  if (
+    p.confidence === 1 &&
+    !p.clipOnly &&
+    !p.relabel &&
+    geometry.type === "Polygon"
+  )
     return [{ points: geometry.coordinates[0], dashed: true }];
   if (!p.unsupportedSegments) return [];
   return [
