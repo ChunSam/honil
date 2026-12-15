@@ -72,7 +72,12 @@ export async function validateOverlay(
   }));
   const needLayers =
     (review && anchors.length > 0) ||
-    anchors.some((a) => a.kind === "river" || a.kind === "coast");
+    anchors.some(
+      (a) =>
+        a.kind === "river" ||
+        a.kind === "coast" ||
+        (a.kind === "place" && a.includeIsland),
+    );
   const physical =
     layers ??
     (needLayers
@@ -102,7 +107,7 @@ export async function validateOverlay(
       );
       if (!active.some((f) => f.properties.relabel)) continue;
       const rows = toPolities(await readBase(epoch.file));
-      for (const problem of relabelConflicts(active, rows))
+      for (const problem of relabelConflicts(active, rows, epoch.start))
         failures.push(epoch.file + ": " + problem);
     }
   }

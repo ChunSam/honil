@@ -305,7 +305,7 @@ honil/
 ### Phase 7 — Late Joseon – modern era, misleading spots only
 - [x] **7-1** 1945–1948: the base map labels southern Korea as the USA and northern Korea as the
   USSR. Show these as 미군정 / 소련군정 (or equivalent) with sources, not as US / Soviet territory
-- [ ] **7-2** 1910–1945: the peninsula shows as the Empire of Japan. Add a `note_ko` that this is
+- [x] **7-2** 1910–1945: the peninsula shows as the Empire of Japan. Add a `note_ko` that this is
   일제 강점기 (forced annexation), with sources
 - [ ] **7-3** Survey the rest of 1455–2024 on the peninsula (labels, names, notes) and list any
   other misleading spot; fix the small ones, and record border work (e.g. 간도) as deferred
