@@ -276,7 +276,7 @@ function subtractMask(
   ];
 }
 
-function splitEdges(ring: clipping.Ring, points: clipping.Pair[]) {
+export function splitEdges<T extends number[]>(ring: T[], points: T[]) {
   const result = [ring[0]];
   for (let i = 1; i < ring.length; i++) {
     const [x, y] = ring[i - 1],
@@ -284,8 +284,7 @@ function splitEdges(ring: clipping.Ring, points: clipping.Pair[]) {
       dx = b[0] - x,
       dy = b[1] - y;
     const length = Math.hypot(dx, dy);
-    const distance = ([u, v]: clipping.Pair) =>
-      ((u - x) * dx + (v - y) * dy) / length;
+    const distance = ([u, v]: T) => ((u - x) * dx + (v - y) * dy) / length;
     const interior = points.filter(
       (p) =>
         Math.abs((p[0] - x) * dy - (p[1] - y) * dx) < 1e-10 * length &&

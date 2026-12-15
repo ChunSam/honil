@@ -1,4 +1,4 @@
-import { borderPaths, dashCount } from "./borders";
+import { borderPaths, dashCount, exteriorBorders } from "./borders";
 import type { HistoryEvent } from "../data/events";
 import { eventCamera, formatCamera, parseCamera, viewportZoom } from "./camera";
 import type { Feature } from "geojson";
@@ -61,6 +61,7 @@ export function createGlobe(
   const landCap = new MeshBasicMaterial({ color: landColor, side: DoubleSide });
   const caps = new Map<string, MeshBasicMaterial>();
   const white = new Color("white");
+  let exteriors = exteriorBorders([]);
   let previousOverlays: PolityFeature[] = [];
   let hovered: string | undefined;
   let selected: string | undefined;
@@ -111,7 +112,8 @@ export function createGlobe(
     .polygonAltitude((d) =>
       base.has(d)
         ? 0.002
-        : (d as PolityFeature).properties.source === "overlay"
+        : (d as PolityFeature).properties.source === "overlay" ||
+            exteriors.has(d as PolityFeature)
           ? overlayAltitude
           : 0.006,
     )
@@ -126,7 +128,7 @@ export function createGlobe(
             .getStyle(),
     )
     .polygonStrokeColor((d) => {
-      if (base.has(d)) return null;
+      if (base.has(d) || exteriors.has(d as PolityFeature)) return null;
       const p = (d as PolityFeature).properties;
       if (p.confidence === 1 || p.unsupportedSegments?.length) return null;
       return borderColor(p);
@@ -249,10 +251,11 @@ export function createGlobe(
         caps.set(id, new MeshBasicMaterial({ side: DoubleSide }));
         paint(id);
       }
+      exteriors = exteriorBorders(features);
       globe.polygonsData([...land, ...features]);
       // Mesh reuse also gives unchanged overlays stable identities across epochs.
       const overlays = features.filter(
-        (f) => f.properties.source === "overlay",
+        (f) => f.properties.source === "overlay" || exteriors.has(f),
       );
       if (
         overlays.length === previousOverlays.length &&
@@ -263,16 +266,18 @@ export function createGlobe(
       globe.pathsData(
         overlays.flatMap((f) => {
           const color = borderColor(f.properties);
-          return borderPaths(f).map(({ points, dashed }) => {
-            const count = dashed ? dashCount(points) : 1;
-            return {
-              points,
-              color,
-              stroke: dashed ? 2 : 1,
-              dash: 0.6 / count,
-              gap: dashed ? 0.4 / count : 0,
-            };
-          });
+          return (exteriors.get(f) ?? borderPaths(f)).map(
+            ({ points, dashed }) => {
+              const count = dashed ? dashCount(points) : 1;
+              return {
+                points,
+                color,
+                stroke: dashed ? 2 : 1,
+                dash: 0.6 / count,
+                gap: dashed ? 0.4 / count : 0,
+              };
+            },
+          );
         }),
       );
     },

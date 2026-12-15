@@ -1,3 +1,4 @@
+import { splitEdges } from "../data/merge";
 import { geoLength } from "d3-geo";
 import type { PolityFeature } from "../data/loader";
 import type { Position } from "geojson";
@@ -27,4 +28,71 @@ export function borderPaths({
 export function dashCount(points: Position[]) {
   const radians = geoLength({ type: "LineString", coordinates: points });
   return Math.max(3, Math.round((radians * 180) / Math.PI / 0.6));
+}
+
+// Each call receives one merged year. Keep the individual click targets and
+// evidence styles, but replace both polygon strokes along shared edges.
+export function exteriorBorders(features: PolityFeature[]) {
+  const groups = new Map<string, PolityFeature[]>();
+  const result = new Map<PolityFeature, BorderPath[]>();
+  for (const f of features) {
+    const id = f.properties.wikidata;
+    if (!id) continue;
+    const group = groups.get(id) ?? [];
+    group.push(f);
+    groups.set(id, group);
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const owners = new Map<string, PolityFeature>();
+    const shared = new Set<string>();
+    const paths = group.map((f) => {
+      const styled = borderPaths(f);
+      const g = f.geometry;
+      const rings = g.type === "Polygon" ? g.coordinates : g.coordinates.flat();
+      return styled.length
+        ? styled
+        : rings.map((points) => ({ points, dashed: false }));
+    });
+    // A relabel cut may terminate in the middle of a base edge.
+    const cuts = paths.flatMap((list, i) =>
+      group[i].properties.relabel ? list.flatMap((path) => path.points) : [],
+    );
+    if (cuts.length)
+      paths.forEach((list, i) => {
+        if (!group[i].properties.relabel)
+          for (const path of list) path.points = splitEdges(path.points, cuts);
+      });
+    const key = (a: Position, b: Position) =>
+      [a.join(), b.join()].sort().join("|");
+    paths.forEach((list, index) => {
+      for (const { points } of list)
+        for (let i = 1; i < points.length; i++) {
+          const edge = key(points[i - 1], points[i]);
+          const owner = owners.get(edge);
+          if (owner && owner !== group[index]) shared.add(edge);
+          owners.set(edge, group[index]);
+        }
+    });
+    if (!shared.size) continue;
+    paths.forEach((list, index) => {
+      const visible: BorderPath[] = [];
+      for (const { points, dashed } of list) {
+        let run: Position[] | undefined;
+        for (let i = 1; i < points.length; i++) {
+          if (shared.has(key(points[i - 1], points[i]))) {
+            run = undefined;
+            continue;
+          }
+          if (!run) {
+            run = [points[i - 1]];
+            visible.push({ points: run, dashed });
+          }
+          run.push(points[i]);
+        }
+      }
+      result.set(group[index], visible);
+    });
+  }
+  return result;
 }

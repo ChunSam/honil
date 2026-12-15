@@ -307,7 +307,7 @@ honil/
   USSR. Show these as 미군정 / 소련군정 (or equivalent) with sources, not as US / Soviet territory
 - [x] **7-2** 1910–1945: the peninsula shows as the Empire of Japan. Add a `note_ko` that this is
   일제 강점기 (forced annexation), with sources
-- [ ] **7-3** Survey the rest of 1455–2024 on the peninsula (labels, names, notes) and list any
+- [x] **7-3** Survey the rest of 1455–2024 on the peninsula (labels, names, notes) and list any
   other misleading spot; fix the small ones, and record border work (e.g. 간도) as deferred
 - ✅ At 1946, 1920, and 1960 the peninsula reads correctly to a student; no new border polygons
 
