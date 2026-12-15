@@ -314,7 +314,7 @@ honil/
 
 - [ ] Finalize the name "혼일" (after the domain/trademark checks in §1-1)
 - [x] Baseline for default theories: Korean public education (decided 2026-12-14, see CLAUDE.md)
-- [ ] Which contested points besides Lelang get a toggle
+- [x] Which contested points besides Lelang get a toggle (decided 2026-12-15: 통일 직후 신라의 북쪽 경계 and 고구려의 남쪽 경계; 천리장성 and 6진 do not change a drawn border)
   Done: 고구려의 남쪽 경계 (479–500), approved 2026-12-15 — see docs/review/overlay-goguryeo-south.md
   Done: 통일 직후 신라의 북쪽 경계 (676–734), approved 2026-12-15 — see docs/review/overlay-silla-north.md; 패강 itself rejected (no drawable alternative line)
 - [x] Revenue model: MVP free and non-commercial; revisit after there are users (decided 2026-12-14)
