@@ -416,7 +416,7 @@ it("subtracts the Han buffer only from both named base rows during the compariso
       expect(geoContains(f, [-1, 1])).toBe(true);
       expect(borderPaths(f).map((path) => path.dashed)).toEqual([false, true]);
       expect([f.properties.from, f.properties.to]).toEqual([479, 500]);
-      expect(f.properties.reviewed).toBe(false);
+      expect(f.properties.reviewed).toBe(row.properties!.reviewed);
       expect(f.properties.overlayId).not.toBe(alt[1 - i].properties.overlayId);
       expect(normal[i].geometry.coordinates).toHaveLength(1);
     }
@@ -425,5 +425,9 @@ it("subtracts the Han buffer only from both named base rows during the compariso
     activeGroups(registered, 500, runtimeOverlays(features, false))[0].map(
       (t) => t.id,
     ),
-  ).toEqual(["goguryeo-south-bay"]);
+  ).toEqual(
+    row.properties!.reviewed
+      ? ["goguryeo-south-bay", "goguryeo-south-han"]
+      : ["goguryeo-south-bay"],
+  );
 });
