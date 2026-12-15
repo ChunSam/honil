@@ -1,4 +1,4 @@
-Awaiting human review
+**Approved by the human reviewer on 2026-12-15 (`reviewed: true`) for both Yeseong recipes, together with the theory assignment on `unified-silla-676` and the theory assignment and 734 cutoff on `unified-silla-682`.**
 
 # Silla’s northern frontier after unification · 676, 700 and 735
 
