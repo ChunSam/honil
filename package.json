@@ -20,7 +20,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audit:slivers": "node scripts/remaining/audit.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

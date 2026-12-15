@@ -29,6 +29,7 @@ jobs:
           restore-keys: |
             raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-
       - run: npm run build:data
+      - run: npm test -- tests/remaining.test.ts
       - run: npm run validate:overlay
       - run: npm run validate:events
       - run: npm run build
