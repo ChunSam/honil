@@ -319,7 +319,7 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
   stays clickable. Clicks on member land select the member; the panel says which grouping it
   belongs to ("오대 십국 시대에 속해요"); selecting a member shows the grouping's outline. Update
   the Cliopatria change notice
-- [ ] **8-2** Overlay vs base on the peninsula (신라 × 당 676–681, 고려 × 요 983–993 / 996–1009):
+- [x] **8-2** Overlay vs base on the peninsula (신라 × 당 676–681, 고려 × 요 983–993 / 996–1009):
   a reviewed overlay is not drawn over by other base rows; the panel notes that the base map
   draws that land as the other polity. Human review of the changed base display
 - [ ] **8-3** Review the remaining grouping-vs-non-member and polity-vs-polity overlaps (East Asia

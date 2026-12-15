@@ -1,4 +1,4 @@
-# Awaiting human review
+**Approved by the human reviewer on 2026-12-15 (display clipping and the three note_ko edits).**
 
 ## Overlay priority on the globe
 
