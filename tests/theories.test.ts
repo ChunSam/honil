@@ -1,3 +1,5 @@
+import { geoContains } from "d3-geo";
+import { borderPaths } from "../src/globe/borders";
 import registry from "../data-src/theories.json";
 import { readFileSync, readdirSync } from "node:fs";
 
@@ -219,14 +221,20 @@ it("keeps independent choices in a shared link outside the active years", () => 
 
 const registered = theoryRegistry.parse(registry);
 const groupsAt = (year: number) => activeGroups(registered, year);
-it("registers two independent questions with one default each", () => {
+it("registers three independent questions with one default each", () => {
   expect(
     registered
       .filter((t) => t.default)
       .map((t) => t.id)
       .sort(),
-  ).toEqual(["nangnang-peninsula", "silla-north-daedong"]);
+  ).toEqual([
+    "goguryeo-south-bay",
+    "nangnang-peninsula",
+    "silla-north-daedong",
+  ]);
   expect(groupsAt(-100).map((g) => g[0].group)).toEqual(["nangnang"]);
+  for (const year of [479, 500])
+    expect(groupsAt(year).map((g) => g[0].group)).toEqual(["goguryeo-south"]);
   for (const year of [676, 700, 734])
     expect(groupsAt(year).map((g) => g[0].group)).toEqual(["silla-north"]);
   for (const year of [675, 735, 740]) expect(groupsAt(year)).toEqual([]);
@@ -332,4 +340,90 @@ it.each([0, 2, 3, 1.5])("rejects an invalid theory cutoff %s", (theoryTo) => {
       { file: "split.json", text: JSON.stringify({ ...fixture, properties }) },
     ]).issues,
   ).toContainEqual(expect.objectContaining({ level: "error" }));
+});
+
+it.each([
+  { wikidata: "Q1" },
+  { replaces: [] },
+  { theory: null },
+  { confidence: 2 },
+  { removeOnly: true, anchors: [] },
+])("rejects ambiguous clipping recipes %j", (changes) => {
+  expect(
+    check({ ...polygon, clipOnly: true, ...changes }).issues.some(
+      (i) => i.level === "error",
+    ),
+  ).toBe(true);
+});
+
+it("subtracts the Han buffer only from both named base rows during the comparison", () => {
+  const file = "goguryeo-south-han.json";
+  const input = parseRecipes([
+    { file, text: readFileSync("data-src/overlay/" + file, "utf8") },
+  ]);
+  const row = input.rows[0];
+  row.anchors = row.properties!.anchors = polygon.anchors;
+  const ids = ["Q28370", "Q28428", "Q28456", "Q28084"];
+  const { features, issues } = validate(
+    input,
+    places,
+    layers,
+    new Map(ids.map((id) => [id, { polityFrom: 400, polityTo: 550 }])),
+    new Map(),
+    registered,
+  );
+  expect(issues).toEqual([expect.objectContaining({ level: "warning" })]);
+  const base = ids.map((id, i) => ({
+    type: "Feature" as const,
+    properties: {
+      id,
+      wikidata: id,
+      from: 470,
+      to: 510,
+      polityFrom: 400,
+      polityTo: 550,
+      name: id,
+      wikipedia: "",
+    },
+    geometry: {
+      type: "Polygon" as const,
+      coordinates: [
+        [
+          [-2, -2],
+          [-2, 2 + i],
+          [2, 2 + i],
+          [2, -2],
+          [-2, -2],
+        ],
+      ],
+    },
+  }));
+  const select = (year: number, choice: string) =>
+    mergeYear(base, features, year, choice);
+  for (const year of [478, 479, 500, 501, 551]) {
+    const normal = select(year, "goguryeo-south-bay");
+    const alt = select(year, "goguryeo-south-han");
+    if (year < 479 || year > 500) {
+      expect(alt).toEqual(normal);
+      expect(groupsAt(year)).toEqual([]);
+      continue;
+    }
+    expect(alt.map((f) => f.properties.id)).toEqual(ids);
+    expect(alt.slice(2)).toEqual(normal.slice(2));
+    for (const [i, f] of alt.slice(0, 2).entries()) {
+      expect(f.geometry.coordinates).toHaveLength(2);
+      expect(geoContains(f, [0.2, 0.2])).toBe(false);
+      expect(geoContains(f, [-1, 1])).toBe(true);
+      expect(borderPaths(f).map((path) => path.dashed)).toEqual([false, true]);
+      expect([f.properties.from, f.properties.to]).toEqual([479, 500]);
+      expect(f.properties.reviewed).toBe(false);
+      expect(f.properties.overlayId).not.toBe(alt[1 - i].properties.overlayId);
+      expect(normal[i].geometry.coordinates).toHaveLength(1);
+    }
+  }
+  expect(
+    activeGroups(registered, 500, runtimeOverlays(features, false))[0].map(
+      (t) => t.id,
+    ),
+  ).toEqual(["goguryeo-south-bay"]);
 });

@@ -1,0 +1,269 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "goguryeo-south-han",
+    "name_ko": "한강 이남 완충 지대",
+    "name_en": "Buffer south of the Han",
+    "to": 500,
+    "from": 479,
+    "theory": "goguryeo-south-han",
+    "clipOnly": true,
+    "replaces": ["Q28370", "Q28428"],
+    "confidence": 1,
+    "reviewed": false,
+    "note_ko": "동성왕 때 한강과 차령산맥 사이에 완충 지대가 생겼다는 견해에 따라 두 나라의 영역에서 이곳을 뺐어요. 완충 지대가 생긴 해와 동쪽 끝은 정확히 알 수 없어요.",
+    "sources": [
+      {
+        "title": "장창은 · 5~6세기 고구려의 남하와 한강 유역의 영역향방 (2010, 영문 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001504295",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "장창은 · 475~551년 한강 유역 영역변천사 연구동향 (2015, 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001988070",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 차령산맥",
+        "url": "https://encykorea.aks.ac.kr/Article/E0055139",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 진천군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0054941",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 흑성산",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065901",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0060950",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 구리시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005749",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 남한강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0012254",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 아산시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034339",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 잠실대교",
+        "url": "https://encykorea.aks.ac.kr/Article/E0048183",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 서울 풍납동 토성",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005300",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 서울 몽촌토성",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018833",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 올림픽대교",
+        "url": "https://encykorea.aks.ac.kr/Article/E0038883",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 광진교",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005306",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 대난지도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0014169",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 장봉도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0048483",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 김포시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0010898",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 서울특별시 송파구",
+        "url": "https://encykorea.aks.ac.kr/Article/E0067006",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Cliopatria v0.2.2 · 한강 이남 일부 제외",
+        "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "김포",
+        "wikidata": "Q42080",
+        "source": "https://encykorea.aks.ac.kr/Article/E0060950"
+      },
+      {
+        "kind": "river",
+        "name_ko": "한강",
+        "name_en": "Han",
+        "source": "https://encykorea.aks.ac.kr/Article/E0060950",
+        "ne_id": "row:875"
+      },
+      {
+        "kind": "place",
+        "name_ko": "잠실대교",
+        "wikidata": "Q624585",
+        "source": "https://encykorea.aks.ac.kr/Article/E0048183"
+      },
+      {
+        "kind": "gap",
+        "note": "한강 남쪽의 두 토성이 완충 지대에 들도록 지금의 강 위 지점을 이었어요. 옛 물길은 정확히 알 수 없어요.",
+        "inside": [
+          {
+            "kind": "place",
+            "name_ko": "서울 풍납동 토성",
+            "wikidata": "Q11282530",
+            "source": "https://encykorea.aks.ac.kr/Article/E0005300"
+          },
+          {
+            "kind": "place",
+            "name_ko": "서울 몽촌토성",
+            "wikidata": "Q6899474",
+            "source": "https://encykorea.aks.ac.kr/Article/E0018833"
+          }
+        ]
+      },
+      {
+        "kind": "place",
+        "name_ko": "올림픽대교",
+        "wikidata": "Q489955",
+        "source": "https://encykorea.aks.ac.kr/Article/E0038883"
+      },
+      {
+        "kind": "gap",
+        "note": "풍납토성 서쪽을 흐르는 한강의 옛 물길은 추정했어요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "광진교",
+        "wikidata": "Q624476",
+        "source": "https://encykorea.aks.ac.kr/Article/E0005306"
+      },
+      {
+        "kind": "river",
+        "name_ko": "한강 상류 쪽",
+        "name_en": "Han",
+        "source": "https://encykorea.aks.ac.kr/Article/E0060950",
+        "ne_id": "row:875"
+      },
+      {
+        "kind": "place",
+        "name_ko": "구리",
+        "wikidata": "Q42071",
+        "source": "https://encykorea.aks.ac.kr/Article/E0005749"
+      },
+      {
+        "kind": "river",
+        "name_ko": "남한강",
+        "name_en": "Namhan",
+        "source": "https://encykorea.aks.ac.kr/Article/E0012254"
+      },
+      {
+        "kind": "place",
+        "name_ko": "여주",
+        "wikidata": "Q50257",
+        "source": "https://encykorea.aks.ac.kr/Article/E0012254"
+      },
+      {
+        "kind": "gap",
+        "note": "한강을 떠나는 지점과 완충 지대의 동쪽 끝은 알 수 없어요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "오갑산",
+        "wikidata": "Q27273036",
+        "source": "https://encykorea.aks.ac.kr/Article/E0055139"
+      },
+      {
+        "kind": "gap",
+        "note": "구릉 지대에서 산줄기가 뚜렷하지 않아요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "서운산",
+        "wikidata": "Q7451711",
+        "source": "https://encykorea.aks.ac.kr/Article/E0054941"
+      },
+      {
+        "kind": "gap",
+        "note": "두 산 사이의 경계는 알려지지 않았어요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "흑성산",
+        "wikidata": "Q12626154",
+        "source": "https://encykorea.aks.ac.kr/Article/E0065901"
+      },
+      {
+        "kind": "gap",
+        "note": "차령산맥에서 삽교천 하구로 이어지는 경계는 추정했어요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "삽교천 하구 일대",
+        "wikidata": "Q55737247",
+        "source": "https://encykorea.aks.ac.kr/Article/E0034339"
+      },
+      {
+        "kind": "gap",
+        "note": "기본 지도의 해안까지 완충 지대를 비우기 위해 바다 쪽으로 연장했어요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "대난지도",
+        "wikidata": "Q27267155",
+        "source": "https://encykorea.aks.ac.kr/Article/E0014169"
+      },
+      {
+        "kind": "gap",
+        "note": "바다 쪽 연결선은 지도 처리용으로 당시의 경계를 뜻하지 않아요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "장봉도",
+        "wikidata": "Q12614484",
+        "source": "https://encykorea.aks.ac.kr/Article/E0048483"
+      },
+      {
+        "kind": "gap",
+        "note": "기본 지도의 해안을 벗어나 김포 쪽에서 제외 구역을 닫기 위한 선이에요."
+      },
+      {
+        "kind": "place",
+        "name_ko": "대곶면",
+        "wikidata": "Q12591164",
+        "source": "https://encykorea.aks.ac.kr/Article/E0010898"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "김포 해안",
+        "source": "https://encykorea.aks.ac.kr/Article/E0010898"
+      }
+    ]
+  }
+}

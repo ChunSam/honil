@@ -112,6 +112,8 @@ export function reviewSvg(
       [-7, 18],
       [-14, -6],
       [14, -6],
+      [-18, -14],
+      [-18, -28],
     ].map(([dx, dy]) => {
       const left = px + dx - (dx < 0 ? width : 0);
       return { dx, dy, left, right: left + width, baseline: py + dy };

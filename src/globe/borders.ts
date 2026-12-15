@@ -8,10 +8,10 @@ export function borderPaths({
   geometry,
   properties: p,
 }: PolityFeature): BorderPath[] {
-  if (p.source !== "overlay" || geometry.type !== "Polygon") return [];
-  if (p.confidence === 1)
+  if (p.source !== "overlay") return [];
+  if (p.confidence === 1 && !p.clipOnly && geometry.type === "Polygon")
     return [{ points: geometry.coordinates[0], dashed: true }];
-  if (!p.unsupportedSegments?.length) return [];
+  if (!p.unsupportedSegments) return [];
   return [
     ...(p.supportedSegments ?? []).map((points) => ({ points, dashed: false })),
     ...p.unsupportedSegments.map((points) => ({ points, dashed: true })),

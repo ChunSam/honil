@@ -26,14 +26,17 @@ export function activeGroups(
       .filter(({ properties: p }) => isActive(p.from, p.to, year))
       .map((f) => f.properties.theory),
   );
-  return active.map((group) =>
-    group.some((t) => available.has(t.id))
-      ? group.filter(
-          (t) =>
-            t.default || available.has(t.id) || !isActive(t.from, t.to, year),
-        )
-      : group,
-  );
+  return active.map((group) => {
+    // A base-only default has no overlay to signal that its draft is missing.
+    const hasOverlay = group.some((t) => available.has(t.id));
+    return group.filter(
+      (t) =>
+        t.default ||
+        available.has(t.id) ||
+        !isActive(t.from, t.to, year) ||
+        (!hasOverlay && !t.requiresOverlay),
+    );
+  });
 }
 
 export function effectiveTheory(
