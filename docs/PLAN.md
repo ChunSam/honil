@@ -44,9 +44,13 @@ Alternatives considered: 천하도 (generic term, buried in search), 동시대 (
 (weak as a brand), 누리연표 (no globe feel), Chronoglobe (English, loses the Korean identity).
 
 Before finalizing (tracked in §9):
-- [ ] Check domains (e.g. honil.kr, honil.app)
-- [ ] Search for existing services / trademarks with the same name (KIPRIS)
-- [ ] Repo name: `honil` (use the same for package and folder names)
+- [x] Check domains (e.g. honil.kr, honil.app) (checked 2026-12-15 by whois: honil.kr, 혼일.kr,
+  honil.net, honil.io unregistered; honil.app likely free (no NS records); honil.com and honil.org
+  taken. Not purchased; the site stays at chunsam.github.io/honil)
+- [x] Search for existing services / trademarks with the same name (KIPRIS) (2026-12-15: no
+  trademark found on KIPRIS, checked by the user; web search found no same-name history map service
+  or app)
+- [x] Repo name: `honil` (use the same for package and folder names)
 
 ## 2. MVP scope
 
@@ -312,7 +316,8 @@ honil/
 
 ## 8. Open decisions
 
-- [ ] Finalize the name "혼일" (after the domain/trademark checks in §1-1)
+- [x] Finalize the name "혼일" (after the domain/trademark checks in §1-1) (finalized 2026-12-15
+  after the §1-1 checks passed)
 - [x] Baseline for default theories: Korean public education (decided 2026-12-14, see CLAUDE.md)
 - [x] Which contested points besides Lelang get a toggle (decided 2026-12-15: 통일 직후 신라의 북쪽 경계 and 고구려의 남쪽 경계; 천리장성 and 6진 do not change a drawn border)
   Done: 고구려의 남쪽 경계 (479–500), approved 2026-12-15 — see docs/review/overlay-goguryeo-south.md
