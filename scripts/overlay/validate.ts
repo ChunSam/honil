@@ -155,7 +155,40 @@ export function parseRecipes(files: { file: string; text: string }[]) {
       });
       continue;
     }
-    for (const [index, feature] of features.entries()) {
+    // Split one outline at the end of its comparison window. The continuation
+    // inherits the same evidence and review state and goes through all checks.
+    const periods = features.flatMap((feature) => {
+      const p = feature?.properties;
+      if (p?.theoryTo === undefined) return [feature];
+      const { theoryTo, ...props } = p;
+      if (
+        !year.safeParse(theoryTo).success ||
+        !p.theory ||
+        p.removeOnly ||
+        !(p.from <= theoryTo && theoryTo < p.to)
+      ) {
+        issues.push({
+          file,
+          id: p.id,
+          level: "error",
+          message: "Invalid theoryTo for polygon",
+        });
+        return [feature];
+      }
+      return [
+        { ...feature, properties: { ...props, to: theoryTo } },
+        {
+          ...feature,
+          properties: {
+            ...props,
+            id: p.id + "-from-" + (theoryTo + 1),
+            from: theoryTo + 1,
+            theory: null,
+          },
+        },
+      ];
+    });
+    for (const [index, feature] of periods.entries()) {
       const p = feature?.properties;
       const id = typeof p?.id === "string" && p.id ? p.id : "#" + (index + 1);
       function error(message: string) {

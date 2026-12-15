@@ -1,0 +1,117 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "unified-silla-676-yeseong",
+    "wikidata": "Q28456",
+    "name_ko": "신라",
+    "name_en": "Silla",
+    "from": 676,
+    "to": 681,
+    "replaces": ["Q28456", "Q28370"],
+    "theory": "silla-north-yeseong",
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "7세기 말 신라의 북쪽 경계를 예성강에서 안변까지로 보는 견해예요. 전쟁이 끝난 직후에는 신라가 이보다 남쪽까지만 다스렸을 수도 있어요. 강가의 지점과 안변을 이은 점선은 정확한 경계를 알 수 없는 구간이에요.",
+    "sources": [
+      {
+        "title": "김병남 · 신라의 삼국통일 의식과 그 실제 (2004, 초록)",
+        "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART000939779",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 진과 성곽시설",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "김종복 · 8세기 초 발해·당의 긴장관계에 대한 신라의 외교전략 (2017, 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002202415",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 삼국의 통일",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 예성강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0037956",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 예성강철교",
+        "url": "https://encykorea.aks.ac.kr/Article/E0037959",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 안변군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034740",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "name_ko": "예성강 하구 일대(개풍)",
+        "wikidata": "Q705476",
+        "source": "https://encykorea.aks.ac.kr/Article/E0037956"
+      },
+      {
+        "kind": "gap",
+        "note": "개풍에서 예성강역까지 하구의 옛 물길은 알 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "예성강역 일대",
+        "wikidata": "Q12607628",
+        "source": "https://encykorea.aks.ac.kr/Article/E0037959"
+      },
+      {
+        "kind": "gap",
+        "note": "예성강 하류에서 금천까지 강을 따라 경계가 어디로 이어졌는지 알 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "금천역 일대",
+        "wikidata": "Q6443781",
+        "source": "https://encykorea.aks.ac.kr/Article/E0037956"
+      },
+      {
+        "kind": "gap",
+        "note": "금천에서 한포까지 당시 강변의 경계는 확인되지 않는다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "한포역 일대",
+        "wikidata": "Q5649480",
+        "source": "https://encykorea.aks.ac.kr/Article/E0037956"
+      },
+      {
+        "kind": "gap",
+        "note": "한포에서 평산까지 어느 지점이 경계였는지 알 수 없다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "평산",
+        "wikidata": "Q707881",
+        "source": "https://encykorea.aks.ac.kr/Article/E0037956"
+      },
+      {
+        "kind": "gap",
+        "note": "평산에서 안변까지 산지를 가로지르는 경로와 예성강을 벗어나는 지점은 알려지지 않았다."
+      },
+      {
+        "kind": "place",
+        "name_ko": "안변역 일대",
+        "wikidata": "Q493290",
+        "source": "https://encykorea.aks.ac.kr/Article/E0034740"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "동해·남해·서해 연안",
+        "source": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010"
+      }
+    ]
+  }
+}

@@ -39,7 +39,13 @@ export function setupTheories(
         info.replaceChildren(...evidence(theory));
         onChange(theory);
       };
-      label.append(radio, theory.name_ko + (theory.default ? " (교과서)" : ""));
+      label.append(
+        radio,
+        theory.name_ko +
+          (theory.default && !theory.name_ko.endsWith(" (교과서)")
+            ? " (교과서)"
+            : ""),
+      );
       field.append(label);
     }
     field.append(info);
@@ -50,7 +56,11 @@ export function setupTheories(
   return (groups: Theory[][]) => {
     if (
       groups.length === previous.length &&
-      groups.every((g, i) => g[0] === previous[i][0])
+      groups.every(
+        (g, i) =>
+          g.length === previous[i].length &&
+          g.every((t, j) => t === previous[i][j]),
+      )
     )
       return;
     previous = groups;
