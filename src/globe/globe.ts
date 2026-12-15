@@ -155,7 +155,12 @@ export function createGlobe(
     .polygonStrokeColor((d) => {
       if (base.has(d) || exteriors.has(d as PolityFeature)) return null;
       const p = (d as PolityFeature).properties;
-      if (p.group || p.confidence === 1 || p.unsupportedSegments?.length)
+      if (
+        p.baseSegments ||
+        p.group ||
+        p.confidence === 1 ||
+        p.unsupportedSegments?.length
+      )
         return null;
       return borderColor(p);
     })
@@ -285,7 +290,10 @@ export function createGlobe(
       globe.polygonsData([...land, ...features]);
       // Mesh reuse also gives unchanged overlays stable identities across epochs.
       const overlays = features.filter(
-        (f) => f.properties.source === "overlay" || exteriors.has(f),
+        (f) =>
+          f.properties.baseSegments ||
+          f.properties.source === "overlay" ||
+          exteriors.has(f),
       );
       if (
         overlays.length === previousOverlays.length &&

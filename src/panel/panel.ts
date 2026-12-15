@@ -4,6 +4,7 @@ import type { PolityFeature } from "../data/loader";
 import {
   confidenceText,
   membershipText,
+  overlapNotes,
   sourceUrl,
   selectionInEpoch,
   spanText,
@@ -25,6 +26,7 @@ function renderEvidence(
   row: PolityFeature["properties"],
   theories: Theory[],
   memberships: string[],
+  notes: string[],
 ) {
   container.replaceChildren();
   function paragraph(text: string) {
@@ -34,6 +36,7 @@ function renderEvidence(
     return p;
   }
   for (const label of memberships) paragraph(membershipText(label));
+  for (const note of notes) paragraph(note);
   if (row.source !== "overlay") {
     paragraph("출처: ").append(
       sourceLink(
@@ -129,7 +132,13 @@ export function setupPanel(
           displayName(p.id, p.name, names),
         )
       : [];
-    renderEvidence(evidence, selected, theories, [...new Set(memberships)]);
+    renderEvidence(
+      evidence,
+      selected,
+      theories,
+      [...new Set(memberships)],
+      present ? overlapNotes(selected, names) : [],
+    );
     absent.textContent = present ? "" : "이 연도에는 존재하지 않음";
   }
 

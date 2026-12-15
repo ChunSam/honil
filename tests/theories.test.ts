@@ -23,6 +23,18 @@ import {
 } from "../src/data/merge.ts";
 import { reviewSvg } from "../scripts/overlay/review.ts";
 import type { Point } from "../scripts/overlay/assemble.ts";
+// Keep unrelated controls outside the synthetic masks.
+const distant = {
+  type: "Polygon" as const,
+  coordinates: [
+    [
+      [10, 0],
+      [10, 1],
+      [11, 1],
+      [10, 0],
+    ],
+  ],
+};
 const main = {
   id: "nangnang-peninsula",
   group: "nangnang",
@@ -115,7 +127,7 @@ it("filters competing drafts at 100 BCE and removes only the stale row", () => {
   const geometry = features[0].geometry!;
   const base = ["Q7209", "Q28405"].map((id) => ({
     type: "Feature" as const,
-    geometry,
+    geometry: id === "Q7209" ? distant : geometry,
     properties: {
       ...polygon,
       id,
@@ -288,7 +300,7 @@ it("switches only Silla and keeps the same unconditional outline after 734", () 
   expect(issues.filter((i) => i.level === "error")).toEqual([]);
   const base = ["Q9683", "Q715257"].map((id) => ({
     type: "Feature" as const,
-    geometry: features[0].geometry!,
+    geometry: id === "Q9683" ? distant : features[0].geometry!,
     properties: {
       ...polygon,
       id,
@@ -385,18 +397,21 @@ it("subtracts the Han buffer only from both named base rows during the compariso
       name: id,
       wikipedia: "",
     },
-    geometry: {
-      type: "Polygon" as const,
-      coordinates: [
-        [
-          [-2, -2],
-          [-2, 2 + i],
-          [2, 2 + i],
-          [2, -2],
-          [-2, -2],
-        ],
-      ],
-    },
+    geometry:
+      i > 1
+        ? distant
+        : {
+            type: "Polygon" as const,
+            coordinates: [
+              [
+                [-2, -2],
+                [-2, 2 + i],
+                [2, 2 + i],
+                [2, -2],
+                [-2, -2],
+              ],
+            ],
+          },
   }));
   const select = (year: number, choice: string) =>
     mergeYear(base, features, year, choice);

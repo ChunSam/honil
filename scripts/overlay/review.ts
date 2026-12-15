@@ -4,8 +4,9 @@ import type { Polygon, MultiPolygon, Position } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import { feature } from "topojson-client";
 import { findEpoch, type Epoch } from "../../src/data/epochs.ts";
-import { relabelFootprint } from "../../src/data/merge.ts";
-import { toPolities } from "../../src/data/loader.ts";
+import { geoIdentity, geoPath } from "d3-geo";
+import { mergeYear, relabelFootprint } from "../../src/data/merge.ts";
+import { toPolities, type PolityFeature } from "../../src/data/loader.ts";
 import type { Overlay } from "../build-overlay.ts";
 import type { Layers, Point } from "./assemble.ts";
 
@@ -165,12 +166,56 @@ ${selected.map((coordinates) => `<path fill="#169987" fill-opacity=".33" fill-ru
 ${outlines.map((f) => `<path stroke="#9553ba" stroke-width="5" ${p.relabel ? "stroke-" : ""}opacity=".65" d="${comparison(f.geometry)}"><title>${escape(f.properties.wikidata)}</title></path>`).join("")}
 ${p.segments.map((s) => `<path stroke-width="3" ${s.unsupported ? 'stroke="red" stroke-dasharray="7 5"' : 'stroke="#08653a"'} d="${path(ring.slice(s.start, s.end + 1))}"/>`).join("")}
 </g>${labels.join("")}</svg>
-<g font-size="12">
+${credits}</svg>`;
+}
+
+const credits = `<g font-size="12">
 <text x="16" y="665">세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 <a href="https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256">Cliopatria v0.2.2</a>(<a href="https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/README.md">Seshat Global History Databank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)를 사용했습니다.</text>
 <text x="16" y="686">혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. <a href="https://zenodo.org/records/24518977">자료 인용 정보</a> · <a href="https://doi.org/10.1038/s41597-025-04516-9">연구 논문</a></text>
 <text x="16" y="707">자연 지형은 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>(CC0)를 사용했습니다.</text>
 <text x="16" y="728">비교 대상의 경계선을 골라 등거리 원통 도법으로 표시했습니다. 혼일 (Honil), CC BY 4.0, https://github.com/ChunSam/honil</text>
-</g></svg>`;
+</g>`;
+
+// Show the retained neighbour and the active fill at the same scale. The
+// ordinary anchor reviews only show rows explicitly replaced by the recipe.
+function overlapSvg(
+  year: number,
+  overlay: PolityFeature,
+  before: PolityFeature,
+  after: PolityFeature,
+) {
+  const projection = geoIdentity()
+    .reflectY(true)
+    .fitExtent(
+      [
+        [30, 30],
+        [426, 520],
+      ],
+      overlay.geometry,
+    )
+    .clipExtent([
+      [0, 0],
+      [456, 550],
+    ]);
+  const path = geoPath(projection);
+  const panel = (
+    x: number,
+    title: string,
+    base: PolityFeature,
+  ) => `<text x="${x}" y="66" font-size="16">${title}</text>
+<svg x="${x}" y="80" width="456" height="550" overflow="hidden">
+<rect width="456" height="550" fill="#edf4f7"/>
+<path fill="#b99add" stroke="#704296" d="${path(base.geometry)}"/>
+<path fill="#009784" fill-opacity=".65" stroke="#00594d" stroke-dasharray="4 3" d="${path(overlay.geometry)}"/>
+</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif">
+<rect width="960" height="760" fill="white"/>
+<text x="16" y="31" font-size="18">${year} · ${escape(before.properties.name)} (purple) · ${escape(overlay.properties.name)} (teal) · shared fill (dark)</text>
+${panel(16, "Before", before)}
+${panel(488, "After", after)}
+${credits}
+<text font-size="12" x="16" y="747">혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다.</text>
+</svg>`;
 }
 
 export async function writeReviews(
@@ -205,6 +250,28 @@ export async function writeReviews(
         polities,
         year,
       );
+      const merged = mergeYear(polities, features, year, f.properties.theory);
+      const fill = merged.find(
+        (row) => row.properties.overlayId === f.properties.id,
+      );
+      if (fill?.properties.overlaps) {
+        for (const cut of merged) {
+          if (
+            !cut.properties.overlaps?.some(
+              (o) => o.id === fill.properties.id,
+            ) ||
+            cut.properties.source !== "cliopatria"
+          )
+            continue;
+          const original = polities.find(
+            (row) => row.properties.row === cut.properties.row,
+          )!;
+          await writeFile(
+            join(dir, `overlap-${f.properties.id}-${cut.properties.row}.svg`),
+            overlapSvg(year, fill, original, cut),
+          );
+        }
+      }
       const suffix = year === from ? "" : "-" + year;
       await writeFile(join(dir, f.properties.id + suffix + ".svg"), svg);
     }

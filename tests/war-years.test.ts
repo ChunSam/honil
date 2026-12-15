@@ -71,6 +71,7 @@ it.each([1595, 1599, 1636, 1639])("restores Joseon in %i", (year) => {
     polityFrom: 1395,
     polityTo: 1897,
   });
+  if (!early) expect(ids(rows, [126.596, 37.61])).toEqual(["Q28179"]);
   const borders = exteriorBorders(rows);
   expect(borders.size).toBe(2);
   const seen = new Set<string>();
@@ -85,7 +86,7 @@ it.each([1595, 1599, 1636, 1639])("restores Joseon in %i", (year) => {
         edges.add(key);
       }
   }
-  expect(shared.size).toBe(early ? 14 : 16);
+  expect(shared.size).toBe(early ? 14 : 42);
   for (const row of joseon) {
     const paths = borders.get(row)!;
     expect(paths.length).toBeGreaterThan(0);

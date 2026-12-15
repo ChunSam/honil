@@ -1,7 +1,7 @@
 // Run after build:data.
 // Optional first argument: directory of pre-change base files.
 import clipping from "polygon-clipping";
-import { geoArea } from "d3-geo";
+import { geoArea, geoIdentity, geoPath } from "d3-geo";
 import { readFileSync } from "node:fs";
 import { deepStrictEqual, ok } from "node:assert/strict";
 import { toPolities, type PolityFeature } from "../src/data/loader.ts";
@@ -16,6 +16,8 @@ const overlays = runtimeOverlays(
 );
 const theories: Theory[] = read(dir + "theories.json");
 
+const planar = geoPath(geoIdentity());
+let maxOverlayOverlapKm2 = 0;
 let maxUnionDifferenceKm2 = 0;
 let epochs = 0,
   frames = 0;
@@ -70,6 +72,24 @@ for (const { file, start, end } of read(dir + "base/epochs.json")) {
     const ids = new Set(choices?.map((t) => t.id));
     const before = mergeYear(full, recipes, year, ids);
     const after = mergeYear(base, recipes, year, ids);
+    // Class d includes relabel and clip-only outputs. Measure even contacts
+    // below the panel threshold, independently of the runtime bounds check.
+    for (const fill of after.filter((f) => f.properties.source === "overlay")) {
+      const [[x, y], [u, v]] = planar.bounds(fill);
+      for (const other of after) {
+        if (other.properties.source !== "cliopatria") continue;
+        const [[a, b], [c, d]] = planar.bounds(other);
+        if (a >= u || b >= v || c <= x || d <= y) continue;
+        const overlap = bound(
+          clipping.intersection(coords(fill), coords(other)),
+        );
+        ok(
+          overlap < 1e-6,
+          `${year} ${fill.properties.name} × ${other.properties.name}: ${overlap} km²`,
+        );
+        maxOverlayOverlapKm2 = Math.max(maxOverlayOverlapKm2, overlap);
+      }
+    }
     const groups = before.filter((f) => /^\(.*\)$/.test(f.properties.name));
     const ordinary = before.filter((f) => !groups.includes(f));
     frames++;
@@ -133,5 +153,5 @@ for (const { file, start, end } of read(dir + "base/epochs.json")) {
     for (const s of sets) check(y, s);
   }
 }
-console.log({ epochs, frames, maxUnionDifferenceKm2 });
+console.log({ epochs, frames, maxUnionDifferenceKm2, maxOverlayOverlapKm2 });
 ok(epochs === 506 && maxUnionDifferenceKm2 < 0.001);
