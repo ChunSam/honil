@@ -322,7 +322,7 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
 - [x] **8-2** Overlay vs base on the peninsula (신라 × 당 676–681, 고려 × 요 983–993 / 996–1009):
   a reviewed overlay is not drawn over by other base rows; the panel notes that the base map
   draws that land as the other polity. Human review of the changed base display
-- [ ] **8-3** Review the remaining grouping-vs-non-member and polity-vs-polity overlaps (East Asia
+- [x] **8-3** Review the remaining grouping-vs-non-member and polity-vs-polity overlaps (East Asia
   first, then the largest worldwide); fix only with sources, never by area or draw order
 - ✅ 946 shows the eight member states with no double fill; no new blank land; slider timings stay
   within the Phase 1 targets

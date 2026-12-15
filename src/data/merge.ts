@@ -1,3 +1,4 @@
+import slivers from "./slivers.json" with { type: "json" };
 import { visibleGroups } from "./groups.ts";
 import clipping from "polygon-clipping";
 import { geoArea, geoDistance } from "d3-geo";
@@ -470,7 +471,47 @@ function preferOverlays(rows: PolityFeature[]) {
   );
 }
 
-export function mergeYear(
+// Pinned source indices [trim, retain]. The overlap lies entirely inside
+// the retained raw polygon. Recheck scripts/remaining on any data change.
+const borders = new Map(slivers.map(([trim, retain]) => [trim, retain]));
+
+export function restoreBorders(
+  rows: PolityFeature[],
+  pairs: ReadonlyMap<number, number> = borders,
+) {
+  let result = rows;
+  for (const [i, f] of rows.entries()) {
+    const row = f.properties.row;
+    if (
+      row === undefined ||
+      f.id !== undefined ||
+      f.properties.source !== "cliopatria"
+    )
+      continue;
+    const keep = pairs.get(row);
+    if (keep === undefined) continue;
+    const other = rows.find(
+      (g) =>
+        g.properties.row === keep &&
+        g.properties.source === "cliopatria" &&
+        g.id === undefined,
+    );
+    if (!other) continue;
+    const parts = wind(
+      clipping.difference(partsOf(f.geometry), partsOf(other.geometry)),
+    );
+    if (!parts.length) continue;
+    if (result === rows) result = rows.slice();
+    result[i] = { ...f, id: `border:${row}:${keep}`, geometry: asArea(parts) };
+  }
+  return result;
+}
+
+export function mergeYear(...args: Parameters<typeof mergeFills>) {
+  return restoreBorders(mergeFills(...args));
+}
+
+export function mergeFills(
   base: PolityFeature[],
   overlays: OverlayFeature[],
   year: number,
