@@ -1,4 +1,4 @@
-# Awaiting human review
+**Approved by the human reviewer on 2026-12-15 (`reviewed: true`) for `usamgik-1946` and `soviet-1946`.**
 
 ## Korea under military administration · 1946–1947
 

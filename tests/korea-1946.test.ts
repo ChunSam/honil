@@ -77,9 +77,16 @@ it.each([1946, 1947] as const)(
     expect(relabelConflicts(features, base)).toEqual([]);
     for (const other of [1945, 1948])
       expect(mergeYear(base, features, other, null)).toBe(base);
-    expect(mergeYear(base, runtimeOverlays(features, false), year, null)).toBe(
-      base,
+    // Production keeps exactly the reviewed recipes.
+    const production = runtimeOverlays(features, false);
+    expect(production.map((f) => f.properties.id).sort()).toEqual(
+      features
+        .filter((f) => f.properties.reviewed === true)
+        .map((f) => f.properties.id)
+        .sort(),
     );
+    if (!production.length)
+      expect(mergeYear(base, production, year, null)).toBe(base);
     const rows = mergeYear(base, features, year, null);
     const names = (rows: PolityFeature[], pt: Point) =>
       rows.filter((f) => geoContains(f, pt)).map((f) => f.properties.name);
