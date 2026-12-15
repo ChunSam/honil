@@ -41,7 +41,10 @@ const q = fixture.properties.wikidata;
 function row(id: string, wikidata = id): PolityFeature {
   return {
     type: "Feature",
-    geometry,
+    geometry:
+      id === q
+        ? geometry
+        : { ...geometry, coordinates: [ring.map(([x, y]) => [x + 10, y])] },
     properties: {
       id,
       wikidata,
@@ -132,7 +135,9 @@ it("keeps neutral overlays, filters theories before hiding and falls back to rec
     },
   };
   const merge = (theory: string | null) =>
-    mergeYear([row(q)], [alt, neutral], 1, theory).map((f) => f.properties);
+    mergeYear([row("distant", q)], [alt, neutral], 1, theory).map(
+      (f) => f.properties,
+    );
   expect(merge(null)[0].source).toBe("cliopatria");
   expect(merge("other")).toEqual(merge(null));
   expect(merge("alt")[0].source).toBe("overlay");
@@ -333,4 +338,36 @@ it("retains provenance changes on a straight mask cut across a base polygon", ()
       dashed: true,
     },
   ]);
+});
+
+it("leaves small cuts silent and lets the overlay alone draw the seam", () => {
+  const other = row("other");
+  other.geometry = {
+    type: "Polygon",
+    coordinates: [
+      [
+        [1.99, 0.5],
+        [1.99, 1],
+        [3, 1],
+        [3, 0.5],
+        [1.99, 0.5],
+      ],
+    ],
+  };
+  const [rest, fill] = mergeYear([other], [overlay], 1, null);
+  expect(rest.properties.source).toBe("cliopatria");
+  expect(rest.properties.overlaps).toBeUndefined();
+  expect(fill.properties.overlaps).toBeUndefined();
+  expect(borderPaths(rest)).toEqual([
+    {
+      dashed: false,
+      points: [
+        [2, 1],
+        [3, 1],
+        [3, 0.5],
+        [2, 0.5],
+      ],
+    },
+  ]);
+  expect(borderPaths(fill)[0].dashed).toBe(true);
 });

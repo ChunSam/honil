@@ -33,6 +33,8 @@ type Polity = Partial<
   residualKey?: string;
   // Source rows explicitly replaced by this overlay fragment.
   lineage?: number[];
+  overlaps?: Pick<Polity, "id" | "name" | "relabel">[];
+  baseSegments?: Position[][];
   supportedSegments?: Position[][];
   id: string;
   name: string;

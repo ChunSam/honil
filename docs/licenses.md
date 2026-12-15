@@ -43,7 +43,7 @@ The [free, non-commercial MVP][plan] and future commercial use are both permitte
 
 Use this exact linked About text for the [planned transformations][plan] of [v0.2.2][release]. Update it if the inputs or processing change.
 
-> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다.
+> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다. 혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다.
 >
 > 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다.
 

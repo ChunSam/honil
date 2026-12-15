@@ -1,3 +1,4 @@
+import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import { formatYear } from "../timeline/year";
 
@@ -46,4 +47,15 @@ export function membershipText(name: string) {
   return name.endsWith("시대")
     ? name + "에 속해요."
     : "기본 지도에서는 ‘" + name + "’으로 함께 묶여 있어요.";
+}
+
+export function overlapNotes(row: Row, names: Names) {
+  return (row.overlaps ?? []).map(({ id, name, relabel }) => {
+    const label = relabel ? name : displayName(id, name, names);
+    if (row.source !== "overlay")
+      return `이 지도는 겹치는 부분을 혼일이 따로 그린 경계(${label})로 보여 줘요.`;
+    const final = (label.charCodeAt(label.length - 1) - 0xac00) % 28;
+    const particle = final > 0 && final !== 8 ? "으로" : "로";
+    return `기본 지도(Cliopatria)에서는 이 지역 일부를 ${label}${particle} 그려요.`;
+  });
 }

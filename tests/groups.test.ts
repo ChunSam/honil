@@ -212,3 +212,28 @@ it("drops the nearly collinear 1431 sliver that D3 fills outside the ring", () =
   build([g, row(1, "M")], [{ Components: "M" }, { MemberOf: "(G)" }]);
   expect(g.properties.group?.residual).toEqual([]);
 });
+
+it("clips unrelated members and residuals, dropping fully covered rows in dev", () => {
+  const rows = [
+    row(0, "(G)", 0, 6),
+    row(1, "M", 0, 3),
+    row(2, "covered", 2, 3),
+  ];
+  build(rows, [{ Components: "M" }, { MemberOf: "(G)" }, {}]);
+  const overlay: OverlayFeature = {
+    type: "Feature",
+    geometry: box(2, 5),
+    properties: {
+      ...fixture.properties,
+      unsupportedSegments: [],
+      unsupportedShare: 0,
+      segments: [],
+    },
+  };
+  const visible = mergeYear(rows, [overlay], 1, null);
+  expect(hits(visible, 1)).toEqual(["M"]);
+  expect(hits(visible, 2.5)).toEqual(["가상국"]);
+  expect(hits(visible, 4)).toEqual(["가상국"]);
+  expect(hits(visible, 5.5)).toEqual(["(G)"]);
+  expect(visible).toHaveLength(3);
+});

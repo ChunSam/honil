@@ -358,6 +358,118 @@ export function recipeVersion(p: Recipe, year: number) {
   return JSON.stringify([p.id, wholeParts(p, year)]);
 }
 
+function bounds(parts: clipping.MultiPolygon) {
+  let west = Infinity,
+    east = -Infinity,
+    south = Infinity,
+    north = -Infinity;
+  for (const [shell] of parts)
+    for (const [x, y] of shell) {
+      west = Math.min(west, x);
+      east = Math.max(east, x);
+      south = Math.min(south, y);
+      north = Math.max(north, y);
+    }
+  return { west, east, south, north };
+}
+
+// Group residuals already exclude full effective children. Cutting each visible
+// cap also updates nested residuals: (G − M) − O = (G − O) − (M − O).
+// This avoids exposing the group again where a member was clipped.
+function preferOverlays(rows: PolityFeature[]) {
+  const fills = rows
+    .filter((f) => f.properties.source === "overlay")
+    .map((f) => {
+      const parts = partsOf(f.geometry);
+      return { f, parts, ...bounds(parts) };
+    });
+  if (!fills.length) return rows;
+  const notes = new Map<
+    PolityFeature,
+    NonNullable<PolityFeature["properties"]["overlaps"]>
+  >();
+  function note(f: PolityFeature, other: PolityFeature) {
+    const list = notes.get(f) ?? [];
+    const { id, name, relabel } = other.properties;
+    list.push({ id, name, relabel });
+    notes.set(f, list);
+  }
+  const clipped = rows.flatMap((row) => {
+    if (row.properties.source === "overlay") return [row];
+    let original = partsOf(row.geometry);
+    const box = bounds(original);
+    const candidates = fills.filter(({ f, west, east, south, north }) => {
+      if (
+        west >= box.east ||
+        east <= box.west ||
+        south >= box.north ||
+        north <= box.south
+      )
+        return false;
+      // The other fragment of this very split is already disjoint.
+      return !f.properties.relabel || row.id !== f.properties.overlayId;
+    });
+    // Relabel fragments can end midway along a shared edge (1636 Joseon).
+    // Split the base at those crossings before the clipping sweep.
+    const crossings = candidates.flatMap((m) =>
+      m.f.properties.relabel ? m.parts.flat(2) : [],
+    );
+    if (crossings.length)
+      original = original.map((poly) =>
+        poly.map((r) => splitEdges(r, crossings)),
+      );
+    const masks = candidates.filter(({ f, parts }) => {
+      const overlap = clipping.intersection(parts, original);
+      if (!overlap.length) return false;
+      if (geoArea(asArea(wind(overlap))) * 6371 ** 2 > 1000) {
+        note(f, row);
+        note(row, f);
+      }
+      return true;
+    });
+    if (!masks.length) return [row];
+    const parts = wind(
+      clipping.difference(original, ...masks.map((m) => m.parts)),
+    );
+    if (!parts.length) return [];
+    // Let the overlay alone stroke the cut, preserving its exact dash phase,
+    // confidence and review colour. Keep partial inherited edges solid.
+    const inherited = original.flat();
+    // Same-polity fragments need both copies for exteriorBorders to
+    // identify and hide their internal boundaries.
+    const samePolity = masks.every(
+      ({ f }) =>
+        f.properties.relabel &&
+        f.properties.wikidata &&
+        f.properties.wikidata === row.properties.wikidata,
+    );
+    const baseSegments =
+      row.properties.group || samePolity
+        ? undefined
+        : outline(parts, (a, b) => !covers(inherited, a, b)).supportedSegments;
+    return [
+      {
+        ...row,
+        id: JSON.stringify([
+          row.id,
+          ...masks.map((m) => m.f.properties.overlayId),
+        ]),
+        geometry: asArea(parts),
+        properties: {
+          ...row.properties,
+          baseSegments,
+          overlaps: notes.get(row),
+        },
+      },
+    ];
+  });
+  return clipped.map((f) =>
+    f.properties.source === "overlay" && notes.has(f)
+      ? { ...f, properties: { ...f.properties, overlaps: notes.get(f) } }
+      : f,
+  );
+}
+
 export function mergeYear(
   base: PolityFeature[],
   overlays: OverlayFeature[],
@@ -421,9 +533,11 @@ export function mergeYear(
       },
     });
   }
-  return visibleGroups(
-    rows,
-    result,
-    JSON.stringify(active.map((f) => recipeVersion(f.properties, year))),
+  return preferOverlays(
+    visibleGroups(
+      rows,
+      result,
+      JSON.stringify(active.map((f) => recipeVersion(f.properties, year))),
+    ),
   );
 }

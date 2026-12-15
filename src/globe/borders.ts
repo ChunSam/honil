@@ -9,6 +9,8 @@ export function borderPaths({
   geometry,
   properties: p,
 }: PolityFeature): BorderPath[] {
+  if (p.baseSegments)
+    return p.baseSegments.map((points) => ({ points, dashed: false }));
   if (p.source !== "overlay") return [];
   if (
     p.confidence === 1 &&
