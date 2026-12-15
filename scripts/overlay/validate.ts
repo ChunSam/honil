@@ -1,3 +1,4 @@
+import { geoArea, geoContains } from "d3-geo";
 import { z } from "zod";
 import type { Feature, Polygon } from "geojson";
 import { SLIDER_MIN_YEAR, SLIDER_MAX_YEAR } from "../../src/data/epochs.ts";
@@ -22,6 +23,7 @@ export const theoryRegistry = z
         return count >= 2 && count <= 3;
       }, "Expected 2–3 sentences"),
       default: z.boolean(),
+      requiresOverlay: z.literal(true).optional(),
       from: year,
       to: year,
       sources: z.array(z.strictObject({ title: text, url })).min(1),
@@ -53,15 +55,16 @@ export const theoryRegistry = z
           message: key + " needs exactly one default",
         });
   });
+const place = z.object({
+  kind: z.literal("place"),
+  name_ko: text,
+  wikidata: qid,
+  source: url,
+});
 const anchors = z
   .array(
     z.discriminatedUnion("kind", [
-      z.object({
-        kind: z.literal("place"),
-        name_ko: text,
-        wikidata: qid,
-        source: url,
-      }),
+      place,
       z.object({
         kind: z.literal("river"),
         name_ko: text,
@@ -74,7 +77,11 @@ const anchors = z
         name_ko: text.optional(),
         source: url.optional(),
       }),
-      z.object({ kind: z.literal("gap"), note: text }),
+      z.object({
+        kind: z.literal("gap"),
+        note: text,
+        inside: z.array(place).min(1).optional(),
+      }),
     ]),
   )
   .min(2);
@@ -97,9 +104,11 @@ const properties = period.extend({
   reviewed: z.boolean(),
   sources: z.array(z.object({ title: text, url, license: text })).min(1),
   anchors,
+  clipOnly: z.literal(true).optional(),
   removeOnly: z.literal(false).optional(),
 });
 const removal = properties.extend({
+  clipOnly: z.never().optional(),
   removeOnly: z.literal(true),
   theory: slug,
   replaces: z.array(qid).min(1),
@@ -195,6 +204,17 @@ export function parseRecipes(files: { file: string; text: string }[]) {
         issues.push({ file, id, level: "error", message });
       }
       const result = recipe.safeParse(feature);
+      if (
+        p?.clipOnly &&
+        (p.wikidata !== undefined ||
+          !p.theory ||
+          !p.replaces?.length ||
+          p.confidence !== 1 ||
+          !p.note_ko?.trim?.())
+      )
+        error(
+          "A clip needs a theory, targets, confidence 1, a note and no new polity",
+        );
       for (const issue of result.error?.issues ?? [])
         error((issue.path.join(".") || "Feature") + ": " + issue.message);
       if (id === p?.id) {
@@ -306,6 +326,24 @@ export function validate(
       if (problem) {
         error(problem);
         continue;
+      }
+      // Interior witnesses constrain which side of an uncertain join is
+      // included. Putting a fortress on the line makes containment unstable.
+      for (const anchor of anchors) {
+        if (anchor.kind !== "gap" || !anchor.inside) continue;
+        const region: Polygon = { type: "Polygon", coordinates: [ring] };
+        if (geoArea(region) > 2 * Math.PI)
+          region.coordinates = [ring.slice().reverse()];
+        for (const site of anchor.inside) {
+          const point = places[site.wikidata];
+          if (!point)
+            error(
+              placeErrors.get(site.wikidata) ??
+                "Missing place " + site.wikidata,
+            );
+          else if (!geoContains(region, point))
+            error("Expected interior place " + site.wikidata);
+        }
       }
       if (period && period.from <= period.to) {
         for (const other of previous) {

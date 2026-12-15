@@ -55,7 +55,7 @@ function renderEvidence(
   }
   if (row.unsupportedShare && row.unsupportedShare > 0)
     paragraph(
-      `근거 없는 경계 비율: ${Math.round(row.unsupportedShare * 100)}%`,
+      `${row.clipOnly ? "제외 구역의 " : ""}근거 없는 경계 비율: ${Math.round(row.unsupportedShare * 100)}%`,
     );
   paragraph("출처");
   container.append(sourceList(row.sources ?? []));

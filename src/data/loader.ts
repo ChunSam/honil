@@ -15,6 +15,7 @@ type EpochEntry = Epoch & { file: string };
 type Polity = Partial<
   Pick<
     OverlayFeature["properties"],
+    | "clipOnly"
     | "theory"
     | "note_ko"
     | "confidence"

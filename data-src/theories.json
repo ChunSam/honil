@@ -114,5 +114,50 @@
         "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002202415"
       }
     ]
+  },
+  {
+    "group": "goguryeo-south",
+    "group_name_ko": "고구려의 남쪽 경계",
+    "to": 500,
+    "from": 479,
+    "id": "goguryeo-south-bay",
+    "default": true,
+    "name_ko": "한강 이남 지배설",
+    "description_ko": "고구려는 475년에 백제의 수도 한성을 함락했어요. 그 뒤에도 한강 이남을 다스려 서쪽으로는 아산만과 남양만 일대까지 세력을 넓혔다고 보는 견해예요. 지도에서는 한강과 차령산맥 사이를 비교해요.",
+    "sources": [
+      {
+        "title": "우리역사넷 · 신편 한국사 · 한강유역의 상실",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_005_0030_0040_0010"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 장수왕",
+        "url": "https://encykorea.aks.ac.kr/Article/E0048605"
+      },
+      {
+        "title": "장창은 · 475~551년 한강 유역 영역변천사 연구동향 (2015, 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001988070"
+      }
+    ]
+  },
+  {
+    "group": "goguryeo-south",
+    "group_name_ko": "고구려의 남쪽 경계",
+    "to": 500,
+    "from": 479,
+    "id": "goguryeo-south-han",
+    "requiresOverlay": true,
+    "default": false,
+    "name_ko": "한강 이남 완충 지대설",
+    "description_ko": "백제 동성왕 때 백제가 반격하면서 한강과 차령산맥 사이에 완충 지대가 생겼다고 보는 견해예요. 이곳은 두 나라 중 어느 쪽이 다스렸는지 확실하지 않아 지도에서 비워 두었어요.",
+    "sources": [
+      {
+        "title": "장창은 · 5~6세기 고구려의 남하와 한강 유역의 영역향방 (2010, 영문 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001504295"
+      },
+      {
+        "title": "장창은 · 475~551년 한강 유역 영역변천사 연구동향 (2015, 초록)",
+        "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001988070"
+      }
+    ]
   }
 ]

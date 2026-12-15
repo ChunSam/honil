@@ -52,7 +52,13 @@ export async function validateOverlay(
     ? await politySpans(raw).catch(asError)
     : new Map();
   const anchors = input.rows.flatMap((r) => r.anchors ?? []);
-  const ids = anchors.flatMap((a) => (a.kind === "place" ? [a.wikidata] : []));
+  const ids = anchors.flatMap((a) =>
+    a.kind === "place"
+      ? [a.wikidata]
+      : a.kind === "gap"
+        ? (a.inside?.map((site) => site.wikidata) ?? [])
+        : [],
+  );
   const { places, errors } = await loadPlaces(raw, ids).catch((error) => ({
     places: {},
     errors: new Map(ids.map((id) => [id, `Wikidata ${id}: ${error}`])),
