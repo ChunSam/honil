@@ -1,4 +1,4 @@
-# Awaiting human review
+**Approved by the human reviewer on 2026-12-15 (`reviewed: true`) for `joseon-1595` and `joseon-1636`.**
 
 ## Joseon during the invasions
 
