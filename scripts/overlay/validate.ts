@@ -1,6 +1,6 @@
 import type clipping from "polygon-clipping";
 import type { PolityFeature } from "../../src/data/loader";
-import { maskIntersection } from "../../src/data/merge.ts";
+import { relabelFootprint } from "../../src/data/merge.ts";
 import { geoArea, geoContains } from "d3-geo";
 import { z } from "zod";
 import type { Feature, Polygon } from "geojson";
@@ -67,7 +67,7 @@ const place = z.object({
 const anchors = z
   .array(
     z.discriminatedUnion("kind", [
-      place,
+      place.extend({ includeIsland: z.literal(true).optional() }),
       z.object({
         kind: z.literal("river"),
         name_ko: text,
@@ -111,6 +111,7 @@ const properties = period.extend({
   anchors,
   clipOnly: z.literal(true).optional(),
   relabel: z.literal(true).optional(),
+  wholePartsThrough: year.optional(),
   removeOnly: z.literal(false).optional(),
 });
 const removal = properties.extend({
@@ -133,10 +134,10 @@ type Properties = z.infer<typeof recipe>["properties"];
 type Span = { polityFrom: number; polityTo: number };
 export type Overlay = Feature<
   Polygon | null,
-  Properties & { unsupportedSegments: Point[][] } & Pick<
-      ReturnType<typeof assemble>,
-      "segments" | "unsupportedShare"
-    >
+  Properties & {
+    islands?: clipping.MultiPolygon;
+    unsupportedSegments: Point[][];
+  } & Pick<ReturnType<typeof assemble>, "segments" | "unsupportedShare">
 >;
 type Location = { file: string; id: string };
 type Issue = Location & { level: "error" | "warning"; message: string };
@@ -210,6 +211,13 @@ export function parseRecipes(files: { file: string; text: string }[]) {
         issues.push({ file, id, level: "error", message });
       }
       const result = recipe.safeParse(feature);
+      if (
+        p?.wholePartsThrough !== undefined &&
+        (!p.relabel ||
+          p.wholePartsThrough < p.from ||
+          p.wholePartsThrough > p.to)
+      )
+        error("wholePartsThrough must fall within a relabel period");
       if (p?.relabel && (p.clipOnly || !p.replaces?.length))
         error("A relabel needs replaces and cannot be clipOnly");
       if (
@@ -327,6 +335,21 @@ export function validate(
         places,
         layers instanceof Error ? { rivers: [], coasts: [] } : layers,
       );
+      const islands: clipping.MultiPolygon = [];
+      for (const a of anchors) {
+        if (a.kind !== "place" || !a.includeIsland) continue;
+        if (!properties?.relabel || replaces.length !== 1)
+          throw new Error("An island supplement requires one relabel target");
+        if (layers instanceof Error) throw layers;
+        const island = assemble([a, { kind: "coast" }], places, layers).ring;
+        const issue = ringError(island);
+        if (issue) throw new Error(issue);
+        islands.push([
+          geoArea({ type: "Polygon", coordinates: [island] }) > 2 * Math.PI
+            ? island.slice().reverse()
+            : island,
+        ]);
+      }
       if (unsupportedShare > 0.5)
         issues.push({
           file,
@@ -375,6 +398,7 @@ export function validate(
           geometry: { type: "Polygon", coordinates: [ring] },
           properties: {
             ...properties,
+            ...(islands.length ? { islands } : {}),
             ...(properties.wikidata && !(polities instanceof Error)
               ? polities.get(properties.wikidata)
               : undefined),
@@ -400,6 +424,7 @@ export function relabelConflicts(
     geometry: PolityFeature["geometry"];
     properties: { id: string; wikidata: string };
   }[],
+  year?: number,
 ) {
   const footprints = features.map(({ properties: p, geometry }) => {
     if (!geometry) return [];
@@ -407,13 +432,23 @@ export function relabelConflicts(
     return base.flatMap((row) =>
       p.replaces.includes(row.properties.id) ||
       p.replaces.includes(row.properties.wikidata)
-        ? maskIntersection(row.geometry, geometry)
+        ? relabelFootprint(row.geometry, geometry, p, year ?? p.from)
         : [],
     );
   });
   const conflicts: string[] = [];
   for (const [i, { properties: p }] of features.entries()) {
     if (!p.relabel) continue;
+    for (const island of p.islands ?? []) {
+      if (
+        base.some(({ geometry: g }) =>
+          (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(
+            (part) => areasOverlap(island, part as clipping.Polygon),
+          ),
+        )
+      )
+        conflicts.push(p.id + " island overlaps base land");
+    }
     for (const [j, { properties: q }] of features.entries()) {
       if (
         i === j ||

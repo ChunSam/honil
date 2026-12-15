@@ -1,0 +1,163 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "japanese-rule-1910",
+    "wikidata": "Q503585",
+    "name_ko": "일제 강점기의 한국",
+    "name_en": "Korea under Japanese rule",
+    "from": 1911,
+    "to": 1945,
+    "polityFrom": 1910,
+    "polityTo": 1945,
+    "relabel": true,
+    "wholePartsThrough": 1931,
+    "replaces": ["Q188712"],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": false,
+    "note_ko": "1910년 일제는 대한 제국을 강제로 병합해 국권을 강탈했어요. 일제는 조선 총독부를 통해 한국을 식민 통치했어요. 우리나라는 1945년 8월 15일에 광복을 맞았고, 이 지도의 1945년 화면은 광복 전의 모습을 보여 줘요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 일제강점기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047318",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "우리역사넷 · 역대 국사교과서 · 국권 강탈과 식민 통치",
+        "url": "https://contents.history.go.kr/front/ta/view.do?levelId=ta_h62_0040_0020_0010",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 광복절",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005138",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 울릉군",
+        "url": "https://encykorea.aks.ac.kr/Article/E0040438",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 압록강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035176",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 두만강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016995",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Cliopatria v0.2.2 · 일제 강점기 한국 영역 분리",
+        "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "place",
+        "wikidata": "Q706910",
+        "name_ko": "황금평",
+        "source": "https://www.wikidata.org/wiki/Q706910"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 하류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q16181704",
+        "name_ko": "삭주 수풍",
+        "source": "https://www.wikidata.org/wiki/Q16181704"
+      },
+      {
+        "kind": "gap",
+        "note": "수풍과 벽동 사이에서 자료의 강줄기가 나뉘어 물길을 그대로 이을 수 없다."
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q706030",
+        "name_ko": "벽동",
+        "source": "https://www.wikidata.org/wiki/Q706030"
+      },
+      {
+        "kind": "river",
+        "name_en": "Yalu",
+        "ne_id": "row:978",
+        "name_ko": "압록강 중·상류",
+        "source": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q714023",
+        "name_ko": "백두산 천지",
+        "source": "https://www.wikidata.org/wiki/Q714023"
+      },
+      {
+        "kind": "river",
+        "name_en": "Tumen",
+        "name_ko": "두만강",
+        "source": "https://encykorea.aks.ac.kr/Article/E0016995"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q712037",
+        "name_ko": "녹둔도",
+        "source": "https://www.wikidata.org/wiki/Q712037"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q41172",
+        "name_ko": "울릉도",
+        "source": "https://www.wikidata.org/wiki/Q41172",
+        "includeIsland": true
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q52052",
+        "name_ko": "대한해협",
+        "source": "https://www.wikidata.org/wiki/Q52052"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q490572",
+        "name_ko": "태종대",
+        "source": "https://www.wikidata.org/wiki/Q490572"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q12625354",
+        "name_ko": "통영 홍도",
+        "source": "https://www.wikidata.org/wiki/Q12625354"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q624569",
+        "name_ko": "남해",
+        "source": "https://www.wikidata.org/wiki/Q624569"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q27010",
+        "name_ko": "이어도",
+        "source": "https://www.wikidata.org/wiki/Q27010"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q37960",
+        "name_ko": "황해",
+        "source": "https://www.wikidata.org/wiki/Q37960"
+      },
+      {
+        "kind": "place",
+        "wikidata": "Q52059",
+        "name_ko": "서한만",
+        "source": "https://www.wikidata.org/wiki/Q52059"
+      }
+    ]
+  }
+}

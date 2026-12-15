@@ -4,7 +4,7 @@ import type { Polygon, MultiPolygon, Position } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import { feature } from "topojson-client";
 import { findEpoch, type Epoch } from "../../src/data/epochs.ts";
-import { maskIntersection } from "../../src/data/merge.ts";
+import { relabelFootprint } from "../../src/data/merge.ts";
 import { toPolities } from "../../src/data/loader.ts";
 import type { Overlay } from "../build-overlay.ts";
 import type { Layers, Point } from "./assemble.ts";
@@ -20,6 +20,7 @@ export function reviewSvg(
   places: Record<string, Point>,
   land: Area[],
   polities: Comparison[],
+  year = overlay.properties.from,
 ) {
   const { properties: p, geometry } = overlay;
   const outlines = polities.filter((f) =>
@@ -27,7 +28,7 @@ export function reviewSvg(
   );
   const selected =
     p.relabel && geometry
-      ? outlines.flatMap((f) => maskIntersection(f.geometry, geometry))
+      ? outlines.flatMap((f) => relabelFootprint(f.geometry, geometry, p, year))
       : [];
   const ring = geometry?.coordinates[0] ?? [];
   const bounds = geometry
@@ -154,7 +155,7 @@ export function reviewSvg(
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif" font-size="14">
 <rect width="960" height="760" fill="white"/>
-<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · ${geometry ? `${p.relabel ? "청록 면 이름 변경 · 마스크 " : ""}초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria` : "보라색 Cliopatria 영역만 삭제 · 새 경계 없음"}</text>
+<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${year < 0 ? "기원전 " : ""}${Math.abs(year)}년 · ${geometry ? `${p.relabel ? "청록 면 이름 변경 · 마스크 " : ""}초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria` : "보라색 Cliopatria 영역만 삭제 · 새 경계 없음"}</text>
 <svg y="40" width="960" height="600" viewBox="0 40 960 600" overflow="hidden">
 <rect y="40" width="960" height="600" fill="#e1f2ff"/>
 <g fill="#f4efde" fill-rule="evenodd">${land.map((g) => `<path d="${area(g)}"/>`).join("")}</g>
@@ -187,17 +188,25 @@ export async function writeReviews(
   const dir = join(root, "docs/review/overlay");
   await mkdir(dir, { recursive: true });
   for (const f of features) {
-    const epoch = findEpoch(epochs, f.properties.from);
-    if (!epoch && f.properties.replaces.length)
-      throw new Error("No comparison epoch for " + f.properties.id);
-    const polities = epoch ? toPolities(await read(epoch.file)) : [];
-    const svg = reviewSvg(
-      f,
-      layers,
-      places,
-      land.features.map((f) => f.geometry as Area),
-      polities,
-    );
-    await writeFile(join(dir, f.properties.id + ".svg"), svg);
+    const { from, to, wholePartsThrough } = f.properties;
+    const years = [from];
+    if (wholePartsThrough !== undefined && wholePartsThrough < to)
+      years.push(wholePartsThrough + 1);
+    for (const year of years) {
+      const epoch = findEpoch(epochs, year);
+      if (!epoch && f.properties.replaces.length)
+        throw new Error("No comparison epoch for " + f.properties.id);
+      const polities = epoch ? toPolities(await read(epoch.file)) : [];
+      const svg = reviewSvg(
+        f,
+        layers,
+        places,
+        land.features.map((f) => f.geometry as Area),
+        polities,
+        year,
+      );
+      const suffix = year === from ? "" : "-" + year;
+      await writeFile(join(dir, f.properties.id + suffix + ".svg"), svg);
+    }
   }
 }

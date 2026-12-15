@@ -18,6 +18,8 @@ export type OverlayFeature = Feature<
     | "theory"
     | "clipOnly"
     | "relabel"
+    | "wholePartsThrough"
+    | "islands"
     | "replaces"
     | "reviewed"
     | "note_ko"
@@ -87,7 +89,7 @@ function asArea(parts: clipping.MultiPolygon): Area {
     : { type: "MultiPolygon", coordinates: parts };
 }
 
-export function maskIntersection(geometry: Area, mask: Polygon) {
+function maskIntersection(geometry: Area, mask: Polygon) {
   return clipping.intersection(
     geometry.coordinates as clipping.MultiPolygon | clipping.Polygon,
     mask.coordinates as clipping.Polygon,
@@ -118,18 +120,42 @@ function covers(paths: number[][][], a: clipping.Pair, b: clipping.Pair) {
   );
 }
 
+function partsOf(geometry: Area) {
+  return (
+    geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
+  ) as clipping.MultiPolygon;
+}
+
+function wholeParts(p: Recipe, year: number) {
+  return p.wholePartsThrough !== undefined && year <= p.wholePartsThrough;
+}
+
+// Conflict checks and SVGs need only the selected footprint.
+export function relabelFootprint(
+  geometry: Area,
+  mask: Polygon,
+  p: Recipe,
+  year: number,
+) {
+  const selected = wholeParts(p, year)
+    ? partsOf(geometry).filter(
+        (coordinates) =>
+          maskIntersection({ type: "Polygon", coordinates }, mask).length,
+      )
+    : maskIntersection(geometry, mask);
+  if (selected.length && p.islands) selected.push(...p.islands);
+  return selected;
+}
+
 function relabel(
   row: PolityFeature,
   mask: Polygon,
   p: Recipe,
+  year: number,
 ): PolityFeature[] {
   const outside: clipping.MultiPolygon = [],
     inside: clipping.MultiPolygon = [];
-  const original = (
-    row.geometry.type === "Polygon"
-      ? [row.geometry.coordinates]
-      : row.geometry.coordinates
-  ) as clipping.MultiPolygon;
+  const original = partsOf(row.geometry);
   // Clip each touched component directly against the same mask. Passing the
   // entire multipart row to difference can dissolve unrelated islands.
   for (const part of original) {
@@ -138,12 +164,20 @@ function relabel(
       outside.push(part);
       continue;
     }
+    // A separate base component already has its own frontier. Recutting
+    // it along a finer river would leave isolated fragments behind.
+    if (wholeParts(p, year)) {
+      inside.push(part);
+      continue;
+    }
     inside.push(...wind(cut));
+
     outside.push(
       ...wind(clipping.difference(part, mask.coordinates as clipping.Polygon)),
     );
   }
   if (!inside.length) return [row];
+  if (p.islands) inside.push(...p.islands);
   const inherited = original.flat();
   let total = 0,
     unsupported = 0;
@@ -342,7 +376,9 @@ export function mergeYear(
       (row.properties.source === "cliopatria" || row.properties.clipOnly) &&
       (p.replaces.includes(row.properties.id) ||
         p.replaces.includes(row.properties.wikidata))
-        ? (p.relabel ? relabel : subtractMask)(row, geometry, p)
+        ? p.relabel
+          ? relabel(row, geometry, p, year)
+          : subtractMask(row, geometry, p)
         : [row],
     );
   }
