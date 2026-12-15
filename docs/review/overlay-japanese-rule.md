@@ -1,4 +1,4 @@
-# Awaiting human review
+**Approved by the human reviewer on 2026-12-15 (`reviewed: true`) for `japanese-rule-1910`.**
 
 ## Korea under Japanese rule · 1911–1945
 
