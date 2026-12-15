@@ -12,11 +12,14 @@ override layer for East Asia. The plan and task list live in `docs/PLAN.md`.
     and (b) natural features (rivers, ridges, coastlines) taken from Natural Earth geometry.
   - Every polygon lists its anchors in `anchors`; segments joining anchors with no evidence are
     marked `"unsupported": true`.
-  - Never set `reviewed: true`; only a human does that after checking. Unreviewed polygons are
-    excluded from production builds, and their `confidence` is at most 2.
-  (enforced by `scripts/validate-overlay.ts` once Task 3-3 lands; advisory until then)
+  - Submit new or materially changed recipes (geometry, years, sources, theory, notes,
+    `replaces`) with `reviewed: false` and `confidence` at most 2. Set or keep `reviewed: true`
+    only after the user has seen the preview and approved those exact recipes in chat; approval
+    to implement or merge is not enough, and it never carries over to later changes. (advisory)
+  - `scripts/validate-overlay.ts` enforces the fields and the confidence cap; production builds
+    drop unreviewed polygons. CI fails while a `docs/review/*.md` opens with "Awaiting human review".
 - Any new historical fact (year, territory, event) must carry a source URL in the same change.
-  No source, no addition. (advisory; enforced for overlays by `validate-overlay.ts` after 3-3)
+  No source, no addition. (advisory; enforced for overlays by `validate-overlay.ts`)
 - Source priority: public/academic Korean sources first (우리역사넷 contents.history.go.kr,
   한국민족문화대백과사전 encykorea.aks.ac.kr, Britannica, etc.). Wikipedia is allowed only as a
   secondary source for world (non-Korean) history events. (advisory)
@@ -28,6 +31,10 @@ override layer for East Asia. The plan and task list live in `docs/PLAN.md`.
 - Never edit `data-raw/` or `public/data/` by hand. Regenerate them with `scripts/`. (advisory)
 - Write the test before the code for any data transform or lookup logic
   (epoch lookup, merge, validation). (advisory)
+- Tests that use live recipes derive the expected production result from each recipe's `reviewed`
+  flag, so approval does not break them. Cover both states with synthetic fixtures. (advisory)
+- Before merging a rendering or geometry change, Claude opens the changed years in a browser and
+  reports any changed view left unchecked. Area tests passed while 1431 drew a grey sea. (advisory)
 
 ## Style
 - Language split:
@@ -43,6 +50,8 @@ override layer for East Asia. The plan and task list live in `docs/PLAN.md`.
 
 ## Operational Notes
 - When a Task is done, tick its checkbox in `docs/PLAN.md` in the same PR.
+- Merge with `scripts/ship.sh PR` once the user has agreed to the merge: it ties CI and the
+  deploy to the exact commits.
 - Audience: middle/high school students and teachers. Event and description copy: 2–3 Korean
   sentences, prioritizing events in middle school 『역사』 and high school 『한국사』/『세계사』.
 - Events (`data-src/events/`) and manual name translations: Claude drafts with sources, a human

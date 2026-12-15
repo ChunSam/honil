@@ -15,7 +15,7 @@ I used prose in 우리역사넷's [western][west] and [eastern][east] accounts a
 
 ## [1400 · joseon-1392](overlay/joseon-1392.svg)
 
-[Recipe](../../data-src/overlay/joseon-1392.json) · 1392–1408 · replaces `Q28208`, `Q28179` · confidence **1** · **9.95% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/joseon-1392.json) · 1392–1408 · replaces `Q28208`, `Q28179` · confidence **1** · **9.95% unsupported** · unreviewed when drafted.
 
 | Order | Anchor                                                                     | Evidence and limits                                                                                                                                                                                             |
 | ----- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ I used prose in 우리역사넷's [western][west] and [eastern][east] accounts a
 
 ## [1449 · joseon-1449](overlay/joseon-1449.svg)
 
-[Recipe](../../data-src/overlay/joseon-1449.json) · 1449–1454 · replaces `Q28179` · confidence **2** · **4.02% unsupported** · unreviewed.
+[Recipe](../../data-src/overlay/joseon-1449.json) · 1449–1454 · replaces `Q28179` · confidence **2** · **4.02% unsupported** · unreviewed when drafted.
 
 | Order | Anchor                                                          | Evidence and limits                                                                                                                                                                                                                                                                                                         |
 | ----- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ Each decoded base MultiPolygon has exactly two exteriors, the mainland and Jeju.
 
 The new polygon measures 1,869 km² and intersects the generalized base island over 1,767 km². The previous 1,773 km² estimate measured base coverage on [10m land][fine] in the wider 126–127°E, 33–33.8°N box. The 110m display land mask omits Jeju, so the diagnostic totals above are unchanged. The globe draws polity polygons independently of that mask.
 
-Both island recipes are unreviewed, with confidence 1 and 2 respectively. Each inherits its mainland's dates, theory and polity ID by matching those fields explicitly. Only the mainland lists replacements. `mergeYear` hides the union of active replacements before appending each feature once. Separate overlay IDs preserve both geometries while the shared polity ID controls colour and selection. Review the pair together since production filters each feature independently.
+Both island recipes were unreviewed when drafted, with confidence 1 and 2 respectively. Each inherits its mainland's dates, theory and polity ID by matching those fields explicitly. Only the mainland lists replacements. `mergeYear` hides the union of active replacements before appending each feature once. Separate overlay IDs preserve both geometries while the shared polity ID controls colour and selection. Review the pair together since production filters each feature independently.
 
 [j1]: ../../data-src/overlay/joseon-1392-jeju.json
 [j2]: ../../data-src/overlay/joseon-1449-jeju.json

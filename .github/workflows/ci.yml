@@ -22,6 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      # Fails on purpose while a PR still waits for the human reviewer.
+      - run: npm run validate:reviews
       - uses: actions/cache@v6
         with:
           path: data-raw/

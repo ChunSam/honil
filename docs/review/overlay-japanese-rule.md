@@ -2,7 +2,7 @@
 
 ## Korea under Japanese rule · 1911–1945
 
-[1911 SVG](overlay/japanese-rule-1910.svg) · [1932 SVG](overlay/japanese-rule-1910-1932.svg) · [recipe](../../data-src/overlay/japanese-rule-1910.json) · [Q503585](https://www.wikidata.org/wiki/Q503585). Confidence **2**, no theory switch, excluded from production pending review.
+[1911 SVG](overlay/japanese-rule-1910.svg) · [1932 SVG](overlay/japanese-rule-1910-1932.svg) · [recipe](../../data-src/overlay/japanese-rule-1910.json) · [Q503585](https://www.wikidata.org/wiki/Q503585). Confidence **2**, no theory switch, excluded from production until it was approved.
 
 **일제 강점기의 한국** identifies the place and the period of colonial rule. [일제강점기](https://encykorea.aks.ac.kr/Article/E0047318) gives 1910–1945, used for `polityFrom` and `polityTo`. Q503585 identifies Korea under Japanese rule. Q188712 identifies the empire. The [textbook archived by 우리역사넷](https://contents.history.go.kr/front/ta/view.do?levelId=ta_h62_0040_0020_0010) describes the seizure of sovereignty and the Government-General. [광복절](https://encykorea.aks.ac.kr/Article/E0005138) dates liberation to 15 August 1945. The note explains why the 1945 map shows the pre-liberation situation. Check the wording against current authorized textbooks.
 

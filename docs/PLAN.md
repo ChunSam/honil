@@ -146,7 +146,7 @@ Geometry is always generated, never hand-written. See the synthetic
 
 **Rules**
 - Start with cited documentary descriptions. Include at least one source. Never guess
-  coordinates or trace maps. Only a human can set `reviewed` to true. Until then,
+  coordinates or trace maps. `reviewed` becomes true only after human approval. Until then,
   confidence is at most 2.
 - Optional `wikidata` links color, Korean name lookup, selection and the full
   Cliopatria polity span across border changes. Fall back to the recipe ID,
@@ -265,7 +265,7 @@ honil/
 - [x] **3-5** First override data: Three Kingdoms (Goguryeo, Baekje, Silla, Gaya),
   Balhae / Unified Silla, Goryeo, early Joseon. 2–3 representative borders per period.
   Claude builds each from evidence (textbook-common description → anchors → polygon) with
-  `reviewed: false`; the human checks the review screenshots and sets `reviewed: true`.
+  `reviewed: false`; the human checks the review screenshots and approves; Claude then records `reviewed: true`.
   One period per PR keeps reviews small. Balhae was withdrawn for thin evidence (see
   `docs/review/overlay-balhae-unified-silla.md`) and stays on the Cliopatria base for now
 - [x] **3-6** Polity panel shows `note_ko`, `confidence`, and source links. Borders with
@@ -334,7 +334,7 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
 | Cliopatria license forbids commercial use | Check in Phase 0. If blocked, launch non-commercial or swap the source |
 | East Asia border disputes (Lelang, Goguryeo/Balhae extent, 동해/독도) | Sources required, theory toggle, confidence display, criteria stated on the About page |
 | Disagreement even within "Korean view" (academia vs. fringe) | Default to the mainstream textbook view; offer other theories as toggles and say so |
-| Claude-built borders look precise but are wrong | Evidence-only pipeline with recorded `anchors`, unsupported segments marked, `reviewed` set only by a human, unreviewed polygons excluded from production |
+| Claude-built borders look precise but are wrong | Evidence-only pipeline with recorded `anchors`, unsupported segments marked, `reviewed` set only after human approval, unreviewed polygons excluded from production |
 | Override workload explodes | MVP limited to Three Kingdoms – early Joseon, 2–3 representative borders per period |
 | Large source data makes the app slow | Epoch split + simplification + lazy load; numeric targets in exit criteria |
 | Gaps/overlaps where overlay meets base layer | Consider cutting overlay areas out of the base layer (difference) at merge; visual checklist |
