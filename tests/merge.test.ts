@@ -236,3 +236,101 @@ it("keeps short joins legible and spaces longer dashes consistently", () => {
       ]),
   );
 });
+
+it("partitions only the matched row, preserving split base edges and mesh identity", () => {
+  const target = row(q);
+  target.geometry = {
+    type: "Polygon",
+    coordinates: [
+      [
+        [0, 0],
+        [0, 1],
+        [3, 1],
+        [3, 0],
+        [0, 0],
+      ],
+    ],
+  };
+  const base = mergeYear([target], [], 0, null);
+  const mask = {
+    ...overlay,
+    properties: {
+      ...overlay.properties,
+      relabel: true as const,
+      wikidata: undefined,
+      confidence: 2,
+    },
+  };
+  const [rest, inside] = mergeYear(base, [mask], 1, null);
+  expect(rest.properties).toEqual(base[0].properties);
+  expect(inside.properties).toMatchObject({
+    name: "가상국",
+    source: "overlay",
+    originalName: "Fiction",
+    sources: evidence.sources,
+  });
+  const paths = borderPaths(inside);
+  expect(paths.filter((p) => p.dashed).map((p) => p.points)).toEqual([
+    [
+      [0, 0],
+      [1, 1],
+    ],
+  ]);
+  expect(
+    paths.filter((p) => !p.dashed).flatMap((p) => p.points),
+  ).toContainEqual([2, 1]);
+  expect(inside.properties.unsupportedShare).toBeCloseTo(
+    Math.SQRT2 / (4 + Math.SQRT2),
+  );
+  const reuse = createPolityReuse();
+  reuse(base);
+  expect(reuse([rest, inside])[0]).toBe(rest);
+  expect(mergeYear([], [mask], 1, null)).toEqual([]);
+});
+
+it("retains provenance changes on a straight mask cut across a base polygon", () => {
+  const target = row(q);
+  target.geometry = {
+    type: "Polygon",
+    coordinates: [
+      [
+        [-1, -1],
+        [-1, 3],
+        [3, 3],
+        [3, -1],
+        [-1, -1],
+      ],
+    ],
+  };
+  const points: [number, number][] = [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [2, 2],
+    [0, 0],
+  ];
+  const mask = {
+    ...overlay,
+    geometry: { ...geometry, coordinates: [points] },
+    properties: {
+      ...overlay.properties,
+      relabel: true as const,
+      unsupportedSegments: [points.slice(0, 2)],
+      segments: [
+        { anchor: 0, start: 0, end: 1, unsupported: true },
+        { anchor: 1, start: 1, end: 4, unsupported: false },
+      ],
+    },
+  };
+  const [rest, inside] = mergeYear([target], [mask], 1, null);
+  expect(rest.geometry.coordinates).toHaveLength(2);
+  expect(borderPaths(inside).filter((path) => path.dashed)).toEqual([
+    {
+      points: [
+        [1, 0],
+        [0, 0],
+      ],
+      dashed: true,
+    },
+  ]);
+});

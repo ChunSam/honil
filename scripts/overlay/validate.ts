@@ -1,9 +1,12 @@
+import type clipping from "polygon-clipping";
+import type { PolityFeature } from "../../src/data/loader";
+import { maskIntersection } from "../../src/data/merge.ts";
 import { geoArea, geoContains } from "d3-geo";
 import { z } from "zod";
 import type { Feature, Polygon } from "geojson";
 import { SLIDER_MIN_YEAR, SLIDER_MAX_YEAR } from "../../src/data/epochs.ts";
 import { assemble, type Layers, type Point } from "./assemble.ts";
-import { overlaps, ringError } from "./geometry.ts";
+import { areasOverlap, overlaps, ringError } from "./geometry.ts";
 
 const text = z.string().regex(/\S/);
 const url = z.url({ protocol: /^https?$/ }).regex(/^https?:\/\/[^/\s]/i);
@@ -91,6 +94,8 @@ const period = z.object({
   theory: z.string().nullable(),
 });
 const properties = period.extend({
+  polityFrom: z.int().optional(),
+  polityTo: z.int().optional(),
   id: z.string().regex(/^[\w-]+$/),
   wikidata: z
     .string()
@@ -105,10 +110,12 @@ const properties = period.extend({
   sources: z.array(z.object({ title: text, url, license: text })).min(1),
   anchors,
   clipOnly: z.literal(true).optional(),
+  relabel: z.literal(true).optional(),
   removeOnly: z.literal(false).optional(),
 });
 const removal = properties.extend({
   clipOnly: z.never().optional(),
+  relabel: z.never().optional(),
   removeOnly: z.literal(true),
   theory: slug,
   replaces: z.array(qid).min(1),
@@ -126,8 +133,7 @@ type Properties = z.infer<typeof recipe>["properties"];
 type Span = { polityFrom: number; polityTo: number };
 export type Overlay = Feature<
   Polygon | null,
-  Properties &
-    Partial<Span> & { unsupportedSegments: Point[][] } & Pick<
+  Properties & { unsupportedSegments: Point[][] } & Pick<
       ReturnType<typeof assemble>,
       "segments" | "unsupportedShare"
     >
@@ -204,6 +210,8 @@ export function parseRecipes(files: { file: string; text: string }[]) {
         issues.push({ file, id, level: "error", message });
       }
       const result = recipe.safeParse(feature);
+      if (p?.relabel && (p.clipOnly || !p.replaces?.length))
+        error("A relabel needs replaces and cannot be clipOnly");
       if (
         p?.clipOnly &&
         (p.wikidata !== undefined ||
@@ -223,6 +231,10 @@ export function parseRecipes(files: { file: string; text: string }[]) {
       }
       if (Number.isInteger(p?.from) && Number.isInteger(p?.to) && p.from > p.to)
         error("from must be <= to");
+      if (Number.isInteger(p?.polityFrom) && p.polityFrom > p.from)
+        error("polityFrom must be <= from");
+      if (Number.isInteger(p?.polityTo) && p.polityTo < p.to)
+        error("polityTo must be >= to");
       if (
         p?.reviewed !== true &&
         typeof p?.confidence === "number" &&
@@ -345,7 +357,7 @@ export function validate(
             error("Expected interior place " + site.wikidata);
         }
       }
-      if (period && period.from <= period.to) {
+      if (!properties?.relabel && period && period.from <= period.to) {
         for (const other of previous) {
           if (
             period.theory === other.theory &&
@@ -378,4 +390,44 @@ export function validate(
     }
   }
   return { features, issues };
+}
+
+// Evaluate each mask independently against the original epoch. Sequential
+// subtraction would conceal conflicts between recipes targeting the same row.
+export function relabelConflicts(
+  features: Overlay[],
+  base: {
+    geometry: PolityFeature["geometry"];
+    properties: { id: string; wikidata: string };
+  }[],
+) {
+  const footprints = features.map(({ properties: p, geometry }) => {
+    if (!geometry) return [];
+    if (!p.relabel) return [geometry.coordinates as clipping.Polygon];
+    return base.flatMap((row) =>
+      p.replaces.includes(row.properties.id) ||
+      p.replaces.includes(row.properties.wikidata)
+        ? maskIntersection(row.geometry, geometry)
+        : [],
+    );
+  });
+  const conflicts: string[] = [];
+  for (const [i, { properties: p }] of features.entries()) {
+    if (!p.relabel) continue;
+    for (const [j, { properties: q }] of features.entries()) {
+      if (
+        i === j ||
+        (q.relabel && j < i) ||
+        p.theory !== q.theory ||
+        p.from > q.to ||
+        q.from > p.to
+      )
+        continue;
+      if (
+        footprints[i].some((a) => footprints[j].some((b) => areasOverlap(a, b)))
+      )
+        conflicts.push(p.id + " overlaps " + q.id);
+    }
+  }
+  return conflicts;
 }

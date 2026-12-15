@@ -1,9 +1,16 @@
+import { toPolities } from "../src/data/loader.ts";
+import type { Epoch } from "../src/data/epochs.ts";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 import type { Layers } from "./overlay/assemble.ts";
 import { loadLayers, loadPlaces } from "./overlay/sources.ts";
-import { parseRecipes, theoryRegistry, validate } from "./overlay/validate.ts";
+import {
+  parseRecipes,
+  theoryRegistry,
+  validate,
+  relabelConflicts,
+} from "./overlay/validate.ts";
 
 function asError(error: unknown) {
   return error instanceof Error ? error : new Error(String(error));
@@ -84,6 +91,20 @@ export async function validateOverlay(
     const line = `${file} [${id}] ${level}: ${message}`;
     if (level === "warning") console.warn(line);
     else failures.push(line);
+  }
+  if (features.some((f) => f.properties.relabel)) {
+    const readBase = async (file: string) =>
+      JSON.parse(await readFile(join(root, "public/data/base", file), "utf8"));
+    const epochs: (Epoch & { file: string })[] = await readBase("epochs.json");
+    for (const epoch of epochs) {
+      const active = features.filter(
+        ({ properties: p }) => p.from <= epoch.end && p.to >= epoch.start,
+      );
+      if (!active.some((f) => f.properties.relabel)) continue;
+      const rows = toPolities(await readBase(epoch.file));
+      for (const problem of relabelConflicts(active, rows))
+        failures.push(epoch.file + ": " + problem);
+    }
   }
   if (failures.length) throw new Error(failures.join("\n"));
   if (physical instanceof Error) throw physical;

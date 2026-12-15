@@ -11,7 +11,8 @@ export function createPolityReuse() {
       // so the same Cliopatria row has identical geometry across epochs.
       const { id, name, from, to } = feature.properties;
       const key =
-        feature.properties.overlayId ?? JSON.stringify([id, name, from, to]);
+        feature.properties.overlayId ??
+        JSON.stringify([feature.id, id, name, from, to]);
       const matches = current.get(key) ?? [];
       let match = previous.get(key)?.[matches.length] ?? feature;
       // A cached input can itself have been reused for an earlier duplicate.

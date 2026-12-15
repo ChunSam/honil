@@ -4,6 +4,7 @@ import type { Polygon, MultiPolygon, Position } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import { feature } from "topojson-client";
 import { findEpoch, type Epoch } from "../../src/data/epochs.ts";
+import { maskIntersection } from "../../src/data/merge.ts";
 import { toPolities } from "../../src/data/loader.ts";
 import type { Overlay } from "../build-overlay.ts";
 import type { Layers, Point } from "./assemble.ts";
@@ -24,6 +25,10 @@ export function reviewSvg(
   const outlines = polities.filter((f) =>
     p.replaces.includes(f.properties.wikidata),
   );
+  const selected =
+    p.relabel && geometry
+      ? outlines.flatMap((f) => maskIntersection(f.geometry, geometry))
+      : [];
   const ring = geometry?.coordinates[0] ?? [];
   const bounds = geometry
     ? ring
@@ -55,7 +60,7 @@ export function reviewSvg(
       .map((r) => path(r) + "Z")
       .join("");
   // Keep edges crossing the frame even when both vertices are outside it.
-  function context(lines: Point[][]) {
+  function context(lines: Position[][]) {
     const dx = 480 / scale,
       dy = 300 / scale;
     let d = "";
@@ -79,6 +84,10 @@ export function reviewSvg(
       }
     }
     return d;
+  }
+  function comparison(g: Area) {
+    if (!p.relabel) return area(g);
+    return context(g.type === "Polygon" ? g.coordinates : g.coordinates.flat());
   }
   const markers = p.anchors.flatMap((a, i) => {
     if (a.kind === "gap") return [];
@@ -145,14 +154,14 @@ export function reviewSvg(
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="sans-serif" font-size="14">
 <rect width="960" height="760" fill="white"/>
-<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · ${geometry ? `초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria` : "보라색 Cliopatria 영역만 삭제 · 새 경계 없음"}</text>
+<text x="16" y="26">${escape(p.name_ko)} · 비교 연도 ${p.from < 0 ? "기원전 " : ""}${Math.abs(p.from)}년 · ${geometry ? `${p.relabel ? "청록 면 이름 변경 · 마스크 " : ""}초록 실선 근거 있음 · 빨간 점선 근거 없음 ${(p.unsupportedShare * 100).toFixed(1)}% · 보라색 Cliopatria` : "보라색 Cliopatria 영역만 삭제 · 새 경계 없음"}</text>
 <svg y="40" width="960" height="600" viewBox="0 40 960 600" overflow="hidden">
 <rect y="40" width="960" height="600" fill="#e1f2ff"/>
 <g fill="#f4efde" fill-rule="evenodd">${land.map((g) => `<path d="${area(g)}"/>`).join("")}</g>
-<g fill="none">
+${selected.map((coordinates) => `<path fill="#169987" fill-opacity=".33" fill-rule="evenodd" d="${area({ type: "Polygon", coordinates })}"/>`).join("")}<g fill="none">
 <path stroke="#495c66" d="${context(layers.coasts)}"/>
 <path stroke="#399dd6" d="${context(layers.rivers.flatMap((r) => r.lines))}"/>
-${outlines.map((f) => `<path stroke="#9553ba" stroke-width="5" opacity=".65" d="${area(f.geometry)}"><title>${escape(f.properties.wikidata)}</title></path>`).join("")}
+${outlines.map((f) => `<path stroke="#9553ba" stroke-width="5" ${p.relabel ? "stroke-" : ""}opacity=".65" d="${comparison(f.geometry)}"><title>${escape(f.properties.wikidata)}</title></path>`).join("")}
 ${p.segments.map((s) => `<path stroke-width="3" ${s.unsupported ? 'stroke="red" stroke-dasharray="7 5"' : 'stroke="#08653a"'} d="${path(ring.slice(s.start, s.end + 1))}"/>`).join("")}
 </g>${labels.join("")}</svg>
 <g font-size="12">

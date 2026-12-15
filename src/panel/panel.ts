@@ -113,7 +113,9 @@ export function setupPanel(
     const text = spanText(selected);
     // Until every polity has a Korean name, fall back to the source name and
     // show the source name under a Korean one so reviewers can cross-check.
-    title.textContent = displayName(selected.id, selected.name, names);
+    title.textContent = selected.relabel
+      ? selected.name
+      : displayName(selected.id, selected.name, names);
     original.textContent =
       selected.originalName ??
       (Object.hasOwn(names, selected.id) ? selected.name : "");

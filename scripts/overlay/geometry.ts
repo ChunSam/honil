@@ -62,7 +62,10 @@ function signedArea(ring: Point[]) {
   return twice / 2;
 }
 export function overlaps(a: Point[], b: Point[]) {
-  const intersection = clipping.intersection([a], [b]);
+  return areasOverlap([a], [b]);
+}
+export function areasOverlap(a: clipping.Polygon, b: clipping.Polygon) {
+  const intersection = clipping.intersection(a, b);
   // East Asia lon/lat plane: 1e-10 square degrees is at most ~1.24 m².
   // Ignore shared edges and numerical slivers introduced by projection.
   return intersection.flat().reduce((sum, r) => sum + signedArea(r), 0) > 1e-10;
