@@ -10,10 +10,11 @@ export const epochs = (): { start: number; end: number; file: string }[] =>
 export const overlays = () =>
   runtimeOverlays(read("overlay/east-asia.geojson").features, false);
 export const theories = (): Theory[] => read("theories.json");
-// Hash the inputs of the shipped epochs, not their bytes: mapshaper output
-// differs in the last float digits between macOS and the Linux CI runner.
-// Any change to the pinned source, the epoch build, overlays or theories
-// means npm run audit:slivers must be run again.
+// Hash the inputs of the shipped epochs, not their bytes. The macOS and Linux
+// builds store 10 of 506 epochs differently (compared 2026-12-15: same rows,
+// symmetric difference 0.000 km²), so a byte hash fails on CI.
+// Any change to the pinned source, the epoch build, its geometry libraries,
+// overlays or theories means npm run audit:slivers must be run again.
 const inputs = [
   "scripts/fetch-cliopatria.ts",
   "scripts/build-epochs.ts",
@@ -23,6 +24,9 @@ const inputs = [
 ];
 export function fingerprint(pairs: number[][]) {
   const hash = createHash("sha256").update(JSON.stringify(pairs));
+  const { packages } = JSON.parse(readFileSync("package-lock.json", "utf8"));
+  for (const name of ["mapshaper", "polygon-clipping"])
+    hash.update(name + "@" + packages["node_modules/" + name].version + "\0");
   const overlayDir = "data-src/overlay/";
   const recipes = readdirSync(overlayDir)
     .filter((f) => f.endsWith(".json"))

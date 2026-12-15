@@ -5,3 +5,4 @@ data-raw/
 *.bak-*
 coverage/
 public/data/
+.claude/proposals/
