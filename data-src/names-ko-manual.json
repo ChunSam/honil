@@ -1956,5 +1956,29 @@
     "kind": "override",
     "method": "textbook-convention",
     "source": "https://ko.wikipedia.org/wiki/벤델_시대"
+  },
+  {
+    "id": "Q423",
+    "en": "Democratic People's Republic of Korea",
+    "ko": "북한",
+    "kind": "override",
+    "method": "encykorea",
+    "source": "https://encykorea.aks.ac.kr/Article/E0024785"
+  },
+  {
+    "id": "Q17427",
+    "en": "Communist Party of China",
+    "ko": "중국공산당 지배 지역",
+    "kind": "override",
+    "method": "history-go-kr",
+    "source": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i501650"
+  },
+  {
+    "id": "Q31113",
+    "en": "Kuomintang",
+    "ko": "중국국민당 지배 지역",
+    "kind": "override",
+    "method": "history-go-kr",
+    "source": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i501650"
   }
 ]

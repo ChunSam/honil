@@ -18,6 +18,18 @@ const palette = [
 ];
 
 export function polityColor(id: string): string {
+  // Keep regional neighbors distinct across epochs, including US-held Japan.
+  // See docs/review/late-joseon-modern-survey.md for the colliding rows.
+  switch (id) {
+    case "Q423":
+      return "#d38673";
+    case "Q17427":
+      return "#e7a252";
+    case "Q31113":
+      return "#e795b6";
+    case "Q503585":
+      return "#53c1c4";
+  }
   // FNV-1a works for both Wikidata IDs and fallback slugs.
   let hash = 2166136261;
   for (let i = 0; i < id.length; i++)

@@ -1,3 +1,4 @@
+import manual from "../data-src/names-ko-manual.json";
 import { expect, test } from "vitest";
 import {
   mergeNames,
@@ -82,4 +83,12 @@ test("ranks distinct active IDs by largest active area before limiting", () => {
   expect(
     largestActive([...spans, { ...spans[0], area: 2 }], -3, 2).map((p) => p.id),
   ).toEqual(["A", "B"]);
+});
+test("uses the reserved short name and distinguishes party control from state names", () => {
+  const names = mergeNames({}, manual, new Set(manual.map((x) => x.id)));
+  expect(names).toMatchObject({
+    Q423: "북한",
+    Q17427: "중국공산당 지배 지역",
+    Q31113: "중국국민당 지배 지역",
+  });
 });
