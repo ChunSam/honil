@@ -1,4 +1,4 @@
-**Awaiting human review**
+**Approved by the human reviewer on 2026-12-15 (`reviewed: true`) for `goguryeo-south-han`.**
 
 # Goguryeo’s southern frontier · 479–500
 
