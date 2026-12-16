@@ -518,8 +518,12 @@ main {
   display: none;
 }
 
-.year-form .year-keys {
+.year-keys {
+  grid-column: 1 / -1;
+  margin: 0;
   color: #c3d2e4;
+  font-size: 0.75rem;
+  text-align: center;
 }
 
 .event-columns button {
@@ -759,7 +763,7 @@ main {
     min-width: 0;
   }
 
-  .year-form .year-keys {
+  .year-keys {
     display: none;
   }
 
