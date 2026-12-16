@@ -1,3 +1,4 @@
+import { profileFor } from "../data/profiles";
 import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
 import { formatYear } from "../timeline/year";
@@ -27,8 +28,12 @@ export function selectionInEpoch(selected: Row | null, rows: Row[]) {
 }
 
 export function spanText(row: Row) {
+  const gap =
+    row.id === "Q28208" && row.polityFrom === 922 && row.polityTo === 1394
+      ? " (1260년 ~ 1362년에는 고려가 별도로 표시되지 않습니다.)"
+      : "";
   return {
-    lifespan: `존속 기간: ${formatYear(row.polityFrom)} ~ ${formatYear(row.polityTo)}`,
+    lifespan: `${profileFor(row.id) ? "지도 자료 범위" : "존속 기간"}: ${formatYear(row.polityFrom)} ~ ${formatYear(row.polityTo)}${gap}`,
     border: `이 경계: ${formatYear(row.from)} ~ ${formatYear(row.to)}`,
   };
 }

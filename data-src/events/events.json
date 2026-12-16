@@ -250,6 +250,48 @@
     ]
   },
   {
+    "id": "eastern-han",
+    "year": 25,
+    "region": "east",
+    "title_ko": "후한의 시작",
+    "summary_ko": "한 왕조가 다시 세워지고 낙양이 수도가 되었다. 장안을 중심으로 했던 전한과 구분해 이 시기를 후한이라고 부른다.",
+    "place_ko": "낙양(뤄양)",
+    "place_wikidata": "Q187136",
+    "lat": 34.65867,
+    "lng": 112.42447,
+    "sources": [
+      {
+        "title": "The Met · China, 1–500 A.D.",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/05/eac.html"
+      },
+      {
+        "title": "The Met · Han Dynasty",
+        "url": "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"
+      }
+    ]
+  },
+  {
+    "id": "an-shigao",
+    "year": 148,
+    "region": "east",
+    "title_ko": "안세고의 불경 번역 활동",
+    "summary_ko": "148년 무렵 파르티아 출신 안세고가 낙양 일대에서 활동했다. 그는 불교 경전을 번역하고 사람들에게 불교를 전했다.",
+    "place_ko": "낙양(뤄양)",
+    "place_wikidata": "Q187136",
+    "lat": 34.65867,
+    "lng": 112.42447,
+    "sources": [
+      {
+        "title": "The Met · China, 1–500 A.D.",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/05/eac.html"
+      },
+      {
+        "title": "University of the West · An Shigao (주 228)",
+        "url": "https://ir.uwest.edu/files/original/b215a77d1ed5423fc457a618b557a1669cb06ad0.pdf#page=86"
+      }
+    ]
+  },
+  {
     "id": "edict-of-milan",
     "year": 313,
     "region": "west",
@@ -522,6 +564,27 @@
     ]
   },
   {
+    "id": "nara-buddha",
+    "year": 752,
+    "region": "east",
+    "title_ko": "나라 도다이지 대불의 개안식",
+    "summary_ko": "쇼무 천황이 큰 불상을 만들라는 명을 내린 뒤 나라에서 대불을 만드는 공사가 진행되었다. 752년 도다이지에서 불상에 눈을 그려 넣는 의식인 개안식이 열렸다.",
+    "place_ko": "나라",
+    "place_wikidata": "Q169134",
+    "lat": 34.685,
+    "lng": 135.804778,
+    "sources": [
+      {
+        "title": "도다이지 · 나라 시대",
+        "url": "https://www.todaiji.or.jp/en/history/narajidai/"
+      },
+      {
+        "title": "도다이지 · 창건과 역사",
+        "url": "https://www.todaiji.or.jp/en/history/"
+      }
+    ]
+  },
+  {
     "id": "founding-of-baghdad",
     "year": 762,
     "region": "other",
@@ -696,6 +759,23 @@
     ]
   },
   {
+    "id": "gukjagam",
+    "year": 992,
+    "region": "east",
+    "title_ko": "고려의 국자감 정비",
+    "summary_ko": "성종은 개경에 국자감 건물을 새로 세웠다. 지방에서 올라온 학생들을 가르치고 학교 교육을 과거 시험과 연결하려 했다.",
+    "place_ko": "개경(개성)",
+    "place_wikidata": "Q109079",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 국자감",
+        "url": "https://encykorea.aks.ac.kr/Article/E0006422"
+      }
+    ]
+  },
+  {
     "id": "east-west-schism",
     "year": 1054,
     "region": "west",
@@ -743,6 +823,27 @@
       {
         "title": "World History Encyclopedia · Timeline: First Crusade",
         "url": "https://www.worldhistory.org/timeline/First_Crusade/"
+      }
+    ]
+  },
+  {
+    "id": "samguk-sagi",
+    "year": 1145,
+    "region": "east",
+    "title_ko": "『삼국사기』 편찬",
+    "summary_ko": "인종의 명을 받은 김부식 등이 고구려·백제·신라의 역사를 정리했다. 김부식은 1145년에 모두 50권으로 된 『삼국사기』를 왕에게 올렸다.",
+    "place_ko": "개경 일대(개성)",
+    "place_wikidata": "Q109079",
+    "lat": 37.971667,
+    "lng": 126.552778,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 삼국사기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026478"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 김부식",
+        "url": "https://encykorea.aks.ac.kr/Article/E0009275"
       }
     ]
   },
@@ -883,6 +984,23 @@
     ]
   },
   {
+    "id": "ming-capital",
+    "year": 1421,
+    "region": "east",
+    "title_ko": "명의 베이징 천도",
+    "summary_ko": "명 영락제는 난징에서 베이징으로 수도를 옮겼다. 북쪽 국경에서 일어나는 일에 더 가까이에서 대응하려는 목적이 있었다.",
+    "place_ko": "베이징",
+    "place_wikidata": "Q956",
+    "lat": 39.90403,
+    "lng": 116.407526,
+    "sources": [
+      {
+        "title": "World History Encyclopedia · Yongle Emperor",
+        "url": "https://www.worldhistory.org/Yongle_Emperor/"
+      }
+    ]
+  },
+  {
     "id": "hunminjeongeum",
     "year": 1446,
     "region": "east",
@@ -913,6 +1031,48 @@
       {
         "title": "World History Encyclopedia · 1453: The Fall of Constantinople",
         "url": "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/"
+      }
+    ]
+  },
+  {
+    "id": "onin",
+    "year": 1467,
+    "region": "east",
+    "title_ko": "오닌의 난 시작",
+    "summary_ko": "교토에서 오닌의 난이 시작되었다. 1477년까지 이어진 싸움으로 교토의 많은 건물이 파괴되었다.",
+    "place_ko": "교토",
+    "place_wikidata": "Q34600",
+    "lat": 35.011611,
+    "lng": 135.768111,
+    "sources": [
+      {
+        "title": "교토시 관광 안내 · 오닌의 난 발발지",
+        "url": "https://ja.kyoto.travel/tourism/single02.php?category_id=9&tourism_id=49"
+      },
+      {
+        "title": "World History Encyclopedia · Sengoku Period",
+        "url": "https://www.worldhistory.org/timeline/Sengoku_Period/"
+      }
+    ]
+  },
+  {
+    "id": "gyeongguk",
+    "year": 1485,
+    "region": "east",
+    "title_ko": "『경국대전』 최종본 시행",
+    "summary_ko": "조선은 나라를 다스리는 데 필요한 법령을 모아 『경국대전』을 편찬했다. 여러 차례 고친 끝에 성종 때 최종본을 시행했다.",
+    "place_ko": "한양(서울)",
+    "place_wikidata": "Q8684",
+    "lat": 37.56,
+    "lng": 126.99,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 경국대전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0002296"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 교정청",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005569"
       }
     ]
   },
@@ -1155,6 +1315,27 @@
     ]
   },
   {
+    "id": "sinhae",
+    "year": 1791,
+    "region": "east",
+    "title_ko": "신해통공 시행",
+    "summary_ko": "한양의 시전 상인들은 다른 상인이 허가 없이 물건을 파는 일을 단속할 수 있었다. 정조는 채제공의 건의를 받아들여 육의전을 제외한 시전의 이 권한을 없앴다.",
+    "place_ko": "한양(서울)",
+    "place_wikidata": "Q8684",
+    "lat": 37.56,
+    "lng": 126.99,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 신해통공",
+        "url": "https://encykorea.aks.ac.kr/Article/E0033551"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 갑인통공",
+        "url": "https://encykorea.aks.ac.kr/Article/E0000933"
+      }
+    ]
+  },
+  {
     "id": "napoleon-coronation",
     "year": 1804,
     "region": "west",
@@ -1168,6 +1349,23 @@
       {
         "title": "나폴레옹 재단",
         "url": "https://www.napoleon.org/en/history-of-the-two-empires/paintings/the-oath-napoleons-coronation-2-december-1804/"
+      }
+    ]
+  },
+  {
+    "id": "mayo-junta",
+    "year": 1810,
+    "region": "other",
+    "title_ko": "부에노스아이레스의 5월 혁명",
+    "summary_ko": "5월 25일 부에노스아이레스에서 에스파냐의 부왕 시스네로스가 물러났다. 그 자리를 대신해 사베드라를 의장으로 하는 자치 정부가 들어섰다.",
+    "place_ko": "부에노스아이레스",
+    "place_wikidata": "Q1486",
+    "lat": -34.599722222222,
+    "lng": -58.381944444444,
+    "sources": [
+      {
+        "title": "아르헨티나 정부 · 5월 혁명",
+        "url": "https://www.argentina.gob.ar/node/431366"
       }
     ]
   },
@@ -1308,6 +1506,27 @@
     ]
   },
   {
+    "id": "nz-vote",
+    "year": 1893,
+    "region": "other",
+    "title_ko": "뉴질랜드 여성의 참정권 획득",
+    "summary_ko": "9월 19일 뉴질랜드 총독이 새 선거법에 서명했다. 이로써 뉴질랜드 여성들은 의회 의원을 뽑는 선거에서 투표할 수 있게 되었다.",
+    "place_ko": "웰링턴(의회 소재지)",
+    "place_wikidata": "Q23661",
+    "lat": -41.288888888889,
+    "lng": 174.77722222222,
+    "sources": [
+      {
+        "title": "뉴질랜드 문화유산부 · Women win the right to vote",
+        "url": "https://nzhistory.govt.nz/womens-suffrage-day"
+      },
+      {
+        "title": "뉴질랜드 의회 · Suffrage Day",
+        "url": "https://www.parliament.nz/en/get-involved/features/suffrage-day-19-september-celebrating-women-s-right-to-vote/"
+      }
+    ]
+  },
+  {
     "id": "donghak-uprising",
     "year": 1894,
     "region": "east",
@@ -1321,6 +1540,27 @@
       {
         "title": "한국민족문화대백과사전 · 동학운동",
         "url": "https://encykorea.aks.ac.kr/Article/E0016865"
+      }
+    ]
+  },
+  {
+    "id": "independence-club",
+    "year": 1896,
+    "region": "east",
+    "title_ko": "독립협회 창립",
+    "summary_ko": "서재필 등이 서울에서 독립협회를 조직했다. 독립협회는 독립문을 세우고 독립공원을 만드는 사업을 추진했다.",
+    "place_ko": "한성(서울)",
+    "place_wikidata": "Q8684",
+    "lat": 37.56,
+    "lng": 126.99,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 독립협회",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015993"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 서울 독립문",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015980"
       }
     ]
   },
@@ -1618,6 +1858,23 @@
     ]
   },
   {
+    "id": "constitution-korea",
+    "year": 1948,
+    "region": "east",
+    "title_ko": "대한민국 헌법 공포",
+    "summary_ko": "대한민국의 첫 헌법은 7월 12일에 제정되어 7월 17일에 공포되었다. 헌법을 공포한 날을 기념하는 국경일이 제헌절이다.",
+    "place_ko": "서울",
+    "place_wikidata": "Q8684",
+    "lat": 37.56,
+    "lng": 126.99,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 제헌절",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051513"
+      }
+    ]
+  },
+  {
     "id": "founding-of-prc",
     "year": 1949,
     "region": "east",
@@ -1669,6 +1926,44 @@
     ]
   },
   {
+    "id": "bandung",
+    "year": 1955,
+    "region": "east",
+    "title_ko": "아시아·아프리카 회의 개최",
+    "summary_ko": "아시아와 아프리카 29개국 대표가 인도네시아 반둥에 모였다. 대표들은 식민 지배에서 벗어나는 문제와 경제 발전, 평화에 관해 논의했다.",
+    "place_ko": "반둥",
+    "place_wikidata": "Q10389",
+    "lat": -6.921944444444445,
+    "lng": 107.60694444444445,
+    "sources": [
+      {
+        "title": "미국 국무부 역사가실 · The Bandung Conference",
+        "url": "https://history.state.gov/milestones/1953-1960/bandung-conf"
+      }
+    ]
+  },
+  {
+    "id": "ghana-independence",
+    "year": 1957,
+    "region": "other",
+    "title_ko": "가나 독립",
+    "summary_ko": "3월 6일 가나가 영국의 식민 지배에서 벗어나 독립했다. 은크루마는 아크라의 옛 폴로 경기장에서 독립을 선언했다.",
+    "place_ko": "아크라",
+    "place_wikidata": "Q3761",
+    "lat": 5.55602,
+    "lng": -0.1969,
+    "sources": [
+      {
+        "title": "가나 사법부 · After Independence",
+        "url": "https://www.judicial.gov.gh/index.php/after-independence"
+      },
+      {
+        "title": "은크루마 기념공원 · 독립 선언 장소",
+        "url": "https://knmp.gov.gh/new/restoring-status-at-kwame-nkrumah-memorial-park-govt-earmarks-3m-for-rehabilitation-to-boost-tourism-in-ghana/"
+      }
+    ]
+  },
+  {
     "id": "april-revolution",
     "year": 1960,
     "region": "east",
@@ -1686,6 +1981,27 @@
     ]
   },
   {
+    "id": "brasilia",
+    "year": 1960,
+    "region": "other",
+    "title_ko": "브라질의 새 수도 브라질리아",
+    "summary_ko": "브라질은 내륙에 새로운 수도를 계획하고 1956년부터 도시를 건설했다. 1960년 4월 21일 브라질리아가 수도가 되었다.",
+    "place_ko": "브라질리아",
+    "place_wikidata": "Q2844",
+    "lat": -15.793888888889,
+    "lng": -47.882777777778,
+    "sources": [
+      {
+        "title": "유네스코 세계유산센터 · Brasilia",
+        "url": "https://whc.unesco.org/en/list/445/"
+      },
+      {
+        "title": "브라질 지리통계원 · Distrito Federal",
+        "url": "https://www.ibge.gov.br/biblioteca/visualizacao/dtb/brasilia/brasilia.pdf#page=2"
+      }
+    ]
+  },
+  {
     "id": "berlin-wall",
     "year": 1961,
     "region": "west",
@@ -1699,6 +2015,27 @@
       {
         "title": "베를린시",
         "url": "https://www.berlin.de/en/history/8481782-8619314-berlin-after-1945.en.html"
+      }
+    ]
+  },
+  {
+    "id": "oau",
+    "year": 1963,
+    "region": "other",
+    "title_ko": "아프리카 통일 기구 창설",
+    "summary_ko": "아프리카의 독립국 32개국이 에티오피아 아디스아바바에서 아프리카 통일 기구를 세우기로 합의했다. 회원국들은 서로 연대하고 각국의 독립을 지키는 것을 목표로 삼았다.",
+    "place_ko": "아디스아바바",
+    "place_wikidata": "Q3624",
+    "lat": 9.035833333333333,
+    "lng": 38.7525,
+    "sources": [
+      {
+        "title": "아프리카 연합 · 회원국의 역사",
+        "url": "https://au.int/en/AU_Member_States"
+      },
+      {
+        "title": "아프리카 통일 기구 헌장 제2조",
+        "url": "https://www.au.int/sites/default/files/treaties/7759-file-oau_charter_1963.pdf#page=3"
       }
     ]
   },
@@ -1801,6 +2138,27 @@
       {
         "title": "미국 국무부 역사실",
         "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    ]
+  },
+  {
+    "id": "mandela",
+    "year": 1994,
+    "region": "other",
+    "title_ko": "넬슨 만델라의 남아프리카 공화국 대통령 취임",
+    "summary_ko": "남아프리카 공화국에서 인종에 관계없이 참여하는 민주 선거가 치러졌다. 5월 10일 넬슨 만델라가 프리토리아에서 대통령으로 취임했다.",
+    "place_ko": "프리토리아",
+    "place_wikidata": "Q3926",
+    "lat": -25.746388888889,
+    "lng": 28.188055555556,
+    "sources": [
+      {
+        "title": "남아프리카 공화국 정부 · Milestones of 20 Years of Freedom",
+        "url": "https://www.gov.za/issues/20years/milestones-20-years-freedom"
+      },
+      {
+        "title": "넬슨 만델라 대통령 취임 연설",
+        "url": "https://www.gov.za/news/speeches/president-nelson-mandela-1994-presidential-inauguration-10-may-1994"
       }
     ]
   },

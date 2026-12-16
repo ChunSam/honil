@@ -27,9 +27,9 @@ const event = z.strictObject({
   sources: z.array(source).min(1),
 });
 export const events = z.array(event).min(1);
-// Keep this list in sync with Korean pins. Shanghai is handled by event ID.
+// Keep this list in sync with Korean pins. Events abroad are handled by ID.
 const koreanPlaces = new Set(
-  "Q8684 Q18808 Q491098 Q50249 Q109079 Q494786 Q16520 Q562529 Q42141 Q495167 Q41283".split(
+  "Q8684 Q18808 Q491098 Q50249 Q109079 Q494786 Q16520 Q562529 Q42141 Q495167 Q41283 Q12619041 Q42073".split(
     " ",
   ),
 );
@@ -65,6 +65,7 @@ export function validateEvents(input: unknown, places: Record<string, Point>) {
           error("sources", "Provide a non-Wikipedia source");
         if (
           (koreanPlaces.has(row.place_wikidata) ||
+            row.id === "founding-of-balhae" ||
             row.id === "korean-provisional-government") &&
           hosts.some((h) => !koreanHosts.has(h))
         )

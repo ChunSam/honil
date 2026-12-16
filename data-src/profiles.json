@@ -1,0 +1,134 @@
+[
+  {
+    "id": "Q28370",
+    "name_ko": "고구려",
+    "from": -37,
+    "to": 668,
+    "summary": "『삼국사기』는 주몽이 졸본에서 나라를 세웠다고 전합니다. 427년 장수왕이 평양으로 수도를 옮겼고, 668년 나당 연합군이 평양을 함락하면서 고구려가 멸망했습니다.",
+    "capital": "졸본 → 국내성 → 평양",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 고구려",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 비류수",
+        "url": "https://encykorea.aks.ac.kr/Article/E0025130"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 국내성천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071978"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 평양천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071979"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 평양시",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059979"
+      }
+    ]
+  },
+  {
+    "id": "Q28428",
+    "name_ko": "백제",
+    "from": -18,
+    "to": 660,
+    "summary": "『삼국사기』는 온조가 한강 유역에 나라를 세웠다고 전합니다. 475년 한성을 잃고 웅진으로 옮겼으며, 538년 성왕이 사비로 천도했습니다. 660년 나당 연합군이 사비를 함락한 뒤에도 부흥 운동이 이어졌습니다.",
+    "capital": "한성 → 웅진(공주) → 사비(부여)",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 백제",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022355"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 백제 부흥운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022364"
+      }
+    ]
+  },
+  {
+    "id": "Q28456",
+    "name_ko": "신라",
+    "from": -57,
+    "to": 935,
+    "summary": "『삼국사기』는 혁거세가 경주 일대에서 나라를 세웠다고 전합니다. 신라는 백제와 고구려의 멸망 이후 당과 싸워 676년 전쟁을 마무리했습니다. 935년 경순왕이 고려에 나라를 넘겼습니다.",
+    "capital": "경주",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 신라",
+        "url": "https://encykorea.aks.ac.kr/Article/E0032800"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 삼국통일",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026483"
+      }
+    ]
+  },
+  {
+    "id": "Q28322",
+    "name_ko": "발해",
+    "from": 698,
+    "to": 926,
+    "summary": "대조영이 동모산 일대에서 나라를 세웠습니다. 여러 차례 수도를 옮기며 다섯 곳에 경을 두었고, 926년 거란의 공격으로 멸망했습니다.",
+    "capital": "785년 무렵 상경용천부에서 동경용원부로 옮겼다가 794년에 상경으로 돌아왔습니다.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 발해",
+        "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 상경용천부",
+        "url": "https://encykorea.aks.ac.kr/Article/E0027003"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 동경용원부",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016195"
+      }
+    ]
+  },
+  {
+    "id": "Q28208",
+    "name_ko": "고려",
+    "from": 918,
+    "to": 1392,
+    "summary": "왕건이 철원에서 고려를 세우고 이듬해 송악으로 천도했습니다. 936년 후삼국을 통일했고, 1392년 이성계가 왕위에 오르면서 고려 왕조가 끝났습니다.",
+    "capital": "철원 → 개경(송악) → 강화(1232년) → 개경(1270년)",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 고려",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 중경",
+        "url": "https://encykorea.aks.ac.kr/Article/E0053684"
+      }
+    ]
+  },
+  {
+    "id": "Q28179",
+    "name_ko": "조선",
+    "from": 1392,
+    "to": 1897,
+    "summary": "이성계가 왕위에 오른 뒤 1394년 한양으로 수도를 옮겼습니다. 1897년 고종이 대한제국을 선포하며 국호가 바뀌었고, 왕조는 1910년까지 이어졌습니다.",
+    "capital": "개경에서 한양(서울)으로 천도",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 조선",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 대한제국",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015187"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 신도궁궐조성도감",
+        "url": "https://encykorea.aks.ac.kr/Article/E0032776"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 한일합병",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061925"
+      }
+    ]
+  }
+]
