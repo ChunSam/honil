@@ -1,0 +1,56 @@
+{
+  "names": [
+    {
+      "place": "gongju",
+      "ko": "웅진",
+      "from": 475,
+      "to": 537,
+      "source": "https://encykorea.aks.ac.kr/Article/E0071958",
+      "note": "475년에 한성에서 웅진으로 도읍을 옮겼습니다. 538년부터는 새 수도 사비를 표시합니다."
+    },
+    {
+      "place": "buyeo",
+      "ko": "사비",
+      "from": 538,
+      "to": 660,
+      "source": "https://encykorea.aks.ac.kr/Article/E0071959",
+      "note": "538년에 웅진에서 사비로 도읍을 옮겼습니다. 660년 백제가 멸망하기 전까지 수도였습니다."
+    },
+    {
+      "place": "gongju",
+      "ko": "웅천주",
+      "from": 686,
+      "to": 756,
+      "source": "https://encykorea.aks.ac.kr/Article/E0040561",
+      "note": "신라의 행정 구역 이름입니다. 현재 공주시와 경계가 같다는 뜻은 아닙니다."
+    },
+    {
+      "place": "gongju",
+      "ko": "웅주",
+      "from": 757,
+      "to": 758,
+      "source": "https://encykorea.aks.ac.kr/Article/E0040561",
+      "note": "757년 12월에 웅주로 개칭한 뒤에도 웅천주라는 이름을 함께 썼습니다. 개칭 전후를 비교하기 위해 758년까지만 표시합니다."
+    }
+  ],
+  "roles": [
+    {
+      "place": "gongju",
+      "polity": "Q28428",
+      "role": "수도",
+      "from": 475,
+      "to": 537,
+      "source": "https://encykorea.aks.ac.kr/Article/E0071959",
+      "note": "천도한 해에는 새 수도를 표시합니다."
+    },
+    {
+      "place": "buyeo",
+      "polity": "Q28428",
+      "role": "수도",
+      "from": 538,
+      "to": 660,
+      "source": "https://encykorea.aks.ac.kr/Article/E0022364",
+      "note": "천도한 해에는 새 수도를, 멸망한 해에는 멸망 직전의 수도를 표시합니다."
+    }
+  ]
+}

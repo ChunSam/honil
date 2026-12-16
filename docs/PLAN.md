@@ -324,6 +324,7 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
   draws that land as the other polity. Human review of the changed base display
 - [x] **8-3** Review the remaining grouping-vs-non-member and polity-vs-polity overlaps (East Asia
   first, then the largest worldwide); fix only with sources, never by area or draw order
+- [x] **8-3 follow-up** Restore omitted [shared border vertices](review/shared-borders.md) and test the rendered junction west of the Nakdong across periods
 - ✅ 946 shows the eight member states with no double fill; no new blank land; slider timings stay
   within the Phase 1 targets
 
@@ -339,6 +340,7 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   year and opens the same details by keyboard, returning focus to the button on close. A small tip
   explains tapping and zooming until it is dismissed or a country is selected. The list is empty
   while a year's map is loading or has failed to load, so it never offers the previous year's rows
+- [x] **9-3 follow-up** Add a keyboard-accessible sidebar toggle that expands the map and preserves the active tab
 - [ ] **9-4** Follow-up: the physical-device checks (iOS Safari, Android Chrome) and the
   five-participant check in docs/ux/README.md. Neither has been run
 
@@ -383,6 +385,117 @@ Reviewer checks in Chrome, passed 2026-12-16:
 - Keyboard use and axe scans
 
 Not tested: a physical phone, or any student or teacher (see 9-4).
+
+### Phase 11 — Historical geography layers (proposed 2026-12-16)
+
+**Handoff to Claude.** Start with **11-1 only**. Read `CLAUDE.md`, §§4–6 of this plan,
+`docs/licenses.md` and `docs/data-notes.md`. Work one task per PR. The priorities, defaults
+and examples below are proposals. No new historical claim, dataset or release is approved
+by this plan. Keep Phase 10's map, tabs, keyboard controls and mobile sheet intact.
+
+**Learning goal.** A student can follow a river across borders, identify a capital for
+the selected year, find its modern counterpart and check the evidence without losing
+the map. Start with a small end-to-end example on the Korean peninsula before expanding.
+
+**Scope.** Selected major rivers worldwide, then a curated set of places and dated capital
+records in Korea and East Asia. Reuse existing sea names and fixed Korean Dokdo label.
+Keep borders, ownership, historical theories and event data unchanged. Defer relief,
+mountains, trade routes, fortresses, reconstructed historical channels and a worldwide
+capital catalogue to separate proposals.
+
+#### Delivery sequence
+
+- [x] **11-1 · Inventory and evidence.** See [inventory and baseline](review/geography-inventory.md).
+  Trace the pinned Natural Earth 1:10m river and
+  lake centerlines and Wikidata place cache in `scripts/overlay/sources.ts`. Inspect
+  `scripts/build-seas.ts`, `data-src/places-ko.json`, `src/data/loader.ts` and
+  `src/globe/globe.ts`. Check whether the cached geometry contains complete courses,
+  branches and usable identifiers. Record candidate, coverage, source URL, version,
+  license, attribution, gaps and disposition in `docs/review/geography-inventory.md`.
+  Propose a pilot with the Han River, one documented capital transition and one
+  place-name change. Identify sources for each date and location separately. Capture
+  the Phase 10 baseline for load, slider changes and map interaction. Deliver the
+  inventory, pilot list and baseline before changing the build or UI.
+- [x] **11-2 · Layer controls.** Add a compact Korean “지도 표시” control that avoids
+  the theory badge and selected pin. Group “강·하천”, “수도”, “주요 도시” and
+  “바다 이름”. Offer “당시 지명 / 현대 지명” when dated records exist. Expose only
+  available layers. Start with seas on, rivers and capitals automatic by zoom, other
+  cities off. Provide reset, keyboard access, Escape and focus return. Preserve choices
+  across year changes and handle unavailable local storage. Keep search, tabs and the
+  fixed Dokdo label usable. Test with fixtures before real data is available.
+- [x] **11-3 · River geometry.** Build the pilot from pinned source segments, then
+  expand to verified major rivers. Candidates include 압록강, 황허강, 양쯔강 and
+  나일강. Keep separate segments separate across gaps. Simplify per zoom level and
+  generate label anchors. Draw subdued blue lines distinct from borders. Show
+  “현대 하천을 기준으로 표시하며, 과거 물길과 다를 수 있습니다.” in layer help
+  and river details. Never use these display lines to change historical boundaries.
+  Test continuity, island/coast intersections, missing segments and selection of
+  the underlying country.
+- [x] **11-3 follow-up** Align land and rivers to the same source scale, bound parallax and [check outlets](review/geography.md#coast-and-river-alignment).
+- [x] Extend the [detailed coastline](review/geography.md#worldwide-coastline) worldwide, independent of river visibility.
+- [x] Preserve [outlets at both zoom levels](review/geography.md#outlet-alignment-at-both-zoom-levels) and suppress offshore border artifacts.
+- [x] **11-4 · Places.** Add source-backed Korean names, aliases, coordinates,
+  uncertainty and stable place IDs for the pilot, then expand the reviewed list.
+  Reuse coordinates where justified. Keep historical sites distinct from modern
+  administrative centers when they differ. Show a readable place detail with source
+  links, a modern reference if known and a return to the previous selection.
+- [x] **11-5 · Dated names and capitals.** Store name periods and capital roles
+  separately. Link roles to the correct polity and place. Support concurrent capitals,
+  changes of location and gaps. Check the year before, at and after each transition.
+  Distinguish a capital from a city by symbol and text as well as color. Show the
+  selected name first and its counterpart in details. If historical evidence is
+  missing, omit the historical label or explicitly mark a modern reference.
+- [x] **11-6 · Zoom and label collisions.** Use the existing altitude range 0.08–3
+  and actual visible canvas size. At world scale keep existing geographic context.
+  At regional scale add major rivers and capitals. At local scale add cities and
+  river names. Tune thresholds from screenshots and avoid flicker near cutoffs.
+  Reserve space for the active pin, selection, Dokdo and theory control. Resolve
+  other overlaps deterministically, prioritizing capitals over ordinary cities.
+  Cull far-side labels. Recheck after rotation, resize, tab switch and sheet collapse.
+- [x] **11-7 · Search and navigation.** Extend the existing picker with “지명” for
+  places, capitals and named rivers. Retain country and all-year event search.
+  Match aliases, Korean spacing and decomposed Hangul. Show type, applicable period
+  and region for ambiguous results. Selecting a place or river keeps the year and
+  centers its location. Offer an explicit dated jump when the user chooses a past
+  capital role. Do not silently change the year, theory or saved layer settings.
+  Keep a searched location visible temporarily even if its layer is off.
+- [x] **11-8 · Review and release checks.** See the [review and screenshots](review/geography.md). Verify the matrix below, record evidence
+  in `docs/review/geography.md`, update About and license notes and list untested
+  scenarios. Compare against 11-1 using the same browser, device and camera.
+  Report historical uncertainties, performance changes and remaining coverage gaps.
+
+#### Data and rendering decisions
+
+| Record | Proposed minimum fields | Validation |
+| --- | --- | --- |
+| River | ID, Korean name, aliases, source segment IDs, rank, label anchor, source URL | Traceable geometry, valid coordinates, no invented joins |
+| Place | ID, coordinates, coordinate source, modern name if known, aliases, rank | No duplicate IDs, explicit location uncertainty |
+| Historical name | Place ID, Korean name, from/to, source URL, notes | Inclusive years, no year zero, explain overlapping alternatives |
+| Capital role | Place ID, polity ID, role, from/to, source URL, confidence notes | Resolvable references, supported dates, no guessed continuity |
+
+Use Korean public or academic sources first for historical assertions. A modern coordinate
+alone cannot establish a historical name, location or capital period. Cite every new fact
+in the same change. Leave disputed or inadequately sourced candidates out of the default
+layer and record them for review. Follow the existing approval rules for any separate
+overlay work.
+
+Write transform and lookup tests first. Keep authored records in `data-src/` and generate
+assets through `scripts/`. Never hand-edit `data-raw/` or `public/data/`. Load geography
+independently of the initial epoch. Cache static geometry across year changes. In
+`src/globe/globe.ts`, compose river paths with border and selection paths, and place
+labels with sea labels, Dokdo and the event pin. Existing `pathsData` and
+`htmlElementsData` calls replace their collections. Test that updates keep all of them.
+
+#### Exit checks
+
+| Area | Required evidence |
+| --- | --- |
+| Historical accuracy | Source table, reviewed pilot screenshots, transition tests including 1 BCE → 1 CE, no invented names in gaps |
+| Map behavior | World, regional and local views, zoom endpoints, river continuity, label collisions, country clicks, layer reset and missing-data fallback |
+| Learning flow | Search → locate → read sources → change year → compare names and capitals. Recheck 475/476 events and 676 Silla theory switching |
+| Layout and accessibility | 360×740, 390×844, 844×390, 1024×768 and 1366×800. Keyboard-only navigation, touch, focus return, contrast and readable markers. Record real devices separately from emulation |
+| Performance | Retain Phase 1 epoch switching ≤200 ms and average epoch file ≤300 KB. Report extra compressed bytes, first-map readiness and pan/zoom frame times with layers on and off |
+| Regression | Typecheck, lint, format check, tests, data and review validators, production build under `/honil/`. Confirm optional geography failures leave map, events and search usable |
 
 ## 7. Risks and mitigations
 

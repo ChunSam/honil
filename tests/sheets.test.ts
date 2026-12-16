@@ -237,3 +237,44 @@ test("the event pin shows only with the events tab, even when folded", () => {
     /\.app:not\(\[data-tab="events"\]\) \.event-pin \{\s*visibility: hidden;/,
   );
 });
+
+test("the desktop handle preserves the active tab and restores details on demand", () => {
+  const { document, side, sheets, selected, clear } = setup(false);
+  const handle = document.querySelector(".sidebar-toggle");
+  expect(handle.attributes.get("aria-expanded")).toBe("true");
+  sheets.open("theories");
+  handle.onclick!({});
+  expect(side.hidden).toBe(true);
+  expect(handle.attributes.get("aria-expanded")).toBe("false");
+  expect(handle.attributes.get("aria-label")).toBe("사이드바 펼치기");
+  handle.onclick!({});
+  expect(side.hidden).toBe(false);
+  expect(selected()).toEqual(["theories"]);
+  expect(clear).not.toHaveBeenCalled();
+  handle.onclick!({});
+  sheets.open("polity");
+  expect(side.hidden).toBe(false);
+  handle.onclick!({});
+  sheets.openEvents();
+  expect(side.hidden).toBe(false);
+  expect(selected()).toEqual(["events"]);
+});
+
+test("desktop and mobile remember their own collapsed state", () => {
+  const { document, side, media, body, toggle } = setup(false);
+  const handle = document.querySelector(".sidebar-toggle");
+  handle.onclick!({});
+  media.matches = true;
+  media.change();
+  expect(handle.hidden).toBe(true);
+  expect(side.hidden).toBe(false);
+  expect(body.hidden).toBe(true);
+  toggle.onclick!({});
+  media.matches = false;
+  media.change();
+  expect(handle.hidden).toBe(false);
+  expect(side.hidden).toBe(true);
+  media.matches = true;
+  media.change();
+  expect(body.hidden).toBe(false);
+});

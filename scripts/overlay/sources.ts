@@ -66,27 +66,36 @@ export function physicalLayers(
   };
 }
 
-export async function loadLayers(raw: string) {
-  const commit = "ca96624a56bd078437bca8184e78163e5039ad19";
-  async function read(name: string, sha256: string) {
-    const filename = `ne_10m_${name}.geojson`;
-    const path = await fetchSource({
-      commit,
-      filename,
-      sha256,
-      directory: join(raw, "naturalearth", name),
-      url: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${commit}/geojson/${filename}`,
-    });
-    return JSON.parse(await readFile(path, "utf8")).features;
-  }
-  return physicalLayers(
-    await read(
-      "rivers_lake_centerlines",
-      "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
-    ),
-    await read(
-      "coastline",
-      "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6",
-    ),
+const commit = "ca96624a56bd078437bca8184e78163e5039ad19";
+const sourceUrl = (filename: string) =>
+  `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${commit}/geojson/${filename}`;
+export const riverSource = sourceUrl("ne_10m_rivers_lake_centerlines.geojson");
+async function read(raw: string, name: string, sha256: string) {
+  const filename = `ne_10m_${name}.geojson`;
+  const path = await fetchSource({
+    commit,
+    filename,
+    sha256,
+    directory: join(raw, "naturalearth", name),
+    url: sourceUrl(filename),
+  });
+  return JSON.parse(await readFile(path, "utf8")).features;
+}
+export function loadRiverRows(raw: string) {
+  return read(
+    raw,
+    "rivers_lake_centerlines",
+    "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
   );
+}
+export const coastSource = sourceUrl("ne_10m_coastline.geojson");
+export function loadCoastRows(raw: string): Promise<Physical[]> {
+  return read(
+    raw,
+    "coastline",
+    "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6",
+  );
+}
+export async function loadLayers(raw: string) {
+  return physicalLayers(await loadRiverRows(raw), await loadCoastRows(raw));
 }

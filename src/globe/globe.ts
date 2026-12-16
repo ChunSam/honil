@@ -1,3 +1,6 @@
+import { surface, capGeometry } from "./surface";
+import { setupGeography } from "./geography";
+import type { Location } from "../data/geography";
 import {
   contextPaths,
   borderPaths,
@@ -6,7 +9,8 @@ import {
 } from "./borders";
 import type { HistoryEvent } from "../data/events";
 import { eventCamera, featureCenter, viewportZoom } from "./camera";
-import type { Feature } from "geojson";
+import { setupCoast } from "./coast";
+import type { CoastAtlas } from "./world-coast";
 import Globe from "globe.gl";
 import {
   Color,
@@ -24,7 +28,6 @@ import { polityColor } from "./colors";
 import { setupZoom } from "./zoom";
 import { createPolityReuse, materialKey } from "./reuse";
 
-const overlayAltitude = 0.009;
 const fillColor = (key: string) =>
   key.startsWith("group:") ? "#9aabb3" : polityColor(key);
 const landColor = "#b4b8a3";
@@ -59,12 +62,12 @@ function geographicLabel(data: object) {
 
 export function createGlobe(
   container: HTMLElement,
-  land: Feature[],
+  land: CoastAtlas,
   names: Names,
   onSelect: (feature: PolityFeature | null) => void,
   onCamera: (camera: string) => void,
+  onOpen: (item: Location) => void,
 ) {
-  const base = new Set<object>(land);
   const reuse = createPolityReuse();
   const landCap = new MeshBasicMaterial({ color: landColor, side: DoubleSide });
   const caps = new Map<string, MeshBasicMaterial>();
@@ -83,6 +86,10 @@ export function createGlobe(
 
   let paths: ReturnType<typeof contextPaths> = [];
   let context: PolityFeature[] = [];
+  let rivers: typeof paths = [];
+  function drawPaths() {
+    globe.pathsData([...rivers, ...paths, ...contextPaths(context)]);
+  }
   function highlight(row?: PolityFeature["properties"], pathsChanged = false) {
     const previous = selected;
     selected = row && materialKey(row);
@@ -95,14 +102,17 @@ export function createGlobe(
       parents.some((f, i) => f !== context[i])
     ) {
       context = parents;
-      globe.pathsData([...paths, ...contextPaths(context)]);
+      drawPaths();
     }
   }
   function select(feature: PolityFeature | null) {
+    geography.clear();
     highlight(feature?.properties);
     onSelect(feature);
   }
 
+  let shownSeas: SeaLabel[] = [];
+  let pin: HistoryEvent | null = null;
   let labels: object[] = [...places];
   const globe = new Globe(container, { animateIn: false })
     .backgroundColor("#070f1d")
@@ -110,15 +120,14 @@ export function createGlobe(
     .atmosphereColor("#80cfff")
     .atmosphereAltitude(0.13)
     // Static labels use three-globe's built-in far-side culling.
+    .htmlAltitude(surface.path)
     .htmlElement(geographicLabel)
     .htmlTransitionDuration(0)
     .htmlElementsData(labels)
     .enablePointerInteraction(true)
     // A stroke's hit radius can swallow narrow residuals. Pick the caps.
     .lineHoverPrecision(0)
-    .pointerEventsFilter(
-      (_, data) => !data || (!base.has(data) && !("points" in data)),
-    )
+    .pointerEventsFilter((_, data) => !data || !("points" in data))
     .polygonLabel((d) => {
       const label = document.createElement("span");
       const { id, name, relabel } = (d as PolityFeature).properties;
@@ -132,29 +141,25 @@ export function createGlobe(
       paint(previous);
       paint(hovered);
     })
-    .polygonCapCurvatureResolution(3)
+    // @ts-expect-error globe.gl types coordinates as flat even for polygons.
+    .polygonGeoJsonGeometry((d) => {
+      const geometry = (d as PolityFeature).geometry;
+      return capGeometry(geometry);
+    })
+    .polygonCapCurvatureResolution(1)
     .polygonAltitude((d) =>
-      base.has(d)
-        ? 0.002
-        : (d as PolityFeature).properties.source === "overlay" ||
-            exteriors.has(d as PolityFeature)
-          ? overlayAltitude
-          : 0.006,
+      (d as PolityFeature).properties.source === "overlay" ||
+      exteriors.has(d as PolityFeature)
+        ? surface.overlay
+        : surface.polity,
     )
     .polygonCapMaterial((d) =>
-      base.has(d)
-        ? landCap
-        : caps.get(materialKey((d as PolityFeature).properties))!,
+      caps.get(materialKey((d as PolityFeature).properties))!,
     )
-    .polygonSideColor((d) =>
-      base.has(d)
-        ? landColor
-        : new Color(fillColor(materialKey((d as PolityFeature).properties)))
-            .multiplyScalar(0.65)
-            .getStyle(),
-    )
+    // Vertical walls project through coastal water at grazing angles.
+    .polygonSideColor(() => "")
     .polygonStrokeColor((d) => {
-      if (base.has(d) || exteriors.has(d as PolityFeature)) return null;
+      if (exteriors.has(d as PolityFeature)) return null;
       const p = (d as PolityFeature).properties;
       if (
         p.baseSegments ||
@@ -169,8 +174,8 @@ export function createGlobe(
     .pathPoints("points")
     .pathPointLng((point) => point[0])
     .pathPointLat((point) => point[1])
-    .pathPointAlt(overlayAltitude + 0.001)
-    .pathResolution(1)
+    .pathPointAlt(surface.path)
+    .pathResolution(0.25)
     .pathColor("color")
     .pathStroke("stroke")
     .pathDashLength("dash")
@@ -216,11 +221,7 @@ export function createGlobe(
         __globeObjType?: string;
         __data?: { data: PolityFeature };
       };
-      if (
-        group.__globeObjType === "polygon" &&
-        group.__data &&
-        !base.has(group.__data.data)
-      ) {
+      if (group.__globeObjType === "polygon" && group.__data) {
         select(group.__data.data);
         return;
       }
@@ -233,14 +234,29 @@ export function createGlobe(
     select(null);
   });
 
+  const updateCoast = setupCoast(globe, land, landCap);
+  const geography = setupGeography(
+    container,
+    globe,
+    updateCoast,
+    (next) => {
+      rivers = next;
+      drawPaths();
+    },
+    onOpen,
+  );
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
     globe.width(width).height(height);
     const camera = globe.camera();
     if (camera instanceof PerspectiveCamera) {
+      // The closest permitted camera is eight scene units above the surface.
+      // A farther near plane keeps the thin layers distinct at world scale.
+      camera.near = 2;
       camera.zoom = viewportZoom(width, height);
       camera.updateProjectionMatrix();
+      geography.update();
     }
   }
   resize();
@@ -248,7 +264,10 @@ export function createGlobe(
   setupZoom(
     globe,
     new URLSearchParams(location.search).get("camera"),
-    onCamera,
+    (camera) => {
+      geography.update();
+      onCamera(camera);
+    },
   );
 
   function flyTo(location: { lat: number; lng: number }) {
@@ -260,13 +279,19 @@ export function createGlobe(
   }
 
   return {
+    geography,
     setSeas(seas: SeaLabel[]) {
+      if (seas === shownSeas || (!seas.length && !shownSeas.length)) return;
+      shownSeas = seas;
       labels = [...seas, ...places];
-      globe.htmlElementsData(labels);
+      globe.htmlElementsData(pin ? [...labels, pin] : labels);
     },
     pinEvent(event: HistoryEvent | null) {
+      pin = event;
       globe.htmlElementsData(event ? [...labels, event] : labels);
+      geography.update();
       if (!event) return;
+      geography.clear();
       flyTo(event);
     },
     clearSelection: () => select(null),
@@ -292,7 +317,7 @@ export function createGlobe(
         paint(id);
       }
       exteriors = exteriorBorders(features);
-      globe.polygonsData([...land, ...features]);
+      globe.polygonsData(features);
       // Mesh reuse also gives unchanged overlays stable identities across epochs.
       const overlays = features.filter(
         (f) =>

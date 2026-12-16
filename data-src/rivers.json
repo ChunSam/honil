@@ -1,0 +1,112 @@
+[
+  {
+    "id": "han",
+    "ko": "한강",
+    "region": "한반도",
+    "aliases": ["Han"],
+    "rank": 2,
+    "segments": [[875, 626]]
+  },
+  {
+    "id": "namhan",
+    "ko": "남한강",
+    "region": "한반도",
+    "aliases": ["Namhan"],
+    "rank": 2,
+    "segments": [[794, 555]]
+  },
+  {
+    "id": "nakdong",
+    "ko": "낙동강",
+    "region": "한반도",
+    "aliases": ["Nakdong"],
+    "rank": 2,
+    "segments": [[1109, 769]]
+  },
+  {
+    "id": "yalu",
+    "ko": "압록강",
+    "region": "동아시아",
+    "aliases": ["Yalu", "야루강"],
+    "rank": 1,
+    "segments": [
+      [977, 680],
+      [978, 680]
+    ]
+  },
+  {
+    "id": "yellow",
+    "ko": "황허강",
+    "region": "중국",
+    "aliases": ["Yellow", "황하"],
+    "rank": 1,
+    "segments": [[1326, 95]]
+  },
+  {
+    "id": "yangtze",
+    "ko": "양쯔강",
+    "region": "중국",
+    "aliases": ["Yangtze", "창장", "장강"],
+    "rank": 1,
+    "segments": [
+      [241, 15],
+      [289, 18],
+      [301, 1]
+    ]
+  },
+  {
+    "id": "nile",
+    "ko": "나일강",
+    "region": "아프리카",
+    "aliases": ["Nile"],
+    "rank": 1,
+    "segments": [
+      [731, 4],
+      [732, 4]
+    ],
+    "branches": [
+      { "row": 300, "num": 19, "name": "Rosetta Branch" },
+      { "row": 315, "num": 20, "name": "Damietta Branch" }
+    ]
+  },
+  {
+    "id": "rhine",
+    "ko": "라인강",
+    "region": "유럽",
+    "aliases": ["Rhine"],
+    "rank": 1,
+    "segments": [[227, 150]],
+    "branches": [
+      { "row": 228, "num": 151, "name": "Waal" },
+      {
+        "row": 1338,
+        "num": 970,
+        "name": "Maas",
+        "reach": { "part": 1, "from": 13, "to": 7 }
+      }
+    ]
+  },
+  {
+    "id": "mississippi",
+    "ko": "미시시피강",
+    "region": "북아메리카",
+    "aliases": ["Mississippi"],
+    "rank": 1,
+    "segments": [
+      [233, 156],
+      [234, 156],
+      [588, 3]
+    ]
+  },
+  {
+    "id": "amazonas",
+    "ko": "아마존강",
+    "region": "남아메리카",
+    "aliases": ["Amazonas", "Amazon"],
+    "rank": 1,
+    "segments": [
+      [454, 2],
+      [455, 2]
+    ]
+  }
+]

@@ -1,3 +1,9 @@
+import type { Layers } from "./data/layers";
+import { sheetQuery } from "./panel/layout";
+import { emptyGeography } from "./data/geography";
+import { setupGeographyDetail } from "./panel/geography";
+
+import { setupLayers, loadLayerSettings } from "./panel/layers";
 import {
   activeGroups,
   effectiveTheory,
@@ -15,6 +21,7 @@ import { setupHelp } from "./panel/help";
 import { setupTip } from "./panel/tip";
 import {
   loadExtras,
+  loadGeography,
   loadEpoch,
   loadEpochs,
   loadLand,
@@ -102,6 +109,14 @@ async function start() {
   let overlays: OverlayFeature[] = [];
   const panel = setupPanel(container, names, theories);
   const sheets = setupSheets(() => globe.clearSelection());
+  let geographyData = emptyGeography;
+  let nameMode: Layers["names"] = "past";
+  const openDetail = setupGeographyDetail(
+    () => geographyData,
+    () => currentYear,
+    () => nameMode,
+    names,
+  );
   const globe = createGlobe(
     container,
     land,
@@ -118,6 +133,7 @@ async function start() {
       url.searchParams.set("camera", camera);
       scheduleSave();
     },
+    openDetail,
   );
   panel.bindClose(globe.clearSelection);
   let dismissTip: (() => void) | undefined;
@@ -133,6 +149,12 @@ async function start() {
       eventPanel?.open(event);
     },
     () => currentYear,
+    (location, year) => {
+      dismissTip?.();
+      if (window.matchMedia(sheetQuery).matches) sheets.collapse();
+      if (year !== undefined) setYear(year);
+      globe.geography.locate(location);
+    },
   );
 
   let pinned: HistoryEvent | null = null;
@@ -167,6 +189,7 @@ async function start() {
   });
 
   function render(year: number) {
+    globe.geography.setYear(year);
     if (pinned && !isNearbyEvent(pinned, year)) {
       pinned = null;
       globe.pinEvent(null);
@@ -194,8 +217,28 @@ async function start() {
   }
 
   async function addLayers() {
+    const geography = loadGeography().catch((error) => {
+      reportLayerError(error);
+      return emptyGeography;
+    });
     const extra = await loadExtras(reportLayerError);
-    globe.setSeas(extra.seas);
+    if (loadLayerSettings().seas === "on") globe.setSeas(extra.seas);
+    const available: (keyof Layers)[] = extra.seas.length ? ["seas"] : [];
+    void geography.then((data) => {
+      geographyData = data;
+      picker.setGeography(data);
+      if (data.dates.roles.length) available.push("capitals");
+      if (data.dates.names.length) available.push("names");
+      if (data.cities.length) available.push("cities");
+      if (data.rivers.length) available.push("rivers");
+      document.querySelector<HTMLElement>(".river-note")!.hidden =
+        !data.rivers.length;
+      setupLayers(available, (settings) => {
+        globe.setSeas(settings.seas === "on" ? extra.seas : []);
+        nameMode = settings.names;
+        globe.geography.set(data, settings);
+      });
+    });
     if (extra.events) {
       eventPanel = setupEvents(extra.events, {
         onSelect(event) {

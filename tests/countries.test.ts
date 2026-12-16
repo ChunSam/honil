@@ -96,7 +96,7 @@ function openPicker() {
   trigger.hidden = true;
   const onPick = vi.fn(() => expect(dialog.open).toBe(false));
   const onEvent = vi.fn(() => expect(dialog.open).toBe(false));
-  const picker = setupPicker(names, onPick, onEvent, () => -108);
+  const picker = setupPicker(names, onPick, onEvent, () => -108, vi.fn());
   expect(trigger.hidden).toBe(true);
   picker.update(rows);
   expect(trigger.hidden).toBe(false);

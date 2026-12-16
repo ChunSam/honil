@@ -1,3 +1,4 @@
+import { restoreSharedBorders } from "./shared-borders.ts";
 import { prepareGroups, type Links } from "./groups.ts";
 import { feature } from "topojson-client";
 import type { PolityFeature } from "../src/data/loader.ts";
@@ -136,6 +137,7 @@ async function simplify() {
   ) {
     throw new Error("Simplification lost polity geometry");
   }
+  restoreSharedBorders(topology, layer.geometries as Shape[], raw);
   return { topology, links, shapes: layer.geometries as Shape[] };
 }
 

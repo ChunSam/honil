@@ -1,3 +1,7 @@
+import type { Geography } from "../data/geography";
+import type { Names } from "../data/names";
+import { formatYear } from "../timeline/year";
+
 import type { HistoryEvent } from "../data/events";
 
 // Spacing in Korean names varies, and macOS can supply decomposed Hangul.
@@ -53,5 +57,25 @@ export function searchEvents(events: readonly HistoryEvent[], query: string) {
   const sorted = [...events].sort((a, b) => a.year - b.year);
   return rankMatches(sorted, (e) =>
     matchRank(query, [e.title_ko, e.place_ko], yearForms(e.year)),
+  );
+}
+
+export function searchGeography(data: Geography, query: string, names: Names) {
+  const rows = [...data.cities, ...data.rivers].map((location) => {
+    const roles = data.dates.roles.filter((r) => r.place === location.id);
+    const periods = data.dates.names.filter((n) => n.place === location.id);
+    const kind = "lines" in location ? "하천" : "도시";
+    const detail = [
+      kind,
+      location.region,
+      ...periods.map(
+        (n) => n.ko + " " + formatYear(n.from) + "~" + formatYear(n.to),
+      ),
+      ...roles.map((r) => (names[r.polity] ?? "백제") + " " + r.role),
+    ].join(" · ");
+    return { location, detail, roles };
+  });
+  return rankMatches(rows, (r) =>
+    matchRank(query, [r.location.ko, ...r.location.aliases, r.detail]),
   );
 }

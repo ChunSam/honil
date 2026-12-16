@@ -1,17 +1,23 @@
+import {
+  emptyGeography,
+  type Geography,
+  type Location,
+} from "../data/geography";
 import type { HistoryEvent } from "../data/events";
 import type { PolityFeature } from "../data/loader";
 import type { Names } from "../data/names";
 import { formatYear } from "../timeline/year";
 import { filterCountries, listCountries, type Country } from "./countries";
-import { searchEvents } from "./search";
+import { searchEvents, searchGeography } from "./search";
 
-const filters = ["all", "country", "event"] as const;
+const filters = ["all", "country", "event", "geo"] as const;
 type Filter = (typeof filters)[number];
 
 // Country hits shown above the events, so event hits stay in view while typing.
 const countryPreview = 3;
 
 const emptyText = {
+  geo: "찾는 지명이 없어요. 다른 이름으로 찾아보세요.",
   all: "찾는 나라나 사건이 없어요. 이름이나 연도를 확인해 주세요.",
   country: "찾는 나라가 없어요. 이름이나 연도를 확인해 주세요.",
   event: "찾는 사건이 없어요. 사건 이름, 장소나 연도를 확인해 주세요.",
@@ -23,12 +29,16 @@ export function setupPicker(
   onPick: (feature: PolityFeature, trigger: HTMLElement) => void,
   onEvent: (event: HistoryEvent) => void,
   currentYear: () => number,
+  onLocate: (location: Location, year?: number) => void,
 ) {
   const trigger = document.querySelector<HTMLButtonElement>(".find-country")!;
   const dialog = document.querySelector<HTMLDialogElement>(".country-picker")!;
   const search = dialog.querySelector("input")!;
   const results = dialog.querySelector(".results")!;
   const countrySection = results.querySelector<HTMLElement>(".country-hits")!;
+  let geography: Geography = emptyGeography;
+  const geoSection = results.querySelector<HTMLElement>(".geo-hits")!;
+  const geoList = geoSection.querySelector("ul")!;
   const eventSection = results.querySelector<HTMLElement>(".event-hits")!;
   const countryTitle = countrySection.querySelector("h3")!;
   const countryList = countrySection.querySelector("ul")!;
@@ -73,14 +83,45 @@ export function setupPicker(
   }
 
   function render() {
+    const showGeo =
+      filter === "geo" || (filter === "all" && !!search.value.trim());
+    const hits = showGeo ? searchGeography(geography, search.value, names) : [];
+    geoSection.hidden = !hits.length;
+    geoList.replaceChildren(
+      ...hits.map(({ location, detail, roles }) => {
+        const row = item(location.ko, "", detail, () => onLocate(location));
+        for (const role of roles) {
+          const jump = document.createElement("button");
+          jump.type = "button";
+          jump.className = "jump";
+          jump.textContent =
+            formatYear(role.from) +
+            " · " +
+            (names[role.polity] ?? "백제") +
+            " " +
+            role.role +
+            "로 이동";
+          jump.onclick = () => {
+            dialog.close();
+            onLocate(location, role.from);
+          };
+          row.append(jump);
+        }
+        return row;
+      }),
+    );
     const countryHits =
-      filter === "event" ? [] : filterCountries(countries ?? [], search.value);
+      filter === "geo" || filter === "event"
+        ? []
+        : filterCountries(countries ?? [], search.value);
     const eventHits =
-      filter === "country" ? [] : searchEvents(events ?? [], search.value);
+      filter === "geo" || filter === "country"
+        ? []
+        : searchEvents(events ?? [], search.value);
     const preview =
       filter === "all" &&
       search.value.trim() !== "" &&
-      eventHits.length > 0 &&
+      (hits.length > 0 || eventHits.length > 0) &&
       countryHits.length > countryPreview;
 
     countryList.replaceChildren(
@@ -104,13 +145,13 @@ export function setupPicker(
       button.setAttribute("aria-pressed", String(name === filter));
 
     const notes: string[] = [];
-    if (filter !== "event")
+    if (filter !== "geo" && filter !== "event")
       notes.push(
         countries
           ? `나라 ${countryHits.length}곳`
           : "이 연도의 나라 목록을 아직 불러오지 못했어요.",
       );
-    if (filter !== "country")
+    if (filter !== "geo" && filter !== "country")
       notes.push(
         events
           ? `사건 ${eventHits.length}건`
@@ -118,11 +159,16 @@ export function setupPicker(
             ? "사건을 불러오지 못했어요. 페이지를 새로 고쳐 주세요."
             : "사건을 불러오는 중이에요.",
       );
+    if (showGeo && (geography.cities.length || geography.rivers.length))
+      notes.push("지명 " + hits.length + "곳");
     const loaded =
-      (filter === "event" || countries) && (filter === "country" || events);
+      filter === "geo" ||
+      ((filter === "event" || countries) && (filter === "country" || events));
     status.textContent =
-      loaded && !countryHits.length && !eventHits.length
-        ? emptyText[filter]
+      loaded && !hits.length && !countryHits.length && !eventHits.length
+        ? filter === "all" && geography !== emptyGeography
+          ? "찾는 나라나 사건, 지명이 없어요."
+          : emptyText[filter]
         : notes.join(" · ");
   }
 
@@ -178,6 +224,13 @@ export function setupPicker(
     },
     clear() {
       countries = null;
+      refresh();
+    },
+    setGeography(data: Geography) {
+      geography = data;
+      dialog.querySelector<HTMLButtonElement>("[data-filter=geo]")!.hidden = !(
+        data.cities.length || data.rivers.length
+      );
       refresh();
     },
     setEvents(next: HistoryEvent[] | null) {
