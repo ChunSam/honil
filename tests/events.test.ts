@@ -85,9 +85,12 @@ it("allows secondary Wikipedia only for world history", () => {
   ).toHaveLength(1);
   expect(() => parse({ ...row, sources: [wiki, ...row.sources] })).toThrow();
 });
-it("restricts Korean history sources for Sabi and the government in exile", () => {
+it("restricts sources for Korean places and Korean history abroad", () => {
   for (const [id, qid] of [
     ["baekje-sabi", "Q491098"],
+    ["founding-of-goryeo", "Q12619041"],
+    ["later-three-kingdoms-unification", "Q42073"],
+    ["founding-of-balhae", "Q713307"],
     ["korean-provisional-government", "Q8686"],
   ]) {
     expect(() =>

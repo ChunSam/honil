@@ -532,6 +532,27 @@ summary {
   color: var(--muted);
 }
 
+.polity-profile {
+  margin-block: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.polity-profile h3 {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.polity-profile p,
+.polity-profile details {
+  margin-top: 0.625rem;
+}
+
+.polity-profile summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+
 .polity-content > small,
 .polity-content .lifespan,
 .polity-content .border {

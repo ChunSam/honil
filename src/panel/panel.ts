@@ -1,3 +1,4 @@
+import { profileFor, profileDates } from "../data/profiles";
 import type { Theory } from "../data/theories";
 import { displayName, type Names } from "../data/names";
 import { sheetQuery } from "./layout";
@@ -95,6 +96,7 @@ export function setupPanel(
   const empty = panel.querySelector<HTMLElement>(".polity-empty")!;
   const title = panel.querySelector("h2")!;
   const original = panel.querySelector("small")!;
+  const history = panel.querySelector<HTMLElement>(".polity-profile")!;
   const lifespan = panel.querySelector(".lifespan")!;
   const border = panel.querySelector(".border")!;
   const evidence = panel.querySelector(".evidence")!;
@@ -128,6 +130,22 @@ export function setupPanel(
     original.textContent =
       selected.originalName ??
       (Object.hasOwn(names, selected.id) ? selected.name : "");
+    const profile = profileFor(selected.id);
+    history.hidden = !profile;
+    if (profile && history.dataset.id !== profile.id) {
+      history.dataset.id = profile.id;
+      const dates = document.createElement("h3");
+      dates.textContent = profile.name_ko + " · " + profileDates(profile);
+      const account = document.createElement("p");
+      account.textContent = profile.summary;
+      const capital = document.createElement("p");
+      capital.textContent = "수도 · " + profile.capital;
+      const details = document.createElement("details");
+      const label = document.createElement("summary");
+      label.textContent = "역사 설명 출처 (" + profile.sources.length + ")";
+      details.append(label, sourceList(profile.sources));
+      history.replaceChildren(dates, account, capital, details);
+    }
     lifespan.textContent = text.lifespan;
     border.textContent = text.border;
     const memberships = present
@@ -142,7 +160,9 @@ export function setupPanel(
       [...new Set(memberships)],
       present ? overlapNotes(selected, names) : [],
     );
-    absent.textContent = present ? "" : "이 연도에는 존재하지 않음";
+    absent.textContent = present
+      ? ""
+      : "선택한 연도의 지도 자료에는 이 나라가 표시되지 않습니다.";
   }
 
   function close() {

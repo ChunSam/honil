@@ -589,6 +589,19 @@ of the new layers and leave raw downloads and generated assets under script cont
 | Performance and recovery | Preserve Phase 1 targets. Measure cold load, added bytes, GPU memory where available and frame times. Exercise repeated toggling, failed downloads and unsupported terrain |
 | Regression | Run project checks, new data validators and production build under `/honil/`. Verify Phase 11 remains usable with both new layers disabled |
 
+### Phase 13 — Historical coverage
+
+Scope for the first expansion. Require tests and independent review between steps. Keep new events pending human editorial review until explicitly approved. No automatic approval of territorial interpretations.
+
+- [x] **13-1 · Inventory.** Count regional and chronological gaps, identify panel and geometry risks. See [audit](review/coverage.md).
+- [x] **13-2 · Korean history.** Add at least six sourced events across periods.
+- [x] **13-3 · East Asia.** Add at least four events covering China and Japan.
+- [x] **13-4 · World history.** Add at least six events, including African and Latin American perspectives.
+- [x] **13-5 · Country profiles.** Add sourced origins, endings and capital histories for the Three Kingdoms, Balhae, Goryeo and Joseon.
+- [x] **13-6 · Error review.** Check event locations, chronology, shared boundaries and historical versus dataset periods. Do not alter disputed polygons without review.
+- [x] **13-7 · Cross-check.** Reconcile source titles, dates and pins. Supply a human review sheet.
+- [x] **13-8 · Regression.** Check search, event pins, profiles, mobile and desktop layouts, data validators and production build. Record review status separately from software verification.
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |
