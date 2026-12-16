@@ -24,7 +24,7 @@
             aria-haspopup="dialog"
             hidden
           >
-            나라 찾기
+            나라·사건 찾기
           </button>
         </div>
         <section class="theories" aria-labelledby="theory-heading" hidden>
@@ -110,17 +110,32 @@
     <dialog class="country-picker" aria-labelledby="country-picker-title">
       <div>
         <header>
-          <h2 id="country-picker-title">나라 찾기</h2>
+          <h2 id="country-picker-title">나라·사건 찾기</h2>
           <button type="button" aria-label="닫기">×</button>
         </header>
+        <div class="filters" role="group" aria-label="찾을 대상">
+          <button type="button" data-filter="all">전체</button>
+          <button type="button" data-filter="country">나라</button>
+          <button type="button" data-filter="event">사건</button>
+        </div>
         <input
           type="search"
           autocomplete="off"
-          aria-label="나라 이름"
-          placeholder="나라 이름"
+          aria-label="나라 이름, 사건 이름, 장소 또는 연도"
+          placeholder="나라, 사건, 장소, 연도"
         />
         <p role="status"></p>
-        <ul></ul>
+        <div class="results">
+          <section class="country-hits" aria-labelledby="country-hits-title">
+            <h3 id="country-hits-title">지금 연도의 나라</h3>
+            <ul></ul>
+            <button class="more" type="button" hidden></button>
+          </section>
+          <section class="event-hits" aria-labelledby="event-hits-title">
+            <h3 id="event-hits-title">모든 연도의 사건</h3>
+            <ul></ul>
+          </section>
+        </div>
       </div>
     </dialog>
     <script type="module" src="./src/main.ts"></script>

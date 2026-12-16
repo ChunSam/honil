@@ -71,6 +71,12 @@ export function setupSheets(clearSelection: () => void) {
       theories.hidden = !available;
       if (!available && mobile.matches) showTheories(false);
     },
+    openEvents() {
+      if (mobile.matches) showTheories(false);
+      // A country picked earlier has nothing to do with this event.
+      clearSelection();
+      events.open = true;
+    },
     openPolity() {
       if (mobile.matches) reset();
     },

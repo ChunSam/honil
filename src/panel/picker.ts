@@ -1,59 +1,155 @@
+import type { HistoryEvent } from "../data/events";
 import type { PolityFeature } from "../data/loader";
 import type { Names } from "../data/names";
+import { formatYear } from "../timeline/year";
 import { filterCountries, listCountries, type Country } from "./countries";
+import { searchEvents } from "./search";
+
+const filters = ["all", "country", "event"] as const;
+type Filter = (typeof filters)[number];
+
+// Country hits shown above the events, so event hits stay in view while typing.
+const countryPreview = 3;
+
+const emptyText = {
+  all: "찾는 나라나 사건이 없어요. 이름이나 연도를 확인해 주세요.",
+  country: "찾는 나라가 없어요. 이름이나 연도를 확인해 주세요.",
+  event: "찾는 사건이 없어요. 사건 이름, 장소나 연도를 확인해 주세요.",
+};
 
 // The globe canvas has no tab stops. This list opens the same details by keyboard.
 export function setupPicker(
   names: Names,
   onPick: (feature: PolityFeature, trigger: HTMLElement) => void,
+  onEvent: (event: HistoryEvent) => void,
 ) {
   const trigger = document.querySelector<HTMLButtonElement>(".find-country")!;
   const dialog = document.querySelector<HTMLDialogElement>(".country-picker")!;
   const search = dialog.querySelector("input")!;
-  const list = dialog.querySelector("ul")!;
+  const results = dialog.querySelector(".results")!;
+  const countrySection = results.querySelector<HTMLElement>(".country-hits")!;
+  const eventSection = results.querySelector<HTMLElement>(".event-hits")!;
+  const countryList = countrySection.querySelector("ul")!;
+  const eventList = eventSection.querySelector("ul")!;
+  const more = countrySection.querySelector<HTMLButtonElement>(".more")!;
   const status = dialog.querySelector("[role=status]")!;
   const closeButton = dialog.querySelector("button")!;
+  const filterButtons = filters.map((name) => ({
+    name,
+    button: dialog.querySelector<HTMLButtonElement>(`[data-filter=${name}]`)!,
+  }));
+  let filter: Filter = "all";
   // Null while the year on the slider has no loaded map.
   let countries: Country[] | null = null;
+  // Undefined until the events arrive, and null if they failed to load.
+  let events: HistoryEvent[] | null | undefined;
 
-  function item({ label, detail, feature }: Country) {
+  function item(
+    title: string,
+    before: string,
+    after: string,
+    onSelect: () => void,
+  ) {
     const row = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.append(label);
-    if (detail) {
-      const small = document.createElement("small");
-      small.textContent = detail;
-      button.append(" ", small);
+    function small(text: string) {
+      const element = document.createElement("small");
+      element.textContent = text;
+      return element;
     }
+    if (before) button.append(small(before), " ");
+    button.append(title);
+    if (after) button.append(" ", small(after));
     button.onclick = () => {
       // Close first: the dialog returns focus to the trigger, then the panel takes it.
       dialog.close();
-      onPick(feature, trigger);
+      onSelect();
     };
     row.append(button);
     return row;
   }
 
   function render() {
-    const matches = filterCountries(countries ?? [], search.value);
-    list.replaceChildren(...matches.map(item));
-    if (!countries)
-      status.textContent = "이 연도의 나라 목록을 아직 불러오지 못했어요.";
-    else
-      status.textContent = matches.length
-        ? `${matches.length}곳`
-        : "찾는 나라가 없어요. 이름이나 연도를 확인해 주세요.";
+    const countryHits =
+      filter === "event" ? [] : filterCountries(countries ?? [], search.value);
+    const eventHits =
+      filter === "country" ? [] : searchEvents(events ?? [], search.value);
+    const preview =
+      filter === "all" &&
+      search.value.trim() !== "" &&
+      eventHits.length > 0 &&
+      countryHits.length > countryPreview;
+
+    countryList.replaceChildren(
+      ...(preview ? countryHits.slice(0, countryPreview) : countryHits).map(
+        ({ label, detail, feature }) =>
+          item(label, "", detail, () => onPick(feature, trigger)),
+      ),
+    );
+    eventList.replaceChildren(
+      ...eventHits.map((event) =>
+        item(event.title_ko, formatYear(event.year), event.place_ko, () =>
+          onEvent(event),
+        ),
+      ),
+    );
+    more.hidden = !preview;
+    more.textContent = `나라 ${countryHits.length}곳 모두 보기`;
+    countrySection.hidden = !countryHits.length;
+    eventSection.hidden = !eventHits.length;
+    for (const { name, button } of filterButtons)
+      button.setAttribute("aria-pressed", String(name === filter));
+
+    const notes: string[] = [];
+    if (filter !== "event")
+      notes.push(
+        countries
+          ? `나라 ${countryHits.length}곳`
+          : "이 연도의 나라 목록을 아직 불러오지 못했어요.",
+      );
+    if (filter !== "country")
+      notes.push(
+        events
+          ? `사건 ${eventHits.length}건`
+          : events === null
+            ? "사건을 불러오지 못했어요. 페이지를 새로 고쳐 주세요."
+            : "사건을 불러오는 중이에요.",
+      );
+    const loaded =
+      (filter === "event" || countries) && (filter === "country" || events);
+    status.textContent =
+      loaded && !countryHits.length && !eventHits.length
+        ? emptyText[filter]
+        : notes.join(" · ");
+  }
+
+  function setFilter(next: Filter) {
+    filter = next;
+    render();
+    results.scrollTop = 0;
   }
 
   trigger.onclick = () => {
     search.value = "";
-    render();
+    setFilter("all");
     dialog.showModal();
-    list.scrollTop = 0;
+    results.scrollTop = 0;
     search.focus();
   };
-  search.oninput = render;
+  search.oninput = () => {
+    render();
+    results.scrollTop = 0;
+  };
+  for (const { name, button } of filterButtons)
+    button.onclick = () => setFilter(name);
+  more.onclick = () => {
+    setFilter("country");
+    // This button is gone now. Go on from the first country it revealed.
+    countryList.children[countryPreview]
+      ?.querySelector<HTMLElement>("button")
+      ?.focus();
+  };
   closeButton.onclick = () => dialog.close();
   dialog.onclick = (event) => {
     if (event.target === dialog) dialog.close();
@@ -63,11 +159,10 @@ export function setupPicker(
     if (event.key === "Escape") event.stopPropagation();
   };
 
-  function setCountries(next: Country[] | null) {
-    countries = next;
+  function refresh() {
     if (!dialog.open) return;
     // Data can change under an open dialog, so never leave old buttons in it.
-    const focused = list.contains(document.activeElement);
+    const focused = results.contains(document.activeElement);
     render();
     if (focused) search.focus();
   }
@@ -75,8 +170,16 @@ export function setupPicker(
   return {
     update(features: PolityFeature[]) {
       trigger.hidden = false;
-      setCountries(listCountries(features, names));
+      countries = listCountries(features, names);
+      refresh();
     },
-    clear: () => setCountries(null),
+    clear() {
+      countries = null;
+      refresh();
+    },
+    setEvents(next: HistoryEvent[] | null) {
+      events = next;
+      refresh();
+    },
   };
 }

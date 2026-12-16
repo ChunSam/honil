@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import data from "../data-src/events/events.json";
+import type { HistoryEvent } from "../src/data/events";
 import type { PolityFeature } from "../src/data/loader";
 import { featureCenter } from "../src/globe/camera";
 import { filterCountries, listCountries } from "../src/panel/countries";
+import { searchEvents } from "../src/panel/search";
 import { setupPicker } from "../src/panel/picker";
 import { setupTip } from "../src/panel/tip";
 import { createEpochSwitcher } from "../src/timeline/switcher";
@@ -92,17 +95,35 @@ function openPicker() {
   const dialog = document.querySelector(".country-picker");
   trigger.hidden = true;
   const onPick = vi.fn(() => expect(dialog.open).toBe(false));
-  const picker = setupPicker(names, onPick);
+  const onEvent = vi.fn(() => expect(dialog.open).toBe(false));
+  const picker = setupPicker(names, onPick, onEvent);
   expect(trigger.hidden).toBe(true);
   picker.update(rows);
   expect(trigger.hidden).toBe(false);
   trigger.onclick!({});
   const search = dialog.querySelector("input");
-  const buttons = () =>
-    dialog
+  const results = dialog.querySelector(".results");
+  const buttonsIn = (section: string) =>
+    results
+      .querySelector(section)
       .querySelector("ul")
       .children.map((li) => (li as FakeElement).children[0] as FakeElement);
-  return { trigger, dialog, search, buttons, onPick, picker };
+  return {
+    trigger,
+    dialog,
+    search,
+    results,
+    buttons: () => buttonsIn(".country-hits"),
+    eventButtons: () => buttonsIn(".event-hits"),
+    status: () => dialog.querySelector("[role=status]").textContent,
+    type(text: string) {
+      search.value = text;
+      search.oninput!();
+    },
+    onPick,
+    onEvent,
+    picker,
+  };
 }
 
 test("picking a filtered country closes the list and names the focus return", () => {
@@ -123,10 +144,11 @@ test("the open list survives late layers and keeps Escape to itself", () => {
   picker.update(rows.slice(0, 2));
   expect(buttons()).toHaveLength(2);
   expect(document.activeElement).toBe(search);
+  picker.setEvents([]);
   search.value = "없는 나라";
   search.oninput!();
   expect(dialog.querySelector("[role=status]").textContent).toContain(
-    "찾는 나라가 없어요",
+    "찾는 나라나 사건이 없어요",
   );
   const escape = keyEvent("Escape");
   dialog.onkeydown!(escape);
@@ -181,6 +203,114 @@ test("offers no countries from the old epoch while loading or after a failure", 
   // A settled key keeps its list.
   await select(13);
   expect(buttons()).toHaveLength(2);
+});
+
+function historyEvent(
+  year: number,
+  title_ko: string,
+  place_ko: string,
+): HistoryEvent {
+  const id = `e${year}`;
+  return { ...(data[0] as HistoryEvent), id, year, title_ko, place_ko };
+}
+const fall = historyEvent(476, "서로마 제국 멸망", "라벤나");
+const wiman = historyEvent(-108, "고조선 멸망", "왕검성");
+const gwiju = historyEvent(1019, "귀주 대첩", "귀주");
+const independence = historyEvent(1947, "인도 독립", "델리");
+const history = [gwiju, fall, independence, wiman];
+
+test.each([
+  ["", [wiman, fall, gwiju, independence]],
+  ["서로마제국", [fall]],
+  ["서 로마 제국멸망".normalize("NFD"), [fall]],
+  ["왕검 성", [wiman]],
+  ["멸망", [wiman, fall]],
+  ["47", [fall]],
+  ["476년", [fall]],
+  ["서기 476", [fall]],
+  ["10년", []],
+  ["기원전108", [wiman]],
+  ["기원전 108년", [wiman]],
+  ["-108", [wiman]],
+  ["서기 108", []],
+  ["멸망 476", [fall]],
+  ["멸망 1019", []],
+])("event search %j covers title, place and year", (query, expected) => {
+  expect(searchEvents(history, query)).toEqual(expected);
+});
+
+test("typing shows event hits below a few countries, best names first", () => {
+  const { picker, buttons, eventButtons, results, type, status, onPick } =
+    openPicker();
+  const many = ["가국", "나국", "다국", "국", "라국"].map((n) => polity(n, n));
+  picker.update(many);
+  picker.setEvents([historyEvent(918, "고려 건국", "철원"), fall]);
+  expect(buttons()).toHaveLength(5);
+
+  type("국");
+  const more = results.querySelector(".country-hits").querySelector(".more");
+  expect(buttons().map((b) => b.textContent)).toEqual(["국", "가국", "나국"]);
+  expect(eventButtons().map((b) => b.textContent)).toEqual([
+    "476년 서로마 제국 멸망 라벤나",
+    "918년 고려 건국 철원",
+  ]);
+  expect(more.hidden).toBe(false);
+  expect(more.textContent).toBe("나라 5곳 모두 보기");
+  expect(status()).toBe("나라 5곳 · 사건 2건");
+  buttons()[0].onclick!({});
+  expect(onPick.mock.calls[0]).toContain(many[3]);
+});
+
+test("filters narrow the results, are announced, and reset on reopening", () => {
+  const { trigger, dialog, picker, buttons, eventButtons, type, status } =
+    openPicker();
+  picker.setEvents(history);
+  const filter = (name: string) =>
+    dialog.querySelector(`[data-filter=${name}]`);
+  const pressed = () =>
+    ["all", "country", "event"].filter(
+      (name) => filter(name).attributes.get("aria-pressed") === "true",
+    );
+  expect(pressed()).toEqual(["all"]);
+  filter("event").onclick!({});
+  expect(pressed()).toEqual(["event"]);
+  expect(buttons()).toEqual([]);
+  expect(eventButtons()).toHaveLength(4);
+  type("신라");
+  expect(status()).toContain("찾는 사건이 없어요");
+  filter("country").onclick!({});
+  expect(buttons()).toHaveLength(1);
+  expect(eventButtons()).toEqual([]);
+  trigger.onclick!({});
+  expect(pressed()).toEqual(["all"]);
+});
+
+test("picking an event closes the list, and can be repeated", () => {
+  const { trigger, picker, eventButtons, type, onEvent, onPick } = openPicker();
+  picker.setEvents(history);
+  for (let i = 0; i < 2; i++) {
+    trigger.onclick!({});
+    type("476");
+    eventButtons()[0].onclick!({});
+  }
+  expect(onEvent.mock.calls).toEqual([[fall], [fall]]);
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+test("late and failed data is explained without blocking the other kind", () => {
+  const { picker, buttons, eventButtons, type, status } = openPicker();
+  type("멸망");
+  expect(status()).toContain("사건을 불러오는 중이에요");
+  picker.setEvents(history);
+  expect(eventButtons()).toHaveLength(2);
+  picker.clear();
+  expect(eventButtons()).toHaveLength(2);
+  expect(status()).toContain("나라 목록을 아직 불러오지 못했어요");
+  picker.update(rows);
+  picker.setEvents(null);
+  type("신라");
+  expect(buttons()).toHaveLength(1);
+  expect(status()).toContain("사건을 불러오지 못했어요");
 });
 
 test("the tip stays dismissed and moves focus to the country list", () => {
