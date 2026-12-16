@@ -16,7 +16,17 @@
     </div>
     <div class="controls">
       <div class="panels">
-        <a class="about" href="./about.html">혼일 소개</a>
+        <div class="tools">
+          <a class="about" href="./about.html">혼일 소개</a>
+          <button
+            class="find-country"
+            type="button"
+            aria-haspopup="dialog"
+            hidden
+          >
+            나라 찾기
+          </button>
+        </div>
         <section class="theories" aria-labelledby="theory-heading" hidden>
           <h2 id="theory-heading">
             <span>이 시기에는 학설이 나뉩니다</span>
@@ -49,13 +59,69 @@
           </section>
         </div>
       </div>
+      <aside class="tip" aria-label="지도 사용 안내" hidden>
+        <p>
+          나라를 누르면 설명과 출처를 볼 수 있어요. 두 손가락이나 휠로 지도를
+          확대해 보세요.
+        </p>
+        <button type="button" aria-label="안내 닫기">×</button>
+      </aside>
       <div class="timeline" hidden>
-        <button aria-label="1년 전">−</button>
-        <output for="year"></output>
-        <button aria-label="1년 후">+</button>
-        <input id="year" type="range" aria-label="연도" />
+        <button class="year-previous" aria-label="1년 전">−</button>
+        <button
+          class="year-jump"
+          type="button"
+          aria-expanded="false"
+          aria-controls="year-form"
+        >
+          <span></span> <small>연도 입력</small>
+        </button>
+        <button class="year-next" aria-label="1년 후">+</button>
+        <output class="visually-hidden" for="year"></output>
+        <form class="year-form" id="year-form" novalidate hidden>
+          <select aria-label="기원전 또는 서기">
+            <option value="bce">기원전</option>
+            <option value="ce">서기</option>
+          </select>
+          <input
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            aria-label="이동할 연도"
+            aria-describedby="year-error"
+          />
+          <span aria-hidden="true">년</span>
+          <button type="submit">이동</button>
+          <button class="year-cancel" type="button">취소</button>
+          <p class="year-error" id="year-error" aria-live="assertive"></p>
+          <p class="year-keys" id="year-keys">
+            슬라이더 단축키: 방향키 1년, Shift+방향키 10년, Page Up/Down 100년
+          </p>
+        </form>
+        <input
+          id="year"
+          type="range"
+          aria-label="연도"
+          aria-describedby="year-keys"
+        />
       </div>
     </div>
+    <dialog class="country-picker" aria-labelledby="country-picker-title">
+      <div>
+        <header>
+          <h2 id="country-picker-title">나라 찾기</h2>
+          <button type="button" aria-label="닫기">×</button>
+        </header>
+        <input
+          type="search"
+          autocomplete="off"
+          aria-label="나라 이름"
+          placeholder="나라 이름"
+        />
+        <p role="status"></p>
+        <ul></ul>
+      </div>
+    </dialog>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

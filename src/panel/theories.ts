@@ -11,6 +11,10 @@ function evidence(theory: Theory) {
   return [description, sources];
 }
 
+// The stylesheet's mobile breakpoint, where reading starts collapsed so the
+// choices leave the border in view.
+const mobile = "(max-width: 640px)";
+
 export function setupTheories(
   choices: ReadonlyMap<string, string>,
   onChange: (theory: Theory) => void,
@@ -24,6 +28,12 @@ export function setupTheories(
     const legend = document.createElement("legend");
     legend.textContent = selected.group_name_ko;
     field.append(legend);
+    // Switching choices replaces only the text, so reading stays open or closed.
+    const reading = document.createElement("details");
+    reading.className = "theory-reading";
+    reading.open = !window.matchMedia(mobile).matches;
+    const readingTitle = document.createElement("summary");
+    readingTitle.textContent = "설명과 출처";
     const info = document.createElement("div");
     info.className = "evidence";
     info.setAttribute("aria-live", "polite");
@@ -48,7 +58,8 @@ export function setupTheories(
       );
       field.append(label);
     }
-    field.append(info);
+    reading.append(readingTitle, info);
+    field.append(reading);
     return field;
   }
 

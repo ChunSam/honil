@@ -10,6 +10,8 @@ import { isNearbyEvent, type HistoryEvent } from "./data/events";
 import { setupEvents } from "./panel/events";
 import { setupSheets } from "./panel/sheets";
 import { setupPanel } from "./panel/panel";
+import { setupPicker } from "./panel/picker";
+import { setupTip } from "./panel/tip";
 import {
   loadExtras,
   loadEpoch,
@@ -25,6 +27,7 @@ import {
 } from "./data/merge";
 import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
+import { setupYearForm } from "./timeline/year-form";
 import { createEpochSwitcher } from "./timeline/switcher";
 import { parseYear } from "./timeline/year";
 import { viewHref } from "./view-href";
@@ -72,6 +75,7 @@ async function start() {
     scheduleSave();
     if (initialized) render(year);
   });
+  setupYearForm(() => currentYear, setYear);
   window.addEventListener("pagehide", saveUrl);
 
   // Start the selected epoch as soon as the index arrives. The switcher
@@ -97,7 +101,10 @@ async function start() {
     land,
     names,
     (feature) => {
-      if (feature) sheets.openPolity();
+      if (feature) {
+        sheets.openPolity();
+        dismissTip?.();
+      }
       panel.select(feature);
     },
     (camera) => {
@@ -106,6 +113,11 @@ async function start() {
     },
   );
   panel.bindClose(globe.clearSelection);
+  let dismissTip: (() => void) | undefined;
+  const picker = setupPicker(names, (feature, trigger) => {
+    globe.selectPolity(feature);
+    panel.returnTo(trigger);
+  });
 
   let pinned: HistoryEvent | null = null;
   let showEvents: ReturnType<typeof setupEvents> | undefined;
@@ -117,9 +129,11 @@ async function start() {
     (base, year) => {
       const features = mergeYear(base, overlays, year, theoryIds);
       globe.setPolities(features, panel.update(features));
+      picker.update(features);
       if (!container.dataset.ready) {
         container.dataset.ready = "true";
         document.querySelector(".loading")?.remove();
+        dismissTip = setupTip();
         void addLayers().catch(reportLayerError);
       }
     },
@@ -127,6 +141,7 @@ async function start() {
       activeOverlays(overlays, year, theoryIds).map((f) =>
         recipeVersion(f.properties, year),
       ),
+    picker.clear,
   );
   const showTheories = setupTheories(choices, (theory) => {
     choices.set(theory.group, theory.id);

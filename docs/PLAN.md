@@ -327,6 +327,32 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
 - ✅ 946 shows the eight member states with no double fill; no new blank land; slider timings stay
   within the Phase 1 targets
 
+### Phase 9 — Usability (proposed 2026-12-16)
+Survey: docs/ux/README.md (expert walkthrough, not a student test).
+- [x] **9-1** Keep the disputed border visible on mobile: the theory sheet opens as a compact
+  comparison (both choices plus a "설명과 출처" disclosure), and switching choices neither moves the
+  map nor changes the disclosure. Desktop keeps the explanation open
+- [x] **9-2** Jump to a year: the year is a button that opens a number field with an explicit
+  기원전/서기 choice. Invalid years show an inline, announced error and leave the map alone. The slider
+  and its shortcuts are unchanged
+- [x] **9-3** Make map selection discoverable: "나라 찾기" lists every polity drawn in the current
+  year and opens the same details by keyboard, returning focus to the button on close. A small tip
+  explains tapping and zooming until it is dismissed or a country is selected. The list is empty
+  while a year's map is loading or has failed to load, so it never offers the previous year's rows
+- [ ] **9-4** Follow-up: the physical-device checks (iOS Safari, Android Chrome) and the
+  five-participant check in docs/ux/README.md. Neither has been run
+
+Reviewer checks in Chrome, passed 2026-12-16:
+- 360 and 390 px wide: both Silla lines compared in the prepared 676 view
+- 360 px wide: switching theories at 100 BCE and 490
+- 1280 px wide: clicking Silla on the map
+- 390 px wide: year bounds and the inline error; selecting Silla by keyboard and focus return on close
+
+Exit criteria:
+- In the prepared 676 view at 390×844 and 360×740, both Silla lines can be compared without
+  dragging or closing the choices (passed in the reviewer check above)
+- At least four of five participants complete each task unaided (not yet tested, see 9-4)
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |
