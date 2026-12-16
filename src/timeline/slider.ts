@@ -3,9 +3,11 @@ import { formatYear, sliderToYear, yearToSlider } from "./year";
 
 export function setupSlider(initial: number, onYear: (year: number) => void) {
   const controls = document.querySelector<HTMLElement>(".timeline")!;
-  const slider = controls.querySelector("input")!;
+  const slider = controls.querySelector<HTMLInputElement>("#year")!;
   const label = controls.querySelector("output")!;
-  const [previous, next] = controls.querySelectorAll("button");
+  const shown = controls.querySelector(".year-jump span")!;
+  const previous = controls.querySelector<HTMLButtonElement>(".year-previous")!;
+  const next = controls.querySelector<HTMLButtonElement>(".year-next")!;
   slider.min = String(yearToSlider(SLIDER_MIN_YEAR));
   slider.max = String(yearToSlider(SLIDER_MAX_YEAR));
 
@@ -13,6 +15,7 @@ export function setupSlider(initial: number, onYear: (year: number) => void) {
     const year = sliderToYear(position);
     slider.valueAsNumber = yearToSlider(year);
     label.value = formatYear(year);
+    shown.textContent = label.value;
     slider.setAttribute("aria-valuetext", label.value);
     previous.disabled = year === SLIDER_MIN_YEAR;
     next.disabled = year === SLIDER_MAX_YEAR;

@@ -65,10 +65,19 @@ main {
   pointer-events: auto;
 }
 
-.about {
+.tools {
   position: absolute;
   top: 0;
   left: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.about,
+.controls .find-country {
+  width: auto;
+  font-family: inherit;
   padding: 0 0.875rem;
   border-radius: 1rem;
   background: #10223a;
@@ -76,7 +85,150 @@ main {
   font-size: 0.875rem;
   line-height: 44px;
   text-underline-offset: 0.2em;
-  pointer-events: auto;
+}
+
+/* Amber stands out on the globe as well as on the dark panels. */
+:is(.tools, .tip, .timeline, .theories, .polity, .country-picker)
+  :focus-visible {
+  outline: 3px solid #ffcf88;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tip:not([hidden]) {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: min(34rem, 90vw);
+  box-sizing: border-box;
+  padding-left: 1rem;
+  border: 1px solid #425770;
+  border-radius: 1rem;
+  background: #091528ed;
+  color: #c3d2e4;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.tip p {
+  margin: 0.375rem 0;
+}
+
+.controls .tip button {
+  flex: none;
+  background: transparent;
+}
+
+.country-picker {
+  box-sizing: border-box;
+  width: min(26rem, 90vw);
+  max-height: 80dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #425770;
+  border-radius: 1rem;
+  background: #091528;
+  color: white;
+}
+
+.country-picker::backdrop {
+  background: #070f1d99;
+}
+
+.country-picker > div {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: calc(80dvh - 2px);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.country-picker header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.country-picker h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.country-picker button {
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.country-picker header button {
+  width: 44px;
+  margin-right: -0.5rem;
+  font-size: 1.5rem;
+}
+
+.country-picker input,
+.year-form :is(input, select) {
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 0.625rem;
+  border: 1px solid #6f87a3;
+  border-radius: 0.5rem;
+  background: #10223a;
+  color: white;
+  /* Below 16px, iOS Safari zooms the page when the field takes focus. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+.country-picker input {
+  flex: none;
+}
+
+.country-picker [role="status"] {
+  margin: 0.5rem 0;
+  color: #c3d2e4;
+  font-size: 0.875rem;
+}
+
+.country-picker ul {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.country-picker li button {
+  width: 100%;
+  padding: 0.5rem;
+  border-top: 1px solid #28466a;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.country-picker li button:hover {
+  background: #193554;
+}
+
+.country-picker li button:focus-visible {
+  outline-offset: -3px;
+}
+
+.country-picker small {
+  color: #c3d2e4;
 }
 
 @media (width > 640px) {
@@ -286,14 +438,6 @@ main {
   box-sizing: border-box;
 }
 
-.timeline output {
-  min-width: 7em;
-  text-align: center;
-  font-size: clamp(1.375rem, 6vw, 1.75rem);
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
 .controls button {
   width: 44px;
   height: 44px;
@@ -303,6 +447,79 @@ main {
   border-radius: 50%;
   font-size: 1.5rem;
   cursor: pointer;
+}
+
+.controls .year-jump {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border-radius: 0.5rem;
+  background: transparent;
+  font: inherit;
+  line-height: 1.15;
+}
+
+.year-jump span {
+  display: block;
+  min-width: 7em;
+  font-size: clamp(1.375rem, 6vw, 1.75rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-jump small {
+  color: #93d6ff;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.year-form:not([hidden]) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.year-form input {
+  width: 4.5rem;
+}
+
+.year-form input[aria-invalid="true"] {
+  border-color: #ff9c9c;
+}
+
+.controls .year-form button {
+  width: auto;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.controls .year-form .year-cancel {
+  background: transparent;
+}
+
+.year-form p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.year-form .year-error {
+  color: #ffb3b3;
+}
+
+.year-form .year-error:empty {
+  display: none;
+}
+
+.year-form .year-keys {
+  color: #c3d2e4;
 }
 
 .event-columns button {
@@ -322,7 +539,7 @@ main {
   background: #193554;
 }
 
-.timeline button:first-child {
+.timeline .year-previous {
   justify-self: end;
 }
 
@@ -331,7 +548,7 @@ main {
   cursor: default;
 }
 
-.timeline input {
+.timeline #year {
   grid-column: 1 / -1;
   height: 2rem;
   accent-color: #93d6ff;
@@ -457,7 +674,7 @@ main {
   }
 
   .groups {
-    padding: 0 1rem 1rem;
+    padding: 0 1rem;
   }
 
   .theories h2,
@@ -533,12 +750,38 @@ main {
     padding: 0.5rem;
   }
 
-  .timeline input {
+  .timeline #year {
     height: 44px;
     margin: 0;
   }
 
-  .timeline output {
+  .year-jump span {
     min-width: 0;
+  }
+
+  .year-form .year-keys {
+    display: none;
+  }
+
+  /* At the top, so the tip never pushes the sheets up over the map. */
+  .tip:not([hidden]) {
+    position: absolute;
+    top: calc(44px + 0.5rem);
+    left: 5vw;
+    width: 90vw;
+  }
+
+  /* Compact comparison: one full-width row per choice. */
+  .theories fieldset {
+    margin-top: 0.5rem;
+  }
+
+  .theories label {
+    display: flex;
+    margin-right: 0;
+  }
+
+  .groups {
+    padding-bottom: 0.25rem;
   }
 }

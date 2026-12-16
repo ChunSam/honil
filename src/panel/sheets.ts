@@ -11,12 +11,29 @@ export function setupSheets(clearSelection: () => void) {
     toggle.setAttribute("aria-expanded", String(open));
   }
 
+  const readings = () =>
+    groups.querySelectorAll<HTMLDetailsElement>(".theory-reading");
+
+  // Collapse the explanation around the focus before closing the whole sheet.
+  function collapseReading() {
+    const reading = [...readings()].find(
+      (r) => r.open && r.contains(document.activeElement),
+    );
+    if (!reading) return false;
+    reading.open = false;
+    reading.querySelector("summary")!.focus({ preventScroll: true });
+    return true;
+  }
+
   function reset() {
     events.open = !mobile.matches;
     showTheories(!mobile.matches);
   }
   reset();
-  mobile.addEventListener("change", reset);
+  mobile.addEventListener("change", () => {
+    reset();
+    for (const reading of readings()) reading.open = !mobile.matches;
+  });
 
   toggle.onclick = () => {
     const opening = Boolean(groups.hidden);
@@ -43,6 +60,7 @@ export function setupSheets(clearSelection: () => void) {
       events.open = false;
       summary.focus({ preventScroll: true });
     } else if (!theories.hidden && !groups.hidden) {
+      if (collapseReading()) return;
       showTheories(false);
       toggle.focus({ preventScroll: true });
     }

@@ -4,6 +4,7 @@ import {
   formatYear,
   parseYear,
   sliderToYear,
+  yearFromEra,
   yearToSlider,
 } from "../src/timeline/year";
 import { createEpochSwitcher } from "../src/timeline/switcher";
@@ -44,6 +45,18 @@ it("reads only valid, selectable decimal years", () => {
     expect(parseYear(query)).toBe(476);
   expect(parseYear("?x=a&year=-108")).toBe(-108);
   expect(parseYear("?year=2024")).toBe(2024);
+});
+
+it("combines typed digits with the explicit era", () => {
+  expect(yearFromEra("676", "ce")).toBe(676);
+  expect(yearFromEra(" 1946 ", "ce")).toBe(1946);
+  expect(yearFromEra("1", "bce")).toBe(-1);
+  expect(yearFromEra("3000", "bce")).toBe(-3000);
+  expect(yearFromEra("2024", "ce")).toBe(2024);
+  for (const era of ["bce", "ce"] as const)
+    for (const text of ["", " ", "0", "00", "-5", "+5", "2.5", "1e3", "3001"])
+      expect(yearFromEra(text, era)).toBeUndefined();
+  expect(yearFromEra("2025", "ce")).toBeUndefined();
 });
 
 const epochs = [1, 11, 21, 31].map((start) => ({ start, end: start + 9 }));

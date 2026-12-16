@@ -158,6 +158,10 @@ export function setupPanel(
         if (event.key === "Escape" && selected) onClose();
       });
     },
+    // A selection made from a control returns focus there, not to the globe.
+    returnTo(element: HTMLElement) {
+      returnFocus = element;
+    },
     select(feature: PolityFeature | null) {
       if (!feature) return close();
       selected = feature.properties;

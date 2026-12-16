@@ -5,7 +5,13 @@ import {
   exteriorBorders,
 } from "./borders";
 import type { HistoryEvent } from "../data/events";
-import { eventCamera, formatCamera, parseCamera, viewportZoom } from "./camera";
+import {
+  eventCamera,
+  featureCenter,
+  formatCamera,
+  parseCamera,
+  viewportZoom,
+} from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
 import {
@@ -254,6 +260,14 @@ export function createGlobe(
 
   globe.onZoom((position) => onCamera(formatCamera(position)));
 
+  function flyTo(location: { lat: number; lng: number }) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    globe.pointOfView(
+      eventCamera(location, globe.pointOfView().altitude),
+      reduced.matches ? 0 : 650,
+    );
+  }
+
   return {
     setSeas(seas: SeaLabel[]) {
       labels = [...seas, ...places];
@@ -262,13 +276,13 @@ export function createGlobe(
     pinEvent(event: HistoryEvent | null) {
       globe.htmlElementsData(event ? [...labels, event] : labels);
       if (!event) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      globe.pointOfView(
-        eventCamera(event, globe.pointOfView().altitude),
-        reduced.matches ? 0 : 650,
-      );
+      flyTo(event);
     },
     clearSelection: () => select(null),
+    selectPolity(feature: PolityFeature) {
+      flyTo(featureCenter(feature.geometry));
+      select(feature);
+    },
     setPolities(
       polities: PolityFeature[],
       selection?: PolityFeature["properties"],

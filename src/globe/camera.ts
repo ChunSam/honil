@@ -1,3 +1,6 @@
+import { geoArea, geoCentroid } from "d3-geo";
+import type { MultiPolygon, Polygon } from "geojson";
+
 export function parseCamera(raw: string | null) {
   const fields = raw?.split(",");
   if (
@@ -35,4 +38,15 @@ export function formatCamera({
 // view across the shorter dimension on phones, independent of saved altitude.
 export function viewportZoom(width: number, height: number) {
   return width <= 640 ? Math.min(1, width / height) : 1;
+}
+
+// Aim at the largest part, since the center of scattered land can be open sea.
+export function featureCenter(geometry: Polygon | MultiPolygon) {
+  const parts =
+    geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  const [largest] = parts
+    .map((coordinates) => ({ type: "Polygon" as const, coordinates }))
+    .sort((a, b) => geoArea(b) - geoArea(a));
+  const [lng, lat] = geoCentroid(largest);
+  return { lat, lng };
 }

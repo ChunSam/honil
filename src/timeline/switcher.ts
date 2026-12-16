@@ -5,6 +5,8 @@ export function createEpochSwitcher<E extends Epoch, T>(
   load: (epoch: E) => Promise<T>,
   show: (data: T, year: number) => void,
   overlayIds: (year: number) => string[] = () => [],
+  // The shown data is out of date from here until the next show, even on failure.
+  onStale: () => void = () => {},
 ) {
   let selected: string | undefined;
   let revision = 0;
@@ -15,6 +17,7 @@ export function createEpochSwitcher<E extends Epoch, T>(
     if (key === selected) return;
     selected = key;
     const request = ++revision;
+    onStale();
     try {
       const data = await load(epoch);
       if (request !== revision) return;

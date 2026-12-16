@@ -17,10 +17,21 @@ export function sliderToYear(position: number) {
   return clampYear(position < 0 ? position : position + 1);
 }
 
-export function parseYear(search: string) {
-  const raw = new URLSearchParams(search).get("year");
+function readYear(raw: string | null) {
   const year = Number(raw);
-  return raw && /^-?\d+$/.test(raw) && year !== 0 && year === clampYear(year)
-    ? year
-    : 476;
+  if (raw && /^-?\d+$/.test(raw) && year !== 0 && year === clampYear(year))
+    return year;
+}
+
+export function parseYear(search: string) {
+  return readYear(new URLSearchParams(search).get("year")) ?? 476;
+}
+
+export type Era = "bce" | "ce";
+
+// The era comes only from the explicit choice, so a typed sign is rejected.
+export function yearFromEra(text: string, era: Era) {
+  const digits = text.trim();
+  if (!/^\d+$/.test(digits)) return;
+  return readYear(era === "bce" ? "-" + digits : digits);
 }

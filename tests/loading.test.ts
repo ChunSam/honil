@@ -6,9 +6,19 @@ const mock = vi.hoisted(() => ({
   showEvents: vi.fn(),
   showTheories: vi.fn(),
   loadExtras: vi.fn(),
+  updateCountries: vi.fn(),
+  clearCountries: vi.fn(),
 }));
 
 vi.mock("../src/timeline/slider", () => ({ setupSlider: mock.slider }));
+vi.mock("../src/timeline/year-form", () => ({ setupYearForm() {} }));
+vi.mock("../src/panel/picker", () => ({
+  setupPicker: () => ({
+    update: mock.updateCountries,
+    clear: mock.clearCountries,
+  }),
+}));
+vi.mock("../src/panel/tip", () => ({ setupTip: () => () => {} }));
 vi.mock("../src/panel/panel", () => ({
   setupPanel: () => ({ bindClose() {}, update() {} }),
 }));
@@ -65,7 +75,12 @@ test("shows the URL year before the globe and applies late layers once at the la
   await import("../src/main");
   await vi.waitFor(() => expect(mock.loadExtras).toHaveBeenCalledOnce());
   expect(mock.showEvents).not.toHaveBeenCalled();
+  expect(mock.clearCountries).toHaveBeenCalledOnce();
+  expect(mock.updateCountries).toHaveBeenCalledOnce();
   mock.slider.mock.calls[0][1](-100);
+  // Cleared in the same tick as the year change, before the epoch loads.
+  expect(mock.clearCountries).toHaveBeenCalledTimes(2);
+  expect(mock.updateCountries).toHaveBeenCalledOnce();
   const group = { group: "location", from: -107, to: -92 };
   const theories = [
     { ...group, id: "main", default: true },
