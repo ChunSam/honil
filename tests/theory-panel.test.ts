@@ -2,8 +2,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import registry from "../data-src/theories.json";
 import type { Theory } from "../src/data/theories";
 import { setupTheories } from "../src/panel/theories";
-import { setupSheets } from "../src/panel/sheets";
-import { FakeElement, keyEvent, stubDocument } from "./fake-dom";
+import { FakeElement, fakeDocument, stubDocument } from "./fake-dom";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -74,32 +73,15 @@ test("desktop starts with the explanation open", () => {
   expect(setup(groups[0][1], false).reading().open).toBe(true);
 });
 
-test("Escape on mobile collapses the explanation before the sheet", () => {
-  const document = stubDocument();
-  const listeners = new Map<string, (event: unknown) => void>();
-  vi.stubGlobal("window", {
-    matchMedia: () => ({ matches: true, addEventListener() {} }),
-    addEventListener: (type: string, f: (event: unknown) => void) =>
-      listeners.set(type, f),
-  });
-  const panel = document.querySelector(".theories");
-  const toggle = panel.querySelector("button");
-  const sheet = panel.querySelector(".groups");
-  const reading = new FakeElement();
-  Object.assign(sheet, { querySelectorAll: () => [reading] });
-  setupSheets(() => {});
-  expect(sheet.hidden).toBe(true);
-  toggle.onclick!({});
-  expect(sheet.hidden).toBe(false);
-
-  reading.open = true;
-  reading.querySelector("a").focus();
-  const escape = () => listeners.get("keydown")!(keyEvent("Escape"));
-  escape();
-  expect(reading.open).toBe(false);
-  expect(sheet.hidden).toBe(false);
-  expect(document.activeElement).toBe(reading.querySelector("summary"));
-  escape();
-  expect(sheet.hidden).toBe(true);
-  expect(document.activeElement).toBe(toggle);
+test("the map label names the applied theory and follows the choice", () => {
+  const group = groups.find(([id]) => id === "silla-north")![1];
+  const { show, radios } = setup(group, true);
+  const context = fakeDocument.querySelector(".theory-context-text");
+  expect(context.textContent).toBe(
+    "통일 직후 신라의 북쪽 경계 · 대동강~원산만 (교과서)",
+  );
+  radios()[1].onchange();
+  // main.ts renders again after each choice.
+  show([group]);
+  expect(context.textContent).toContain("예성강~안변");
 });

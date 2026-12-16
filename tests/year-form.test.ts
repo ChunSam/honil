@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { setupSlider } from "../src/timeline/slider";
 import { setupYearForm } from "../src/timeline/year-form";
-import { keyEvent, stubDocument } from "./fake-dom";
+import { FakeElement, keyEvent, stubDocument } from "./fake-dom";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -206,4 +206,65 @@ test("an open field follows the buttons, slider and event jumps", () => {
   expect(shown()).toEqual(["bce", "108"]);
   setYear(668);
   expect(shown()).toEqual(["ce", "668"]);
+});
+
+function setupPopovers() {
+  const parts = setup();
+  const keys = parts.controls.querySelector(".year-keys");
+  const keysToggle = parts.controls.querySelector(".keys-toggle");
+  return {
+    ...parts,
+    keys,
+    keysToggle,
+    open: () => [!parts.form.hidden, !keys.hidden],
+    expanded: () =>
+      [parts.toggle, keysToggle].map((b) => b.attributes.get("aria-expanded")),
+    press: (target: object) =>
+      document.listeners.get("pointerdown")!({ target }),
+  };
+}
+
+test("the year form and the shortcut note replace each other in both orders", () => {
+  const { toggle, keysToggle, input, open, expanded } = setupPopovers();
+  expect(open()).toEqual([false, false]);
+  keysToggle.onclick!({});
+  expect(open()).toEqual([false, true]);
+  toggle.onclick!({});
+  expect(open()).toEqual([true, false]);
+  expect(expanded()).toEqual(["true", "false"]);
+  expect(document.activeElement).toBe(input);
+  keysToggle.onclick!({});
+  expect(open()).toEqual([false, true]);
+  expect(expanded()).toEqual(["false", "true"]);
+  // The focused field is gone, so the button takes over.
+  expect(document.activeElement).toBe(keysToggle);
+  keysToggle.onclick!({});
+  expect(open()).toEqual([false, false]);
+  expect(expanded()).toEqual(["false", "false"]);
+});
+
+test("the shortcut note closes on an outside press or Escape, without taking focus", () => {
+  const { keys, keysToggle, open, expanded, press } = setupPopovers();
+  keysToggle.onclick!({});
+  press(keys);
+  press(keysToggle);
+  expect(open()).toEqual([false, true]);
+  const elsewhere = new FakeElement();
+  elsewhere.focus();
+  press(elsewhere);
+  expect(open()).toEqual([false, false]);
+  expect(expanded()).toEqual(["false", "false"]);
+  expect(document.activeElement).toBe(elsewhere);
+
+  const escape = () => {
+    const event = { ...keyEvent("Escape"), target: { closest: () => null } };
+    document.listeners.get("keydown")!(event);
+    return event.stopPropagation.mock.calls.length;
+  };
+  keysToggle.onclick!({});
+  expect(escape()).toBe(1);
+  expect(open()).toEqual([false, false]);
+  expect(document.activeElement).toBe(keysToggle);
+  // With nothing open, Escape is left to the panel.
+  expect(escape()).toBe(0);
 });

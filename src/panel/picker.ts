@@ -22,6 +22,7 @@ export function setupPicker(
   names: Names,
   onPick: (feature: PolityFeature, trigger: HTMLElement) => void,
   onEvent: (event: HistoryEvent) => void,
+  currentYear: () => number,
 ) {
   const trigger = document.querySelector<HTMLButtonElement>(".find-country")!;
   const dialog = document.querySelector<HTMLDialogElement>(".country-picker")!;
@@ -29,6 +30,7 @@ export function setupPicker(
   const results = dialog.querySelector(".results")!;
   const countrySection = results.querySelector<HTMLElement>(".country-hits")!;
   const eventSection = results.querySelector<HTMLElement>(".event-hits")!;
+  const countryTitle = countrySection.querySelector("h3")!;
   const countryList = countrySection.querySelector("ul")!;
   const eventList = eventSection.querySelector("ul")!;
   const more = countrySection.querySelector<HTMLButtonElement>(".more")!;
@@ -132,6 +134,7 @@ export function setupPicker(
 
   trigger.onclick = () => {
     search.value = "";
+    countryTitle.textContent = `${formatYear(currentYear())}의 나라`;
     setFilter("all");
     dialog.showModal();
     results.scrollTop = 0;

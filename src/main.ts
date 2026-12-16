@@ -7,10 +7,11 @@ import {
 } from "./data/theories";
 import { setupTheories } from "./panel/theories";
 import { isNearbyEvent, type HistoryEvent } from "./data/events";
-import { setupEvents } from "./panel/events";
+import { setupEvents, showEventsError } from "./panel/events";
 import { setupSheets } from "./panel/sheets";
 import { setupPanel } from "./panel/panel";
 import { setupPicker } from "./panel/picker";
+import { setupHelp } from "./panel/help";
 import { setupTip } from "./panel/tip";
 import {
   loadExtras,
@@ -79,6 +80,7 @@ async function start() {
     if (initialized) render(year);
   });
   syncYearForm = setupYearForm(() => currentYear, setYear);
+  setupHelp();
   setupYearShortcuts((delta) => setYear(stepYear(currentYear, delta)));
   window.addEventListener("pagehide", saveUrl);
 
@@ -106,10 +108,11 @@ async function start() {
     names,
     (feature) => {
       if (feature) {
-        sheets.openPolity();
+        sheets.open("polity");
         dismissTip?.();
       }
       panel.select(feature);
+      if (!feature) sheets.closePolity();
     },
     (camera) => {
       url.searchParams.set("camera", camera);
@@ -125,10 +128,11 @@ async function start() {
       panel.returnTo(trigger);
     },
     (event) => {
-      // An open sheet first, so the event can take focus and scroll into view.
+      // Open the panel first, so the event can take focus.
       sheets.openEvents();
       eventPanel?.open(event);
     },
+    () => currentYear,
   );
 
   let pinned: HistoryEvent | null = null;
@@ -193,13 +197,21 @@ async function start() {
     const extra = await loadExtras(reportLayerError);
     globe.setSeas(extra.seas);
     if (extra.events) {
-      eventPanel = setupEvents(extra.events, (event) => {
-        dismissTip?.();
-        pinned = event;
-        setYear(event.year);
-        globe.pinEvent(event);
+      eventPanel = setupEvents(extra.events, {
+        onSelect(event) {
+          dismissTip?.();
+          pinned = event;
+          setYear(event.year);
+          globe.pinEvent(event);
+        },
+        onClear() {
+          pinned = null;
+          globe.pinEvent(null);
+          eventPanel?.show(currentYear, null);
+        },
+        onShowMap: sheets.collapse,
       });
-    }
+    } else showEventsError();
     picker.setEvents(extra.events);
     if (extra.theories) {
       theories.push(...extra.theories);

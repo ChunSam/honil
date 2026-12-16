@@ -1,14 +1,51 @@
-export function setupSheets(clearSelection: () => void) {
-  const mobile = window.matchMedia("(max-width: 640px)");
-  const events = document.querySelector<HTMLDetailsElement>(".events")!;
-  const summary = events.querySelector("summary")!;
-  const theories = document.querySelector<HTMLElement>(".theories")!;
-  const toggle = theories.querySelector("button")!;
-  const groups = theories.querySelector<HTMLElement>(".groups")!;
+import { sheetQuery } from "./layout";
 
-  function showTheories(open: boolean) {
-    groups.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
+const tabNames = ["events", "polity", "theories"] as const;
+export type Tab = (typeof tabNames)[number];
+
+// One panel with three tabs: beside the map, or as a collapsible sheet under it.
+export function setupSheets(clearSelection: () => void) {
+  const sheet = window.matchMedia(sheetQuery);
+  const app = document.querySelector<HTMLElement>(".app")!;
+  const side = document.querySelector<HTMLElement>(".side-panel")!;
+  const body = side.querySelector<HTMLElement>(".panel-body")!;
+  const toggle = side.querySelector<HTMLButtonElement>(".sheet-toggle")!;
+  const groups = side.querySelector<HTMLElement>(".groups")!;
+  const noTheory = side.querySelector<HTMLElement>(".theory-empty")!;
+  const context = document.querySelector<HTMLElement>(".theory-context")!;
+  const tabs = tabNames.map((name) => ({
+    name,
+    button: side.querySelector<HTMLButtonElement>(`#tab-${name}`)!,
+    panel: side.querySelector<HTMLElement>(`#panel-${name}`)!,
+  }));
+  let active: Tab = "events";
+  // Only a sheet collapses, but its state outlives a turn to landscape and back.
+  let collapsed = true;
+
+  function render() {
+    // The stylesheet hides the event pin while another tab is being read.
+    app.dataset.tab = active;
+    for (const { name, button, panel } of tabs) {
+      button.setAttribute("aria-selected", String(name === active));
+      button.tabIndex = name === active ? 0 : -1;
+      panel.hidden = name !== active;
+    }
+    body.hidden = sheet.matches && collapsed;
+    toggle.setAttribute("aria-expanded", String(!body.hidden));
+    toggle.textContent = body.hidden ? "펼치기" : "접기";
+  }
+
+  function open(tab: Tab) {
+    active = tab;
+    collapsed = false;
+    render();
+  }
+
+  // Leaves the full map, with focus on the way back to the text.
+  function collapse() {
+    collapsed = true;
+    render();
+    toggle.focus({ preventScroll: true });
   }
 
   const readings = () =>
@@ -25,60 +62,68 @@ export function setupSheets(clearSelection: () => void) {
     return true;
   }
 
-  function reset() {
-    events.open = !mobile.matches;
-    showTheories(!mobile.matches);
-  }
-  reset();
-  mobile.addEventListener("change", () => {
-    reset();
-    for (const reading of readings()) reading.open = !mobile.matches;
+  render();
+  sheet.addEventListener("change", () => {
+    render();
+    for (const reading of readings()) reading.open = !sheet.matches;
   });
 
   toggle.onclick = () => {
-    const opening = Boolean(groups.hidden);
-    if (opening) {
-      events.open = false;
-      clearSelection();
-      theories.scrollTop = 0;
-    }
-    showTheories(opening);
-    toggle.focus({ preventScroll: true });
+    if (body.hidden) open(active);
+    else collapse();
   };
 
-  // Close the previous sheet before the summary's native click opens events.
-  summary.onclick = () => {
-    if (!mobile.matches || events.open) return;
-    showTheories(false);
-    clearSelection();
-    summary.focus({ preventScroll: true });
+  tabs.forEach(({ name, button }, index) => {
+    button.onclick = () => open(name);
+    button.onkeydown = (event) => {
+      // Shift and other modifiers stay with the global year shortcuts.
+      if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
+        return;
+      const last = tabs.length - 1;
+      const targets: Record<string, number> = {
+        ArrowLeft: index === 0 ? last : index - 1,
+        ArrowRight: index === last ? 0 : index + 1,
+        Home: 0,
+        End: last,
+      };
+      const next = tabs[targets[event.key]];
+      if (!next) return;
+      // Handled here, so the year does not move as well.
+      event.preventDefault();
+      open(next.name);
+      next.button.focus();
+    };
+  });
+
+  context.onclick = () => {
+    open("theories");
+    tabs[2].button.focus({ preventScroll: true });
   };
 
   window.addEventListener("keydown", (event) => {
-    if (!mobile.matches || event.key !== "Escape") return;
-    if (events.open) {
-      events.open = false;
-      summary.focus({ preventScroll: true });
-    } else if (!theories.hidden && !groups.hidden) {
-      if (collapseReading()) return;
-      showTheories(false);
-      toggle.focus({ preventScroll: true });
-    }
+    if (event.key !== "Escape" || !sheet.matches || collapsed) return;
+    if (active === "theories" && collapseReading()) return;
+    collapse();
   });
 
   return {
+    open,
+    collapse,
     setTheoryAvailability(available: boolean) {
-      theories.hidden = !available;
-      if (!available && mobile.matches) showTheories(false);
+      groups.hidden = !available;
+      noTheory.hidden = available;
+      context.hidden = !available;
     },
+    // For an event found by search: an earlier country has nothing to do with it.
     openEvents() {
-      if (mobile.matches) showTheories(false);
-      // A country picked earlier has nothing to do with this event.
+      open("events");
       clearSelection();
-      events.open = true;
     },
-    openPolity() {
-      if (mobile.matches) reset();
+    closePolity() {
+      if (active !== "polity") return;
+      active = "events";
+      collapsed = true;
+      render();
     },
   };
 }

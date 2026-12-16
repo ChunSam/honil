@@ -9,64 +9,166 @@
     <title>혼일 — 한눈에 보는 세계사 지구본</title>
   </head>
   <body>
-    <main tabindex="-1" aria-label="지구본"></main>
-    <div class="loading">
-      <h1>혼일</h1>
-      <p role="status">지구본을 불러오는 중…</p>
-    </div>
-    <div class="controls">
-      <div class="panels">
-        <div class="tools">
-          <a class="about" href="./about.html">혼일 소개</a>
-          <button
-            class="find-country"
-            type="button"
-            aria-haspopup="dialog"
-            hidden
-          >
-            나라·사건 찾기
+    <div class="app">
+      <header class="site-header">
+        <h1>혼일</h1>
+        <button
+          class="find-country"
+          type="button"
+          aria-haspopup="dialog"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 5 5" />
+          </svg>
+          나라·사건 찾기
+        </button>
+        <nav aria-label="도움말과 소개">
+          <button class="help-open" type="button" aria-haspopup="dialog">
+            조작법
+          </button>
+          <a class="about" href="./about.html"><span>혼일 </span>소개</a>
+        </nav>
+      </header>
+      <div class="map-area">
+        <aside class="tip" aria-label="지도 사용 안내" hidden>
+          <p>
+            나라를 누르면 설명과 출처를 볼 수 있어요. 두 손가락이나 휠로 지도를
+            확대해 보세요.
+          </p>
+          <button type="button" aria-label="안내 닫기">×</button>
+        </aside>
+        <div class="map-view">
+          <main tabindex="-1" aria-label="지구본"></main>
+          <div class="loading">
+            <p role="status">지구본을 불러오는 중…</p>
+          </div>
+          <button class="theory-context" type="button" hidden>
+            <span class="visually-hidden">지도에 적용한 학설: </span>
+            <span class="theory-context-text"></span>
           </button>
         </div>
-        <section class="theories" aria-labelledby="theory-heading" hidden>
-          <h2 id="theory-heading">
-            <span>이 시기에는 학설이 나뉩니다</span>
-            <button aria-controls="theory-groups" aria-expanded="false">
-              이 시기에는 학설이 나뉩니다
+      </div>
+      <section class="side-panel" aria-label="설명">
+        <div class="panel-bar">
+          <div class="tabs" role="tablist" aria-label="설명 종류">
+            <button
+              id="tab-events"
+              type="button"
+              role="tab"
+              aria-controls="panel-events"
+              aria-selected="true"
+            >
+              사건
             </button>
-          </h2>
-          <div class="groups" id="theory-groups"></div>
-        </section>
-        <div class="right-panels">
-          <details class="events" hidden>
-            <summary>사건 <small>선택한 연도 전후 25년</small></summary>
-            <div class="event-columns"></div>
-          </details>
-          <section
+            <button
+              id="tab-polity"
+              type="button"
+              role="tab"
+              aria-controls="panel-polity"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              나라
+            </button>
+            <button
+              id="tab-theories"
+              type="button"
+              role="tab"
+              aria-controls="panel-theories"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              학설 비교
+            </button>
+          </div>
+          <button
+            class="sheet-toggle"
+            type="button"
+            aria-controls="panel-body"
+            aria-expanded="false"
+          >
+            펼치기
+          </button>
+        </div>
+        <div class="panel-body" id="panel-body">
+          <div
+            class="events"
+            id="panel-events"
+            role="tabpanel"
+            aria-labelledby="tab-events"
+            tabindex="0"
+          >
+            <p class="events-note" role="status">사건을 불러오는 중이에요.</p>
+            <article class="event-detail" aria-labelledby="event-title" hidden>
+              <button class="close" type="button" aria-label="사건 선택 해제">
+                ×
+              </button>
+              <p class="event-meta"></p>
+              <h2 id="event-title" tabindex="-1"></h2>
+              <p class="event-place"></p>
+              <p class="event-summary"></p>
+              <div class="evidence"></div>
+              <div class="sheet-actions">
+                <button class="show-map" type="button">지도 보기</button>
+                <button class="show-related" type="button">
+                  같은 시기 사건
+                </button>
+              </div>
+            </article>
+            <section
+              class="event-timeline"
+              aria-labelledby="event-timeline-title"
+              hidden
+            >
+              <h3 id="event-timeline-title" tabindex="-1"></h3>
+              <p class="event-range"></p>
+              <div class="event-columns"></div>
+            </section>
+          </div>
+          <div
             class="polity"
-            aria-labelledby="polity-name"
-            tabindex="-1"
+            id="panel-polity"
+            role="tabpanel"
+            aria-labelledby="tab-polity"
+            tabindex="0"
             hidden
           >
-            <header>
-              <button aria-label="닫기">×</button>
+            <p class="polity-empty">
+              지도에서 나라를 누르거나 ‘나라·사건 찾기’에서 골라 보세요.
+            </p>
+            <article
+              class="polity-content"
+              aria-labelledby="polity-name"
+              hidden
+            >
+              <button class="close" type="button" aria-label="닫기">×</button>
               <h2 id="polity-name"></h2>
-            </header>
-            <small lang="en"></small>
-            <p class="lifespan"></p>
-            <p class="border"></p>
-            <p role="status"></p>
-            <div class="evidence"></div>
-          </section>
+              <small lang="en"></small>
+              <p class="lifespan"></p>
+              <p class="border"></p>
+              <p role="status"></p>
+              <div class="evidence"></div>
+            </article>
+          </div>
+          <div
+            class="theories"
+            id="panel-theories"
+            role="tabpanel"
+            aria-labelledby="tab-theories"
+            tabindex="0"
+            hidden
+          >
+            <p class="theory-empty">
+              이 시기에는 비교할 학설이 없어요. 학설이 나뉘는 연도로 가면 지도
+              위에 적용한 학설이 표시돼요.
+            </p>
+            <div class="groups" hidden></div>
+          </div>
         </div>
-      </div>
-      <aside class="tip" aria-label="지도 사용 안내" hidden>
-        <p>
-          나라를 누르면 설명과 출처를 볼 수 있어요. 두 손가락이나 휠로 지도를
-          확대해 보세요.
-        </p>
-        <button type="button" aria-label="안내 닫기">×</button>
-      </aside>
-      <div class="timeline" hidden>
+      </section>
+      <div class="timeline" role="group" aria-label="연도 조작" hidden>
         <button class="year-previous" aria-label="1년 전">−</button>
         <button
           class="year-jump"
@@ -95,15 +197,28 @@
           <button class="year-cancel" type="button">취소</button>
           <p class="year-error" id="year-error" aria-live="assertive"></p>
         </form>
-        <input
-          id="year"
-          type="range"
-          aria-label="연도"
-          aria-describedby="year-keys"
-        />
-        <p class="year-keys" id="year-keys">
-          연도 단축키: 방향키 1년, Shift+방향키 10년, Page Up/Down 100년
-          (입력칸에서는 ←→ 제외, 긴 설명 창에서는 ←→만)
+        <div class="year-range">
+          <input
+            id="year"
+            type="range"
+            aria-label="연도"
+            aria-describedby="year-keys"
+          />
+          <p aria-hidden="true">
+            <span>기원전 3000년</span><span>2024년</span>
+          </p>
+        </div>
+        <button
+          class="keys-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="year-keys"
+        >
+          단축키
+        </button>
+        <p class="year-keys" id="year-keys" hidden>
+          방향키 1년, Shift+방향키 10년, Page Up/Down 100년. 입력칸에서는 ←→가
+          글자 사이를 옮기고, 긴 설명 창에서는 ←→만 연도를 바꿔요.
         </p>
       </div>
     </div>
@@ -127,7 +242,7 @@
         <p role="status"></p>
         <div class="results">
           <section class="country-hits" aria-labelledby="country-hits-title">
-            <h3 id="country-hits-title">지금 연도의 나라</h3>
+            <h3 id="country-hits-title">이 연도의 나라</h3>
             <ul></ul>
             <button class="more" type="button" hidden></button>
           </section>
@@ -135,6 +250,51 @@
             <h3 id="event-hits-title">모든 연도의 사건</h3>
             <ul></ul>
           </section>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="help" aria-labelledby="help-title">
+      <div>
+        <header>
+          <h2 id="help-title">조작법</h2>
+          <button type="button" aria-label="닫기">×</button>
+        </header>
+        <div class="help-text" tabindex="0" role="group" aria-label="조작 설명">
+          <h3>지도</h3>
+          <p>
+            끌어서 돌리고, 휠이나 두 손가락으로 확대해요. 나라를 누르면 설명과
+            출처가 나와요.
+          </p>
+          <h3>찾기</h3>
+          <p>
+            ‘나라·사건 찾기’에서 지금 연도의 나라와 모든 연도의 사건을 찾아요.
+            키보드로도 나라를 고를 수 있어요.
+          </p>
+          <h3>연도</h3>
+          <p>슬라이더와 −, + 단추로 옮기거나, 연도를 눌러 숫자로 입력해요.</p>
+          <dl>
+            <div>
+              <dt>방향키</dt>
+              <dd>1년</dd>
+            </div>
+            <div>
+              <dt>Shift + 방향키</dt>
+              <dd>10년</dd>
+            </div>
+            <div>
+              <dt>Page Up / Page Down</dt>
+              <dd>100년</dd>
+            </div>
+          </dl>
+          <p>
+            긴 설명 창에서는 ↑↓와 Page Up/Down으로 글을 넘기고, ←→로 연도를
+            바꿔요. 사건·나라·학설 비교 단추에서는 ←→로 종류를 바꿔요.
+          </p>
+          <h3>학설 비교</h3>
+          <p>
+            학설이 나뉘는 시기에는 지도 위에 적용한 학설이 보여요. 누르면 다른
+            학설과 견줘 볼 수 있어요.
+          </p>
         </div>
       </div>
     </dialog>

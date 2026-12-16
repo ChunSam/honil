@@ -1,7 +1,7 @@
 body {
   margin: 0;
   background: #070f1d;
-  color: #c3d2e4;
+  color: #b9c7d6;
   font:
     1rem/1.75 system-ui,
     sans-serif;
@@ -16,7 +16,7 @@ main {
 }
 
 a {
-  color: #93d6ff;
+  color: #93cbf7;
   text-underline-offset: 0.2em;
 }
 
@@ -28,13 +28,17 @@ a {
 h1,
 h2,
 strong {
-  color: white;
+  color: #f4f7fb;
+}
+
+h1 {
+  color: #f6c46c;
 }
 
 h2 {
   margin: 2rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid #425770;
+  border-top: 1px solid #2f4660;
   font-size: 1.25rem;
 }
 
@@ -49,6 +53,6 @@ li + li {
 blockquote {
   margin: 0;
   padding: 0.75rem 1rem;
-  border-left: 3px solid #93d6ff;
-  background: #10223a;
+  border-left: 3px solid #f6c46c;
+  background: #0f1e31;
 }

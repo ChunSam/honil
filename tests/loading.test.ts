@@ -23,6 +23,7 @@ vi.mock("../src/panel/picker", () => ({
     setEvents: mock.setEvents,
   }),
 }));
+vi.mock("../src/panel/help", () => ({ setupHelp() {} }));
 vi.mock("../src/panel/tip", () => ({ setupTip: () => mock.dismissTip }));
 vi.mock("../src/panel/panel", () => ({
   setupPanel: () => ({ bindClose() {}, update() {} }),
@@ -31,6 +32,7 @@ vi.mock("../src/panel/sheets", () => ({
   setupSheets: () => ({ setTheoryAvailability() {} }),
 }));
 vi.mock("../src/panel/events", () => ({
+  showEventsError: vi.fn(),
   setupEvents: mock.setupEvents.mockReturnValue({ show: mock.showEvents }),
 }));
 vi.mock("../src/panel/theories", () => ({
@@ -109,8 +111,12 @@ test("shows the URL year before the globe and applies late layers once at the la
 
   expect(mock.dismissTip).not.toHaveBeenCalled();
   const event = { id: "e", year: -108 };
-  mock.setupEvents.mock.calls[0][1](event);
+  const actions = mock.setupEvents.mock.calls[0][1];
+  actions.onSelect(event);
   expect(mock.dismissTip).toHaveBeenCalledOnce();
   expect(mock.showEvents).toHaveBeenLastCalledWith(-108, event);
   expect(mock.pinEvent).toHaveBeenLastCalledWith(event);
+  actions.onClear();
+  expect(mock.pinEvent).toHaveBeenLastCalledWith(null);
+  expect(mock.showEvents).toHaveBeenLastCalledWith(-108, null);
 });
