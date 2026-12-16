@@ -17,7 +17,7 @@ type Filter = (typeof filters)[number];
 const countryPreview = 3;
 
 const emptyText = {
-  geo: "찾는 지명이 없어요. 다른 이름으로 찾아보세요.",
+  geo: "찾는 지명이나 교역로가 없어요. 다른 이름으로 찾아보세요.",
   all: "찾는 나라나 사건이 없어요. 이름이나 연도를 확인해 주세요.",
   country: "찾는 나라가 없어요. 이름이나 연도를 확인해 주세요.",
   event: "찾는 사건이 없어요. 사건 이름, 장소나 연도를 확인해 주세요.",
@@ -159,15 +159,14 @@ export function setupPicker(
             ? "사건을 불러오지 못했어요. 페이지를 새로 고쳐 주세요."
             : "사건을 불러오는 중이에요.",
       );
-    if (showGeo && (geography.cities.length || geography.rivers.length))
-      notes.push("지명 " + hits.length + "곳");
+    if (showGeo) notes.push("지명·교역로 " + hits.length + "건");
     const loaded =
       filter === "geo" ||
       ((filter === "event" || countries) && (filter === "country" || events));
     status.textContent =
       loaded && !hits.length && !countryHits.length && !eventHits.length
         ? filter === "all" && geography !== emptyGeography
-          ? "찾는 나라나 사건, 지명이 없어요."
+          ? "찾는 나라나 사건, 지명, 교역로가 없어요."
           : emptyText[filter]
         : notes.join(" · ");
   }
@@ -228,9 +227,8 @@ export function setupPicker(
     },
     setGeography(data: Geography) {
       geography = data;
-      dialog.querySelector<HTMLButtonElement>("[data-filter=geo]")!.hidden = !(
-        data.cities.length || data.rivers.length
-      );
+      dialog.querySelector<HTMLButtonElement>("[data-filter=geo]")!.hidden =
+        false;
       refresh();
     },
     setEvents(next: HistoryEvent[] | null) {

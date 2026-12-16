@@ -1298,3 +1298,104 @@ dialog header button {
   padding-left: 1rem;
   font-size: 0.875rem;
 }
+
+/* Anchor nearby peak and pass labels on opposite sides of their points. */
+.geo-marker[data-kind="산봉우리"] {
+  transform: translate(-8px, -100%);
+  border-bottom-left-radius: 0;
+}
+.geo-marker[data-kind="고개"] {
+  transform: translate(calc(-100% + 8px), 0);
+  border-top-right-radius: 0;
+}
+.geo-marker[data-kind="산맥"] {
+  background: #132c26de;
+  letter-spacing: 0.08em;
+}
+
+.trade-marks span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 1.5px #301f21;
+  border: 2px solid white;
+  background: #b12c4c;
+  pointer-events: none;
+}
+.trade-marks .via {
+  width: 7px;
+  height: 7px;
+  border-width: 1px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #301f21,
+    0 0 0 5px #c1224738;
+}
+.trade-marks .cluster::after {
+  content: "+";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #8b2141;
+  color: white;
+  font: bold 15px/16px sans-serif;
+  width: 16px;
+  border: 1px solid white;
+  border-radius: 50%;
+  text-align: center;
+}
+.trade-marks .intended {
+  background: white;
+  border: 3px solid #b12c4c;
+}
+.trade-legend {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  max-width: calc(100% - 7.5rem);
+  background: #0f1e31f5;
+  color: white;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.65rem;
+  pointer-events: none;
+}
+.trade-legend small {
+  display: block;
+  color: #ffc7cd;
+  font-size: 0.8rem;
+}
+.trade-legend button {
+  pointer-events: auto;
+  display: block;
+  text-align: left;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.trade-legend button:hover {
+  color: var(--gold);
+}
+.geo-detail section button {
+  display: block;
+  width: 100%;
+  margin: 0.3rem 0;
+  text-align: left;
+  background: var(--navy-raised);
+  color: var(--blue);
+  border: 1px solid var(--line-strong);
+}
+.geo-detail section h3 {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--gold);
+}
+.geo-detail section a + a {
+  margin-left: 0.75rem;
+}
+.trade-marks .selected-stop {
+  outline: 2px solid #15283f;
+  outline-offset: 7px;
+}

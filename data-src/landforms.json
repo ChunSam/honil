@@ -1,0 +1,41 @@
+[
+  {
+    "id": "joryeong",
+    "kind": "고개",
+    "symbol": "◇",
+    "ko": "문경새재",
+    "aliases": ["조령", "새재", "Joryeong"],
+    "region": "문경·괴산",
+    "lat": 36.75,
+    "lng": 128.05,
+    "rank": 1,
+    "source": "https://encykorea.aks.ac.kr/Article/E0051706",
+    "note": "한강과 낙동강 유역 사이의 고개입니다. 백과사전의 개략 좌표로 새재 일대를 표시하며, 관문의 정확한 위치와는 차이가 있습니다."
+  },
+  {
+    "id": "juheul",
+    "kind": "산봉우리",
+    "symbol": "▲",
+    "ko": "주흘산",
+    "aliases": ["Juheulsan"],
+    "region": "문경",
+    "lat": 36.7883,
+    "lng": 128.1009,
+    "rank": 2,
+    "source": "https://encykorea.aks.ac.kr/Article/E0019398",
+    "note": "문경새재를 둘러싼 산 가운데 하나입니다. 기상청 산악예보 지점을 기준으로 표시합니다."
+  },
+  {
+    "id": "sobaek",
+    "kind": "산맥",
+    "symbol": "∿",
+    "ko": "소백산맥",
+    "aliases": ["Sobaek"],
+    "region": "한반도 중남부",
+    "lat": 36.9574,
+    "lng": 128.4844,
+    "rank": 3,
+    "source": "https://encykorea.aks.ac.kr/Article/E0030079",
+    "note": "주흘산과 속리산 등을 잇는 산맥입니다. 소백산 정상 부근에 이름을 표시하며, 산맥의 전체 범위는 그리지 않습니다."
+  }
+]

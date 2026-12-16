@@ -1,3 +1,4 @@
+import { createRelief, shade } from "./relief";
 import { surface, capGeometry } from "./surface";
 import { setupGeography } from "./geography";
 import type { Location } from "../data/geography";
@@ -234,6 +235,19 @@ export function createGlobe(
     select(null);
   });
 
+  const terrain = createRelief(
+    () => [landCap, ...caps.values()],
+    (value) => {
+      const status = document.querySelector<HTMLElement>(".terrain-status")!;
+      status.textContent =
+        value === "failed"
+          ? "음영을 불러오지 못해 기본 지도를 표시합니다."
+          : value === "loading"
+            ? "불러오는 중…"
+            : "";
+    },
+    globe.renderer().capabilities.maxTextureSize >= 512,
+  );
   const updateCoast = setupCoast(globe, land, landCap);
   const geography = setupGeography(
     container,
@@ -280,6 +294,7 @@ export function createGlobe(
 
   return {
     geography,
+    terrain,
     setSeas(seas: SeaLabel[]) {
       if (seas === shownSeas || (!seas.length && !shownSeas.length)) return;
       shownSeas = seas;
@@ -313,7 +328,9 @@ export function createGlobe(
       }
       for (const id of ids) {
         if (caps.has(id)) continue;
-        caps.set(id, new MeshBasicMaterial({ side: DoubleSide }));
+        const material = new MeshBasicMaterial({ side: DoubleSide });
+        if (terrain.texture()) shade(material, terrain.texture());
+        caps.set(id, material);
         paint(id);
       }
       exteriors = exteriorBorders(features);

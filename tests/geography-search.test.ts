@@ -21,3 +21,11 @@ it("matches aliases, roles, Hangul and historic names without losing the ordinar
   expect(find("한강")[0].location.id).toBe("han");
   expect(find("한강")).toHaveLength(2);
 });
+it("finds a route by stop, mode, year and alias with its evidence period", () => {
+  const find = (q: string) => searchGeography({ rivers, cities, dates }, q, {});
+  expect(find("하카타")[0].location.ko).toBe("신안선의 교역");
+  expect(find("1323 해로")[0].location.id).toBe("sinan");
+  expect(find("충주 육로")[0].location.id).toBe("yeongnam");
+  expect(find("영남로")[0].detail).toContain("1894");
+  expect(find("문경새재")[0].location.id).toBe("joryeong");
+});

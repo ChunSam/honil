@@ -1,3 +1,4 @@
+import { landforms, mountainSource } from "../data/landforms";
 import {
   riverNote,
   cityLabel,
@@ -35,6 +36,18 @@ export function setupGeographyDetail(
   return (item: Location) => {
     body.replaceChildren();
     const heading = dialog.querySelector("h2")!;
+    const form = landforms.find((f) => f.id === item.id);
+    if (form) {
+      heading.textContent = form.symbol + " " + form.ko;
+      paragraph(form.kind + " · " + form.region + " · 현대 지형 참고");
+      paragraph(form.note);
+      link("한국민족문화대백과사전", form.source);
+      if (form.kind !== "고개") link("기상청 산악예보 지점", mountainSource);
+      else
+        link("문경새재 일대", "https://encykorea.aks.ac.kr/Article/E0019398");
+      dialog.showModal();
+      return;
+    }
     const city = data().cities.find((c) => c.id === item.id);
     if (city) {
       const { title, name, roles } = cityLabel(

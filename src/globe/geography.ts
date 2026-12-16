@@ -1,3 +1,6 @@
+import { routeLocations, trade, type Route, type Stop } from "../data/trade";
+import { setupTrade } from "./trade";
+import { landforms } from "../data/landforms";
 import { surface } from "./surface";
 import type { GlobeInstance } from "globe.gl";
 import { geoDistance } from "d3-geo";
@@ -43,6 +46,24 @@ export function setupGeography(
   draw: (paths: Stroke[]) => void,
   onOpen: (item: Location) => void,
 ) {
+  let preview:
+    | {
+        route: Route;
+        point?: Stop;
+        camera: { lat: number; lng: number; altitude: number };
+        restore: () => void;
+      }
+    | undefined;
+  function back() {
+    if (!preview) return;
+    const { camera, restore } = preview;
+    preview = undefined;
+    restore();
+    globe.pointOfView(camera, 0);
+    clear();
+    container.focus();
+  }
+  const drawTrade = setupTrade(container, globe, onOpen, back);
   let settings: Layers = defaults;
   let data: Geography = emptyGeography;
   let year = 1;
@@ -54,6 +75,7 @@ export function setupGeography(
   const buttons = new Map<Location, HTMLButtonElement>();
   function render() {
     updateCoast();
+    drawTrade(year, settings.routes, preview?.route, preview?.point);
     const { altitude, lat, lng } = globe.pointOfView();
     const view = container.getBoundingClientRect();
     scale = scaleAt(altitude, view.width, view.height, scale);
@@ -108,6 +130,21 @@ export function setupGeography(
         kind: capital ? "수도" : "도시",
       });
     }
+    for (const item of landforms) {
+      if (
+        item !== target &&
+        (settings.terrain !== "on" ||
+          scale === "world" ||
+          (!local && item.kind !== "산맥"))
+      )
+        continue;
+      candidates.push({
+        item,
+        text: item.symbol + " " + item.ko,
+        priority: item.rank,
+        kind: item.kind,
+      });
+    }
     for (const item of rivers)
       if (local || item === target)
         candidates.push({
@@ -122,7 +159,7 @@ export function setupGeography(
     const occupied: Box[] = [];
     if (candidates.length) {
       for (const node of document.querySelectorAll<HTMLElement>(
-        ".theory-context,.layers-open,.sidebar-toggle,.place-label,.sea-label,.event-pin,.event-pin span",
+        ".trade-legend,.trade-marks span,.theory-context,.layers-open,.sidebar-toggle,.place-label,.sea-label,.event-pin,.event-pin span",
       )) {
         const rect = node.getBoundingClientRect();
         if (!rect.width || getComputedStyle(node).visibility === "hidden")
@@ -157,6 +194,7 @@ export function setupGeography(
       }
       if (button.textContent !== text) {
         button.textContent = text;
+        button.dataset.kind = kind;
         button.classList.toggle("capital", kind === "수도");
         button.setAttribute(
           "aria-label",
@@ -219,6 +257,11 @@ export function setupGeography(
     update();
   }
   container.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && preview) {
+      e.stopPropagation();
+      back();
+      return;
+    }
     if (e.key === "Escape" && target) {
       e.stopPropagation();
       clear();
@@ -228,6 +271,26 @@ export function setupGeography(
   return {
     update,
     clear,
+    visit(route: Route, restore: () => void, point?: Stop) {
+      const actual = trade.routes.find((r) => r.id === route.id)!;
+      preview = {
+        route: actual,
+        point,
+        camera: preview?.camera ?? globe.pointOfView(),
+        restore: preview?.restore ?? restore,
+      };
+      const center = point ?? routeLocations.find((r) => r.id === route.id)!;
+      clear();
+      globe.pointOfView(
+        {
+          lat: center.lat,
+          lng: center.lng,
+          altitude: !point && route.segments[0].mode === "sea" ? 0.32 : 0.08,
+        },
+        0,
+      );
+      container.focus();
+    },
     locate(item: Location) {
       target = item;
       focus = true;
@@ -240,6 +303,7 @@ export function setupGeography(
     },
     set(value: Geography, next: Layers) {
       data = value;
+      if (next.routes !== settings.routes) preview = undefined;
       settings = next;
       clear();
     },

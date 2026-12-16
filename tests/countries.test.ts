@@ -114,6 +114,7 @@ function openPicker() {
     search,
     results,
     buttons: () => buttonsIn(".country-hits"),
+    geoButtons: () => buttonsIn(".geo-hits"),
     eventButtons: () => buttonsIn(".event-hits"),
     status: () => dialog.querySelector("[role=status]").textContent,
     type(text: string) {
@@ -240,8 +241,16 @@ test.each([
 });
 
 test("typing shows event hits below a few countries, best names first", () => {
-  const { picker, buttons, eventButtons, results, type, status, onPick } =
-    openPicker();
+  const {
+    picker,
+    buttons,
+    eventButtons,
+    geoButtons,
+    results,
+    type,
+    status,
+    onPick,
+  } = openPicker();
   const many = ["가국", "나국", "다국", "국", "라국"].map((n) => polity(n, n));
   picker.update(many);
   picker.setEvents([historyEvent(918, "고려 건국", "철원"), fall]);
@@ -256,7 +265,11 @@ test("typing shows event hits below a few countries, best names first", () => {
   ]);
   expect(more.hidden).toBe(false);
   expect(more.textContent).toBe("나라 5곳 모두 보기");
-  expect(status()).toBe("나라 5곳 · 사건 2건");
+  // The East China Sea region also matches the query.
+  expect(geoButtons().map((b) => b.textContent)).toEqual([
+    expect.stringContaining("신안선"),
+  ]);
+  expect(status()).toBe("나라 5곳 · 사건 2건 · 지명·교역로 1건");
   buttons()[0].onclick!({});
   expect(onPick.mock.calls[0]).toContain(many[3]);
 });

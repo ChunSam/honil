@@ -1,3 +1,5 @@
+import { routeLocations } from "../data/trade";
+import { landforms } from "../data/landforms";
 import type { Geography } from "../data/geography";
 import type { Names } from "../data/names";
 import { formatYear } from "../timeline/year";
@@ -61,10 +63,20 @@ export function searchEvents(events: readonly HistoryEvent[], query: string) {
 }
 
 export function searchGeography(data: Geography, query: string, names: Names) {
-  const rows = [...data.cities, ...data.rivers].map((location) => {
+  const rows = [
+    ...data.cities,
+    ...data.rivers,
+    ...landforms,
+    ...routeLocations,
+  ].map((location) => {
     const roles = data.dates.roles.filter((r) => r.place === location.id);
     const periods = data.dates.names.filter((n) => n.place === location.id);
-    const kind = "lines" in location ? "하천" : "도시";
+    const kind =
+      "kind" in location
+        ? location.kind
+        : "lines" in location
+          ? "하천"
+          : "도시";
     const detail = [
       kind,
       location.region,
