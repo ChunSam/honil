@@ -49,10 +49,7 @@ test.each([
   ["the page after loading", element("body")],
   ["the globe", element("main")],
   ["a timeline button", element("button", element(".timeline"))],
-  [
-    "a long polity panel after a globe click",
-    element(".polity", undefined, true),
-  ],
+  ["a polity panel with nothing to scroll", element(".polity")],
 ])("%s steps the year once and stops scrolling", (_, target) => {
   expect(press(target).preventDefault).toHaveBeenCalledOnce();
   press(target, "ArrowLeft", { shiftKey: true });
@@ -95,15 +92,19 @@ test("handled, modified and composing keys never step again", () => {
 });
 
 test.each([".events", ".theories", ".polity"])(
-  "focus inside a long %s scrolls vertically and steps sideways",
+  "focus on or inside a long %s scrolls vertically and steps sideways",
   (name) => {
-    const inside = element("a", element(name, undefined, true));
-    for (const key of ["ArrowUp", "ArrowDown", "PageUp", "PageDown"])
-      expect(press(inside, key).preventDefault).not.toHaveBeenCalled();
-    expect(onStep).not.toHaveBeenCalled();
-    press(inside, "ArrowRight");
+    const panel = element(name, undefined, true);
+    for (const target of [panel, element("a", panel)]) {
+      for (const key of ["ArrowUp", "ArrowDown", "PageUp", "PageDown"])
+        expect(press(target, key).preventDefault).not.toHaveBeenCalled();
+      expect(onStep).not.toHaveBeenCalled();
+      press(target, "ArrowRight");
+      expect(onStep.mock.calls).toEqual([[1]]);
+      onStep.mockClear();
+    }
     // Nothing to scroll, so the vertical keys are free.
     press(element("a", element(name)), "ArrowDown");
-    expect(onStep.mock.calls).toEqual([[1], [-1]]);
+    expect(onStep.mock.calls).toEqual([[-1]]);
   },
 );

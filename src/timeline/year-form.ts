@@ -63,6 +63,8 @@ export function setupYearForm(
     setOpen(false);
   };
   input.onkeydown = (event) => {
+    // Left and Right move the caret or extend the selection.
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") return;
     const delta = yearKeyDelta(event);
     if (!delta) return;
     event.preventDefault();
