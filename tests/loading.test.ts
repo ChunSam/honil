@@ -8,6 +8,10 @@ const mock = vi.hoisted(() => ({
   loadExtras: vi.fn(),
   updateCountries: vi.fn(),
   clearCountries: vi.fn(),
+  setEvents: vi.fn(),
+  setupEvents: vi.fn(),
+  pinEvent: vi.fn(),
+  dismissTip: vi.fn(),
 }));
 
 vi.mock("../src/timeline/slider", () => ({ setupSlider: mock.slider }));
@@ -16,21 +20,28 @@ vi.mock("../src/panel/picker", () => ({
   setupPicker: () => ({
     update: mock.updateCountries,
     clear: mock.clearCountries,
+    setEvents: mock.setEvents,
   }),
 }));
-vi.mock("../src/panel/tip", () => ({ setupTip: () => () => {} }));
+vi.mock("../src/panel/tip", () => ({ setupTip: () => mock.dismissTip }));
 vi.mock("../src/panel/panel", () => ({
   setupPanel: () => ({ bindClose() {}, update() {} }),
 }));
 vi.mock("../src/panel/sheets", () => ({
   setupSheets: () => ({ setTheoryAvailability() {} }),
 }));
-vi.mock("../src/panel/events", () => ({ setupEvents: () => mock.showEvents }));
+vi.mock("../src/panel/events", () => ({
+  setupEvents: mock.setupEvents.mockReturnValue({ show: mock.showEvents }),
+}));
 vi.mock("../src/panel/theories", () => ({
   setupTheories: () => mock.showTheories,
 }));
 vi.mock("../src/globe/globe", () => ({
-  createGlobe: () => ({ setPolities: mock.setPolities, setSeas() {} }),
+  createGlobe: () => ({
+    setPolities: mock.setPolities,
+    pinEvent: mock.pinEvent,
+    setSeas() {},
+  }),
 }));
 vi.mock("../src/data/loader", () => ({
   loadNames: async () => ({}),
@@ -90,8 +101,16 @@ test("shows the URL year before the globe and applies late layers once at the la
   await vi.waitFor(() =>
     expect(mock.showEvents.mock.calls).toEqual([[-100, null]]),
   );
+  expect(mock.setEvents.mock.calls).toEqual([[[]]]);
   expect(mock.showTheories).toHaveBeenLastCalledWith([theories]);
   const url: URL = history.replaceState.mock.calls[0][2];
   expect(url.searchParams.get("theory")).toBe("other");
   expect(url.searchParams.get("year")).toBe("-100");
+
+  expect(mock.dismissTip).not.toHaveBeenCalled();
+  const event = { id: "e", year: -108 };
+  mock.setupEvents.mock.calls[0][1](event);
+  expect(mock.dismissTip).toHaveBeenCalledOnce();
+  expect(mock.showEvents).toHaveBeenLastCalledWith(-108, event);
+  expect(mock.pinEvent).toHaveBeenLastCalledWith(event);
 });

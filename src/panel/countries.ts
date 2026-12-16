@@ -1,5 +1,6 @@
 import type { PolityFeature } from "../data/loader";
 import { displayName, type Names } from "../data/names";
+import { matchRank, rankMatches } from "./search";
 
 export type Country = {
   label: string;
@@ -46,9 +47,7 @@ export function listCountries(
 }
 
 export function filterCountries(countries: Country[], query: string) {
-  // macOS can supply decomposed Hangul.
-  const text = query.normalize("NFC").trim().toLowerCase();
-  return countries.filter(({ label, detail }) =>
-    `${label} ${detail}`.toLowerCase().includes(text),
+  return rankMatches(countries, ({ label, detail }) =>
+    matchRank(query, [label, detail]),
   );
 }

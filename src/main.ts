@@ -118,13 +118,21 @@ async function start() {
   );
   panel.bindClose(globe.clearSelection);
   let dismissTip: (() => void) | undefined;
-  const picker = setupPicker(names, (feature, trigger) => {
-    globe.selectPolity(feature);
-    panel.returnTo(trigger);
-  });
+  const picker = setupPicker(
+    names,
+    (feature, trigger) => {
+      globe.selectPolity(feature);
+      panel.returnTo(trigger);
+    },
+    (event) => {
+      // An open sheet first, so the event can take focus and scroll into view.
+      sheets.openEvents();
+      eventPanel?.open(event);
+    },
+  );
 
   let pinned: HistoryEvent | null = null;
-  let showEvents: ReturnType<typeof setupEvents> | undefined;
+  let eventPanel: ReturnType<typeof setupEvents> | undefined;
   const choices = new Map<string, string>();
   let theoryIds = new Set<string>();
   const select = createEpochSwitcher(
@@ -159,7 +167,7 @@ async function start() {
       pinned = null;
       globe.pinEvent(null);
     }
-    showEvents?.(year, pinned);
+    eventPanel?.show(year, pinned);
     const groups = activeGroups(theories, year, overlays);
     const questions = groups.filter((group) => group.length > 1);
     sheets.setTheoryAvailability(questions.length > 0);
@@ -185,12 +193,14 @@ async function start() {
     const extra = await loadExtras(reportLayerError);
     globe.setSeas(extra.seas);
     if (extra.events) {
-      showEvents = setupEvents(extra.events, (event) => {
+      eventPanel = setupEvents(extra.events, (event) => {
+        dismissTip?.();
         pinned = event;
         setYear(event.year);
         globe.pinEvent(event);
       });
     }
+    picker.setEvents(extra.events);
     if (extra.theories) {
       theories.push(...extra.theories);
       for (const [group, id] of parseTheoryChoices(url.searchParams, theories))
