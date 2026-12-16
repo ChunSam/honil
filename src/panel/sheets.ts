@@ -8,6 +8,7 @@ export function setupSheets(clearSelection: () => void) {
   const sheet = window.matchMedia(sheetQuery);
   const app = document.querySelector<HTMLElement>(".app")!;
   const side = document.querySelector<HTMLElement>(".side-panel")!;
+  const handle = document.querySelector<HTMLButtonElement>(".sidebar-toggle")!;
   const body = side.querySelector<HTMLElement>(".panel-body")!;
   const toggle = side.querySelector<HTMLButtonElement>(".sheet-toggle")!;
   const groups = side.querySelector<HTMLElement>(".groups")!;
@@ -19,7 +20,8 @@ export function setupSheets(clearSelection: () => void) {
     panel: side.querySelector<HTMLElement>(`#panel-${name}`)!,
   }));
   let active: Tab = "events";
-  // Only a sheet collapses, but its state outlives a turn to landscape and back.
+  // Keep the two layouts independent across rotations.
+  let sidebarClosed = false;
   let collapsed = true;
 
   function render() {
@@ -30,6 +32,11 @@ export function setupSheets(clearSelection: () => void) {
       button.tabIndex = name === active ? 0 : -1;
       panel.hidden = name !== active;
     }
+    side.hidden = !sheet.matches && sidebarClosed;
+    handle.hidden = sheet.matches;
+    handle.setAttribute("aria-expanded", String(!side.hidden));
+    handle.title = side.hidden ? "사이드바 펼치기" : "사이드바 접기";
+    handle.setAttribute("aria-label", handle.title);
     body.hidden = sheet.matches && collapsed;
     toggle.setAttribute("aria-expanded", String(!body.hidden));
     toggle.textContent = body.hidden ? "펼치기" : "접기";
@@ -38,6 +45,7 @@ export function setupSheets(clearSelection: () => void) {
   function open(tab: Tab) {
     active = tab;
     collapsed = false;
+    if (!sheet.matches) sidebarClosed = false;
     render();
   }
 
@@ -67,6 +75,11 @@ export function setupSheets(clearSelection: () => void) {
     render();
     for (const reading of readings()) reading.open = !sheet.matches;
   });
+
+  handle.onclick = () => {
+    sidebarClosed = !sidebarClosed;
+    render();
+  };
 
   toggle.onclick = () => {
     if (body.hidden) open(active);

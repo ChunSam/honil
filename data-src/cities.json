@@ -1,0 +1,68 @@
+[
+  {
+    "id": "gongju",
+    "ko": "공주",
+    "region": "한반도",
+    "aliases": ["Gongju", "공주시"],
+    "rank": 1,
+    "lng": 127.116667,
+    "lat": 36.45,
+    "source": "https://ungegn.un.org/dashboard/cities/details?id=2596",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  },
+  {
+    "id": "buyeo",
+    "ko": "부여",
+    "region": "한반도",
+    "aliases": ["buyeo"],
+    "rank": 1,
+    "lng": 126.9125,
+    "lat": 36.281944,
+    "source": "https://www.wikidata.org/wiki/Q491098#P625",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  },
+  {
+    "id": "seoul",
+    "ko": "서울",
+    "region": "한반도",
+    "aliases": ["seoul"],
+    "rank": 2,
+    "lng": 126.99,
+    "lat": 37.56,
+    "source": "https://www.wikidata.org/wiki/Q8684#P625",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  },
+  {
+    "id": "pyongyang",
+    "ko": "평양",
+    "region": "한반도",
+    "aliases": ["pyongyang"],
+    "rank": 2,
+    "lng": 125.7475,
+    "lat": 39.016667,
+    "source": "https://www.wikidata.org/wiki/Q18808#P625",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  },
+  {
+    "id": "kyoto",
+    "ko": "교토",
+    "region": "일본",
+    "aliases": ["kyoto"],
+    "rank": 2,
+    "lng": 135.768111,
+    "lat": 35.011611,
+    "source": "https://www.wikidata.org/wiki/Q34600#P625",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  },
+  {
+    "id": "beijing",
+    "ko": "베이징",
+    "region": "중국",
+    "aliases": ["beijing"],
+    "rank": 2,
+    "lng": 116.407526,
+    "lat": 39.90403,
+    "source": "https://www.wikidata.org/wiki/Q956#P625",
+    "note": "현대 지명과 대표 좌표를 사용합니다. 옛 도시의 범위나 궁궐 위치는 이 점과 다를 수 있습니다."
+  }
+]

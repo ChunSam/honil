@@ -1,6 +1,8 @@
+import type { Geography } from "./geography";
 import type { Feature, MultiPolygon, Polygon, Position } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
+import type { CoastAtlas } from "../globe/world-coast";
 import {
   normalizeBase,
   runtimeOverlays,
@@ -126,13 +128,14 @@ export function loadEpoch({ file }: EpochEntry) {
 }
 
 export async function loadLand() {
-  const topology =
-    await fetchData<Topology<{ land: GeometryCollection }>>(
-      "base/land.topojson",
-    );
-  return feature(topology, topology.objects.land).features as Feature<
-    Polygon | MultiPolygon
-  >[];
+  const atlas = await fetchData<CoastAtlas>("base/coast.json");
+  if (
+    !Array.isArray(atlas.overview) ||
+    atlas.overview.length !== 648 ||
+    !Array.isArray(atlas.detail)
+  )
+    throw Error("Invalid coast atlas");
+  return atlas;
 }
 
 // Keep failed registries distinct from empty ones so URL choices survive a retry.
@@ -155,4 +158,62 @@ export async function loadExtras(onError: (error: unknown) => void) {
     optional(loadEvents()),
   ]);
   return { seas: seas ?? [], theories, overlays: overlays ?? [], events };
+}
+
+export async function loadGeography() {
+  const data = await fetchData<Geography>("geography.json");
+  if (
+    !Array.isArray(data.dates?.names) ||
+    !Array.isArray(data.dates.roles) ||
+    !Array.isArray(data.cities) ||
+    !Array.isArray(data.rivers)
+  )
+    throw Error("Invalid geography");
+  for (const item of [...data.cities, ...data.rivers]) {
+    if (
+      !item.id ||
+      !item.ko ||
+      !Array.isArray(item.aliases) ||
+      !Number.isFinite(item.lat) ||
+      !Number.isFinite(item.lng) ||
+      !item.source.startsWith("https://")
+    )
+      throw Error("Invalid geography location");
+  }
+  for (const river of data.rivers) {
+    const parts = [river.lines, river.simple];
+    if (river.estuary) {
+      const { source, links } = river.estuary;
+      if (!source.startsWith("https://") || !Array.isArray(links))
+        throw Error("Invalid estuary");
+      if (links.length) parts.push(links);
+    }
+    for (const lines of parts) {
+      if (
+        !Array.isArray(lines) ||
+        !lines.length ||
+        lines.some(
+          (line) =>
+            !Array.isArray(line) ||
+            line.length < 2 ||
+            line.some(
+              (p) =>
+                !Array.isArray(p) ||
+                !Number.isFinite(p[0]) ||
+                !Number.isFinite(p[1]),
+            ),
+        )
+      )
+        throw Error("Invalid river geometry");
+    }
+  }
+  for (const period of [...data.dates.names, ...data.dates.roles]) {
+    if (
+      !period.source.startsWith("https://") ||
+      !Number.isInteger(period.from) ||
+      !Number.isInteger(period.to)
+    )
+      throw Error("Invalid geography period");
+  }
+  return data;
 }

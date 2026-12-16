@@ -10,7 +10,7 @@ import { activeGroups, type Theory } from "../../src/data/theories.ts";
 
 const read = (file: string) =>
   JSON.parse(readFileSync("public/data/" + file, "utf8"));
-export function* frames() {
+export function* frames(includeOverlays = false) {
   const overlays = production(),
     theories = choices();
   for (const { file, start, end } of epochs()) {
@@ -39,7 +39,9 @@ export function* frames() {
           overlays,
           y,
           new Set(s.map((t) => t.id)),
-        ).filter((f) => f.properties.source === "cliopatria");
+        ).filter(
+          (f) => includeOverlays || f.properties.source === "cliopatria",
+        );
         yield {
           rows,
           start: y,

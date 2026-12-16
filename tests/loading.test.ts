@@ -2,6 +2,9 @@ import { afterEach, expect, test, vi } from "vitest";
 
 const mock = vi.hoisted(() => ({
   slider: vi.fn(),
+  loadGeography: vi.fn(),
+  setYear: vi.fn(),
+  setGeography: vi.fn(),
   setPolities: vi.fn(),
   showEvents: vi.fn(),
   showTheories: vi.fn(),
@@ -19,10 +22,16 @@ vi.mock("../src/timeline/year-form", () => ({ setupYearForm: () => () => {} }));
 vi.mock("../src/panel/picker", () => ({
   setupPicker: () => ({
     update: mock.updateCountries,
+    setGeography: mock.setGeography,
     clear: mock.clearCountries,
     setEvents: mock.setEvents,
   }),
 }));
+vi.mock("../src/panel/layers", () => ({
+  setupLayers: vi.fn(),
+  loadLayerSettings: () => ({ seas: "on" }),
+}));
+vi.mock("../src/panel/geography", () => ({ setupGeographyDetail: vi.fn() }));
 vi.mock("../src/panel/help", () => ({ setupHelp() {} }));
 vi.mock("../src/panel/tip", () => ({ setupTip: () => mock.dismissTip }));
 vi.mock("../src/panel/panel", () => ({
@@ -43,6 +52,7 @@ vi.mock("../src/globe/globe", () => ({
     setPolities: mock.setPolities,
     pinEvent: mock.pinEvent,
     setSeas() {},
+    geography: { setYear: mock.setYear, set: vi.fn() },
   }),
 }));
 vi.mock("../src/data/loader", () => ({
@@ -54,6 +64,7 @@ vi.mock("../src/data/loader", () => ({
   ],
   loadEpoch: async () => [],
   loadExtras: mock.loadExtras,
+  loadGeography: mock.loadGeography,
 }));
 
 afterEach(() => {
@@ -85,6 +96,12 @@ test("shows the URL year before the globe and applies late layers once at the la
       finish = resolve;
     });
   });
+  let finishGeography!: (value: unknown) => void;
+  mock.loadGeography.mockReturnValue(
+    new Promise((resolve) => {
+      finishGeography = resolve;
+    }),
+  );
   await import("../src/main");
   await vi.waitFor(() => expect(mock.loadExtras).toHaveBeenCalledOnce());
   expect(mock.showEvents).not.toHaveBeenCalled();
@@ -103,6 +120,14 @@ test("shows the URL year before the globe and applies late layers once at the la
   await vi.waitFor(() =>
     expect(mock.showEvents.mock.calls).toEqual([[-100, null]]),
   );
+  expect(mock.setYear).toHaveBeenLastCalledWith(-100);
+  expect(mock.setGeography).not.toHaveBeenCalled();
+  const geography = { dates: { roles: [], names: [] }, cities: [], rivers: [] };
+  finishGeography(geography);
+  await vi.waitFor(() =>
+    expect(mock.setGeography).toHaveBeenCalledWith(geography),
+  );
+  expect(mock.loadGeography).toHaveBeenCalledOnce();
   expect(mock.setEvents.mock.calls).toEqual([[[]]]);
   expect(mock.showTheories).toHaveBeenLastCalledWith([theories]);
   const url: URL = history.replaceState.mock.calls[0][2];

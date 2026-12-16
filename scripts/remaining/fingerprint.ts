@@ -18,6 +18,8 @@ export const theories = (): Theory[] => read("theories.json");
 const inputs = [
   "scripts/fetch-cliopatria.ts",
   "scripts/build-epochs.ts",
+  "scripts/shared-borders.ts",
+  "data-src/border-vertices.json",
   "scripts/groups.ts",
   "scripts/polity-id.ts",
   "data-src/theories.json",

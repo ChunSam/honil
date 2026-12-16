@@ -22,7 +22,7 @@
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m15.5 15.5 5 5" />
           </svg>
-          나라·사건 찾기
+          나라·사건·지명
         </button>
         <nav aria-label="도움말과 소개">
           <button class="help-open" type="button" aria-haspopup="dialog">
@@ -40,6 +40,14 @@
           <button type="button" aria-label="안내 닫기">×</button>
         </aside>
         <div class="map-view">
+          <button
+            hidden
+            type="button"
+            class="layers-open"
+            aria-haspopup="dialog"
+          >
+            지도 표시
+          </button>
           <main tabindex="-1" aria-label="지구본"></main>
           <div class="loading">
             <p role="status">지구본을 불러오는 중…</p>
@@ -50,7 +58,31 @@
           </button>
         </div>
       </div>
-      <section class="side-panel" aria-label="설명">
+      <button
+        hidden
+        class="sidebar-toggle"
+        type="button"
+        aria-controls="side-panel"
+        aria-expanded="true"
+        aria-label="사이드바 접기"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="3.5" width="20" height="17" rx="3" />
+          <path d="M15 4v16" />
+          <path class="sidebar-arrow" d="m7 9 3 3-3 3" />
+        </svg>
+      </button>
+      <section class="side-panel" id="side-panel" aria-label="설명">
         <div class="panel-bar">
           <div class="tabs" role="tablist" aria-label="설명 종류">
             <button
@@ -136,7 +168,7 @@
             hidden
           >
             <p class="polity-empty">
-              지도에서 나라를 누르거나 ‘나라·사건 찾기’에서 골라 보세요.
+              지도에서 나라를 누르거나 ‘나라·사건·지명’에서 골라 보세요.
             </p>
             <article
               class="polity-content"
@@ -225,13 +257,14 @@
     <dialog class="country-picker" aria-labelledby="country-picker-title">
       <div>
         <header>
-          <h2 id="country-picker-title">나라·사건 찾기</h2>
+          <h2 id="country-picker-title">나라·사건·지명</h2>
           <button type="button" aria-label="닫기">×</button>
         </header>
         <div class="filters" role="group" aria-label="찾을 대상">
           <button type="button" data-filter="all">전체</button>
           <button type="button" data-filter="country">나라</button>
-          <button type="button" data-filter="event">사건</button>
+          <button type="button" data-filter="event">사건</button
+          ><button type="button" data-filter="geo" hidden>지명</button>
         </div>
         <input
           type="search"
@@ -245,6 +278,10 @@
             <h3 id="country-hits-title">이 연도의 나라</h3>
             <ul></ul>
             <button class="more" type="button" hidden></button>
+          </section>
+          <section class="geo-hits" aria-labelledby="geo-hits-title" hidden>
+            <h3 id="geo-hits-title">지명 · 지도에서 보기</h3>
+            <ul></ul>
           </section>
           <section class="event-hits" aria-labelledby="event-hits-title">
             <h3 id="event-hits-title">모든 연도의 사건</h3>
@@ -267,7 +304,8 @@
           </p>
           <h3>찾기</h3>
           <p>
-            ‘나라·사건 찾기’에서 지금 연도의 나라와 모든 연도의 사건을 찾아요.
+            ‘나라·사건·지명’에서 나라와 사건, 도시와 강을 찾아요. 지명은 현재
+            연도를 유지하며, 수도의 연도 이동은 따로 선택할 수 있어요.
             키보드로도 나라를 고를 수 있어요.
           </p>
           <h3>연도</h3>
@@ -290,12 +328,71 @@
             긴 설명 창에서는 ↑↓와 Page Up/Down으로 글을 넘기고, ←→로 연도를
             바꿔요. 사건·나라·학설 비교 단추에서는 ←→로 종류를 바꿔요.
           </p>
+          <h3>지도 표시</h3>
+          <p>
+            확대하면 하천과 수도(★)가 보여요. 주요 도시(●)를 켜고 더 확대하면
+            도시와 강 이름도 볼 수 있어요. 지명을 누르면 출처가 열려요. 검색한
+            위치에서 Esc를 누르면 임시 표시가 사라져요.
+          </p>
           <h3>학설 비교</h3>
           <p>
             학설이 나뉘는 시기에는 지도 위에 적용한 학설이 보여요. 누르면 다른
             학설과 견줘 볼 수 있어요.
           </p>
         </div>
+      </div>
+    </dialog>
+    <dialog class="layers" aria-labelledby="layers-heading">
+      <div>
+        <form method="dialog">
+          <header>
+            <h2 id="layers-heading">지도 표시</h2>
+            <button aria-label="닫기">×</button>
+          </header>
+          <label
+            >강·하천<select name="rivers">
+              <option value="auto">확대하면 표시</option>
+              <option value="on">표시</option>
+              <option value="off">숨김</option>
+            </select></label
+          ><label
+            >★ 수도<select name="capitals">
+              <option value="auto">확대하면 표시</option>
+              <option value="on">표시</option>
+              <option value="off">숨김</option>
+            </select></label
+          ><label
+            >● 주요 도시<select name="cities">
+              <option value="on">표시</option>
+              <option value="off">숨김</option>
+            </select></label
+          ><label
+            >바다 이름<select name="seas">
+              <option value="on">표시</option>
+              <option value="off">숨김</option>
+            </select></label
+          ><label
+            >지명 기준<select name="names">
+              <option value="past">당시 지명</option>
+              <option value="modern">현대 지명</option>
+            </select></label
+          >
+          <p class="river-note" hidden>
+            현대 하천을 기준으로 표시하며, 과거 물길과 다를 수 있습니다.
+          </p>
+          <footer>
+            <button type="button">초기화</button><button>완료</button>
+          </footer>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="geo-detail" aria-labelledby="geo-title">
+      <div>
+        <header>
+          <h2 id="geo-title"></h2>
+          <button aria-label="지도로 돌아가기">×</button>
+        </header>
+        <section></section>
       </div>
     </dialog>
     <script type="module" src="./src/main.ts"></script>

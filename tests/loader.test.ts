@@ -117,3 +117,12 @@ test("optional data failures leave other layers available and preserve unknown t
   expect(result).toEqual({ seas, theories: null, events: null, overlays: [] });
   expect(failed).toHaveBeenCalledTimes(3);
 });
+test("malformed optional geography cannot reach the map", async () => {
+  const { loadGeography } = await import("../src/data/loader");
+  for (const rivers of [[{}], [null]]) {
+    vi.stubGlobal("fetch", async () =>
+      Response.json({ rivers, cities: [], dates: { names: [], roles: [] } }),
+    );
+    await expect(loadGeography()).rejects.toThrow();
+  }
+});
