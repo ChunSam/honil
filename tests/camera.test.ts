@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import {
+  clampCamera,
   eventCamera,
   formatCamera,
   parseCamera,
@@ -39,6 +40,22 @@ it("keeps the current zoom for events and brings distant views closer", () => {
   for (const altitude of [0.35, 2.1, 3])
     expect(eventCamera(place, altitude)).toEqual({ ...place, altitude });
   expect(eventCamera(place, 99)).toEqual({ ...place, altitude: 3 });
+  expect(eventCamera(place, 0.01)).toEqual({ ...place, altitude: 0.08 });
+});
+
+it("limits only the altitude of a valid view", () => {
+  const place = { lat: -12.345678, lng: 179.5 };
+  for (const [altitude, limited] of [
+    [0.00055, 0.08],
+    [0.08, 0.08],
+    [0.4, 0.4],
+    [3, 3],
+    [99, 3],
+  ])
+    expect(clampCamera({ ...place, altitude })).toEqual({
+      ...place,
+      altitude: limited,
+    });
 });
 
 it("round-trips camera positions including near-zero coordinates", () => {

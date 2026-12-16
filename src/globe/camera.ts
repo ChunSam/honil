@@ -1,6 +1,23 @@
 import { geoArea, geoCentroid } from "d3-geo";
 import type { MultiPolygon, Polygon } from "geojson";
 
+// Above the surface, in globe radii.
+export const minAltitude = 0.08;
+export const maxAltitude = 3;
+
+// Older shared links can hold any altitude parseCamera accepts.
+export function clampCamera({
+  lat,
+  lng,
+  altitude,
+}: Location & { altitude: number }) {
+  return {
+    lat,
+    lng,
+    altitude: Math.max(minAltitude, Math.min(maxAltitude, altitude)),
+  };
+}
+
 export function parseCamera(raw: string | null) {
   const fields = raw?.split(",");
   if (
@@ -22,7 +39,7 @@ export function parseCamera(raw: string | null) {
 type Location = { lat: number; lng: number };
 
 export function eventCamera({ lat, lng }: Location, altitude: number) {
-  return { lat, lng, altitude: Math.min(altitude, 3) };
+  return clampCamera({ lat, lng, altitude });
 }
 
 export function formatCamera({
