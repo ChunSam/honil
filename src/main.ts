@@ -29,7 +29,8 @@ import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
 import { setupYearForm } from "./timeline/year-form";
 import { createEpochSwitcher } from "./timeline/switcher";
-import { parseYear } from "./timeline/year";
+import { setupYearShortcuts } from "./timeline/shortcuts";
+import { parseYear, stepYear } from "./timeline/year";
 import { viewHref } from "./view-href";
 import "./style.css";
 
@@ -78,6 +79,7 @@ async function start() {
     if (initialized) render(year);
   });
   syncYearForm = setupYearForm(() => currentYear, setYear);
+  setupYearShortcuts((delta) => setYear(stepYear(currentYear, delta)));
   window.addEventListener("pagehide", saveUrl);
 
   // Start the selected epoch as soon as the index arrives. The switcher
