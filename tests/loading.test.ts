@@ -11,7 +11,7 @@ const mock = vi.hoisted(() => ({
 }));
 
 vi.mock("../src/timeline/slider", () => ({ setupSlider: mock.slider }));
-vi.mock("../src/timeline/year-form", () => ({ setupYearForm() {} }));
+vi.mock("../src/timeline/year-form", () => ({ setupYearForm: () => () => {} }));
 vi.mock("../src/panel/picker", () => ({
   setupPicker: () => ({
     update: mock.updateCountries,

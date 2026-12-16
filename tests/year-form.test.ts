@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { setupSlider } from "../src/timeline/slider";
 import { setupYearForm } from "../src/timeline/year-form";
 import { keyEvent, stubDocument } from "./fake-dom";
 
@@ -97,4 +98,112 @@ test("Escape and cancel close only the form", () => {
   form.querySelector(".year-cancel").onclick!({});
   expect(form.hidden).toBe(true);
   expect(onYear).not.toHaveBeenCalled();
+});
+
+// The real slider and form, wired as in main.ts.
+function setupLinked(year: number) {
+  const controls = document.querySelector(".timeline");
+  const form = controls.querySelector(".year-form");
+  form.hidden = true;
+  const years: number[] = [];
+  let current = year;
+  let sync: (year: number) => void = () => {};
+  const setYear = setupSlider(year, (next) => {
+    current = next;
+    years.push(next);
+    sync(next);
+  });
+  sync = setupYearForm(() => current, setYear);
+  years.length = 0;
+  controls.querySelector(".year-jump").onclick!({});
+  const era = form.querySelector("select");
+  const input = form.querySelector("input");
+  return {
+    controls,
+    years,
+    era,
+    input,
+    setYear,
+    error: form.querySelector(".year-error"),
+    shown: () => [era.value, input.value],
+    press(key: string, extra: object = {}) {
+      const event = { ...keyEvent(key), ...extra };
+      input.onkeydown!(event);
+      return event;
+    },
+  };
+}
+
+test.each([
+  ["ArrowUp", false, 1],
+  ["ArrowRight", false, 1],
+  ["ArrowDown", false, -1],
+  ["ArrowLeft", false, -1],
+  ["ArrowUp", true, 10],
+  ["ArrowRight", true, 10],
+  ["ArrowDown", true, -10],
+  ["ArrowLeft", true, -10],
+  ["PageUp", false, 100],
+  ["PageDown", false, -100],
+])(
+  "field key %s (shift %s) moves the typed year by %i",
+  (key, shiftKey, by) => {
+    const { years, input, shown, press } = setupLinked(476);
+    input.value = "676";
+    expect(press(key, { shiftKey }).preventDefault).toHaveBeenCalledOnce();
+    expect(years).toEqual([676 + by]);
+    expect(shown()).toEqual(["ce", String(676 + by)]);
+    expect(document.activeElement).toBe(input);
+  },
+);
+
+test("field keys skip year zero and stop at both ends", () => {
+  const { years, era, input, shown, press } = setupLinked(1);
+  press("ArrowDown");
+  expect(shown()).toEqual(["bce", "1"]);
+  press("ArrowUp");
+  expect(shown()).toEqual(["ce", "1"]);
+  input.value = "2020";
+  press("PageUp");
+  expect(shown()).toEqual(["ce", "2024"]);
+  input.value = "2995";
+  era.value = "bce";
+  press("ArrowLeft", { shiftKey: true });
+  expect(shown()).toEqual(["bce", "3000"]);
+  expect(years).toEqual([-1, 1, 2024, -3000]);
+});
+
+test("field keys leave modified, composing, other and invalid input alone", () => {
+  const { years, input, error, press } = setupLinked(476);
+  for (const extra of [
+    { ctrlKey: true },
+    { metaKey: true },
+    { altKey: true },
+    { isComposing: true },
+  ])
+    expect(press("ArrowUp", extra).preventDefault).not.toHaveBeenCalled();
+  expect(press("Home").preventDefault).not.toHaveBeenCalled();
+  expect(error.textContent).toBe("");
+  input.value = "0";
+  press("ArrowUp");
+  expect(input.value).toBe("0");
+  expect(error.textContent).not.toBe("");
+  expect(years).toEqual([]);
+});
+
+test("an open field follows the buttons, slider and event jumps", () => {
+  const { controls, input, error, shown, press, setYear } = setupLinked(1);
+  input.value = "0";
+  press("ArrowUp");
+  controls.querySelector(".year-previous").onclick!({});
+  expect(shown()).toEqual(["bce", "1"]);
+  expect(error.textContent).toBe("");
+  controls.querySelector(".year-next").onclick!({});
+  expect(shown()).toEqual(["ce", "1"]);
+  const slider = controls.querySelector("#year");
+  Object.assign(slider, { valueAsNumber: -108 });
+  slider.oninput!();
+  expect(shown()).toEqual(["bce", "108"]);
+  setYear(668);
+  expect(shown()).toEqual(["ce", "668"]);
 });
