@@ -136,13 +136,9 @@ function setupLinked(year: number) {
 
 test.each([
   ["ArrowUp", false, 1],
-  ["ArrowRight", false, 1],
   ["ArrowDown", false, -1],
-  ["ArrowLeft", false, -1],
   ["ArrowUp", true, 10],
-  ["ArrowRight", true, 10],
   ["ArrowDown", true, -10],
-  ["ArrowLeft", true, -10],
   ["PageUp", false, 100],
   ["PageDown", false, -100],
 ])(
@@ -168,7 +164,7 @@ test("field keys skip year zero and stop at both ends", () => {
   expect(shown()).toEqual(["ce", "2024"]);
   input.value = "2995";
   era.value = "bce";
-  press("ArrowLeft", { shiftKey: true });
+  press("ArrowDown", { shiftKey: true });
   expect(shown()).toEqual(["bce", "3000"]);
   expect(years).toEqual([-1, 1, 2024, -3000]);
 });
@@ -182,6 +178,10 @@ test("field keys leave modified, composing, other and invalid input alone", () =
     { isComposing: true },
   ])
     expect(press("ArrowUp", extra).preventDefault).not.toHaveBeenCalled();
+  // The caret and Shift selection stay native.
+  for (const key of ["ArrowLeft", "ArrowRight"])
+    for (const shiftKey of [false, true])
+      expect(press(key, { shiftKey }).preventDefault).not.toHaveBeenCalled();
   expect(press("Home").preventDefault).not.toHaveBeenCalled();
   expect(error.textContent).toBe("");
   input.value = "0";

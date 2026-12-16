@@ -4,16 +4,12 @@ import { yearKeyDelta } from "./year";
 const ownKeys =
   'input, select, textarea, dialog, [contenteditable]:not([contenteditable="false"])';
 
-// Focus inside a long panel keeps the vertical keys for scrolling. The polity
-// panel itself takes focus on every globe click, so there they change the year.
+// Focus on or inside a long panel keeps the vertical keys for scrolling. That
+// includes the polity panel, which takes focus on every globe click.
 function scrollsNatively(target: Element, key: string) {
   if (key === "ArrowLeft" || key === "ArrowRight") return false;
   const area = target.closest(".events, .theories, .polity");
-  return (
-    !!area &&
-    !(area === target && area.matches(".polity")) &&
-    area.scrollHeight > area.clientHeight
-  );
+  return !!area && area.scrollHeight > area.clientHeight;
 }
 
 export function setupYearShortcuts(onStep: (delta: number) => void) {
