@@ -35,3 +35,29 @@ export function yearFromEra(text: string, era: Era) {
   if (!/^\d+$/.test(digits)) return;
   return readYear(era === "bce" ? "-" + digits : digits);
 }
+
+type YearKey = Pick<
+  KeyboardEvent,
+  "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey" | "isComposing"
+>;
+
+// Shared by the slider and the year field. Zero means the key is not a shortcut.
+export function yearKeyDelta(event: YearKey) {
+  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey)
+    return 0;
+  const step = event.shiftKey ? 10 : 1;
+  const steps: Record<string, number> = {
+    ArrowLeft: -step,
+    ArrowDown: -step,
+    ArrowRight: step,
+    ArrowUp: step,
+    PageUp: 100,
+    PageDown: -100,
+  };
+  return steps[event.key] ?? 0;
+}
+
+// Counts selectable years, so it skips zero and stops at both ends.
+export function stepYear(year: number, delta: number) {
+  return sliderToYear(yearToSlider(year) + delta);
+}

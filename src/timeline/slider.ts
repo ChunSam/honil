@@ -1,5 +1,5 @@
 import { SLIDER_MAX_YEAR, SLIDER_MIN_YEAR } from "../data/epochs";
-import { formatYear, sliderToYear, yearToSlider } from "./year";
+import { formatYear, sliderToYear, yearKeyDelta, yearToSlider } from "./year";
 
 export function setupSlider(initial: number, onYear: (year: number) => void) {
   const controls = document.querySelector<HTMLElement>(".timeline")!;
@@ -26,16 +26,7 @@ export function setupSlider(initial: number, onYear: (year: number) => void) {
   previous.onclick = () => update(slider.valueAsNumber - 1);
   next.onclick = () => update(slider.valueAsNumber + 1);
   slider.onkeydown = (event) => {
-    const step = event.shiftKey ? 10 : 1;
-    const steps: Record<string, number> = {
-      ArrowLeft: -step,
-      ArrowDown: -step,
-      ArrowRight: step,
-      ArrowUp: step,
-      PageUp: 100,
-      PageDown: -100,
-    };
-    const delta = steps[event.key];
+    const delta = yearKeyDelta(event);
     if (!delta) return;
     event.preventDefault();
     update(slider.valueAsNumber + delta);

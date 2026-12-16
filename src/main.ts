@@ -69,13 +69,15 @@ async function start() {
 
   let currentYear = parseYear(url.search);
   let initialized = false;
+  let syncYearForm: (year: number) => void = () => {};
   const setYear = setupSlider(currentYear, (year) => {
     currentYear = year;
+    syncYearForm(year);
     url.searchParams.set("year", String(year));
     scheduleSave();
     if (initialized) render(year);
   });
-  setupYearForm(() => currentYear, setYear);
+  syncYearForm = setupYearForm(() => currentYear, setYear);
   window.addEventListener("pagehide", saveUrl);
 
   // Start the selected epoch as soon as the index arrives. The switcher
