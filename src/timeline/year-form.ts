@@ -21,6 +21,20 @@ export function setupYearForm(
   const error = form.querySelector<HTMLElement>(".year-error")!;
   const cancel = form.querySelector<HTMLButtonElement>(".year-cancel")!;
 
+  const keysToggle = controls.querySelector<HTMLButtonElement>(".keys-toggle")!;
+  const keys = controls.querySelector<HTMLElement>(".year-keys")!;
+
+  // The shortcut note and the form share the space above the bar, so opening
+  // one closes the other. Neither of these moves the focus.
+  function setKeys(open: boolean) {
+    keys.hidden = !open;
+    keysToggle.setAttribute("aria-expanded", String(open));
+  }
+  function setForm(open: boolean) {
+    form.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
   function setError(text: string) {
     error.textContent = text;
     input.setAttribute("aria-invalid", String(text !== ""));
@@ -44,13 +58,43 @@ export function setupYearForm(
   }
 
   function setOpen(open: boolean) {
-    form.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
+    setForm(open);
     if (!open) return toggle.focus();
+    setKeys(false);
     fill(currentYear());
     input.focus();
     input.select();
   }
+
+  setKeys(false);
+  keysToggle.onclick = () => {
+    setForm(false);
+    setKeys(Boolean(keys.hidden));
+    // The form may have had the focus, and Safari does not focus clicked buttons.
+    keysToggle.focus();
+  };
+  document.addEventListener(
+    "pointerdown",
+    ({ target }) => {
+      if (
+        !keys.hidden &&
+        !keys.contains(target as Node) &&
+        !keysToggle.contains(target as Node)
+      )
+        setKeys(false);
+    },
+    true,
+  );
+  // Captured first, so this Escape reaches neither the sheet nor the country.
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || event.isComposing || keys.hidden) return;
+      setKeys(false);
+      if (!(event.target as Element).closest("dialog")) event.stopPropagation();
+    },
+    true,
+  );
 
   toggle.onclick = () => setOpen(Boolean(form.hidden));
   cancel.onclick = () => setOpen(false);

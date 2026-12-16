@@ -353,6 +353,37 @@ Exit criteria:
   dragging or closing the choices (passed in the reviewer check above)
 - At least four of five participants complete each task unaided (not yet tested, see 9-4)
 
+### Phase 10 — Integrated interface (2026-12-16)
+Approved visual references: docs/ux/directions/ (index.html, 1366proposal.jpg, 390proposal.jpg).
+One cohesive change; no historical data changed.
+- [x] **10-1** One navy and gold set of colors, type, spacing and controls for the globe, dialogs
+  and About page
+- [x] **10-2** Persistent header: 혼일, a prominent "나라·사건 찾기", 조작법 (help) and 소개 (about).
+  Country results name the year they belong to
+- [x] **10-3** Desktop: one panel beside the map with 사건 / 나라 / 학설 비교 tabs and full-width
+  details. A label on the map names the applied theory and opens the comparison
+- [x] **10-4** Mobile and portrait tablets: the map sits above a collapsible sheet instead of behind
+  it, so a selected pin stays at the center of the visible map. Every tab has the same height, so
+  switching theories does not move the map. Short landscape screens keep the side panel
+- [x] **10-5** Slim year bar with endpoints and a shortcut disclosure on desktop; on phones the
+  slider has its own full-width row. Keys and year entry are unchanged, except that plain Left and
+  Right switch tabs while a tab has focus
+- [x] **10-6** Events: one full-width detail above the same-period list. East and West stand side by
+  side only when both have events; otherwise one list and a line naming the missing side
+- [x] **10-7** Keyboard, focus and layout review in a browser. Automated tests cover tabs, focus
+  return, Escape and shortcut guards. The event pin is hidden while 나라 or 학설 비교 is open, so its
+  title does not cover the borders, and returns with the 사건 tab, also when the sheet is folded
+
+Reviewer checks in Chrome, passed 2026-12-16:
+- 1366×800 and 390×844: home, search, event and country
+- 360×740, 844×390 and 1024×768: pin and event title visible together
+- The help and year popovers exclude each other; focus on mobile
+- East/West comparison at 475/476, and 1946
+- Theories at 100 BCE, 490 and 676
+- Keyboard use and axe scans
+
+Not tested: a physical phone, or any student or teacher (see 9-4).
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |

@@ -8,6 +8,10 @@ export class FakeElement {
   value = "";
   className = "";
   scrollTop = 0;
+  tabIndex = 0;
+  dataset: Record<string, string> = {};
+  style = { setProperty: vi.fn() };
+  scrollIntoView = vi.fn();
   children: (FakeElement | string)[] = [];
   attributes = new Map<string, string>();
   parts = new Map<string, FakeElement>();

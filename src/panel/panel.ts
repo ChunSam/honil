@@ -1,5 +1,6 @@
 import type { Theory } from "../data/theories";
 import { displayName, type Names } from "../data/names";
+import { sheetQuery } from "./layout";
 import type { PolityFeature } from "../data/loader";
 import {
   confidenceText,
@@ -90,6 +91,8 @@ export function setupPanel(
   theories: Theory[],
 ) {
   const panel = document.querySelector<HTMLElement>(".polity")!;
+  const content = panel.querySelector<HTMLElement>(".polity-content")!;
+  const empty = panel.querySelector<HTMLElement>(".polity-empty")!;
   const title = panel.querySelector("h2")!;
   const original = panel.querySelector("small")!;
   const lifespan = panel.querySelector(".lifespan")!;
@@ -103,7 +106,7 @@ export function setupPanel(
   container.addEventListener(
     "pointerdown",
     () => {
-      if (panel.hidden) {
+      if (!selected) {
         const active = document.activeElement;
         returnFocus =
           active instanceof HTMLElement && active !== document.body
@@ -145,7 +148,8 @@ export function setupPanel(
   function close() {
     if (!selected) return;
     selected = null;
-    panel.hidden = true;
+    content.hidden = true;
+    empty.hidden = false;
     returnFocus.focus({ preventScroll: true });
     if (document.activeElement !== returnFocus)
       container.focus({ preventScroll: true });
@@ -155,7 +159,10 @@ export function setupPanel(
     bindClose(onClose: () => void) {
       panel.querySelector("button")!.onclick = onClose;
       window.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && selected) onClose();
+        // In a sheet, Escape only folds the sheet and keeps the selection.
+        if (window.matchMedia(sheetQuery).matches) return;
+        // Behind another tab, Escape is not about the country.
+        if (event.key === "Escape" && selected && !panel.hidden) onClose();
       });
     },
     // A selection made from a control returns focus there, not to the globe.
@@ -166,7 +173,8 @@ export function setupPanel(
       if (!feature) return close();
       selected = feature.properties;
       render(true);
-      panel.hidden = false;
+      content.hidden = false;
+      empty.hidden = true;
       panel.scrollTop = 0;
       panel.focus({ preventScroll: true });
     },

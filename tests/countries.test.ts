@@ -96,7 +96,7 @@ function openPicker() {
   trigger.hidden = true;
   const onPick = vi.fn(() => expect(dialog.open).toBe(false));
   const onEvent = vi.fn(() => expect(dialog.open).toBe(false));
-  const picker = setupPicker(names, onPick, onEvent);
+  const picker = setupPicker(names, onPick, onEvent, () => -108);
   expect(trigger.hidden).toBe(true);
   picker.update(rows);
   expect(trigger.hidden).toBe(false);
@@ -262,8 +262,16 @@ test("typing shows event hits below a few countries, best names first", () => {
 });
 
 test("filters narrow the results, are announced, and reset on reopening", () => {
-  const { trigger, dialog, picker, buttons, eventButtons, type, status } =
-    openPicker();
+  const {
+    trigger,
+    dialog,
+    results,
+    picker,
+    buttons,
+    eventButtons,
+    type,
+    status,
+  } = openPicker();
   picker.setEvents(history);
   const filter = (name: string) =>
     dialog.querySelector(`[data-filter=${name}]`);
@@ -272,6 +280,9 @@ test("filters narrow the results, are announced, and reset on reopening", () => 
       (name) => filter(name).attributes.get("aria-pressed") === "true",
     );
   expect(pressed()).toEqual(["all"]);
+  expect(
+    results.querySelector(".country-hits").querySelector("h3").textContent,
+  ).toBe("기원전 108년의 나라");
   filter("event").onclick!({});
   expect(pressed()).toEqual(["event"]);
   expect(buttons()).toEqual([]);

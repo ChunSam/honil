@@ -14,6 +14,9 @@ export function setupSlider(initial: number, onYear: (year: number) => void) {
   function update(position: number) {
     const year = sliderToYear(position);
     slider.valueAsNumber = yearToSlider(year);
+    const min = Number(slider.min);
+    const share = (slider.valueAsNumber - min) / (Number(slider.max) - min);
+    slider.style.setProperty("--fill", String(share));
     label.value = formatYear(year);
     shown.textContent = label.value;
     slider.setAttribute("aria-valuetext", label.value);
