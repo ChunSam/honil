@@ -264,7 +264,7 @@
           <button type="button" data-filter="all">전체</button>
           <button type="button" data-filter="country">나라</button>
           <button type="button" data-filter="event">사건</button
-          ><button type="button" data-filter="geo" hidden>지명</button>
+          ><button type="button" data-filter="geo" hidden>지명·교역로</button>
         </div>
         <input
           type="search"
@@ -280,7 +280,7 @@
             <button class="more" type="button" hidden></button>
           </section>
           <section class="geo-hits" aria-labelledby="geo-hits-title" hidden>
-            <h3 id="geo-hits-title">지명 · 지도에서 보기</h3>
+            <h3 id="geo-hits-title">지명·교역로 · 지도에서 보기</h3>
             <ul></ul>
           </section>
           <section class="event-hits" aria-labelledby="event-hits-title">
@@ -304,9 +304,9 @@
           </p>
           <h3>찾기</h3>
           <p>
-            ‘나라·사건·지명’에서 나라와 사건, 도시와 강을 찾아요. 지명은 현재
-            연도를 유지하며, 수도의 연도 이동은 따로 선택할 수 있어요.
-            키보드로도 나라를 고를 수 있어요.
+            ‘나라·사건·지명’에서 나라와 사건, 도시와 강, 산과 고개, 교역로를
+            찾아요. 지명은 현재 연도를 유지하며, 수도의 연도 이동은 따로 선택할
+            수 있어요. 키보드로도 나라를 고를 수 있어요.
           </p>
           <h3>연도</h3>
           <p>슬라이더와 −, + 단추로 옮기거나, 연도를 눌러 숫자로 입력해요.</p>
@@ -333,6 +333,15 @@
             확대하면 하천과 수도(★)가 보여요. 주요 도시(●)를 켜고 더 확대하면
             도시와 강 이름도 볼 수 있어요. 지명을 누르면 출처가 열려요. 검색한
             위치에서 Esc를 누르면 임시 표시가 사라져요.
+          </p>
+          <p>
+            ‘지형’을 켜면 문경새재 일대의 현대 지형 음영과 고개(◇), 산봉우리(▲),
+            산맥(∿)을 볼 수 있어요. ‘교역로’에서 육로나 해로를 고르고 지도 왼쪽
+            아래 설명을 눌러 보세요. 기호가 겹치면 ＋로 묶어요.
+          </p>
+          <p>
+            영남대로나 신안선을 검색하면 기록이 있는 연도로 이동할 수 있어요.
+            ‘원래 지도로’를 누르면 이전 연도와 위치로 돌아와요.
           </p>
           <h3>학설 비교</h3>
           <p>
@@ -377,6 +386,28 @@
               <option value="modern">현대 지명</option>
             </select></label
           >
+          <label
+            >지형<select name="terrain">
+              <option value="off">숨김</option>
+              <option value="on">표시</option>
+            </select></label
+          >
+          <p>
+            문경새재 일대의 현대 지형을 음영으로 표시합니다.
+            <span role="status" class="terrain-status"></span>
+          </p>
+          <label
+            >교역로<select name="routes">
+              <option value="off">숨김</option>
+              <option value="all">모두 표시</option>
+              <option value="land">육로만</option>
+              <option value="sea">해로만</option>
+            </select></label
+          >
+          <p>
+            영남대로(1894~1895년 자료)와 신안선(1323년)을 해당 연도에
+            표시합니다.
+          </p>
           <p class="river-note" hidden>
             현대 하천을 기준으로 표시하며, 과거 물길과 다를 수 있습니다.
           </p>

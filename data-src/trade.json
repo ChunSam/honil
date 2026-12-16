@@ -1,0 +1,93 @@
+{
+  "stops": [
+    {
+      "id": "chungju",
+      "ko": "충주",
+      "lat": 36.97666,
+      "lng": 127.9287,
+      "source": "https://www.geonames.org/1845033",
+      "note": "현대 충주 시가지의 대표점입니다."
+    },
+    {
+      "id": "mungyeong",
+      "ko": "문경",
+      "lat": 36.7373,
+      "lng": 128.107,
+      "source": "https://findby.co.kr/details/36916-472803312028-st-652bc3728c641f9e38b24f40",
+      "note": "현대 문경읍 행정복지센터 부근을 표시합니다."
+    },
+    {
+      "id": "ningbo",
+      "ko": "경원(닝보)",
+      "lat": 29.87819,
+      "lng": 121.54945,
+      "source": "https://www.geonames.org/1799397/ningbo.html",
+      "note": "현대 닝보 시가지의 대표점입니다."
+    },
+    {
+      "id": "hakata",
+      "ko": "하카타",
+      "lat": 33.57989,
+      "lng": 130.44351,
+      "source": "https://www.geonames.org/7407401/hakata-ku.html",
+      "note": "현대 하카타구의 대표점입니다. 당시 부두 위치는 알 수 없습니다."
+    }
+  ],
+  "routes": [
+    {
+      "id": "yeongnam",
+      "ko": "영남대로",
+      "aliases": ["조령길", "영남로", "Yeongnam"],
+      "region": "충주·문경",
+      "note": "조선 후기 영남대로는 충주와 문경 사이에서 조령을 넘었습니다. 물자가 오가던 길의 일부로, 지형만으로 교역의 이유를 설명할 수는 없습니다.",
+      "source": "https://encykorea.aks.ac.kr/Article/E0019398",
+      "dating": "『영남역지』 편찬 시기인 1894년 11월~1895년 1월을 연도별로 보여 줍니다. 이 길의 개통·폐지 시기나 특정 상인의 여정은 알 수 없습니다.",
+      "segments": [
+        {
+          "id": "chungju-pass",
+          "branch": "joryeong-road",
+          "stops": ["chungju", "joryeong"],
+          "mode": "land",
+          "periods": [{ "from": 1894, "to": 1895 }],
+          "precision": "sample",
+          "direction": "unknown",
+          "evidence": "corridor",
+          "source": "https://encykorea.aks.ac.kr/Article/E0037266"
+        },
+        {
+          "id": "pass-mungyeong",
+          "branch": "joryeong-road",
+          "stops": ["joryeong", "mungyeong"],
+          "mode": "land",
+          "periods": [{ "from": 1894, "to": 1895 }],
+          "precision": "sample",
+          "direction": "unknown",
+          "evidence": "corridor",
+          "source": "https://encykorea.aks.ac.kr/Article/E0037266"
+        }
+      ]
+    },
+    {
+      "id": "sinan",
+      "ko": "신안선의 교역",
+      "aliases": ["신안해저선", "신안 보물선", "Sinan"],
+      "region": "동중국해",
+      "source": "https://www.museum.go.kr/MUSEUM/contents/M0701040000.do?arcId=17261&catCustomType=post&catId=93&schM=view",
+      "note": "신안선은 중국 경원에서 일본 하카타를 향해 출항한 무역선입니다. 하카타는 목적지이며 도착을 뜻하지 않습니다.",
+      "dating": "1323년 음력 6월 초의 출항 기록입니다. 세부 항로는 그리지 않았습니다.",
+      "segments": [
+        {
+          "id": "sinan-voyage",
+          "branch": "sinan-1323",
+          "stops": ["ningbo", "hakata"],
+          "mode": "sea",
+          "periods": [{ "from": 1323, "to": 1323 }],
+          "precision": "year",
+          "direction": "intended",
+          "evidence": "stops",
+          "source": "https://www.museum.go.kr/MUSEUM/contents/M0202030000.do?act=past&exhiSpThemId=76701&listType=list&menuId=past&schM=view"
+        }
+      ]
+    }
+  ]
+}

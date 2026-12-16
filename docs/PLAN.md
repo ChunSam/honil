@@ -497,6 +497,98 @@ labels with sea labels, Dokdo and the event pin. Existing `pathsData` and
 | Performance | Retain Phase 1 epoch switching ≤200 ms and average epoch file ≤300 KB. Report extra compressed bytes, first-map readiness and pan/zoom frame times with layers on and off |
 | Regression | Typecheck, lint, format check, tests, data and review validators, production build under `/honil/`. Confirm optional geography failures leave map, events and search usable |
 
+### Phase 12 — Terrain and historical trade routes (proposed 2026-12-16)
+
+**Handoff to Claude.** Read `CLAUDE.md`, Phase 11 and its review notes first. Begin with
+**12-1 only**. Work one task per PR. During planning, verify what Phase 11 actually
+delivered. Reuse its layer controls, source records, place IDs, label placement and
+search wherever available. Record missing dependencies before starting implementation.
+The candidate features and display defaults below are proposals.
+
+**Learning goal.** A student can compare the terrain around a river, city or pass with a
+documented trade route, change the year and tell which parts of the route are known,
+approximate or unknown. The interface should distinguish physical geography from
+historical evidence and avoid suggesting that terrain alone explains a historical event.
+
+**Pilot.** Start with one mountainous area in Korea for relief and label tests. For routes,
+choose a short, well-documented land corridor with a pass and at least two identifiable
+stops. Consider a Silk Roads segment if the evidence supports it. Add one maritime example
+only after the land example passes review. Avoid promising complete world coverage.
+Leave fortress catalogues, reconstructed ancient landscapes, animated journeys and route
+finding for later proposals.
+
+#### Delivery sequence
+
+- [x] **12-1 · Source and feasibility review.** Inventory elevation data, named peaks,
+  mountain ranges, passes, ports and historical trade itineraries. Record URL, license,
+  redistribution and attribution terms, resolution, date, geographic coverage and gaps
+  in `docs/review/terrain-routes-inventory.md`. Check the Phase 11 renderer, mobile
+  performance and asset sizes. Deliver a pilot shortlist, evidence table and estimated
+  transfer, texture memory and build costs. Flag any unresolved rights or dating issues.
+- [x] **12-2 · Relief prototype.** Compare the current globe, shaded relief and a small
+  elevation-displacement prototype at identical cameras. Test whether relief remains
+  visible through country fills. Verify coastlines, rivers, borders, labels, pins and
+  country hit testing at both zoom limits. Record the choice and screenshots. Prefer
+  shading if displacement breaks alignment, picking or interaction budgets. Describe
+  shaded relief and actual 3D terrain accurately in Korean.
+- [x] **12-3 · Terrain layer.** Add “지형” to the existing layer control, initially off.
+  Generate versioned assets from pinned inputs through `scripts/`. Load on demand,
+  cache across year changes and release unused GPU resources. Preserve political colors,
+  border styles and selected outlines. For displacement, apply a common surface model
+  to all map features and report any vertical exaggeration. Provide a flat fallback
+  on unsupported devices or load failure.
+- [x] **12-4 · Mountains and passes.** Add a curated set of Korean labels for ranges,
+  peaks and passes. Treat a range as an area or a sourced axis rather than a precise
+  political boundary. Reuse place search and label priorities. Show names at suitable
+  zoom levels, keep peaks and passes distinguishable without color and link each detail
+  to its source. Identify modern terrain as a reference when viewing past centuries.
+- [x] **12-5 · Dated route records.** Model networks as branches of individually sourced
+  segments. Record stops, transport mode, evidence, direction when known and periods
+  of activity. Allow several periods and alternate branches. Distinguish evidence for
+  stops from evidence for the intervening path. Test inclusive dates, gaps, overlapping
+  branches and the 1 BCE to 1 CE transition before writing lookup logic.
+- [x] **12-6 · Route display.** Add “교역로”, initially off, with land and sea filters.
+  Draw only segments supported for the selected period. Where sources support a broad
+  corridor, show it as approximate with a legend. Where only stops are known, display
+  the stops without inventing a connecting line. Distinguish routes from rivers,
+  disputed borders and selection outlines. Keep country clicks and map gestures usable.
+- [x] **12-7 · Search and learning flow.** Add terrain and route results to the existing
+  picker. Show period, mode, stops, evidence and sources in the shared detail panel.
+  Selecting a route outside its documented period offers an explicit year jump.
+  Selecting a stop preserves the route context and provides a way back. Link events
+  only where a source establishes the connection. Restore prior layer settings when
+  temporary highlights close.
+- [x] **12-8 · Review and release checks.** Compare the pilot with Phase 11 on the same
+  devices, cameras and years. Record screenshots, performance, evidence gaps and any
+  deferred features in `docs/review/terrain-routes.md`. Update About and licensing notes.
+  Expand coverage only after the pilot meets the checks below.
+
+#### Evidence and data contract
+
+| Record | Proposed minimum fields | Validation |
+| --- | --- | --- |
+| Terrain asset | Source, version, hash, bounds, resolution, elevation units, no-data value, license | Reproducible conversion, no seams, missing data handled explicitly |
+| Landform | ID, type, Korean name, aliases, anchor or geometry, source URL, display rank | Valid coordinates, supported extent, no duplicated Phase 11 places |
+| Route | ID, Korean name, aliases, description, branch IDs, source URLs | Unique identifiers, resolvable references, no implied single permanent path |
+| Segment | ID, stop IDs, mode, activity periods, date precision, spatial evidence, optional geometry, source URLs | No year zero, reversed dates, unsupported joins or invented direction |
+
+Use historical sources for routes and contemporary geodata for geographic reference.
+Do not infer a route from a modern road, shortest path or terrain model. Keep broad
+date estimates visibly approximate. Exclude undated segments from year-specific claims.
+Use the existing project source and approval rules. Keep political overlays independent
+of the new layers and leave raw downloads and generated assets under script control.
+
+#### Exit checks
+
+| Area | Required evidence |
+| --- | --- |
+| Learning flow | Find a pass, inspect relief, open a route, inspect a stop and its sources, change year and return to the original view |
+| Historical accuracy | Check each pilot segment before, during and after its supported periods. Missing evidence must never turn into a continuous route |
+| Rendering | Compare layers off, terrain only, routes only and both on. Check coastlines, rivers, labels, country selection, event pins and historical theory switching |
+| Mobile and accessibility | Repeat the Phase 11 viewport matrix. Verify visible map targets, keyboard navigation, touch, non-color cues, readable legends and source access |
+| Performance and recovery | Preserve Phase 1 targets. Measure cold load, added bytes, GPU memory where available and frame times. Exercise repeated toggling, failed downloads and unsupported terrain |
+| Regression | Run project checks, new data validators and production build under `/honil/`. Verify Phase 11 remains usable with both new layers disabled |
+
 ## 7. Risks and mitigations
 
 | Risk | Mitigation |

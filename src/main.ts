@@ -1,3 +1,6 @@
+import { showRoute } from "./panel/trade";
+import { trade } from "./data/trade";
+import type { Location } from "./data/geography";
 import type { Layers } from "./data/layers";
 import { sheetQuery } from "./panel/layout";
 import { emptyGeography } from "./data/geography";
@@ -111,12 +114,26 @@ async function start() {
   const sheets = setupSheets(() => globe.clearSelection());
   let geographyData = emptyGeography;
   let nameMode: Layers["names"] = "past";
-  const openDetail = setupGeographyDetail(
+  const showPlace = setupGeographyDetail(
     () => geographyData,
     () => currentYear,
     () => nameMode,
     names,
   );
+  function openDetail(item: Location) {
+    const route = trade.routes.find((r) => r.id === item.id);
+    if (!route) return showPlace(item);
+    const original = currentYear;
+    showRoute(
+      document.querySelector<HTMLDialogElement>(".geo-detail")!,
+      route,
+      currentYear,
+      (record, year, point) => {
+        globe.geography.visit(record, () => setYear(original), point);
+        if (year !== currentYear) setYear(year);
+      },
+    );
+  }
   const globe = createGlobe(
     container,
     land,
@@ -153,7 +170,8 @@ async function start() {
       dismissTip?.();
       if (window.matchMedia(sheetQuery).matches) sheets.collapse();
       if (year !== undefined) setYear(year);
-      globe.geography.locate(location);
+      if (trade.routes.some((r) => r.id === location.id)) openDetail(location);
+      else globe.geography.locate(location);
     },
   );
 
@@ -225,6 +243,7 @@ async function start() {
     if (loadLayerSettings().seas === "on") globe.setSeas(extra.seas);
     const available: (keyof Layers)[] = extra.seas.length ? ["seas"] : [];
     void geography.then((data) => {
+      available.push("terrain", "routes");
       geographyData = data;
       picker.setGeography(data);
       if (data.dates.roles.length) available.push("capitals");
@@ -236,6 +255,7 @@ async function start() {
       setupLayers(available, (settings) => {
         globe.setSeas(settings.seas === "on" ? extra.seas : []);
         nameMode = settings.names;
+        void globe.terrain.set(settings.terrain === "on");
         globe.geography.set(data, settings);
       });
     });
