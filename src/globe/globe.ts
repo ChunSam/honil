@@ -5,13 +5,7 @@ import {
   exteriorBorders,
 } from "./borders";
 import type { HistoryEvent } from "../data/events";
-import {
-  eventCamera,
-  featureCenter,
-  formatCamera,
-  parseCamera,
-  viewportZoom,
-} from "./camera";
+import { eventCamera, featureCenter, viewportZoom } from "./camera";
 import type { Feature } from "geojson";
 import Globe from "globe.gl";
 import {
@@ -27,6 +21,7 @@ import { displayName, type Names } from "../data/names";
 import places from "../../data-src/places-ko.json";
 import type { PolityFeature, SeaLabel } from "../data/loader";
 import { polityColor } from "./colors";
+import { setupZoom } from "./zoom";
 import { createPolityReuse, materialKey } from "./reuse";
 
 const overlayAltitude = 0.009;
@@ -250,15 +245,11 @@ export function createGlobe(
   }
   resize();
   new ResizeObserver(resize).observe(container);
-  globe.pointOfView(
-    parseCamera(new URLSearchParams(location.search).get("camera")) ?? {
-      lat: 35,
-      lng: 112,
-      altitude: 2.1,
-    },
+  setupZoom(
+    globe,
+    new URLSearchParams(location.search).get("camera"),
+    onCamera,
   );
-
-  globe.onZoom((position) => onCamera(formatCamera(position)));
 
   function flyTo(location: { lat: number; lng: number }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
