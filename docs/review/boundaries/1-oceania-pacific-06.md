@@ -1,0 +1,3 @@
+# B06 · oceania-pacific 1–499 CE
+
+Run node scripts/boundaries/empty-batch.ts 9 06 1. [Audit](1-oceania-pacific-06.json). Two tests passed. The 751 active source rows and all 82 state graphs exclude the partition. No assignment for 34,951 shore edges on 874 physical components. [Tongan archaeological synthesis](https://ehrafarchaeology.yale.edu/traditions/ou80/summary) illustrates the limits of inferring earlier political organisation from later accounts. Require dated local evidence before adding any island. No inference of uninhabited land. Carry missing coverage to B10 without reconstruction credit.

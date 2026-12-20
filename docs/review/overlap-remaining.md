@@ -1,3 +1,5 @@
+> Historical report for the former 65% geometry. The [full-resolution audit](full-borders.md) supersedes these counts and cuts. The CSV below is archived.
+
 **Approved by the human reviewer on 2026-12-15 (the 32 display cuts). The dependency, contested and source-error candidates stay as drawn.**
 
 ## Remaining overlaps after group subtraction and overlay priority

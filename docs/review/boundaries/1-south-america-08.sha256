@@ -1,0 +1,5 @@
+4959856928b2fa36ad531c4ac15fd34a105462d2b207225125c7416670729605  docs/review/boundaries/1-south-america-07.sha256
+acfcd73e430c65f121def6f6cb3dc55f41540a6461aedd622f4a9adb3bd1e6cd  docs/review/boundaries/1-south-america-08.md
+9221c5c4fdbed92a920c108218045707c245fd748575e210f7bf286e90708820  docs/review/boundaries/1-south-america-08.json
+a15df519d1007dabba1f3d669fb98f252fed107a3b852b40c953f5b21e377cdb  scripts/boundaries/empty-islands.ts
+2d01f97c594474283e61d9e54e95bbecb59672d87ae5d739c9f95ad2ec6a4464  tests/empty-batch.test.ts

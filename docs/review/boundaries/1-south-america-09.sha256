@@ -1,0 +1,5 @@
+50b585372429fcf800ca74212ea72a51a0cb00c2e384c6f12cd2662e754ce1b6  docs/review/boundaries/1-south-america-08.sha256
+84cfce90800897ead17d35de65be6c7d892fe9738c7ee9d0804dd911d2c33218  docs/review/boundaries/1-south-america-09.md
+26939bfd6ca181d30ddfa0cc367c7cc7a6af8d3772f39b8e8004687d6a120a7e  docs/review/boundaries/1-south-america-09.json
+9193588164fddcbaca91a212508ab8aece397904952ad17202cfd8374ed9369a  scripts/boundaries/empty-views.ts
+2d01f97c594474283e61d9e54e95bbecb59672d87ae5d739c9f95ad2ec6a4464  tests/empty-batch.test.ts

@@ -1,0 +1,64 @@
+--- a/src/data/display-cuts.ts
++++ b/src/data/display-cuts.ts
+@@ -118,42 +118,6 @@
+   });
+ }
+ // Restore only junctions verified on the unquantized Cliopatria edges.
+-// The comparison renderer must keep earlier Southeast Asian splits and cuts
+-// even when both audits use the same rows.
+-const baseline = new WeakSet<Props>();
+-export function withoutSouthRepairs(rows: PolityFeature[]) {
+-  const trimmed = new Set([518, 663, 1800, 1813]);
+-  const targets = new Set(southNodes.map((n) => n[1]));
+-  const copies = new Map<Props, Props>();
+-  const result = rows.map((f) => {
+-    const p = f.properties;
+-    if (
+-      p.source !== "cliopatria" ||
+-      p.row === undefined ||
+-      (!trimmed.has(p.row) && !targets.has(p.row))
+-    )
+-      return f;
+-    const properties = { ...p };
+-    copies.set(p, properties);
+-    baseline.add(properties);
+-    return { ...f, properties };
+-  });
+-  for (const [i, f] of rows.entries()) {
+-    const p = f.properties,
+-      mask = masks.get(p);
+-    if (
+-      !mask ||
+-      trimmed.has(p.row ?? -1) ||
+-      (!copies.has(mask) && !copies.has(p))
+-    )
+-      continue;
+-    const properties = { ...result[i].properties };
+-    if (copies.has(p)) baseline.add(properties);
+-    masks.set(properties, copies.get(mask) ?? mask);
+-    result[i] = { ...result[i], properties };
+-  }
+-  return result;
+-}
+ function restoreNodes(rows: PolityFeature[]) {
+   const byRow = new Map(
+     rows
+@@ -161,16 +125,10 @@
+       .map((r) => [r.properties.row, r]),
+   );
+   const pending = new Map<PolityFeature, Map<string, number[]>>();
+-  for (const node of nodes) {
+-    const [s, d, x, y] = node;
++  for (const [s, d, x, y] of nodes) {
+     const from = byRow.get(s),
+       to = byRow.get(d);
+-    if (
+-      !from ||
+-      !to ||
+-      (baseline.has(to.properties) && southNodes.includes(node))
+-    )
+-      continue;
++    if (!from || !to) continue;
+     const pt = multi(from)
+       .flat(2)
+       .find((p) => p[0] === x && p[1] === y);

@@ -1,0 +1,339 @@
+--- a/scripts/boundaries/regional-views.ts
++++ b/scripts/boundaries/regional-views.ts
+@@ -1,4 +1,3 @@
+-import { westContacts, preWestFills } from "./west-camera.ts";
+ import { batchArgs } from "./batch-args.ts";
+ import { beforeCentral, contactCamera } from "./central-camera.ts";
+ import { strict as assert } from "node:assert";
+@@ -7,7 +6,12 @@
+ import { detailedLand } from "../build-land.ts";
+ import { toPolities } from "../../src/data/loader.ts";
+ import { beforeSouth } from "./before-south.ts";
+-import { mergeYear, runtimeOverlays } from "../../src/data/merge.ts";
++import {
++  mergeFills,
++  restoreBorders,
++  mergeYear,
++  runtimeOverlays,
++} from "../../src/data/merge.ts";
+ import { displayBorders } from "../../src/globe/border-display.ts";
+ import { isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+ import { planFrames, flanks } from "./views.ts";
+@@ -17,7 +21,6 @@
+   return [x, x + 1].flatMap((i) => [y, y + 1].map((j) => [i / 2, j / 2]));
+ }
+ export const { name } = batchArgs(process.argv),
+-  west = name === "0-west-asia",
+   south = name === "0-south-asia",
+   central = name === "0-central-north-asia",
+   sea = name === "0-southeast-asia";
+@@ -78,9 +81,6 @@
+     false,
+   );
+   const views = [];
+-  const centralIndex = west
+-    ? get(root + "0-central-north-asia/screens/index.json")
+-    : [];
+   let inspected = 0;
+   mkdirSync(out, { recursive: true });
+   for (const { v, dates, choices, observation } of get(
+@@ -150,7 +150,9 @@
+                 shoreFit(
+                   displayBorders(
+                     beforeSouth(
+-                      mergeYear(base, overlays, dates[0], new Set(choices)),
++                      restoreBorders(
++                        mergeFills(base, overlays, dates[0], new Set(choices)),
++                      ),
+                     ),
+                   ),
+                   (x, y) => isLand(atlas, x, y),
+@@ -162,28 +164,6 @@
+     const regression = [];
+     if (!south && !sea) {
+       before = after;
+-      if (west && westContacts(v).length) {
+-        const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+-        const earlier = shoreFit(displayBorders(preWestFills(rows)), (x, y) =>
+-          isLand(atlas, x, y),
+-        );
+-        before = hash(
+-          JSON.stringify(
+-            earlier.map((f, i) =>
+-              f.properties.row === -1
+-                ? { ...f, properties: rows[i].properties }
+-                : f,
+-            ),
+-          ),
+-        );
+-        assert.notEqual(before, after);
+-        for (const [y, x] of westContacts(v))
+-          for (const offset of [-0.7, 0, 0.7]) append([y, x + offset, 0.08]);
+-        const priorView = centralIndex.find((a: { v: number }) => a.v === v);
+-        if (priorView)
+-          for (const [i, f] of priorView.frames.entries())
+-            regression.push([i, append(f)]);
+-      }
+       if (central && contact) {
+         const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+         const earlier = shoreFit(displayBorders(beforeCentral(rows)), (x, y) =>
+@@ -255,7 +235,7 @@
+     const plan = JSON.stringify({
+       replay,
+       eastReplay,
+-      ...(central || west ? { regression } : {}),
++      ...(central ? { regression } : {}),
+       v,
+       list,
+       countries,
+@@ -275,7 +255,6 @@
+       file,
+       frames,
+       changed: !sea && before !== after,
+-      ...(west ? { west } : {}),
+       ...(central ? { central } : {}),
+       ...(south ? { south } : {}),
+       digest: hash(plan),
+--- a/scripts/boundaries/regional-verify.ts
++++ b/scripts/boundaries/regional-verify.ts
+@@ -1,11 +1,9 @@
+-import { westContacts } from "./west-camera.ts";
+ import { contactCamera } from "./central-camera.ts";
+ import { interior } from "./interior.ts";
+ import { difference } from "./verify-views.ts";
+ import {
+   sea,
+   central,
+-  west,
+   south,
+   root,
+   out,
+@@ -14,7 +12,7 @@
+   hash,
+   name,
+ } from "./regional-views.ts";
+-import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
++import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+ import { strict as assert } from "node:assert";
+ import { strips } from "./baseline.ts";
+ import jpeg from "jpeg-js";
+@@ -27,27 +25,15 @@
+ const oldLedger = !sea ? null : get(archive + "ledger.json", previous.ledger);
+ const eastLedger = !sea ? null : get(root + "screens/ledger.json", east.ledger);
+ const regression: number[][] = [];
+-const priorRegion = west ? "0-central-north-asia" : "0-south-asia";
+-const sd = root + priorRegion + "/screens/";
+-const priorReport =
+-  central || west ? get(docs + priorRegion + "-views.json") : null;
+-const priorSources =
+-  central || west ? get(sd + "ledger.json", priorReport.ledger) : null;
++const sd = root + "0-south-asia/screens/";
++const southReport = central ? get(docs + "0-south-asia-views.json") : null;
++const southSources = central
++  ? get(sd + "ledger.json", southReport.ledger)
++  : null;
+ const comparisons: (string | number)[][] = [];
+ const index = hash(readFileSync(out + "index.json"));
+ const folder = out + index + "/",
+-  files = new Set<string>();
+-async function expectFrame(name: string) {
+-  assert(!files.has(name), name);
+-  if (process.argv.includes("--follow")) {
+-    const deadline = Date.now() + 300000;
+-    while (!existsSync(folder + name)) {
+-      assert(Date.now() < deadline, "Missing " + name);
+-      await new Promise((resolve) => setTimeout(resolve, 250));
+-    }
+-  }
+-  files.add(name);
+-}
++  files = new Set(readdirSync(folder));
+ const years = [],
+   countries = [],
+   report = [],
+@@ -61,11 +47,7 @@
+     assert.equal(changed, plan.before !== plan.after);
+     assert.equal(
+       changed,
+-      west
+-        ? westContacts(v).length > 0
+-        : south
+-          ? v >= 50 && v <= 105
+-          : central && !!contactCamera(v),
++      south ? v >= 50 && v <= 105 : central && !!contactCamera(v),
+     );
+   } else {
+     const prior = old.find((a: { v: number }) => a.v === v);
+@@ -83,7 +65,7 @@
+   const entries: [number, number, string, number][] = [];
+   for (let i = 0; i < frames.length; i++) {
+     const file = v + "-new-" + i + ".jpg";
+-    await expectFrame(file);
++    assert(files.delete(file), file);
+     const bytes = readFileSync(folder + file),
+       image = jpeg.decode(bytes);
+     assert.equal(image.width, 384);
+@@ -91,7 +73,7 @@
+     entries.push([v, i, hash(bytes), strips(image)]);
+     if (!sea) {
+       const prior = v + "-old-" + i + ".jpg";
+-      if (changed) await expectFrame(prior);
++      if (changed) assert(files.delete(prior), prior);
+       const previous = changed ? readFileSync(folder + prior) : bytes;
+       const old = hash(previous),
+         current = hash(bytes);
+@@ -128,16 +110,16 @@
+   }
+   plan.replay.forEach((j: number, i: number) => compare(i, j, false));
+   for (const [i, j] of plan.eastReplay) compare(i, j, true);
+-  if (central || west)
++  if (central)
+     for (const [i, j] of plan.regression) {
+-      const snapshot = priorReport.report.find((x: { v: number }) => x.v === v);
++      const snapshot = southReport.report.find((x: { v: number }) => x.v === v);
+       const original = get(sd + v + ".json", snapshot.digest);
+       assert.deepEqual(original.frames[i], frames[j]);
+-      const expected = priorSources.find(
++      const expected = southSources.find(
+         ([s, k]: number[]) => s === v && k === i,
+       );
+       const bytes = readFileSync(
+-        sd + priorReport.index + "/" + v + "-new-" + i + ".jpg",
++        sd + southReport.index + "/" + v + "-new-" + i + ".jpg",
+       );
+       assert.equal(hash(bytes), expected[2]);
+       const previous = readFileSync(folder + v + "-old-" + j + ".jpg");
+@@ -189,7 +171,7 @@
+     strips: entries.filter((x) => x[3]).length,
+   });
+ }
+-assert.deepEqual(files, new Set(readdirSync(folder)));
++assert.equal(files.size, 0);
+ assert.equal(countries.length, get(docs + name + "-islands.json").size);
+ const save = (n: string, a: unknown[]) => {
+   const s = JSON.stringify(a);
+@@ -198,9 +180,8 @@
+ };
+ assert.equal(comparisons.length, sea ? 3228 : ledger.length);
+ if (central) assert.equal(regression.length, 89);
+-if (west) assert.equal(regression.length, 3015);
+ const result = {
+-  ...(central || west ? { regression } : {}),
++  ...(central ? { regression } : {}),
+   comparisons: save("comparisons", comparisons),
+   index,
+   countries: save("countries", countries),
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -1,14 +1,6 @@
+ import { createServer } from "node:http";
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+-import {
+-  west,
+-  central,
+-  south,
+-  out,
+-  root,
+-  hash,
+-  get,
+-} from "./regional-views.ts";
++import { central, south, out, root, hash, get } from "./regional-views.ts";
+ const index = out + "index.json",
+   views = get(index);
+ const folder = out + hash(readFileSync(index)) + "/";
+@@ -19,7 +11,7 @@
+     for (let i = 0; i < frames.length; i++)
+       expected.add(v + "-" + mode + "-" + i + ".jpg");
+ const host = "127.0.0.1",
+-  port = west ? 4227 : central ? 4226 : south ? 4225 : 4224,
++  port = central ? 4226 : south ? 4225 : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -40,13 +32,7 @@
+         return res.end(
+           readFileSync(app + "/scripts/boundaries/atlas.html", "utf8").replace(
+             "동아시아",
+-            west
+-              ? "서아시아"
+-              : central
+-                ? "중앙·북아시아"
+-                : south
+-                  ? "남아시아"
+-                  : "동남아시아",
++            central ? "중앙·북아시아" : south ? "남아시아" : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/atlas-client.ts
++++ b/scripts/boundaries/atlas-client.ts
+@@ -1,10 +1,14 @@
+-import { preWestFills } from "./west-camera";
+ import { beforeCentral } from "./central-camera";
+ import { assertCameraAxis } from "./axis";
+ import { createGlobe } from "../../src/globe/globe";
+ import { loadLand, loadNames, toPolities } from "../../src/data/loader";
+ import { beforeSouth } from "./before-south";
+-import { mergeYear, runtimeOverlays } from "../../src/data/merge";
++import {
++  mergeFills,
++  restoreBorders,
++  mergeYear,
++  runtimeOverlays,
++} from "../../src/data/merge";
+ import type { GlobeInstance } from "globe.gl";
+ type Batch = {
+   v: number;
+@@ -14,7 +18,6 @@
+   changed: boolean;
+   south?: boolean;
+   central?: boolean;
+-  west?: boolean;
+   frames: number[][];
+ };
+ const button = document.querySelector("button")!,
+@@ -64,25 +67,27 @@
+       const base = toPolities(await json("/data/base/" + b.file));
+       const before = mode === "old";
+       const fills =
+-        before && b.west
+-          ? preWestFills(mergeYear(base, all, b.start, new Set(b.choices)))
+-          : before && b.central
+-            ? beforeCentral(mergeYear(base, all, b.start, new Set(b.choices)))
+-            : before && b.south
+-              ? beforeSouth(mergeYear(base, all, b.start, new Set(b.choices)))
+-              : mergeYear(
+-                  base,
+-                  before
+-                    ? all.filter(
+-                        (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
+-                      )
+-                    : all,
+-                  b.start,
+-                  new Set(b.choices),
+-                );
++        before && b.central
++          ? beforeCentral(mergeYear(base, all, b.start, new Set(b.choices)))
++          : before && b.south
++            ? beforeSouth(
++                restoreBorders(
++                  mergeFills(base, all, b.start, new Set(b.choices)),
++                ),
++              )
++            : mergeYear(
++                base,
++                before
++                  ? all.filter(
++                      (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
++                    )
++                  : all,
++                b.start,
++                new Set(b.choices),
++              );
+       api.setPolities(
+         fills.map((f) =>
+-          before && !b.west && !b.south && !b.central && f.properties.row === 52
++          before && !b.south && !b.central && f.properties.row === 52
+             ? { ...f, properties: { ...f.properties, row: -1 } }
+             : f,
+         ),

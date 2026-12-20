@@ -1,0 +1,468 @@
+--- a/src/data/display-cuts.ts
++++ b/src/data/display-cuts.ts
+@@ -62,11 +62,7 @@
+     ],
+   ],
+ ]);
+-export function insertJunctions(
+-  ring: number[][],
+-  points: number[][],
+-  tolerance = 5e-7,
+-) {
++export function insertJunctions(ring: number[][], points: number[][]) {
+   const out = [ring[0]];
+   for (let i = 1; i < ring.length; i++) {
+     const [x, y] = ring[i - 1],
+@@ -77,7 +73,7 @@
+       const t = ((p[0] - x) * dx + (p[1] - y) * dy) / (dx * dx + dy * dy);
+       return t > 0 &&
+         t < 1 &&
+-        Math.hypot(x + dx * t - p[0], y + dy * t - p[1]) < tolerance
++        Math.hypot(x + dx * t - p[0], y + dy * t - p[1]) < 5e-7
+         ? [{ p, t }]
+         : [];
+     });
+--- a/src/globe/shore-fit.ts
++++ b/src/globe/shore-fit.ts
+@@ -1,4 +1,3 @@
+-import { restoreCentral } from "./central-junctions.ts";
+ import { applyDisplayCuts } from "../data/display-cuts.ts";
+ import { geoArea } from "d3-geo";
+ import { firstCrossing } from "./ring-check.ts";
+@@ -368,7 +367,7 @@
+     displayKeys.set(result, JSON.stringify(geometry.coordinates));
+     return result;
+   });
+-  const final = restoreCentral(applyDisplayCuts(fitted));
++  const final = applyDisplayCuts(fitted);
+   for (const [i, f] of final.entries())
+     if (f !== fitted[i])
+       displayKeys.set(f, JSON.stringify(f.geometry.coordinates));
+--- a/scripts/boundaries/regional-frontiers.ts
++++ b/scripts/boundaries/regional-frontiers.ts
+@@ -1,4 +1,3 @@
+-import { batchArgs } from "./batch-args.ts";
+ import { strict as assert } from "node:assert";
+ import { createHash } from "node:crypto";
+ import { readFileSync, writeFileSync } from "node:fs";
+@@ -31,7 +30,8 @@
+   return map;
+ }
+ if (import.meta.main) {
+-  const { name, zone } = batchArgs(process.argv),
++  const south = process.argv.includes("--south");
++  const name = south ? "0-south-asia" : "0-southeast-asia",
+     folder = dir + name + "/";
+   const previous = JSON.parse(read(docs + name + ".json"));
+   const input = read(folder + "states.json");
+@@ -55,7 +55,7 @@
+   for (const { v, dates, rows, holds: reasons, runs } of JSON.parse(input)) {
+     const g: G = JSON.parse(read(dir + "graphs/" + v + ".json"));
+     const owners = JSON.parse(read(dir + "batches/" + v + ".json")).owners;
+-    const refs = owned(g.paths, owners, zone);
++    const refs = owned(g.paths, owners, south ? 2 : 1);
+     assert.deepEqual(refs, rows);
+     if (!refs.length) continue;
+     const sides = ownersByArc(
+@@ -96,7 +96,7 @@
+         a,
+         b,
+         ...diag,
+-        ...(zone !== 1 ? { sides: sides.get(k) } : {}),
++        ...(south ? { sides: sides.get(k) } : {}),
+         status: spans.length ? "precision-hold" : "offshore",
+         tolerance: null,
+         residual: null,
+--- a/tests/boundary-regional-frontiers.test.ts
++++ b/tests/boundary-regional-frontiers.test.ts
+@@ -22,12 +22,3 @@
+ it("ties a shared segment to both source decisions even at arc zero", () => {
+   expect(ownersByArc([0, -1, 2], ["A", "B", "C"]).get(0)).toEqual(["A", "B"]);
+ });
+-import { batchArgs } from "../scripts/boundaries/batch-args";
+-it("locks the regional stage to a valid queue", () => {
+-  expect(batchArgs(["--batch=0,3"])).toEqual({
+-    name: "0-central-north-asia",
+-    zone: 3,
+-  });
+-  expect(() => batchArgs(["--batch=8,3"])).toThrow();
+-  expect(() => batchArgs(["--batch=0,12"])).toThrow();
+-});
+--- a/scripts/boundaries/regional-islands.ts
++++ b/scripts/boundaries/regional-islands.ts
+@@ -1,4 +1,3 @@
+-import { batchArgs } from "./batch-args.ts";
+ import clip from "polygon-clipping";
+ import { strict as assert } from "node:assert";
+ import { createHash } from "node:crypto";
+@@ -40,7 +39,9 @@
+ }
+ const read = (s: string) => readFileSync(s, "utf8"),
+   hash = (s: string) => createHash("sha256").update(s).digest("hex");
+-const { name } = batchArgs(process.argv),
++const name = process.argv.includes("--south")
++    ? "0-south-asia"
++    : "0-southeast-asia",
+   root = "coverage/boundaries/",
+   dir = root + name + "/",
+   docs = "docs/review/boundaries/";
+--- a/scripts/boundaries/regional-views.ts
++++ b/scripts/boundaries/regional-views.ts
+@@ -1,5 +1,3 @@
+-import { batchArgs } from "./batch-args.ts";
+-import { beforeCentral, contactCamera } from "./central-camera.ts";
+ import { strict as assert } from "node:assert";
+ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+ import { createHash } from "node:crypto";
+@@ -20,12 +18,10 @@
+   if (!key.includes(",")) return land[p].flat();
+   return [x, x + 1].flatMap((i) => [y, y + 1].map((j) => [i / 2, j / 2]));
+ }
+-export const { name } = batchArgs(process.argv),
+-  south = name === "0-south-asia",
+-  central = name === "0-central-north-asia",
+-  sea = name === "0-southeast-asia";
++export const south = process.argv.includes("--south");
+ export const root = "coverage/boundaries/",
+   docs = "docs/review/boundaries/",
++  name = south ? "0-south-asia" : "0-southeast-asia",
+   dir = root + name + "/",
+   out = dir + "screens/";
+ export const hash = (s: string | Buffer) =>
+@@ -54,10 +50,10 @@
+ }
+ if (import.meta.main) {
+   const archive = docs + "pre-south/";
+-  const old = !sea
++  const old = south
+     ? []
+     : get(archive + "cameras.json", get(archive + name + "-views.json").index);
+-  const east = !sea
++  const east = south
+     ? []
+     : get(root + "screens/index.json", get(docs + "views.json").index);
+   const prior = get(archive + "geometry.json");
+@@ -118,7 +114,7 @@
+       return [id, append(group.frames[group.components[0].overview])];
+     });
+     assert.deepEqual(islands.transfers, []);
+-    const transfers = !sea
++    const transfers = south
+       ? []
+       : get(archive + name + "-islands.json")
+           .transfers.filter((t: { v: number }) => t.v === v)
+@@ -141,7 +137,7 @@
+     );
+     assert.equal(exposures.length, obs.exposures);
+     inspected += exposures.length;
+-    let before = south
++    const before = south
+       ? hash(
+           JSON.stringify(
+             shoreFit(
+@@ -157,51 +153,6 @@
+           ),
+         )
+       : prior[v];
+-    const contact = contactCamera(v);
+-    const regression = [];
+-    if (!south && !sea) {
+-      before = after;
+-      if (central && contact) {
+-        const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+-        const earlier = shoreFit(displayBorders(beforeCentral(rows)), (x, y) =>
+-          isLand(atlas, x, y),
+-        );
+-        before = hash(
+-          JSON.stringify(
+-            earlier.map((f, i) =>
+-              f.properties.row === -1
+-                ? { ...f, properties: rows[i].properties }
+-                : f,
+-            ),
+-          ),
+-        );
+-        assert.notEqual(before, after);
+-        const [y, x] = contact;
+-        for (const offset of [-0.7, 0, 0.7]) append([y, x + offset, 0.08]);
+-        const nearby = get(root + "0-south-asia/screens/index.json").find(
+-          (item: { v: number }) => item.v === v,
+-        ) ?? { frames: [] };
+-        for (const [i, f] of nearby.frames.entries()) {
+-          const [lat, lng, h] = f,
+-            c = Math.PI / 180,
+-            Y = v === 24 ? 38.5 : 46,
+-            X = v === 24 ? 38 : 36;
+-          const d = Math.max(
+-            0,
+-            Math.acos(
+-              Math.sin(lat * c) * Math.sin(Y * c) +
+-                Math.cos(lat * c) * Math.cos(Y * c) * Math.cos((lng - X) * c),
+-            ) -
+-              4 * c,
+-          );
+-          if (
+-            d < Math.acos(1 / (1 + h)) + 0.02 &&
+-            Math.sin(d) < (1 + h - Math.cos(d)) * 0.69 + 0.005
+-          )
+-            regression.push([i, append(f)]);
+-        }
+-      }
+-    }
+     if (south) {
+       assert.equal(before !== after, v >= 50 && v <= 105);
+       if (v >= 50)
+@@ -213,7 +164,7 @@
+           for (const offset of [-0.5, 0, 0.5])
+             append([lat, lng + offset, 0.08]);
+     }
+-    const previous = !sea
++    const previous = south
+       ? { start: dates[0], end: dates[1], choices, file, frames: [] }
+       : old.find((a: { v: number }) => a.v === v);
+     assert.deepEqual(
+@@ -222,7 +173,7 @@
+     );
+     const replay = previous.frames.map(append);
+     const eastReplay =
+-      !sea || v < 50
++      south || v < 50
+         ? []
+         : east
+             .find((a: { v: number }) => a.v === v)
+@@ -232,7 +183,6 @@
+     const plan = JSON.stringify({
+       replay,
+       eastReplay,
+-      ...(central ? { regression } : {}),
+       v,
+       list,
+       countries,
+@@ -251,19 +201,12 @@
+       choices,
+       file,
+       frames,
+-      changed: !sea && before !== after,
+-      ...(central ? { central } : {}),
++      changed: south && before !== after,
+       ...(south ? { south } : {}),
+       digest: hash(plan),
+     });
+   }
+-  assert.equal(
+-    inspected,
+-    forward.sequence.reduce(
+-      (sum: number, [, i]: number[]) => sum + forward.observations[i].exposures,
+-      0,
+-    ),
+-  );
++  assert.equal(inspected, south ? 4244 : 543);
+   assert.equal(views.length, forward.expected.views);
+   writeFileSync(out + "index.json", JSON.stringify(views));
+   console.log(
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -1,6 +1,6 @@
+ import { createServer } from "node:http";
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+-import { central, south, out, root, hash, get } from "./regional-views.ts";
++import { south, out, root, hash, get } from "./regional-views.ts";
+ const index = out + "index.json",
+   views = get(index);
+ const folder = out + hash(readFileSync(index)) + "/";
+@@ -11,7 +11,7 @@
+     for (let i = 0; i < frames.length; i++)
+       expected.add(v + "-" + mode + "-" + i + ".jpg");
+ const host = "127.0.0.1",
+-  port = central ? 4226 : south ? 4225 : 4224,
++  port = south ? 4225 : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -32,7 +32,7 @@
+         return res.end(
+           readFileSync(app + "/scripts/boundaries/atlas.html", "utf8").replace(
+             "동아시아",
+-            central ? "중앙·북아시아" : south ? "남아시아" : "동남아시아",
++            south ? "남아시아" : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/regional-verify.ts
++++ b/scripts/boundaries/regional-verify.ts
+@@ -1,35 +1,20 @@
+-import { contactCamera } from "./central-camera.ts";
+ import { interior } from "./interior.ts";
+ import { difference } from "./verify-views.ts";
+-import {
+-  sea,
+-  central,
+-  south,
+-  root,
+-  out,
+-  docs,
+-  get,
+-  hash,
+-  name,
+-} from "./regional-views.ts";
++import { south, root, out, docs, get, hash, name } from "./regional-views.ts";
+ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+ import { strict as assert } from "node:assert";
+ import { strips } from "./baseline.ts";
+ import jpeg from "jpeg-js";
+ import { format } from "prettier";
+ const archive = root + "pre-south/" + name + "/screens/";
+-const previous = !sea ? null : get(docs + "pre-south/" + name + "-views.json");
+-const old = !sea ? null : get(archive + "index.json", previous.index);
+-const east = !sea ? null : get(docs + "views.json");
+-const eastIndex = !sea ? null : get(root + "screens/index.json", east.index);
+-const oldLedger = !sea ? null : get(archive + "ledger.json", previous.ledger);
+-const eastLedger = !sea ? null : get(root + "screens/ledger.json", east.ledger);
+-const regression: number[][] = [];
+-const sd = root + "0-south-asia/screens/";
+-const southReport = central ? get(docs + "0-south-asia-views.json") : null;
+-const southSources = central
+-  ? get(sd + "ledger.json", southReport.ledger)
+-  : null;
++const previous = south ? null : get(docs + "pre-south/" + name + "-views.json");
++const old = south ? null : get(archive + "index.json", previous.index);
++const east = south ? null : get(docs + "views.json");
++const eastIndex = south ? null : get(root + "screens/index.json", east.index);
++const oldLedger = south ? null : get(archive + "ledger.json", previous.ledger);
++const eastLedger = south
++  ? null
++  : get(root + "screens/ledger.json", east.ledger);
+ const comparisons: (string | number)[][] = [];
+ const index = hash(readFileSync(out + "index.json"));
+ const folder = out + index + "/",
+@@ -43,12 +28,9 @@
+ )) {
+   const plan = get(out + v + ".json", digest);
+   assert.deepEqual(plan.frames, frames);
+-  if (!sea) {
++  if (south) {
+     assert.equal(changed, plan.before !== plan.after);
+-    assert.equal(
+-      changed,
+-      south ? v >= 50 && v <= 105 : central && !!contactCamera(v),
+-    );
++    assert.equal(changed, v >= 50 && v <= 105);
+   } else {
+     const prior = old.find((a: { v: number }) => a.v === v);
+     const priorPlan = get(archive + v + ".json", prior.digest);
+@@ -71,7 +53,7 @@
+     assert.equal(image.width, 384);
+     assert.equal(image.height, 384);
+     entries.push([v, i, hash(bytes), strips(image)]);
+-    if (!sea) {
++    if (south) {
+       const prior = v + "-old-" + i + ".jpg";
+       if (changed) assert(files.delete(prior), prior);
+       const previous = changed ? readFileSync(folder + prior) : bytes;
+@@ -110,29 +92,6 @@
+   }
+   plan.replay.forEach((j: number, i: number) => compare(i, j, false));
+   for (const [i, j] of plan.eastReplay) compare(i, j, true);
+-  if (central)
+-    for (const [i, j] of plan.regression) {
+-      const snapshot = southReport.report.find((x: { v: number }) => x.v === v);
+-      const original = get(sd + v + ".json", snapshot.digest);
+-      assert.deepEqual(original.frames[i], frames[j]);
+-      const expected = southSources.find(
+-        ([s, k]: number[]) => s === v && k === i,
+-      );
+-      const bytes = readFileSync(
+-        sd + southReport.index + "/" + v + "-new-" + i + ".jpg",
+-      );
+-      assert.equal(hash(bytes), expected[2]);
+-      const previous = readFileSync(folder + v + "-old-" + j + ".jpg");
+-      const current = readFileSync(folder + v + "-new-" + j + ".jpg");
+-      const data = jpeg.decode(bytes).data;
+-      regression.push([
+-        v,
+-        i,
+-        j,
+-        difference(data, jpeg.decode(previous).data),
+-        difference(data, jpeg.decode(current).data),
+-      ]);
+-    }
+   ledger.push(...entries);
+   for (const [i, [, output, part, id]] of plan.list.entries()) {
+     const { overview, walk, sides, whole } = plan.components[i];
+@@ -172,16 +131,14 @@
+   });
+ }
+ assert.equal(files.size, 0);
+-assert.equal(countries.length, get(docs + name + "-islands.json").size);
++assert.equal(countries.length, south ? 1164 : 209);
+ const save = (n: string, a: unknown[]) => {
+   const s = JSON.stringify(a);
+   writeFileSync(out + n + ".json", s);
+   return hash(s);
+ };
+-assert.equal(comparisons.length, sea ? 3228 : ledger.length);
+-if (central) assert.equal(regression.length, 89);
++assert.equal(comparisons.length, south ? 12356 : 3228);
+ const result = {
+-  ...(central ? { regression } : {}),
+   comparisons: save("comparisons", comparisons),
+   index,
+   countries: save("countries", countries),
+--- a/scripts/boundaries/atlas-client.ts
++++ b/scripts/boundaries/atlas-client.ts
+@@ -1,4 +1,3 @@
+-import { beforeCentral } from "./central-camera";
+ import { assertCameraAxis } from "./axis";
+ import { createGlobe } from "../../src/globe/globe";
+ import { loadLand, loadNames, toPolities } from "../../src/data/loader";
+@@ -17,7 +16,6 @@
+   start: number;
+   changed: boolean;
+   south?: boolean;
+-  central?: boolean;
+   frames: number[][];
+ };
+ const button = document.querySelector("button")!,
+@@ -67,27 +65,23 @@
+       const base = toPolities(await json("/data/base/" + b.file));
+       const before = mode === "old";
+       const fills =
+-        before && b.central
+-          ? beforeCentral(mergeYear(base, all, b.start, new Set(b.choices)))
+-          : before && b.south
+-            ? beforeSouth(
+-                restoreBorders(
+-                  mergeFills(base, all, b.start, new Set(b.choices)),
+-                ),
+-              )
+-            : mergeYear(
+-                base,
+-                before
+-                  ? all.filter(
+-                      (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
+-                    )
+-                  : all,
+-                b.start,
+-                new Set(b.choices),
+-              );
++        before && b.south
++          ? beforeSouth(
++              restoreBorders(
++                mergeFills(base, all, b.start, new Set(b.choices)),
++              ),
++            )
++          : mergeYear(
++              base,
++              before
++                ? all.filter((f) => !/(lantau|zhoushan)$/.test(f.properties.id))
++                : all,
++              b.start,
++              new Set(b.choices),
++            );
+       api.setPolities(
+         fills.map((f) =>
+-          before && !b.south && !b.central && f.properties.row === 52
++          before && !b.south && f.properties.row === 52
+             ? { ...f, properties: { ...f.properties, row: -1 } }
+             : f,
+         ),

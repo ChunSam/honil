@@ -1,0 +1,13 @@
+{
+  "id": "moscow-tver-1482",
+  "trim": "Q170770",
+  "rows": [7219],
+  "retain": "Q163268",
+  "retainRow": 7213,
+  "start": 1482,
+  "end": 1486,
+  "confidence": 1,
+  "reviewed": false,
+  "source": "https://www.prlib.ru/news/659248",
+  "note_ko": "트베리는 1485년에 모스크바에 병합됐습니다. 원자료가 1482~1486년을 한 시기로 묶어 트베리의 병합 전 범위를 구분해 표시합니다. 세부 경계의 귀속은 불확실합니다."
+}

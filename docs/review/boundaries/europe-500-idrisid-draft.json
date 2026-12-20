@@ -1,0 +1,13 @@
+{
+  "id": "idrisid-rustamid-793",
+  "trim": "Q431575",
+  "rows": [2838],
+  "retain": "Q940123",
+  "retainRow": 2770,
+  "start": 793,
+  "end": 910,
+  "confidence": 1,
+  "reviewed": false,
+  "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+  "note_ko": "이드리스 왕조와 루스탐 왕조의 원자료가 겹치는 곳은 루스탐 왕조의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+}

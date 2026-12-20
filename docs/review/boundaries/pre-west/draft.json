@@ -1,0 +1,80 @@
+[
+  {
+    "id": "maurya-chera-bce",
+    "trim": "Q62943",
+    "rows": [509, 599],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -226,
+    "confidence": 1,
+    "reviewed": true,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "pandya-chera-bce",
+    "trim": "Q3532152",
+    "rows": [518],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -1,
+    "confidence": 1,
+    "reviewed": true,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "chola-chera-bce",
+    "trim": "Q3532146",
+    "rows": [520, 663],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -1,
+    "confidence": 1,
+    "reviewed": true,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "egypt16-hyksos-bce",
+    "trim": "Q737695",
+    "rows": [51],
+    "retain": "Q192319",
+    "retainRow": 58,
+    "start": -1600,
+    "end": -1501,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료의 두 영역이 겹치는 부분에서 힉소스의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "phoenicia-neo-hittite-1000-bce",
+    "trim": "Q41642",
+    "rows": [116],
+    "retain": "Q770281",
+    "retainRow": 115,
+    "start": -1000,
+    "end": -901,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료의 두 영역이 겹치는 부분에서 신히타이트의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "phoenicia-neo-hittite-900-bce",
+    "trim": "Q41642",
+    "rows": [121],
+    "retain": "Q770281",
+    "retainRow": 115,
+    "start": -900,
+    "end": -801,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료의 두 영역이 겹치는 부분에서 신히타이트의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  }
+]

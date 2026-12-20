@@ -1,0 +1,60 @@
+--- a/scripts/boundaries/regional.ts
++++ b/scripts/boundaries/regional.ts
+@@ -91,21 +91,6 @@
+   ]).get(id);
+   assert(name);
+   return name + (y < 18 ? "South" : x >= 108 ? "Gulf" : "Delta");
+-}
+-// Cache padded mainland blocks. The requested box stays strictly inside
+-// the cached block, so block seams cannot become measured coast segments.
+-export function windowClip(land: MultiPolygon) {
+-  const cache = new Map<string, MultiPolygon>();
+-  return (box: Box) => {
+-    const [x, y, u, v] = box;
+-    const a = 4 * Math.floor(x / 4),
+-      b = 4 * Math.floor(y / 4);
+-    if (u >= a + 6 || v >= b + 6) return intersect(land, [rect(box)]);
+-    const key = [a, b].join();
+-    if (!cache.has(key))
+-      cache.set(key, intersect(land, [rect([a - 1, b - 1, a + 6, b + 6])]));
+-    return intersect(cache.get(key)!, [rect(box)]);
+-  };
+ }
+ export async function auditRegion(
+   era: number,
+@@ -136,15 +121,11 @@
+   const edges = rawEdges.filter((edge) => !closures.includes(edge)),
+     windows = coastWindows(edges, land);
+   const mainland = clip.intersection(land[4], rect(extent));
+-  const crop =
+-    z === 5
+-      ? windowClip(mainland)
+-      : (box: Box) => intersect(mainland, [rect(box)]);
+   const patches = [...windows].map(([key, edgeIds]) => {
+     const [p, x, y] = key.split(",").map(Number);
+     const box: Box | undefined =
+       p === 4 ? [x / 2, y / 2, (x + 1) / 2, (y + 1) / 2] : undefined;
+-    const mask = box ? crop(box) : [land[p]];
++    const mask = box ? intersect(mainland, [rect(box)]) : [land[p]];
+     assert(mask.length, key);
+     return { p, box, mask, edgeIds, b: bounds(mask) };
+   });
+@@ -270,8 +251,7 @@
+         let result = measurements.get(k)!;
+         if (box && result.maximum) {
+           const pad =
+-            result.maximum / (z === 1 ? 90 : z === 3 || z === 5 ? 32 : 80) +
+-            0.00001;
++            result.maximum / (z === 1 ? 90 : z === 3 ? 32 : 80) + 0.00001;
+           const extent: Box = [
+             box[0] - pad,
+             box[1] - pad,
+@@ -281,7 +261,7 @@
+           const nearby = indexed.filter((f) => overlaps(extent, f.b));
+           const key = k + "-" + nearby.map((f) => f.sig).join();
+           if (!measurements.has(key)) {
+-            const extra = crop(extent);
++            const extra = intersect(mainland, [rect(extent)]);
+             const neighbours = nearby.flatMap((f) =>
+               intersect(extra, [f.poly]),
+             );

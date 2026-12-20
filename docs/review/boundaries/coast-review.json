@@ -1,0 +1,453 @@
+{
+  "runs": "d7d4d4520c6de9ba27a2a91ea42ed66246c1ba03f816129739c1136830a0065d",
+  "ledger": "6a7f159975c1cdad51e097b64ac074e3437d933fd5e32d1cbe436b72111aaeaf",
+  "counts": {
+    "coast-anchor": 122,
+    "island": 4454,
+    "documented-gap": 10,
+    "unverified": 56730
+  },
+  "holds": {
+    "inland-screen": 32489,
+    "near-shore": 2631,
+    "coast-cut": 11948,
+    "ocean-mask": 5974,
+    "common-frontier": 3688
+  },
+  "investigations": 56164,
+  "investigation": "7ed37e4012262e2c1d4536cb304dea4825be5685f3de07b3cc32433dc3937727",
+  "ids": {
+    "Q169705": {
+      "dry": 141,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 7,
+      "claimed": 0
+    },
+    "Q128938": {
+      "dry": 320,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 31,
+      "parts": 9,
+      "claimed": 0
+    },
+    "Q35216": {
+      "dry": 219,
+      "wet": 87,
+      "mixed": 90,
+      "nearDry": 39,
+      "parts": 3,
+      "claimed": 0
+    },
+    "Q912043": {
+      "dry": 1012,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 26,
+      "parts": 13,
+      "claimed": 0
+    },
+    "Q504759": {
+      "dry": 2743,
+      "wet": 288,
+      "mixed": 521,
+      "nearDry": 97,
+      "parts": 41,
+      "claimed": 0
+    },
+    "Q34756": {
+      "dry": 2907,
+      "wet": 33,
+      "mixed": 67,
+      "nearDry": 7,
+      "parts": 43,
+      "claimed": 0
+    },
+    "Q307066": {
+      "dry": 597,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 36,
+      "claimed": 0
+    },
+    "Q837855": {
+      "dry": 1221,
+      "wet": 877,
+      "mixed": 907,
+      "nearDry": 291,
+      "parts": 43,
+      "claimed": 0
+    },
+    "Q1065073": {
+      "dry": 1275,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 27,
+      "claimed": 0
+    },
+    "Q1356151": {
+      "dry": 228,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 12,
+      "claimed": 0
+    },
+    "Q1069690": {
+      "dry": 275,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 11,
+      "claimed": 0
+    },
+    "Q1147897": {
+      "dry": 912,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 37,
+      "claimed": 0
+    },
+    "Q284964": {
+      "dry": 253,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 11,
+      "claimed": 0
+    },
+    "Q736936": {
+      "dry": 1175,
+      "wet": 39,
+      "mixed": 78,
+      "nearDry": 65,
+      "parts": 37,
+      "claimed": 0
+    },
+    "Q197598": {
+      "dry": 616,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 15,
+      "claimed": 0
+    },
+    "Q1025803": {
+      "dry": 360,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 12,
+      "claimed": 0
+    },
+    "Q227007": {
+      "dry": 208,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 13,
+      "claimed": 0
+    },
+    "Q1055713": {
+      "dry": 1022,
+      "wet": 280,
+      "mixed": 592,
+      "nearDry": 533,
+      "parts": 42,
+      "claimed": 0
+    },
+    "Q2650109": {
+      "dry": 642,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 27,
+      "claimed": 0
+    },
+    "Q912068": {
+      "dry": 426,
+      "wet": 119,
+      "mixed": 284,
+      "nearDry": 106,
+      "parts": 11,
+      "claimed": 0
+    },
+    "Q1137403": {
+      "dry": 223,
+      "wet": 77,
+      "mixed": 208,
+      "nearDry": 71,
+      "parts": 8,
+      "claimed": 0
+    },
+    "Q197430": {
+      "dry": 1409,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 20,
+      "parts": 29,
+      "claimed": 0
+    },
+    "Q912052": {
+      "dry": 1325,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 135,
+      "parts": 29,
+      "claimed": 0
+    },
+    "Q1574130": {
+      "dry": 855,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 28,
+      "claimed": 0
+    },
+    "Q197913": {
+      "dry": 242,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 110,
+      "parts": 11,
+      "claimed": 0
+    },
+    "Q1936158": {
+      "dry": 1011,
+      "wet": 648,
+      "mixed": 1735,
+      "nearDry": 220,
+      "parts": 68,
+      "claimed": 0
+    },
+    "Q867227": {
+      "dry": 216,
+      "wet": 0,
+      "mixed": 60,
+      "nearDry": 36,
+      "parts": 12,
+      "claimed": 0
+    },
+    "Q7183": {
+      "dry": 1132,
+      "wet": 229,
+      "mixed": 375,
+      "nearDry": 522,
+      "parts": 18,
+      "claimed": 327
+    },
+    "Q17036011": {
+      "dry": 197,
+      "wet": 21,
+      "mixed": 40,
+      "nearDry": 87,
+      "parts": 3,
+      "claimed": 0
+    },
+    "Q13414776": {
+      "dry": 204,
+      "wet": 52,
+      "mixed": 102,
+      "nearDry": 51,
+      "parts": 6,
+      "claimed": 0
+    },
+    "Q11180205": {
+      "dry": 126,
+      "wet": 50,
+      "mixed": 39,
+      "nearDry": 70,
+      "parts": 3,
+      "claimed": 0
+    },
+    "Q5349053": {
+      "dry": 222,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 5,
+      "claimed": 0
+    },
+    "Q188836": {
+      "dry": 5501,
+      "wet": 18,
+      "mixed": 32,
+      "nearDry": 48,
+      "parts": 70,
+      "claimed": 0
+    },
+    "Q10884385": {
+      "dry": 96,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 13,
+      "parts": 3,
+      "claimed": 0
+    },
+    "Q17059107": {
+      "dry": 133,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 3,
+      "claimed": 0
+    },
+    "Q10878917": {
+      "dry": 60,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 16,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q17030053": {
+      "dry": 118,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q17034723": {
+      "dry": 50,
+      "wet": 28,
+      "mixed": 34,
+      "nearDry": 48,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q827040": {
+      "dry": 1179,
+      "wet": 204,
+      "mixed": 331,
+      "nearDry": 787,
+      "parts": 34,
+      "claimed": 594
+    },
+    "Q10931099": {
+      "dry": 52,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q15902270": {
+      "dry": 86,
+      "wet": 14,
+      "mixed": 44,
+      "nearDry": 54,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q11141501": {
+      "dry": 48,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q7209": {
+      "dry": 9952,
+      "wet": 2488,
+      "mixed": 4351,
+      "nearDry": 5527,
+      "parts": 176,
+      "claimed": 3533
+    },
+    "Q11125624": {
+      "dry": 26,
+      "wet": 0,
+      "mixed": 0,
+      "nearDry": 0,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q11060334": {
+      "dry": 40,
+      "wet": 6,
+      "mixed": 8,
+      "nearDry": 6,
+      "parts": 2,
+      "claimed": 0
+    },
+    "Q28405": {
+      "dry": 174,
+      "wet": 64,
+      "mixed": 208,
+      "nearDry": 56,
+      "parts": 8,
+      "claimed": 0
+    },
+    "Q1155101": {
+      "dry": 20,
+      "wet": 140,
+      "mixed": 530,
+      "nearDry": 20,
+      "parts": 10,
+      "claimed": 0
+    },
+    "nangnang-peninsula-100": {
+      "dry": 130,
+      "wet": 1,
+      "mixed": 1,
+      "nearDry": 130,
+      "parts": 1,
+      "claimed": 122
+    },
+    "Q704278": {
+      "dry": 600,
+      "wet": 60,
+      "mixed": 640,
+      "nearDry": 560,
+      "parts": 20,
+      "claimed": 0
+    },
+    "Q1378584": {
+      "dry": 200,
+      "wet": 40,
+      "mixed": 300,
+      "nearDry": 200,
+      "parts": 20,
+      "claimed": 0
+    },
+    "Q713397": {
+      "dry": 323,
+      "wet": 126,
+      "mixed": 94,
+      "nearDry": 323,
+      "parts": 20,
+      "claimed": 0
+    },
+    "Q701273": {
+      "dry": 300,
+      "wet": 100,
+      "mixed": 180,
+      "nearDry": 260,
+      "parts": 20,
+      "claimed": 0
+    },
+    "Q28370": {
+      "dry": 259,
+      "wet": 21,
+      "mixed": 49,
+      "nearDry": 56,
+      "parts": 7,
+      "claimed": 0
+    },
+    "Q713393": {
+      "dry": 161,
+      "wet": 35,
+      "mixed": 49,
+      "nearDry": 112,
+      "parts": 7,
+      "claimed": 0
+    }
+  }
+}

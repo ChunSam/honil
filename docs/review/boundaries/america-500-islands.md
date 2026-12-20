@@ -1,0 +1,10 @@
+# B08 North America and Caribbean, 500–999
+
+[B07](america-500-frontiers.md) · [Island audit](2-north-america-caribbean-islands.json) · [Census](2-north-america-caribbean-census.csv)
+
+Run regional-islands.ts and regional-census.ts with --batch=2,7. Seven targeted tests passed. All 438 political components, 17 candidate pairs and 18 switch states checked. No conflict, suppression or transfer. The 1,540 physical islands yield 161,700 state observations including 160,924 empty, 461 partial and 315 full-unverified. Only Q28567 touches any island. No correction or inferred ownership.
+
+- Campeche and Yucatán. Part 770 remains partial until 849 (up to 130.17 km² missing relative to the modern island) then empty. Part 3238 stays partial and 5026 fully painted. [Vista Alegre exchange evidence](https://www.cambridge.org/core/journals/latin-american-antiquity/article/abs/interregional-interaction-in-terminal-classic-yucatan-recent-obsidian-and-ceramic-data-from-vista-alegre-quintana-roo-mexico/660E8A23961EA5D01E101EBA8A6A1B0E), [Jaina and Belize studies](america-500-coast.md) and the [earlier lagoon and island research](america-ce-islands.md) do not delineate island-specific authority. No independent proof of a withdrawal in 850.
+- Belize. From 850 the full paint on 4934 and 4944 disappears, 4971 and 4972 change from partial to full and 1616 becomes partial (up to 23.43 km² outside). Part 4976 remains partial. Require dated shoreline and political limits for each. Do not equate the simultaneous source changes with occupation events.
+- Retain 1,531 never-painted islands on hold including the Caribbean coverage gap. No extrapolation from trade or proximity. No clearance of prior source warnings.
+- The isolated Q844750 part (55.80 km², 17 states through 601) and Q2379418 part (55.09 km², 32 states from 555 through 704) require source geometry review in B10. Their small size and near-rectangular extents alone cannot justify removal or connecting them to adjacent land. Include both transitions and all nine painted islands in B09.

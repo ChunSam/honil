@@ -1,0 +1,13 @@
+{
+  "id": "habbari-chaulukya-1000",
+  "trim": "Q5636647",
+  "rows": [3835, 4022, 4068, 4105, 4343],
+  "retain": "Q18211496",
+  "retainRow": 3817,
+  "start": 1000,
+  "end": 1110,
+  "confidence": 1,
+  "reviewed": false,
+  "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+  "note_ko": "쿠치 일대 원자료가 겹쳐 차울루키아 왕조의 두 영역을 우선 표시합니다. 실제 귀속은 불확실합니다."
+}

@@ -1,0 +1,11 @@
+# South Asia 500–999 · B06 overlap preview
+
+[Prior gate](sea-500-views.sha256) · [Preview](south-500-preview.png) · [26 comparisons](south-500-measures.json)
+
+In each row the left pane highlights the common area in red. On the right only the orange source outline covers it. These are magnified unmasked display comparisons. Actual dry area can be smaller. Blue is the clipped feature. No neighbouring gaps are filled. All three proposals have confidence 1 and show uncertainty on both features. Their geometry comes from [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip). None resolves historical control.
+
+1. gupta-kamarupa-500, 500–554, rows 1800 and 1876 against 1695, 0.57950 km². Continue the earlier outline precedence while the same overlap persists. [Frontier changes](https://egyankosh.ac.in/bitstream/123456789/102533/1/Unit-10.pdf#page=4) do not locate individual vertices.
+2. hephthalite-maitraka-500, 500–533, rows 1813 and 1854 against 1765, 3.81488 km². Preserve the smaller fragment across the change of source row. The coast audit stopped at v188 window 144 with a dry duplication of 3.59076 km². [Epigraphic context](https://onlinelibrary.wiley.com/doi/full/10.1002/9781119399919.eahaa00579) and the [earlier investigation](south-ce-coast.md) cannot fix the Kutch edge.
+3. habbari-chaulukya-947, 947–999, rows 3595, 3698 and 3835 against 3677, 3733 and 3817. Keep both Chaulukya components visible where a complete minor component would otherwise disappear. 2.17664 km² from 947 and 2.20207 from 960. [Regional chronology](https://ora.ox.ac.uk/objects/uuid%3A9d9736d6-dc29-4911-833d-d30786199a3f/files/m01a00bc6b4b31a89e3b2a39943d9f719#page=33) is too broad to establish those limits or corroborate the exact start date of the source interval. Review 1000 separately.
+
+Run scripts/boundaries/south-500-preview.mjs with Node 26. Columns are state, years, trimmed and retained rows, original intersection, display intersection and bounds. All 26 checks require disjoint results, unchanged combined coverage within 0.00001 km², original vertices, simple rings and untouched neighbour geometry. Seven failing tests exposed the overlap and three vertex failures required retention on rows 1854, 1876 and 3835. All 13 new and earlier cut tests now pass.

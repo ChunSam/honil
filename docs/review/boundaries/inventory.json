@@ -1,0 +1,54 @@
+{
+  "source": "b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9",
+  "inventory": "d5c0a0512838925a207cc68ffa04352eacc7fde56820948a96f3d402a6a0c713",
+  "years": 5024,
+  "epochs": 506,
+  "views": 537,
+  "defaults": 524,
+  "recipes": 32,
+  "sourceRows": 12867,
+  "excluded": [
+    {
+      "row": 0,
+      "id": "Q35355",
+      "name": "Sumerian City-States",
+      "from": -3400,
+      "to": -3201,
+      "wikidata": "Q35355",
+      "wikipedia": "Sumer",
+      "polityFrom": -3400,
+      "polityTo": -1761
+    },
+    {
+      "row": 1,
+      "id": "Q35355",
+      "name": "Sumerian City-States",
+      "from": -3200,
+      "to": -3001,
+      "wikidata": "Q35355",
+      "wikipedia": "Sumer",
+      "polityFrom": -3400,
+      "polityTo": -1761
+    }
+  ],
+  "baseIds": 1526,
+  "visibleIds": 1524,
+  "baseOnly": {
+    "Q185047": "(Spring and Autumn States)",
+    "Q185063": "(Warring States China)",
+    "Q242115": "(Five Dynasties and Ten Kingdoms)",
+    "Q217177": "(Taifas of Iberia)",
+    "Q229411": "(Delhi Sultanate)",
+    "Q7785": "(Commonwealth of Nations)"
+  },
+  "visibleOnly": {
+    "nangnang-peninsula-100": "낙랑군",
+    "Q503585": "일제 강점기의 한국",
+    "Q484104": "미군정",
+    "Q15242873": "소련군정"
+  },
+  "hidden": 2056,
+  "instances": 45926,
+  "parts": 158487,
+  "edges": 5806574
+}

@@ -1,0 +1,5 @@
+0ef7fdcf12d99141d2f463c96bc8b5b3567df7b2c50ac74e973dda32d3c3475c  docs/review/boundaries/america-frontiers.sha256
+8481b6428b2ab85f41d7b58e778a36423b07e4514ee78366fb4c317cc07ef6f2  docs/review/boundaries/america-islands.md
+e061c81c0c055fdd949d2cb392bebe73e65f98a897600c888ee6ff6a955b93a0  docs/review/boundaries/0-north-america-caribbean-islands.json
+8925ee8e373a393ee6ace23b66bdad555ad83b752958360009a7c92a1141e53a  scripts/boundaries/regional-islands.ts
+aceef6ab1e1b510f562e7d528510909c68c0d15cd1afd6f7ed247046107af6d5  tests/america-islands.test.ts

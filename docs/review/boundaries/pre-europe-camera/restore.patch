@@ -1,0 +1,229 @@
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -1,7 +1,6 @@
+ import { createServer } from "node:http";
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+ import {
+-  europe,
+   west,
+   central,
+   south,
+@@ -29,20 +28,16 @@
+       expected.add(v + "-" + mode + "-" + i + extension);
+ const host = "127.0.0.1",
+   port = lossless
+-    ? europe
+-      ? 4234
+-      : 4232
++    ? 4232
+     : roman
+       ? 4231
+-      : europe
+-        ? 4233
+-        : west
+-          ? 4227
+-          : central
+-            ? 4226
+-            : south
+-              ? 4225
+-              : 4224,
++      : west
++        ? 4227
++        : central
++          ? 4226
++          : south
++            ? 4225
++            : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -69,15 +64,13 @@
+               ? "무손실"
+               : roman
+                 ? "로마 본섬"
+-                : europe
+-                  ? "유럽"
+-                  : west
+-                    ? "서아시아"
+-                    : central
+-                      ? "중앙·북아시아"
+-                      : south
+-                        ? "남아시아"
+-                        : "동남아시아",
++                : west
++                  ? "서아시아"
++                  : central
++                    ? "중앙·북아시아"
++                    : south
++                      ? "남아시아"
++                      : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/regional-verify.ts
++++ b/scripts/boundaries/regional-verify.ts
+@@ -1,10 +1,8 @@
+-import { europeContacts } from "./europe-camera.ts";
+ import { westContacts } from "./west-camera.ts";
+ import { contactCamera } from "./central-camera.ts";
+ import { interior } from "./interior.ts";
+ import { difference } from "./verify-views.ts";
+ import {
+-  europe,
+   sea,
+   central,
+   west,
+@@ -63,13 +61,11 @@
+     assert.equal(changed, plan.before !== plan.after);
+     assert.equal(
+       changed,
+-      europe
+-        ? europeContacts(v).length > 0
+-        : west
+-          ? westContacts(v).length > 0
+-          : south
+-            ? v >= 50 && v <= 105
+-            : central && !!contactCamera(v),
++      west
++        ? westContacts(v).length > 0
++        : south
++          ? v >= 50 && v <= 105
++          : central && !!contactCamera(v),
+     );
+   } else {
+     const prior = old.find((a: { v: number }) => a.v === v);
+--- a/scripts/boundaries/regional-views.ts
++++ b/scripts/boundaries/regional-views.ts
+@@ -1,5 +1,3 @@
+-import { romanNotes } from "../../src/data/roman-islands.ts";
+-import { europeContacts } from "./europe-camera.ts";
+ import { westContacts, preWestFills } from "./west-camera.ts";
+ import { batchArgs } from "./batch-args.ts";
+ import { beforeCentral, contactCamera } from "./central-camera.ts";
+@@ -19,7 +17,6 @@
+   return [x, x + 1].flatMap((i) => [y, y + 1].map((j) => [i / 2, j / 2]));
+ }
+ export const { name } = batchArgs(process.argv),
+-  europe = name === "0-europe",
+   west = name === "0-west-asia",
+   south = name === "0-south-asia",
+   central = name === "0-central-north-asia",
+@@ -165,25 +162,6 @@
+     const regression = [];
+     if (!south && !sea) {
+       before = after;
+-      if (europe) {
+-        const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+-        const priorRows = rows.map((f) =>
+-          romanNotes(f.properties).length
+-            ? { ...f, properties: { ...f.properties } }
+-            : f,
+-        );
+-        before = hash(
+-          JSON.stringify(
+-            shoreFit(displayBorders(priorRows), (x, y) => isLand(atlas, x, y)),
+-          ),
+-        );
+-        assert.equal(before !== after, europeContacts(v).length > 0);
+-        const points = europeContacts(v);
+-        if (v === 31) points.push([47.228, 38.604], [47.25, 38.75]);
+-        if (v === 36 || v === 40) points.push([45.165, 33.55]);
+-        for (const [y, x] of points)
+-          for (const offset of [-0.7, 0, 0.7]) append([y, x + offset, 0.08]);
+-      }
+       if (west && westContacts(v).length) {
+         const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+         const earlier = shoreFit(displayBorders(preWestFills(rows)), (x, y) =>
+@@ -297,7 +275,6 @@
+       file,
+       frames,
+       changed: !sea && before !== after,
+-      ...(europe ? { roman: true } : {}),
+       ...(west ? { west } : {}),
+       ...(central ? { central } : {}),
+       ...(south ? { south } : {}),
+--- a/scripts/boundaries/roman-regression.ts
++++ b/scripts/boundaries/roman-regression.ts
+@@ -1,5 +1,72 @@
+-import { islandPixels } from "./island-pixels.ts";
++import pinned from "../../data-src/roman-islands.json" with { type: "json" };
+ const outside: number[][] = [];
++// Project each main island into the square 50-degree camera. Allow ten
++// pixels around the bounds for stroke width and JPEG block neighbours.
++function compare(a: Buffer, b: Buffer, v: number, [y, x, h]: number[]) {
++  if (hash(a) === hash(b)) return 0;
++  const old = jpeg.decode(a),
++    next = jpeg.decode(b);
++  for (const image of [old, next])
++    assert(image.width === 384 && image.height === 384);
++  const c = Math.PI / 180;
++  const boxes = pinned.rules
++    .filter(
++      (r) =>
++        v >=
++        (r.index === 910
++          ? 62
++          : r.index === 3913
++            ? 70
++            : r.index < 3913
++              ? 83
++              : 64),
++    )
++    .map((r) => {
++      const pixels = r.ring.map(([lon, lat]) => {
++        const t = (lon - x) * c,
++          u = lat * c,
++          w = y * c;
++        const scale =
++          192 /
++          Math.tan(25 * c) /
++          (1 +
++            h -
++            Math.sin(u) * Math.sin(w) -
++            Math.cos(u) * Math.cos(w) * Math.cos(t));
++        return [
++          192 + scale * Math.cos(u) * Math.sin(t),
++          192 -
++            scale *
++              (Math.cos(w) * Math.sin(u) -
++                Math.sin(w) * Math.cos(u) * Math.cos(t)),
++        ];
++      });
++      return [0, 1].map((i) => {
++        const values = pixels.map((p) => p[i]);
++        return [
++          Math.floor(Math.min(...values)) - 10,
++          Math.ceil(Math.max(...values)) + 10,
++        ];
++      });
++    });
++  let delta = 0;
++  for (let i = 0; i < old.data.length; i += 4) {
++    if (
++      Math.max(
++        ...[0, 1, 2].map((k) => Math.abs(old.data[i + k] - next.data[i + k])),
++      ) <= 40
++    )
++      continue;
++    const px = (i / 4) % 384,
++      py = Math.floor(i / 1536);
++    if (
++      !boxes.some(([[l, r], [t, b]]) => px >= l && px < r && py >= t && py < b)
++    )
++      outside.push([v, x, y, h, px, py]);
++    delta++;
++  }
++  return delta;
++}
+ import { strict as assert } from "node:assert";
+ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import jpeg from "jpeg-js";
+@@ -103,7 +170,7 @@
+       const updated = readFileSync(
+         out + index + "/" + v + "-new-" + j + ".jpg",
+       );
+-      const delta = islandPixels(prior, updated, v, f, outside);
++      const delta = compare(prior, updated, v, f);
+       if (hash(prior) !== hash(source))
+         assert.equal(
+           difference(jpeg.decode(source).data, jpeg.decode(prior).data),

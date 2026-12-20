@@ -1,0 +1,23 @@
+[
+  [
+    "http://localhost:4173/honil/?year=-100&camera=39.250000%2C125.500000%2C0.080000",
+    327,
+    523,
+    null,
+    false
+  ],
+  [
+    "http://localhost:4173/honil/?year=-100&camera=39.250000%2C125.500000%2C0.080000",
+    300,
+    521,
+    null,
+    false
+  ],
+  [
+    "http://localhost:4173/honil/?year=-100&camera=39.250000%2C125.500000%2C0.080000",
+    366,
+    526,
+    "낙랑군",
+    false
+  ]
+]

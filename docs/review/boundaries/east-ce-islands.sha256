@@ -1,0 +1,8 @@
+c7d0933129744ec23ea104b96d24a9b5f68156b04b7204e6368b58bb137a6e46  docs/review/boundaries/east-ce-dong07.sha256
+ff0c80fd53f3e2c93fb3c782d09d04cc76475696172f6eb0980f843340c125de  docs/review/boundaries/1-east-asia-islands.json
+74f4a7fb824ee9fc43814d4e7debb50684d8e2eae63f3a7d33dfbe4858ed09e3  docs/review/boundaries/east-ce-islands.md
+f8dcde097292655f38c3ffd55003eb94d30587a40bb6f97fd696965fde392c98  docs/review/boundaries/east-ce-islands.csv
+67d08f6df264229d93f0b83906ea1600ba1a7c4287b50e69b09745c92065447f  scripts/boundaries/regional-islands.ts
+0d5f8a2df8351fc78593b3fe39a99d6ff1ad480c8ff13483607f1877bdbf82c4  scripts/boundaries/east-ce-islands.ts
+20e4e98729d164b85ddb253b8dcec1010df65d7d1696d12ea24abd19598e4433  tests/boundary-regional-islands.test.ts
+c227e3c436a41fabec446c7deb51702ecfc79d26087f7daea30b499ebe73b23e  tests/ce-island-switch.test.ts

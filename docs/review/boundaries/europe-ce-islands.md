@@ -1,0 +1,11 @@
+# B08 Europe 1–499 · approved display changes
+
+[Prior gate](europe-ce-frontiers.sha256) · [Initial holds](europe-ce-islands-baseline.md) · [Burgundy](europe-ce-burgundy.md) · [Greek islands](europe-ce-greek.md) · [Updated census](1-europe-census.csv)
+
+The user approved burgundy-sapaudia-443 and all eighteen Greek rules after preview. Only their review flags changed. Rebuilt the data and production bundle with 98 approved entries and zero drafts. Burgundy, Greek islands and earlier peninsula comparison files reproduced the reviewed hashes. The local production globe at 0.08 showed separate selectable Burgundy and Western Rome with their notes during rotation in 443 and 450. Checked Naxos in 1, Kefalonia at the 394/395 transition including selection and rotation, and the other seven islands in 499. Further cameras await B09.
+
+After europe-ce.ts, run regional-ledger.ts, regional-frontiers.ts, frontier-evidence.ts, regional-islands.ts and regional-census.ts with --batch=1,5. Run greek-audit.mjs. The 82 states and 1,097 islands yield 89,954 observations. Of those, 85,012 are empty, 2,637 partial and 2,305 geometrically full. Exactly 738 changed from partial to full, with the same nominal owners. Each affected edge has full single-owner coverage. The remaining island records, other coastal windows, shared frontier evidence and state ledger agree with the pre-greek snapshot. The two Burgundy conflicts are resolved in the display across 443–450. Neither a conflict nor a remote transfer remains in the component check. Keep all historical qualifications, including the disputed Dalmatian association.
+
+Recomputed coastline totals are 4,302,045 empty, 742,148 full, 60,471 split and zero overlapping edge observations. Exposed windows declined from 26,131 to 25,393. All remaining flags and 85,233 inland precision holds stay unresolved. The earlier B06 report and comparison script are archived in pre-greek. The current peninsula-audit.mjs targets that snapshot to reproduce B06 after promotion.
+
+All 794 tests passed after updating the two earlier camera suites to retain Greek island corrections when isolating East and West Asia. Type checking, lint, formatting, overlay, event and review checks passed with six existing warnings.

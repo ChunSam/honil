@@ -1,0 +1,17 @@
+{
+  "reverse": "a7badb9856f839dc53b9f60c7a9565a776f39aa3491a71b7feb8257bfdba9b34",
+  "ledger": "b3c46de9b5e9394c1f079ff22fa465252f33389ac4a3efc1cfacca622b61051b",
+  "catalog": "d559bcc6a045c15aa0a2e7119be46630711e8844b6740d0dab12582f46ca8032",
+  "shortened": 226,
+  "minimum": 1.0006699483350903,
+  "candidates": 9716,
+  "exposedWindows": 9716,
+  "maskedWindows": 415,
+  "mainlandWindows": 280,
+  "splits": 27365,
+  "continental": 19844,
+  "polygons": 685,
+  "windows": 964,
+  "observations": 102184,
+  "overlapsFound": 0
+}

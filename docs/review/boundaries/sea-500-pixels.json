@@ -1,0 +1,15 @@
+{
+  "index": "814f77012f010c2ea47d86004458062c42317ddcfcb2391ff70adb333e83e877",
+  "pixels": "16c1b6c8677410c34f2f3c6a90bd639c48047cf0758cd56b5e09632b830cee80",
+  "samples": 547208,
+  "countries": 982,
+  "groups": [
+    { "island": true, "count": 26, "counts": [0, 0, 0, 26] },
+    { "island": false, "count": 370, "counts": [258, 93, 10, 9] }
+  ],
+  "changed": 390,
+  "outside": 212,
+  "years": 560,
+  "neutral": 19845,
+  "exposures": 9740
+}

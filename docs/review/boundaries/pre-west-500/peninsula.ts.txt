@@ -1,0 +1,97 @@
+import anatolia from "../../data-src/anatolian-peninsula.json" with { type: "json" };
+import clip, { type Polygon } from "polygon-clipping";
+import recipes from "../../data-src/italian-peninsula.json" with { type: "json" };
+import type { PolityFeature } from "./loader";
+import { keepVertices } from "./roman-islands.ts";
+const allRules = [...recipes.rules, ...anatolia.rules];
+const preview = () =>
+  Boolean(
+    import.meta.env?.DEV &&
+    new URLSearchParams(globalThis.location?.search).has("peninsulaPreview"),
+  );
+export function peninsulaRule(
+  p: PolityFeature["properties"],
+  draft = preview(),
+) {
+  if (p.source !== "cliopatria" || p.row == null) return;
+  return allRules.find(
+    (r) =>
+      (draft || r.reviewed) &&
+      p.id === r.owner &&
+      Object.hasOwn(r.parts, p.row!) &&
+      p.from >= r.start &&
+      p.to <= r.end,
+  );
+}
+export function peninsulaVersions(year: number) {
+  return allRules
+    .filter(
+      (r) => (r.reviewed || preview()) && year >= r.start && year <= r.end,
+    )
+    .map((r) => "coast:" + r.id);
+}
+export function coastAdditions(
+  mask: Polygon,
+  original: Polygon,
+  others: Polygon[],
+  north: number,
+  east = Infinity,
+) {
+  const shore = new Set(mask[0].map((p) => p.join()));
+  return clip
+    .difference(mask, original)
+    .filter(
+      (gap) =>
+        gap[0].every(([x, y]) => y < north && x < east) &&
+        gap[0].some((p) => shore.has(p.join())) &&
+        !others.some((p) => clip.intersection(p, gap).length),
+    );
+}
+const parts = (f: PolityFeature) =>
+  (f.geometry.type === "Polygon"
+    ? [f.geometry.coordinates]
+    : f.geometry.coordinates) as Polygon[];
+export function fitPeninsula(rows: PolityFeature[], draft = preview()) {
+  return rows.map((f) => {
+    const rule = peninsulaRule(f.properties, draft);
+    if (!rule) return f;
+    const coords = parts(f).slice();
+    const j = (rule.parts as Partial<Record<number, number>>)[
+      f.properties.row!
+    ]!;
+    const original = coords[j];
+    if (!original) throw Error(rule.id + " missing source polygon");
+    const mask = [rule.ring] as Polygon;
+    const [w, s, e, n] =
+      "east" in rule ? [25.5, 35.8, rule.east, rule.north] : [9, 37, 19, 45];
+    const nearby = rows
+      .flatMap(parts)
+      .filter(
+        (p) =>
+          p !== original &&
+          p[0].some(([x]) => x >= w) &&
+          p[0].some(([x]) => x <= e) &&
+          p[0].some(([, y]) => y >= s) &&
+          p[0].some(([, y]) => y <= n),
+      );
+    const gaps = coastAdditions(
+      mask,
+      original,
+      nearby,
+      rule.north,
+      "east" in rule ? rule.east : undefined,
+    );
+    if (!gaps.length) return f;
+    const merged = clip.union(original, ...gaps);
+    if (merged.length !== 1) throw Error(rule.id + " disconnected addition");
+    coords[j] = merged[0].map((r) => r.reverse());
+    coords[j][0] = keepVertices(coords[j][0], original[0]);
+    return {
+      ...f,
+      geometry:
+        f.geometry.type === "Polygon"
+          ? { ...f.geometry, coordinates: coords[0] }
+          : { ...f.geometry, coordinates: coords },
+    };
+  });
+}

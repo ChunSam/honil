@@ -1,0 +1,7 @@
+ec91df2217d4c29c4e76ba9f0219c6168ded6a90117a9b7e7139c360fc72fb66  docs/review/boundaries/sea-ce-frontiers.sha256
+a146bd443d87338718b595046d4352d51a717d158f05dbe584ce4136149b528f  docs/review/boundaries/1-southeast-asia-islands.json
+b31084076e22ec90a394cd39e03d56bf41139f739f2b792f12ff5d7e7a31932d  docs/review/boundaries/1-southeast-asia-census.csv
+3a4ab011800bdf8a447c5ac89630dbedd5d2b76bb4b2b9cdf9b204cd4388a701  docs/review/boundaries/pre-sea-ce/1-southeast-asia-islands.json
+67d08f6df264229d93f0b83906ea1600ba1a7c4287b50e69b09745c92065447f  scripts/boundaries/regional-islands.ts
+5477be9a40ffce4c75165c143760919fd496cce7abbc2e47a0421ab9afbb8491  scripts/boundaries/regional-census.ts
+853de599e06ca0897a8672c1d8c09cb68fd1e53e9c7fe4ce67d56d00c9590411  docs/review/boundaries/sea-ce-islands.md

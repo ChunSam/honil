@@ -1,0 +1,35 @@
+{
+  "coast": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+  "rules": [
+    {
+      "id": "ostrogoth-italy-500",
+      "owner": "Q583038",
+      "start": 500,
+      "end": 533,
+      "parts": {
+        "1828": 1,
+        "1833": 1
+      },
+      "north": 44,
+      "sha256": "981cc43fca4284146f04f8e24afd7c7823444466c592ed27d71ae28c08c46e17",
+      "source": "https://artistproject.metmuseum.org/toah/ht/06/eust.html",
+      "confidence": 1,
+      "reviewed": false
+    },
+    {
+      "id": "byzantine-italy-555",
+      "owner": "Q12544",
+      "start": 555,
+      "end": 566,
+      "parts": {
+        "1965": 0,
+        "1992": 0
+      },
+      "north": 44,
+      "sha256": "981cc43fca4284146f04f8e24afd7c7823444466c592ed27d71ae28c08c46e17",
+      "source": "https://artistproject.metmuseum.org/toah/ht/06/eust.html",
+      "confidence": 1,
+      "reviewed": false
+    }
+  ]
+}

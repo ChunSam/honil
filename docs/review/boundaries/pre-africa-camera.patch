@@ -1,0 +1,149 @@
+--- a/scripts/boundaries/regional-views.ts
++++ b/scripts/boundaries/regional-views.ts
+@@ -1,5 +1,4 @@
+-import { africaContacts, locations } from "./africa-camera.ts";
+-import { beforeEastern, romanNotes } from "../../src/data/roman-islands.ts";
++import { romanNotes } from "../../src/data/roman-islands.ts";
+ import { europeContacts } from "./europe-camera.ts";
+ import { westContacts, preWestFills } from "./west-camera.ts";
+ import { batchArgs } from "./batch-args.ts";
+@@ -20,7 +19,6 @@
+   return [x, x + 1].flatMap((i) => [y, y + 1].map((j) => [i / 2, j / 2]));
+ }
+ export const { name } = batchArgs(process.argv),
+-  africa = name === "0-africa",
+   europe = name === "0-europe",
+   west = name === "0-west-asia",
+   south = name === "0-south-asia",
+@@ -167,22 +165,6 @@
+     const regression = [];
+     if (!south && !sea) {
+       before = after;
+-      if (africa) {
+-        const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+-        before = hash(
+-          JSON.stringify(
+-            shoreFit(displayBorders(beforeEastern(rows)), (x, y) =>
+-              isLand(atlas, x, y),
+-            ),
+-          ),
+-        );
+-        const active = africaContacts(dates[0]);
+-        assert.equal(before !== after, active.length > 0);
+-        for (const rule of active) {
+-          const [y, x] = locations[rule.index];
+-          for (const dx of [-0.7, 0, 0.7]) append([y, x + dx, 0.08]);
+-        }
+-      }
+       if (europe) {
+         const rows = mergeYear(base, overlays, dates[0], new Set(choices));
+         const priorRows = rows.map((f) =>
+@@ -315,7 +297,6 @@
+       file,
+       frames,
+       changed: !sea && before !== after,
+-      ...(africa ? { eastern: true } : {}),
+       ...(europe ? { roman: true } : {}),
+       ...(west ? { west } : {}),
+       ...(central ? { central } : {}),
+--- a/scripts/boundaries/regional-verify.ts
++++ b/scripts/boundaries/regional-verify.ts
+@@ -1,11 +1,9 @@
+-import { africaContacts } from "./africa-camera.ts";
+ import { europeContacts } from "./europe-camera.ts";
+ import { westContacts } from "./west-camera.ts";
+ import { contactCamera } from "./central-camera.ts";
+ import { interior } from "./interior.ts";
+ import { difference } from "./verify-views.ts";
+ import {
+-  africa,
+   europe,
+   sea,
+   central,
+@@ -65,15 +63,13 @@
+     assert.equal(changed, plan.before !== plan.after);
+     assert.equal(
+       changed,
+-      africa
+-        ? africaContacts(start).length > 0
+-        : europe
+-          ? europeContacts(v).length > 0
+-          : west
+-            ? westContacts(v).length > 0
+-            : south
+-              ? v >= 50 && v <= 105
+-              : central && !!contactCamera(v),
++      europe
++        ? europeContacts(v).length > 0
++        : west
++          ? westContacts(v).length > 0
++          : south
++            ? v >= 50 && v <= 105
++            : central && !!contactCamera(v),
+     );
+   } else {
+     const prior = old.find((a: { v: number }) => a.v === v);
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -1,7 +1,6 @@
+ import { createServer } from "node:http";
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+ import {
+-  africa,
+   europe,
+   west,
+   central,
+@@ -53,17 +52,15 @@
+           ? 4235
+           : roman
+             ? 4231
+-            : africa
+-              ? 4236
+-              : europe
+-                ? 4233
+-                : west
+-                  ? 4227
+-                  : central
+-                    ? 4226
+-                    : south
+-                      ? 4225
+-                      : 4224,
++            : europe
++              ? 4233
++              : west
++                ? 4227
++                : central
++                  ? 4226
++                  : south
++                    ? 4225
++                    : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -96,17 +93,15 @@
+                     ? "동지중해"
+                     : roman
+                       ? "로마 본섬"
+-                      : africa
+-                        ? "아프리카"
+-                        : europe
+-                          ? "유럽"
+-                          : west
+-                            ? "서아시아"
+-                            : central
+-                              ? "중앙·북아시아"
+-                              : south
+-                                ? "남아시아"
+-                                : "동남아시아",
++                      : europe
++                        ? "유럽"
++                        : west
++                          ? "서아시아"
++                          : central
++                            ? "중앙·북아시아"
++                            : south
++                              ? "남아시아"
++                              : "동남아시아",
+           ),
+         );
+       }

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ottoman-byzantine-1402",
+    "trim": "Q12560",
+    "rows": [6534, 6617],
+    "retain": "Q12544",
+    "retainRow": [6581, 6589],
+    "start": 1402,
+    "end": 1414,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "오스만 제국과 동로마 제국의 원자료가 겹치는 곳은 동로마 제국 쪽 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "venice-byzantine-1402",
+    "trim": "Q4948",
+    "rows": [6541, 6605],
+    "retain": "Q12544",
+    "retainRow": [6581, 6589],
+    "start": 1402,
+    "end": 1414,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "베네치아 공화국과 동로마 제국의 원자료가 겹치는 곳은 동로마 제국 쪽 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  }
+]

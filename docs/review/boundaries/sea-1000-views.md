@@ -1,0 +1,9 @@
+# B09 · Southeast Asia 1000–1499
+
+[Comparison register](sea-1000-views.csv) · [capture ledger hashes](3-southeast-asia-views.json) · [pixel totals](sea-1000-pixels.json) · [evidence and carry](sea-1000-islands.md).
+
+Run regional-views.ts --batch=3,1, atlas-server.ts --build-only, regional-atlas.ts --batch=3,1 --capture and regional-verify.ts --batch=3,1 under scripts/boundaries. Use sea-1000-verify.ts --batch=3,1 followed by sea-1000-report.mjs and sea-1000-loss.mjs. Run regional-atlas.ts --batch=3,1 --capture --lossless, sea-1000-loss.py and sea-1000-lines.mjs. The label-free comparison uses the production renderer. Before hides only the maritime fits, Pala junction restoration and Bagan cut. Earlier East Asian corrections stay active. Locate state-mode-camera.jpg by the index digest in coverage/boundaries/3-southeast-asia/screens, using the overview column and countries.json for additional cameras.
+
+69 states cover 500 years, 1,128 country appearances, 2,309 parts, 610,814 samples and 10,537 coastal flags. Of 23,297 pairs (46,594 JPEGs), 2,481 show channel differences above 40. All 252 island targets change in all three directions. Of 19 additional targets nine change in one direction and one in all three. Nearby changes can affect these counts. Keep 20,348 neutral strip flags including unassigned areas and all historical holds. The Bagan area still contains approximate straight source lines.
+
+Ten lossless pairs (20 PNGs) cover the 11 candidate pixels outside the projected display adjustments. Ten remain above 40 at the exact coordinates. All 11 lie within 0.525 pixel of the prior or revised outline of a changed feature. Carry edge variation to B11. Automated comparisons covered every planned view. Manual visual inspection was sampled. No claim of complete historical verification.

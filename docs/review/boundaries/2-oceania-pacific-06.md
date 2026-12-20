@@ -1,0 +1,3 @@
+# B06 · oceania-pacific 500–999 CE
+
+Run node scripts/boundaries/empty-batch.ts 9 06 2. [Audit](2-oceania-pacific-06.json). Two tests passed. All 2,023 active source rows and 105 state graphs exclude this partition. 34,951 shore edges on 874 physical components have no local territory record. [Tongan chronology](https://ehrafarchaeology.yale.edu/traditions/ou80/summary) and [early architecture](https://www.cambridge.org/core/journals/antiquity/article/early-architecture-in-tonga-implications-for-the-development-of-polynesian-chiefdoms/504DD08C5013AEC50DBCB1C54F8B3804) warrant local study. Neither provides dated coast-by-coast jurisdiction. Do not infer absence of communities or backdate later island control. Carry missing coverage to B10 without reconstruction credit.

@@ -1,0 +1,12 @@
+# B06 North America and Caribbean, 500–999
+
+[Inventory](2-north-america-caribbean.json) · [Six owners](2-north-america-caribbean-coast.csv)
+
+Run coast-batch.ts --batch=2,7 in a clean output directory. Five tests passed across america-windows and boundary-regional. All 105 states reconcile to 438 source parts and 12,116 references across ten study keys. Each of 17 signatures checks 111,262 edges and 3,203 windows. No duplicate coast edge. 510 exposed windows across signatures become 3,731 uses. Distances below are measured from the fill, not errors against a surveyed ancient frontier. All remain open.
+
+- Q28567 north, central and east (3,346). The maximum 55.538 km in 1,-183,37 on the Campeche side needs a dated reconstruction of lagoon margins. [Jaina](https://www.difusion.inah.gob.mx/images/guias/74/hecelchakan_en.pdf#page=1) offers a Late Classic site. [Southern Belize](https://journals.sagepub.com/doi/full/10.1177/03091333221112359) and [coastal change](https://par.nsf.gov/servlets/purl/10526542#page=2) constrain use of the modern shoreline. Neither trading sites nor inland centers identify a single perimeter across the Gulf, Caribbean and Pacific. Retain the umbrella label only as a source grouping.
+- Q844750 west (68). The 48.647 km maximum in 1,-197,32 persists from the [previous era](america-ce-coast.md). [Lower Río Verde research](https://www.colorado.edu/rioverdearchaeology/2015/12/03/rio-verde-archaeology-arqueologia-del-rio-verde) separates the Río Viejo resurgence from renewed fragmentation around 800. No continuous Zapotec authority to the sea is established.
+- Q2379418 north and west (317). The blank Korean lookup represents Classic Veracruz Culture (e.g. row 2521). [Gulf Coast art and culture](https://smarthistory.org/period-culture-style/mesoamerican/classic-veracruz/) and the [regional chronology](https://www.metmuseum.org/es/toah/ht/06/cam.html) do not delimit a unified government. Keep the 33.735 km maximum in 1,-192,37 unresolved pending dated settlement limits and lagoon outlines.
+- All dry in this inventory. Q172613 north and west (672), Q187897 north (336) and Q478805 north (256). The regional chronology above distinguishes Teotihuacan and Tula. [Chaco](https://www.nps.gov/articles/chaco.htm) documents inland construction. Do not turn exchange or architectural links into sea access.
+
+No territory changed. No distinct Caribbean polity is represented. Carry that source gap and the missing localized lookup to B10. The source date ranges describe the display only.

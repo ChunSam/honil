@@ -1,0 +1,3 @@
+# Goto · follow-up on the held components 1055 and 1056
+
+[Shinuonome archaeological report](https://sitereports.nabunken.go.jp/files/attach/21/21100/15797_1_%E9%AD%9A%E7%9B%AE%E5%9F%8E.pdf#page=22) discusses the 876 reorganization and difficulties administering dispersed islands. The account supports regional links but does not supply a boundary for each main island across the full period. [Nagoya University](https://www.lang.nagoya-u.ac.jp/nichigen/issue/pdf/3/3-18.pdf#page=17) discusses an identification of distant Chika with Fukue. [Historical gazetteer](https://kotobank.jp/word/%E9%81%A0%E5%80%A4%E5%98%89%E5%B3%B6-3100558) leaves the extent uncertain. Preserve the hold. Revisit if more specific records can separate the named islands, dates and territorial extent.

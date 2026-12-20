@@ -1,0 +1,7 @@
+# South Asia 1000–1499 · Kutch overlap proposal
+
+[Draft](kutch-draft.json) · [Detail](kutch-preview.png) · [15 measurements](kutch-measures.json) · [previous decision](south-500-preview.md)
+
+Extend only the visual precedence on the two intersecting parts of Chaulukya row 3817 from 1000 through 1110. The Habbari grouping uses rows 3835, 4022, 4068, 4105 and 4343 in [the inventory source](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip). These are dataset labels and intervals. The [1025–26 campaign](https://www.iranicaonline.org/articles/mahmud-b-sebuktegin/) and [regional chronology](https://ora.ox.ac.uk/objects/uuid%3A9d9736d6-dc29-4911-833d-d30786199a3f/files/m01a00bc6b4b31a89e3b2a39943d9f719#page=33) cannot establish local jurisdiction or support a claim of uninterrupted Habbari rule. Keep those questions open. At confidence 1 remove only duplicate paint, preserving both components of the smaller outline. Reassess the changed geometry in 1111 separately.
+
+Run kutch-check.mjs and kutch-preview.ts. In the detail the left side shows original overlap in red and the right side preserves Chaulukya orange against blue. States 293, 298 and 307 reproduce the same issue. Original overlap 2.202133 km², rendered overlap 2.202074 km². Check combined area within 1e-5 km², unchanged neighbors, simple rings, retained vertices and no remaining positive intersection. Browser samples cover all five row keys, the final year and the following year.

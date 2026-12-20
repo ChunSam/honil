@@ -1,5 +1,7 @@
 # Shared border vertices
 
+> This records the earlier targeted restoration. [Full contours](full-borders.md) now replace per-row vertex insertion.
+
 The 538 view west of the Nakdong exposed two independent problems. Separate simplification dropped different corners along the same border. The resulting intersections measured 128.83 km² for Baekje and Silla and 19.97 km² for Kaya and Silla on the equal-area audit grid. Even after restoring the source geometry, the sampled Delaunay mesh bridged a concave corner at maximum zoom.
 
 ## Reproduction and scope

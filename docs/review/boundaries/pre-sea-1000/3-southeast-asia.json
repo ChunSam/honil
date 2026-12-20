@@ -1,0 +1,672 @@
+{
+  "expected": {
+    "era": 3,
+    "zone": "southeast-asia",
+    "start": 1000,
+    "end": 1499,
+    "arcs": 54960,
+    "refs": 65343,
+    "parts": 2197,
+    "countries": 52,
+    "views": 69
+  },
+  "research": {
+    "Q255931-west-north": 846,
+    "Q255931-central-north": 826,
+    "Q1332305-west-north": 386,
+    "Q1332305-central-north": 749,
+    "Q1332305-central-mid": 158,
+    "Q1332305-west-mid": 223,
+    "Q234197-east-south": 222,
+    "Q234197-central-south": 3034,
+    "Q234197-central-mid": 3122,
+    "Q234197-west-mid": 789,
+    "Q201705-central-mid": 2814,
+    "Q201705-central-north": 1768,
+    "Q201705-east-north": 515,
+    "Q201705-east-mid": 393,
+    "Q216786-central-north": 595,
+    "Q216786-east-north": 1783,
+    "Q216786-east-mid": 1319,
+    "Q216786-central-mid": 139,
+    "Q5519387-central-south": 18,
+    "Q5519387-east-south": 141,
+    "Q402580-east-south": 50,
+    "Q1469742-central-south": 972,
+    "Q1469742-east-south": 1005,
+    "Q12491027-east-south": 440,
+    "Q1627675-west-north": 416,
+    "Q888574-west-north": 3238,
+    "Q26472-west-north": 264,
+    "Q430309-central-north": 2142,
+    "Q430309-east-north": 314,
+    "Q7462-east-north": 1120,
+    "Q5032034-west-north": 288,
+    "Q6806806-west-mid": 28,
+    "Q6806806-west-north": 3,
+    "Q201705-west-north": 325,
+    "Q201705-west-mid": 209,
+    "Q12491034-east-south": 129,
+    "Q13093931-east-south": 297,
+    "Q756895-east-south": 666,
+    "Q888574-west-mid": 216,
+    "Q1317579-central-mid": 816,
+    "Q1317579-west-mid": 360,
+    "Q4401026-east-north": 615,
+    "Q2060657-east-south": 278,
+    "Q863279-west-north": 761,
+    "Q863279-central-north": 881,
+    "Q863279-central-mid": 150,
+    "Q863279-west-mid": 430,
+    "Q12557-west-north": 40,
+    "Q3284315-west-mid": 425,
+    "Q12557-east-north": 64,
+    "Q2320075-central-mid": 368,
+    "Q7313-east-north": 256,
+    "Q7313-west-north": 48,
+    "Q49326-east-south": 5254,
+    "Q49326-central-south": 1826,
+    "Q49326-west-mid": 798,
+    "Q49326-central-mid": 1806,
+    "Q4765854-west-north": 1753,
+    "Q4765854-central-north": 64,
+    "Q1572529-west-north": 2056,
+    "Q4202088-west-north": 5,
+    "Q4202088-central-north": 45,
+    "Q3446205-west-north": 64,
+    "Q1059707-west-north": 625,
+    "Q1059707-central-north": 295,
+    "Q27842-central-mid": 176,
+    "Q3446213-west-north": 157,
+    "Q3446223-west-north": 110,
+    "Q841364-central-north": 733,
+    "Q49326-west-south": 54,
+    "Q49326-east-mid": 540,
+    "Q887803-east-mid": 432,
+    "Q853477-central-north": 1250,
+    "Q853477-east-north": 280,
+    "Q1642472-east-north": 599,
+    "Q2500952-west-north": 923,
+    "Q9903-east-north": 860,
+    "Q841364-west-north": 726,
+    "Q841364-central-mid": 560,
+    "Q841364-west-mid": 848,
+    "Q9903-west-north": 144,
+    "Q46652-central-mid": 904,
+    "Q9903-central-north": 116,
+    "Q10800789-east-north": 415,
+    "Q10800789-central-north": 435,
+    "Q10791211-west-north": 968,
+    "Q4919413-central-mid": 575,
+    "Q4919413-central-north": 208,
+    "Q4919413-east-north": 62,
+    "Q4919413-east-mid": 121,
+    "Q422065-east-mid": 40,
+    "Q3503555-central-south": 392,
+    "Q3503555-east-south": 48,
+    "Q46652-central-south": 264,
+    "Q46652-west-mid": 32,
+    "Q49322-east-south": 60,
+    "Q10800789-east-mid": 60,
+    "Q13576027-west-north": 104,
+    "Q2077648-east-south": 80,
+    "Q887803-east-north": 12,
+    "Q4401071-east-mid": 10
+  },
+  "byId": {
+    "Q255931": [1672, 0, 0],
+    "Q1332305": [1118, 128, 270],
+    "Q234197": [1432, 2003, 3732],
+    "Q201705": [3126, 1498, 1400],
+    "Q216786": [1924, 1124, 788],
+    "Q5519387": [60, 33, 66],
+    "Q402580": [10, 16, 24],
+    "Q1469742": [298, 747, 932],
+    "Q12491027": [170, 90, 180],
+    "Q1627675": [416, 0, 0],
+    "Q888574": [2278, 303, 873],
+    "Q26472": [264, 0, 0],
+    "Q430309": [1451, 722, 283],
+    "Q7462": [0, 420, 700],
+    "Q5032034": [90, 90, 108],
+    "Q6806806": [0, 10, 21],
+    "Q12491034": [18, 45, 66],
+    "Q13093931": [117, 72, 108],
+    "Q756895": [207, 207, 252],
+    "Q1317579": [448, 320, 408],
+    "Q4401026": [478, 47, 90],
+    "Q2060657": [54, 97, 127],
+    "Q863279": [1666, 162, 394],
+    "Q12557": [40, 24, 40],
+    "Q3284315": [221, 34, 170],
+    "Q2320075": [48, 140, 180],
+    "Q7313": [48, 96, 160],
+    "Q49326": [1982, 3367, 4929],
+    "Q4765854": [1817, 0, 0],
+    "Q1572529": [1132, 444, 480],
+    "Q4202088": [50, 0, 0],
+    "Q3446205": [64, 0, 0],
+    "Q1059707": [920, 0, 0],
+    "Q27842": [22, 66, 88],
+    "Q3446213": [157, 0, 0],
+    "Q3446223": [110, 0, 0],
+    "Q841364": [1102, 539, 1226],
+    "Q887803": [247, 89, 108],
+    "Q853477": [1530, 0, 0],
+    "Q1642472": [384, 25, 190],
+    "Q2500952": [923, 0, 0],
+    "Q9903": [249, 364, 507],
+    "Q46652": [312, 400, 488],
+    "Q10800789": [410, 385, 115],
+    "Q10791211": [578, 60, 330],
+    "Q4919413": [408, 291, 267],
+    "Q422065": [0, 24, 16],
+    "Q3503555": [168, 72, 200],
+    "Q49322": [20, 20, 20],
+    "Q13576027": [104, 0, 0],
+    "Q2077648": [56, 8, 16],
+    "Q4401071": [0, 4, 6]
+  },
+  "tiles": [
+    281, 282, 315, 316, 317, 318, 319, 351, 352, 353, 354, 387, 388, 389, 390,
+    423, 424, 425
+  ],
+  "edges": 43435,
+  "windows": 1179,
+  "states": 69,
+  "ledger": "c8a1de25996cb165b412a88a8545f550a200528ee812e349f833d551aa1c1225",
+  "catalog": "6bd03549f8b90c52bcb1132eb5864f1beeee48c778936410bfb65e38031d9be2",
+  "observations": [
+    {
+      "signature": "dc46e1226bc89d8fa7db8c665cdc52f6e5975c73ee8a6784efbf2bd6463e19ad",
+      "digest": "78c3155b44584829e7bd62d0da7ddce0c0e88f3c3f4c0ea2bd786c7226d1af2f",
+      "counts": { "empty": 35839, "full": 7097, "split": 499, "overlap": 0 },
+      "exposures": 135,
+      "filled": 253
+    },
+    {
+      "signature": "9a76fa300c4e6fa7a3acb1d0b25c6c137e3ff64eb2a61d5d6ea456a9306ba60d",
+      "digest": "2abda0170779a9b332e72797fb9b0949c8466656f74021b13dad02722feb852f",
+      "counts": { "empty": 35839, "full": 7097, "split": 499, "overlap": 0 },
+      "exposures": 135,
+      "filled": 253
+    },
+    {
+      "signature": "405433a339ca7326361afa97a605c8d4a0cf7ae3f864c214390017d4c0869b2e",
+      "digest": "a22d74bd51f3f65a460d42b3eaa94e31314de5607c64b816f2e076651d6240cb",
+      "counts": { "empty": 36147, "full": 6817, "split": 471, "overlap": 0 },
+      "exposures": 134,
+      "filled": 252
+    },
+    {
+      "signature": "b92eb4a1fffa3ec71cdce018965a65f4fbc726608aead712c474a022c032686a",
+      "digest": "90e368867dee5a22d2afa2494f0eeb7a816fdc7050622270931b30bc8a77452d",
+      "counts": { "empty": 35048, "full": 7815, "split": 572, "overlap": 0 },
+      "exposures": 151,
+      "filled": 271
+    },
+    {
+      "signature": "43c7a6360aea385487095e5e9b9ac2fb620548c38d378ea201aab0daf5098384",
+      "digest": "467c6a0df9c75c9c3f1ce26566a2adb5fa1e5b53279e6765e75942e9557974df",
+      "counts": { "empty": 35594, "full": 7316, "split": 525, "overlap": 0 },
+      "exposures": 144,
+      "filled": 262
+    },
+    {
+      "signature": "69357f8f01818b936da7cca8b679c6f6841b3c612dd6b80a060c64daf1995523",
+      "digest": "99d665b330f2c7295d4af5f80453464eb3111aea20f9cde61936b47a06ad79ac",
+      "counts": { "empty": 35594, "full": 7316, "split": 525, "overlap": 0 },
+      "exposures": 144,
+      "filled": 262
+    },
+    {
+      "signature": "dd897c9b3628cd31235588b9cb59187e14b9db1a7e77faf31051e46d314daa85",
+      "digest": "772d881ccea7fbfc877796e457559666bacb2ab4fb09845ff5f07b51f698f3bc",
+      "counts": { "empty": 35592, "full": 7324, "split": 519, "overlap": 0 },
+      "exposures": 144,
+      "filled": 262
+    },
+    {
+      "signature": "8f012d182863d5f6c1e7ce1e86aeb4ef3641baa2c3b359eb7595efeb637250b5",
+      "digest": "6efc347d2fcedc78956ff8a9f200b4cfb92432aed63f00aa259cea152230596a",
+      "counts": { "empty": 35710, "full": 7208, "split": 517, "overlap": 0 },
+      "exposures": 145,
+      "filled": 261
+    },
+    {
+      "signature": "ecffd96f00d3dd03b4045a97ac9a3ba3b8075a4120fa2d06b15174bfb0240502",
+      "digest": "7c3c727e0437f51be13b4de7b448db45a8d55aad38d67092df463016494145e4",
+      "counts": { "empty": 35172, "full": 7672, "split": 591, "overlap": 0 },
+      "exposures": 160,
+      "filled": 285
+    },
+    {
+      "signature": "7b068e57b6889a8d939063310e400d0689e1ab137909b3229abd36387117cdec",
+      "digest": "0d267f19395fe65294f782661bc7b375c984f89f7a9f5edde3cccce3e0e1e81f",
+      "counts": { "empty": 35172, "full": 7673, "split": 590, "overlap": 0 },
+      "exposures": 160,
+      "filled": 285
+    },
+    {
+      "signature": "1a281c2ba0e4bd8b55d659c4abb7ddebc0c8f6dd6cf7a399ad19c0e358eab25c",
+      "digest": "b79ca560045bc2d68b6bf8443c3295f2f581463be7f270e80fe908437fdaa4be",
+      "counts": { "empty": 35172, "full": 7673, "split": 590, "overlap": 0 },
+      "exposures": 160,
+      "filled": 285
+    },
+    {
+      "signature": "919344a4d55be3a2741355a76b36b115f5a137f4e0497c310bbf416096ccf3ce",
+      "digest": "c6c27ac77201c2beffb7b238ebb3ce6a56bb51f7bf0f9b55c5c9cc74ed3685b9",
+      "counts": { "empty": 35172, "full": 7673, "split": 590, "overlap": 0 },
+      "exposures": 160,
+      "filled": 285
+    },
+    {
+      "signature": "db1a4726cae868e7fbb81e6f4da78f3cc92fbeddfd20ce87ed3e80520d43e29d",
+      "digest": "9c1f91c677a226527757c0242fba3bef371683867d3efe43481148398ed039d7",
+      "counts": { "empty": 35884, "full": 7005, "split": 546, "overlap": 0 },
+      "exposures": 138,
+      "filled": 256
+    },
+    {
+      "signature": "77c6d717fd433f80bf37c415aad685685ea7980c7ae2b1fa59582ff828d6743c",
+      "digest": "404e3b9619efce9b0bfe447c2969d25cc5cc6811f471c236ac600d0b46a2e009",
+      "counts": { "empty": 35884, "full": 7005, "split": 546, "overlap": 0 },
+      "exposures": 138,
+      "filled": 256
+    },
+    {
+      "signature": "117d62fd48ebfd04d20f7d7c6ce8dbb51bf2c493cf10de3f22e4e1276e322747",
+      "digest": "404e3b9619efce9b0bfe447c2969d25cc5cc6811f471c236ac600d0b46a2e009",
+      "counts": { "empty": 35884, "full": 7005, "split": 546, "overlap": 0 },
+      "exposures": 138,
+      "filled": 256
+    },
+    {
+      "signature": "4accd1fac475ea78a8a9528c92767af1a2531c6631d33213a94443613efe26f4",
+      "digest": "404e3b9619efce9b0bfe447c2969d25cc5cc6811f471c236ac600d0b46a2e009",
+      "counts": { "empty": 35884, "full": 7005, "split": 546, "overlap": 0 },
+      "exposures": 138,
+      "filled": 256
+    },
+    {
+      "signature": "cff58d1551a7b04e2d558a54c9b124b6ac77c4d2227610d08de2e9bac8fb024e",
+      "digest": "97ec8bcb3de067a147c532c8ba21096ca235b3d8b6f1605626add32a7331c48d",
+      "counts": { "empty": 35884, "full": 7005, "split": 546, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "1aa88c5f56017cc4b762db9625ad8e34415ac0801be18197f342dbca31e58b87",
+      "digest": "9ac5efdfa025f73b8a2e6cf93edd8519ef3f8c7b2aeb02cd316be8ef840d9656",
+      "counts": { "empty": 35877, "full": 7010, "split": 548, "overlap": 0 },
+      "exposures": 136,
+      "filled": 257
+    },
+    {
+      "signature": "d9629bea3d19b563bfd52a2c132b8a8798099062f2bf3e8a6dc87dec7fd17e41",
+      "digest": "496b733db9be0e2fa7e24b8922a18af4da11a0e7500cd2bbb8c301895c687bbe",
+      "counts": { "empty": 35878, "full": 7009, "split": 548, "overlap": 0 },
+      "exposures": 136,
+      "filled": 257
+    },
+    {
+      "signature": "80d0a138285dcb31dba3bf77bedaa344445a8831bc8391f5600051af7295d63b",
+      "digest": "30d03d4ac64d52499864bf8b3e439b9799d253097e3718340995a269d772b726",
+      "counts": { "empty": 35878, "full": 7009, "split": 548, "overlap": 0 },
+      "exposures": 136,
+      "filled": 257
+    },
+    {
+      "signature": "8c0a855c184a8bd274c7c13b9bda81c7d2022a06f2044871953ad90cacbbfb95",
+      "digest": "db54d32008a4b8b016f06afcb641b048d5f0da37c0db413d4c011415fe25e742",
+      "counts": { "empty": 35877, "full": 7010, "split": 548, "overlap": 0 },
+      "exposures": 136,
+      "filled": 257
+    },
+    {
+      "signature": "5c546a03245f08062304d8d91d160a1016075577ef7c61c05fb63ca6aeb681c8",
+      "digest": "940ce64d0e97bfbaa448512c7d9e76160b295e5798411b70510a6464f33669dd",
+      "counts": { "empty": 35877, "full": 7010, "split": 548, "overlap": 0 },
+      "exposures": 136,
+      "filled": 257
+    },
+    {
+      "signature": "95b8a01b7b4593385892ca793541351b8f630195fd04716c15d4ad6d9b86950c",
+      "digest": "76245f1fad5a9d8805b836d246e409a4f5b1fb2542ae65a32e7c0ac15f655e9b",
+      "counts": { "empty": 35949, "full": 6952, "split": 534, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "e93071861baaeacae100003500d729446386fc440a31b1da2371458be361267a",
+      "digest": "625186b31915522ff03ea590048f272bd6d747eb7bb51eb00dfc93c3c15a45f8",
+      "counts": { "empty": 35949, "full": 6952, "split": 534, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "7b592b1633c47a69a9d2257fde11fd27bd7c6a50f340a03d21c030cc96f01ac4",
+      "digest": "1597d97285714155cc024b26e8beda621657ca93e7b818a4c6e781dfc6482a25",
+      "counts": { "empty": 35949, "full": 6952, "split": 534, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "a08bf21cf0f0ca9e5c07b137a8693e59c91e0cc177f95f1d61ef1f1e3917a01f",
+      "digest": "902cde2cff94a7d3b1b30ae68ed4729c5250cbd974200a6d673e15cb18551e03",
+      "counts": { "empty": 35949, "full": 6952, "split": 534, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "94d3f3abb0d475063c69f9eb1c15762e218735ad5e5a6d9c5181a11d1ed0ec47",
+      "digest": "ff59686fe10a475239a2f3852b1b90ff5ea01adeab1ead5994e1eece55bc3e1c",
+      "counts": { "empty": 35914, "full": 6981, "split": 540, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "f23604edd8375512eee4e749bcf697b51d5f79fc3b71799e249e57df77c258e0",
+      "digest": "45c72c8ba88f8e476cf5f21aeebc02816da3f5d9c56effd4f8082deb1a1099a9",
+      "counts": { "empty": 35914, "full": 6981, "split": 540, "overlap": 0 },
+      "exposures": 135,
+      "filled": 256
+    },
+    {
+      "signature": "24de5a480ef45c3b00ad053a75da277a85dbd0cec1bb56e834bf2c7b2d51686a",
+      "digest": "8de3b29837a87f273b4818495dad80c71ee41ba04e049644ce67307c02ec7dc8",
+      "counts": { "empty": 35741, "full": 7132, "split": 562, "overlap": 0 },
+      "exposures": 137,
+      "filled": 258
+    },
+    {
+      "signature": "e519466373e28c48726f1a55a5ccc86e811ffde3e4adf3974f709a70cc2b7b01",
+      "digest": "84e0bcf2bf618c1ebeb723ec24fe09c1f2cacf52fd56b6807b3648cfce1fc5ad",
+      "counts": { "empty": 34969, "full": 7878, "split": 588, "overlap": 0 },
+      "exposures": 151,
+      "filled": 282
+    },
+    {
+      "signature": "696dc90c8f05d557d78baaf3fdddfd36973859ac586b5ad687a70304147a19e4",
+      "digest": "b9b804214134ba77e5849ddd49edae20db5b31f47f9ef4d3d942dca357e6d26c",
+      "counts": { "empty": 34977, "full": 7872, "split": 586, "overlap": 0 },
+      "exposures": 151,
+      "filled": 282
+    },
+    {
+      "signature": "bd2fcb067750ca5e40e1b72af49d9247547e44af57664294cce646a23fc0a203",
+      "digest": "5d18995e2e3c7d0e88917ed88730bf0aed2c300bec7377889b76df92c9abcd26",
+      "counts": { "empty": 34985, "full": 7867, "split": 583, "overlap": 0 },
+      "exposures": 149,
+      "filled": 282
+    },
+    {
+      "signature": "159e89779c8eeacca0fc88b523dd9781843a14ff446ba920ae368b8798f27034",
+      "digest": "3ab264baa1588151673c4918e55ec4845c0b38cfa6982cd660e8186722e2d588",
+      "counts": { "empty": 34985, "full": 7867, "split": 583, "overlap": 0 },
+      "exposures": 149,
+      "filled": 282
+    },
+    {
+      "signature": "c6134dd6f5d66680ea78fdac3c26695a09198e87154a5ff0c6a39bf9b2b090fb",
+      "digest": "a146f77554049c0f07d01dfd3127a4ad80a2022f68e705381459b70a86d394ec",
+      "counts": { "empty": 34985, "full": 7867, "split": 583, "overlap": 0 },
+      "exposures": 149,
+      "filled": 282
+    },
+    {
+      "signature": "12c9df5e71126461a33241b8fb11129d0852d45d8bb0576cd91c62735ed08d97",
+      "digest": "403a085f66ebc7ebbea731d06b328e521e7d73c92933c44fd0bebe4ae16ceafc",
+      "counts": { "empty": 34863, "full": 7983, "split": 589, "overlap": 0 },
+      "exposures": 150,
+      "filled": 284
+    },
+    {
+      "signature": "fee29d72c458036cf165b1339142d9f2cc3a98e7ac9283bb0c29a2ec33eaf0a9",
+      "digest": "78aae7157f2662192bfa81715c2983ff9a0cdac98a25158248ae5ef9587aa768",
+      "counts": { "empty": 33280, "full": 9458, "split": 697, "overlap": 0 },
+      "exposures": 159,
+      "filled": 296
+    },
+    {
+      "signature": "b98226572d3d3550a51ff4a779eda03d1b87561d8c402d28f20b70bed8c19c96",
+      "digest": "e59c43d820f17c29adadc98cf95b5ccaf5362e8e50ce395bb01df9f3413299ed",
+      "counts": { "empty": 30706, "full": 11802, "split": 927, "overlap": 0 },
+      "exposures": 200,
+      "filled": 344
+    },
+    {
+      "signature": "aa85892f7e8b860fc8efaf4f79329f99e91fa17426435b93d00423e10e7d7869",
+      "digest": "346809e760cf23207c516aee54e549eb474ed207fde21a5841a88eb4dc619077",
+      "counts": { "empty": 30613, "full": 11889, "split": 933, "overlap": 0 },
+      "exposures": 199,
+      "filled": 344
+    },
+    {
+      "signature": "cb7fcbcb8601f181bbdebfcab6a09129bac619845e4e7f2d6919c71222d0877d",
+      "digest": "7c4b2906d49a2f895a8e9ab39a3e79794bf1dc7898a26e43ea9e9d3eceff8cb2",
+      "counts": { "empty": 30613, "full": 11889, "split": 933, "overlap": 0 },
+      "exposures": 199,
+      "filled": 344
+    },
+    {
+      "signature": "d321f83d85cef0a9fc0e6062b91f56738d5ac6cdd016d39b34ab26a07e5a4f82",
+      "digest": "a33736274434e474ace87e4a227cd5b0862858174ed302aae8c89e4f3d019783",
+      "counts": { "empty": 30699, "full": 11805, "split": 931, "overlap": 0 },
+      "exposures": 200,
+      "filled": 344
+    },
+    {
+      "signature": "998ae7553e8d47e8b7105694e50df9304096aad5420ff1f0654082c106da2434",
+      "digest": "1fd323ce01c27278dc1e90db5cef6e9930562b3e6dd14ebc29bdc1d7699a823a",
+      "counts": { "empty": 30699, "full": 11805, "split": 931, "overlap": 0 },
+      "exposures": 200,
+      "filled": 344
+    },
+    {
+      "signature": "e588d4e5175519f2a9995c04245cd3c4a6d2c6eab24ddafb169280c1a235d461",
+      "digest": "4ce2858a7f0c8450a3699e059853410b849fe76acd9164655da576b6237989aa",
+      "counts": { "empty": 30691, "full": 11811, "split": 933, "overlap": 0 },
+      "exposures": 200,
+      "filled": 344
+    },
+    {
+      "signature": "326f829be1c0808e51319b740cacc4d18d5a2fa479b3113ca2944cd8195a00b1",
+      "digest": "1ef86efd37a7d799ba4db61285480ee596beea0e0b9638c2997be2aa897198c3",
+      "counts": { "empty": 33249, "full": 9480, "split": 706, "overlap": 0 },
+      "exposures": 160,
+      "filled": 297
+    },
+    {
+      "signature": "03d4076ce3eb3f5a963ab67ba87219e5869be7ed15fd194d3dbbffb8083ae380",
+      "digest": "93578e10fb4dfbcf8c72ca10a1b5126ce1de595adcd84b6177f6826fcc86c01c",
+      "counts": { "empty": 33156, "full": 9571, "split": 708, "overlap": 0 },
+      "exposures": 159,
+      "filled": 297
+    },
+    {
+      "signature": "f14c6b965944289b0b4f1073c15b64574f6b9714f720c0cca8db5aa4d2323a21",
+      "digest": "b0b3e4e60f7954f6c2ffc143af4c6a894da6f1d05f96866c7703087f4d8c87d3",
+      "counts": { "empty": 33156, "full": 9571, "split": 708, "overlap": 0 },
+      "exposures": 159,
+      "filled": 297
+    },
+    {
+      "signature": "cdf21cced0a0c61199dfdecbdc8dabebc2a479ea5791d1b5ba5fba752a9176db",
+      "digest": "bfbd5125e125cd790149f70eca50b34bfd32f925fb7417583825f2290671f6be",
+      "counts": { "empty": 33156, "full": 9571, "split": 708, "overlap": 0 },
+      "exposures": 159,
+      "filled": 297
+    },
+    {
+      "signature": "189f0877b62f94cd7cb9774df558fbf189c9d3ebddf29d30516884d46d39d2d7",
+      "digest": "ad69cf74bceb7ed93db12e52b9fea3b7b1f2107ddc5dcddbb838e425570605af",
+      "counts": { "empty": 32610, "full": 10064, "split": 761, "overlap": 0 },
+      "exposures": 172,
+      "filled": 314
+    },
+    {
+      "signature": "3fa000581a5225de3104398357072780ce44f7afe36dd3a4a854dd277e62a8ad",
+      "digest": "9a1ad184669eb0db42c7e8a51628af7a5edcc625953435362d6c441ecdc1e549",
+      "counts": { "empty": 32610, "full": 10064, "split": 761, "overlap": 0 },
+      "exposures": 172,
+      "filled": 314
+    },
+    {
+      "signature": "687ee297161a31f46c1671aca9eb3e96fe018b2df305e21065ca9fa9e090fb42",
+      "digest": "3c7b655de39f3651436d060d8ce826d0a61542f544b927014abbab5d1c1a959e",
+      "counts": { "empty": 32696, "full": 9980, "split": 759, "overlap": 0 },
+      "exposures": 173,
+      "filled": 314
+    },
+    {
+      "signature": "e830279ae2c07593499ba7c9cdab603c89d4187a606bd07f841363f2e8e706fd",
+      "digest": "29c0c41fc0752f76f057a416617b0d1a95f5d3cbc190a0a48365f1ea9074d2c7",
+      "counts": { "empty": 32696, "full": 9980, "split": 759, "overlap": 0 },
+      "exposures": 173,
+      "filled": 314
+    },
+    {
+      "signature": "cf099dba993f35692642d144495ab0bfa465cbeee9a5afc52e53ca17f0bd56ac",
+      "digest": "e08f0b6620cb4f794093637efee2ee995c7bb34e4a5fe43410e89528798334f4",
+      "counts": { "empty": 32696, "full": 9980, "split": 759, "overlap": 0 },
+      "exposures": 173,
+      "filled": 314
+    },
+    {
+      "signature": "30d1ed9d02563de5b51670c17e7fd8240f96b95f36c2f8a59d0f45a7b37ee9f6",
+      "digest": "e5f52d209463cc7fd608ec5ffe60310b99328ccc7bdcef63e397ba93af039d91",
+      "counts": { "empty": 32610, "full": 10064, "split": 761, "overlap": 0 },
+      "exposures": 172,
+      "filled": 314
+    },
+    {
+      "signature": "d30787c56e00a74a07c29950d4da22c98f7859b6e6fdd9c59b58bc79a86d07b4",
+      "digest": "9a1623c7d2a8f3d3ad8016d70dcdf08795ba4fbab030dc838ea81aacd4f06fac",
+      "counts": { "empty": 34281, "full": 8505, "split": 649, "overlap": 0 },
+      "exposures": 164,
+      "filled": 304
+    },
+    {
+      "signature": "3c3858772d02d32d5be3155fa318162cf8fd7183b517e71c96a90668d63a0e35",
+      "digest": "95afe450933eb2600a3695c8b68e9fe21c0a7f68de574e759c8bdcaf9da14ffd",
+      "counts": { "empty": 34281, "full": 8505, "split": 649, "overlap": 0 },
+      "exposures": 164,
+      "filled": 304
+    },
+    {
+      "signature": "64109c2377a127c578a94c784f78a29a9c629f4745fed654be5d732f320e3ae8",
+      "digest": "9dc1f4cb2404478f04f4c38a61e4e1a281f6b419364b91b0af23ce516143c8f7",
+      "counts": { "empty": 34281, "full": 8505, "split": 649, "overlap": 0 },
+      "exposures": 164,
+      "filled": 304
+    },
+    {
+      "signature": "15307f1b1eaf8dc92e6fb39c736b8f1f50265aa538e4697bcd0f0905ef3e35fe",
+      "digest": "da0290c38bf078845100f6bd687f412a264b8938a5cd8556a64d5f805578825a",
+      "counts": { "empty": 34296, "full": 8486, "split": 653, "overlap": 0 },
+      "exposures": 164,
+      "filled": 305
+    },
+    {
+      "signature": "404fd4f7bc37881ee5006dbfb83bdd9064ab0607d5544757b5ed9659fb7a4505",
+      "digest": "ee98195df6d49fc6dd85d7339341a2d316163874dfac04525f565bb05eeed996",
+      "counts": { "empty": 34295, "full": 8487, "split": 653, "overlap": 0 },
+      "exposures": 164,
+      "filled": 305
+    },
+    {
+      "signature": "6473872cc4d09fa52a1a969f1e2aeee00031cfc5302c7339b244ecd68e2748a2",
+      "digest": "d5686e16c10eb0d2d7053bbd6357a00dc06a2c5a2df04fd5932c24c2a1ef3140",
+      "counts": { "empty": 34295, "full": 8487, "split": 653, "overlap": 0 },
+      "exposures": 164,
+      "filled": 305
+    },
+    {
+      "signature": "d34927d74e564e4bc4d65e77de75123d0802347be568183cd1c6d00ae358f21a",
+      "digest": "43bde55f146bd2a7d13d463eb2b6a3562b1baa5238fd50d4fcae5d9da5ad9f04",
+      "counts": { "empty": 33764, "full": 8992, "split": 679, "overlap": 0 },
+      "exposures": 166,
+      "filled": 307
+    },
+    {
+      "signature": "e87a7568d7c12a46fadb451fee8968a48345f894f3bde9202a14bd580af31b38",
+      "digest": "47e39b32f4ed946e65744ed9ace565453c42dd111b0fb6254313988980ca878f",
+      "counts": { "empty": 33577, "full": 9152, "split": 706, "overlap": 0 },
+      "exposures": 170,
+      "filled": 311
+    }
+  ],
+  "sequence": [
+    [293, 0],
+    [294, 1],
+    [295, 2],
+    [296, 2],
+    [297, 2],
+    [298, 3],
+    [299, 4],
+    [300, 5],
+    [301, 6],
+    [302, 7],
+    [303, 8],
+    [304, 9],
+    [305, 9],
+    [306, 9],
+    [307, 10],
+    [308, 11],
+    [309, 11],
+    [310, 12],
+    [311, 13],
+    [312, 14],
+    [313, 15],
+    [314, 15],
+    [315, 16],
+    [316, 16],
+    [317, 17],
+    [318, 18],
+    [319, 19],
+    [320, 19],
+    [321, 20],
+    [322, 21],
+    [323, 22],
+    [324, 23],
+    [325, 24],
+    [326, 25],
+    [327, 26],
+    [328, 27],
+    [329, 28],
+    [330, 29],
+    [331, 30],
+    [332, 31],
+    [333, 32],
+    [334, 33],
+    [335, 34],
+    [336, 35],
+    [337, 36],
+    [338, 37],
+    [339, 38],
+    [340, 39],
+    [341, 40],
+    [342, 41],
+    [343, 42],
+    [344, 43],
+    [345, 44],
+    [346, 45],
+    [347, 46],
+    [348, 46],
+    [349, 47],
+    [350, 48],
+    [351, 49],
+    [352, 50],
+    [353, 51],
+    [354, 52],
+    [355, 53],
+    [356, 54],
+    [357, 55],
+    [358, 56],
+    [359, 57],
+    [360, 58],
+    [361, 59]
+  ]
+}

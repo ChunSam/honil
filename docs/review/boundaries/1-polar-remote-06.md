@@ -1,0 +1,3 @@
+# B06 · polar-remote 1–499 CE
+
+Run node scripts/boundaries/empty-batch.ts 10 06 1. [Audit](1-polar-remote-06.json). Two tests passed. All 751 source rows and 82 state graphs exclude the partition. The 74,074 shoreline edges on 531 physical components have no territorial assignment. [Danish National Museum chronology](https://natmus.dk/organisation/forskning-og-kulturarv/nyere-tid-og-verdens-kulturer/etnografisk-samling/arktisk-forskning/prehistory-of-greenland/early-dorset/) provides dated archaeological material in Greenland. It cannot define jurisdiction across the northern coast or support extrapolation to remote islands. Leave the entire partition open pending region-specific authority evidence. Carry missing coverage to B10 without reconstruction credit.

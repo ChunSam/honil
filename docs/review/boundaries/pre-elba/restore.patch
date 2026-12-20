@@ -1,0 +1,163 @@
+--- a/src/data/roman-islands.ts
++++ b/src/data/roman-islands.ts
+@@ -11,7 +11,7 @@
+   year: number,
+   preview = false,
+ ) {
+-  if (year < -239 || year >= 0) return rows;
++  if (year < -225 || year >= 0) return rows;
+   const i = rows.findIndex(
+     ({ properties: p }) =>
+       p.source === "cliopatria" && p.id === (year < -31 ? "Q17167" : "Q2277"),
+--- a/src/panel/panel.ts
++++ b/src/panel/panel.ts
+@@ -49,7 +49,7 @@
+   const islands = romanNotes(row);
+   if (islands.length) {
+     const line = paragraph(
+-      "아래 섬들은 현대 해안선을 따라 표시해 당시 지형과 다를 수 있습니다. 로마가 각 지역을 실제로 지배한 범위는 불확실합니다. ",
++      "로마 속주의 본섬은 현대 해안을 기준으로 표시해 당시 지형과 다를 수 있습니다. 개별 지역의 실효 지배는 불확실합니다. ",
+     );
+     for (const rule of islands)
+       line.append(sourceLink(rule.name_ko, rule.source), " ");
+--- a/scripts/boundaries/roman-check.ts
++++ b/scripts/boundaries/roman-check.ts
+@@ -38,7 +38,7 @@
+   (g.type === "Polygon" ? [g.coordinates] : g.coordinates) as MultiPolygon;
+ const preview = process.argv.includes("--preview");
+ let total = 0;
+-for (let v = 62; v <= 105; v++) {
++for (let v = 64; v <= 105; v++) {
+   const { file, start, end, choices } = inv[v];
+   const base = toPolities(get("public/data/base/" + file));
+   const merged = mergeYear(base, overlays, start, new Set(choices));
+@@ -46,7 +46,7 @@
+   const i = rows.findIndex((f) => romanNotes(f.properties).length);
+   assert(i >= 0);
+   const rules = romanNotes(rows[i].properties);
+-  assert.equal(rules.length, (v < 64 ? 0 : v < 70 ? 2 : 3) + (v < 83 ? 1 : 3));
++  assert.equal(rules.length, v < 70 ? 2 : 3);
+   const previous = merged.slice();
+   previous[i] = { ...merged[i], properties: { ...merged[i].properties } };
+   const before = show(previous),
+@@ -90,4 +90,4 @@
+     total++;
+   }
+ }
+-assert.equal(total, 210);
++assert.equal(total, 120);
+--- a/scripts/boundaries/roman-regression.ts
++++ b/scripts/boundaries/roman-regression.ts
+@@ -10,17 +10,7 @@
+     assert(image.width === 384 && image.height === 384);
+   const c = Math.PI / 180;
+   const boxes = pinned.rules
+-    .filter(
+-      (r) =>
+-        v >=
+-        (r.index === 910
+-          ? 62
+-          : r.index === 3913
+-            ? 70
+-            : r.index < 3913
+-              ? 83
+-              : 64),
+-    )
++    .filter((r) => v >= 70 || r.index !== 3913)
+     .map((r) => {
+       const pixels = r.ring.map(([lon, lat]) => {
+         const t = (lon - x) * c,
+@@ -113,7 +103,7 @@
+   const ledger = get(base + "ledger.json", report.ledger);
+   const rows = [];
+   for (const { v, frames } of get(base + "index.json", report.index)) {
+-    if (v < 62) continue;
++    if (v < 64) continue;
+     for (const [i, f] of frames.entries()) {
+       const [y, x, h] = f,
+         c = Math.PI / 180;
+@@ -122,9 +112,6 @@
+           [40, 9],
+           [42, 9],
+           [37.5, 14],
+-          [42.8, 10.3],
+-          [39.6, 2.9],
+-          [40, 4.1],
+         ].some(([lat, lon]) => {
+           const d = Math.max(
+             0,
+@@ -189,7 +176,7 @@
+   assert.equal(hash(data), index);
+   assert.deepEqual(
+     results.map((r) => r.rows.length),
+-    [0, 0, 88, 46, 2208],
++    [0, 0, 84, 42, 1883],
+   );
+   writeFileSync(
+     out + "report.json",
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -28,9 +28,9 @@
+       expected.add(v + "-" + mode + "-" + i + extension);
+ const host = "127.0.0.1",
+   port = lossless
+-    ? 4232
++    ? 4230
+     : roman
+-      ? 4231
++      ? 4229
+       : west
+         ? 4227
+         : central
+--- a/tests/roman-islands.test.ts
++++ b/tests/roman-islands.test.ts
+@@ -3,15 +3,15 @@
+ import type { PolityFeature } from "../src/data/loader";
+ const make = (id: string, row: number) =>
+   ({ properties: { id, row, source: "cliopatria" } }) as PolityFeature;
+-it("scopes all six approved recipes by date, polity and source row", () => {
++it("scopes all three approved recipes by date, polity and source row", () => {
+   for (const [y, id, r, n] of [
+-    [-226, "Q17167", 661, 1],
+-    [-225, "Q17167", 661, 3],
+-    [-212, "Q17167", 700, 3],
+-    [-210, "Q17167", 713, 4],
+-    [-32, "Q17167", 1023, 6],
+-    [-31, "Q2277", 1033, 6],
+-    [-1, "Q2277", 1057, 6],
++    [-226, "Q17167", 661, 0],
++    [-225, "Q17167", 661, 2],
++    [-212, "Q17167", 700, 2],
++    [-210, "Q17167", 713, 3],
++    [-32, "Q17167", 1023, 3],
++    [-31, "Q2277", 1033, 3],
++    [-1, "Q2277", 1057, 3],
+     [1, "Q2277", 1057, 0],
+     [-210, "Q2277", 713, 0],
+     [-210, "Q17167", 99999, 0],
+@@ -23,17 +23,3 @@
+     expect(romanNotes(a[0].properties)).toHaveLength(0);
+   }
+ });
+-it("previews Elba separately from Mallorca and Menorca", () => {
+-  for (const [year, row, n] of [
+-    [-247, 620, 0],
+-    [-239, 632, 1],
+-    [-111, 875, 4],
+-    [-110, 882, 6],
+-    [-1, 1057, 6],
+-  ] as const) {
+-    const rows = [make(year === -1 ? "Q2277" : "Q17167", row)];
+-    expect(
+-      romanNotes(markRomanIslands(rows, year, true)[0].properties),
+-    ).toHaveLength(n);
+-  }
+-});
+--- a/docs/licenses.md
++++ b/docs/licenses.md
+@@ -83,4 +83,4 @@
+ 
+ The approved [Crimean display rules](../data-src/display-cuts.json) clip [Cliopatria][commit] row 406 against the 25 paired Greek city or colony rows named in those rules from 350 through 224 BCE. The Greek perimeter takes display priority in the overlap. Historical ownership remains uncertain. The same CC BY 4.0 attribution applies.
+ 
+-The [Roman island rules](../data-src/roman-islands.json) use public-domain [Natural Earth 1:10m Land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson) polygons 3913–3915. The additional [Mallorca and Menorca](https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/abs/buildings-of-faith-early-christianity-in-the-countryside-of-the-balearic-islands/62F20B34CB7F13D1A09B80AC241FC089) and [Elba](https://refubium.fu-berlin.de/bitstream/handle/fub188/29757/becker_fabian_diss_iron_environment_elba.pdf?isAllowed=y&save=y&sequence=4#page=131) recipes reference polygons 3698, 3699 and 910 respectively. The display merges the pinned main islands with the listed [Cliopatria][commit] components under the base attribution. The [Sicilian provincial chronology](https://www.aegeussociety.org/wp-content/uploads/2021/12/Burgersdijk-et-al-2015-Sicily.pdf#page=92) and [Sardinia and Corsica](https://www.treccani.it/enciclopedia/sardinia-et-corsica_%28Enciclopedia-dell%27-Arte-Antica%29/) are references only. Modern coasts approximate ancient topography.
++The [Roman island rules](../data-src/roman-islands.json) use public-domain [Natural Earth 1:10m Land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson) polygons 3913–3915. The display merges the pinned main islands with the listed [Cliopatria][commit] components under the base attribution. The [Sicilian provincial chronology](https://www.aegeussociety.org/wp-content/uploads/2021/12/Burgersdijk-et-al-2015-Sicily.pdf#page=92) and [Sardinia and Corsica](https://www.treccani.it/enciclopedia/sardinia-et-corsica_%28Enciclopedia-dell%27-Arte-Antica%29/) are references only. Modern coasts approximate ancient topography.

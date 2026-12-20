@@ -1,0 +1,5 @@
+07d9831274775f3f8565efa152457a8e38901a46f9945610b78c3ac307ab6d07  docs/review/boundaries/south-frontiers.sha256
+65cc50d3c31451661ae952363704292745f5469aa4da747139f499a56fe9df5b  docs/review/boundaries/south-islands.md
+51c484c0920877b7113e2e0fc487148e9d0a2c042510efe5c3e4eb8f0b8de2b7  docs/review/boundaries/0-south-asia-islands.json
+b9b29a39a12d476ce787a031d7fdc320595c174b28c8425d757c94c08f0892bd  scripts/boundaries/regional-islands.ts
+e33c7455af39ee4f1674ca972788da0c2820528b94a79722cd32e25fd6e17743  tests/boundary-regional-islands.test.ts

@@ -1,0 +1,10 @@
+# West Asia B06 · Western Anatolia 1000–1499
+
+[Drafts](pre-west-1000/anatolia.json) · [Before and after](west-1000-anatolia.png) · [Applications](west-1000-anatolia.csv)
+
+Recompute the [previous mainland mask](west-500-anatolia.md) from Natural Earth land 4 and verify the digest. Reuse its ring. Yellow indicates missing land and grey indicates held gaps in 1000 and 1475. No offshore additions. Each new gap must touch the natural coast, clear the artificial boundaries and contain no other source fill. Only nominal display at confidence 1. The [original rows](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip) identify the candidate. Historical sources constrain selection but cannot locate medieval bay edges.
+
+- Q12544, 1000–1065. Nine complete rows in ten states. Same single mainland footprint as the earlier run. [Byzantine maritime context](https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/910/1530/97526#page=12). Hold from the state spanning [Manzikert in 1071](https://www.cambridge.org/core/books/abs/turkish-myth-and-muslim-symbol/introduction/E1E0F0FA5C2EF1C5E6F42A657B1633D7) through subsequent competing claims and uncertain coastal succession to 1474.
+- Q12560, 1475–1491. Three complete rows with a single mainland component. [Aydın](https://islamansiklopedisi.org.tr/aydin) supports regional context. [Bodrum Castle](https://whc.unesco.org/en/tentativelists/6121) was held by the Hospitallers. The initial candidate touched its surroundings. Reject the entire connected gap intersecting the conservative search box around the castle. This box never becomes a border. Recheck the hold through 1522 in the next era. Row 7306 spans 1492–1501 and stays pending joint review.
+
+Run anatolia-1000-scan.mjs and anatolia-1000-check.mjs --preview under scripts/boundaries. Check both endpoints of all 69 states through 1499, every outside vertex, retained gaps, new intersections, land loss, component counts and unchanged neighbours. Browser comparisons via anatolia-1000-preview.ts at maximum zoom include 1066, 1474 and 1492 as controls.

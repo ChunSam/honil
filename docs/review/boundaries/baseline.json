@@ -1,0 +1,39 @@
+{
+  "view": 537,
+  "instances": 45926,
+  "rings": 163398,
+  "coastal": 122424,
+  "stairs": 49070,
+  "long": 40772,
+  "hash": "5fe34cea273aa35447560e47f6a36f123bbad86ba087fb2d1e4f826c027b5e1b",
+  "screenshots": {
+    "france": {
+      "hash": "93daef227be113ea053fe2058c6b7e587aa19f37fdd024af2e910915c36e15bd",
+      "strips": 459
+    },
+    "italy": {
+      "hash": "f890a710832294c3388e9e04ec1fbcfc6c53613b8ab85dee0f89c88a60c08d4a",
+      "strips": 779
+    },
+    "seto": {
+      "hash": "b7b006283ecd43a22a6dfe36841e8e3ceb7937deff900ae0e3406def18b55d25",
+      "strips": 102
+    },
+    "seto-modern": {
+      "hash": "4b13a86a755235e20d19bdf4ff36967ed29f93556033d13e54041fb00ff35929",
+      "strips": 103
+    },
+    "korea": {
+      "hash": "6f472ce332d473a4db01175239e47cdb0f4bda47b76fc7fc13c6db5d7f6b94fa",
+      "strips": 264
+    },
+    "europe": {
+      "hash": "3a2b4ffd8f56cf4c265db2e1a37a05658bec8ed254a44d5275be61bc68bde723",
+      "strips": 0
+    },
+    "northeast": {
+      "hash": "e18d156c9ab811d84b929fc19ad0dcbe2cbd78a83121445a06f11881a596eaba",
+      "strips": 0
+    }
+  }
+}

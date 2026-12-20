@@ -1,0 +1,6 @@
+6db025e8c641b30e49dcf41f4ce57942b60cd2a039b8bb919466e69a328e4f0d  docs/review/boundaries/east-1000-coast.sha256
+315cb43a068e0152d39240e589193cec6d48abd501cee71688654d1dad9aa5f4  docs/review/boundaries/east-1000-frontiers.md
+2ced9a143218d22086e757fc2f1198a030294bae3d3017946c264aa997619f3f  docs/review/boundaries/3-east-asia-frontiers.json
+c62ed56de4c094b56eb0b77291525c7e566dfd028918582da6ab48ee8d6dc1cc  docs/review/boundaries/3-east-asia-evidence.csv
+5b639744b0c3abcec86f9280da2633db7a5096aca94b4384e079be632f6fe274  scripts/boundaries/regional-frontiers.ts
+e4f74c451aac188a878414212b08e981d0fcc4439a4eb3471ef1249c15541f71  scripts/boundaries/frontier-evidence.ts

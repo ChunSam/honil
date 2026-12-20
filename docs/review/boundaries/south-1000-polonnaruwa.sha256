@@ -1,0 +1,6 @@
+388c9f4c62cf31a9ef264ccf4b6b30205e8f2238f031520a01949ada7d3eb82d  docs/review/boundaries/south-1000-overlap.sha256
+313910c3823f38cf7e0f9452d3a16ad9d804a41098a58dd1f410187feec41828  docs/review/boundaries/south-1000-lanka-draft.json
+df5f91de16198403e3aff4481647fa4d98a25534d0b4c065bd53a259f3f2696c  docs/review/boundaries/south-1000-lanka.md
+3696cde4f93434bb330a4a2be854c81a18eff741aa43800a6996c45e50abedf2  scripts/boundaries/east-ce-check.ts
+8475cbaf7dcca1e11a4b0d5b8e2494ac6837356b726ed02838d0c4c4b0a8a077  scripts/boundaries/polonnaruwa-preview.ts
+396354970bf5a21e9de04802b58ce5396f2c010522e09ed0e4c1f12cc4c1d74b  tests/lanka-islands.test.ts

@@ -1,0 +1,25 @@
+{
+  "records": "451a131200354b68d726b501c0fe9ffe48c868ec7a8e242c7508dd3d33d98067",
+  "components": "1f78c0fb70c055b8c0b6aa3057d8215d8cf7691cd8ce6f64f8a19ebf3a7148a7",
+  "size": 143,
+  "physical": 350,
+  "status": { "empty": 24142, "full-unverified": 7, "partial": 1 },
+  "touched": [2755, 589, 2753, 3623],
+  "pairs": 47,
+  "conflicts": [],
+  "transfers": [],
+  "switches": [],
+  "suppressed": [],
+  "smallest": [
+    357,
+    100,
+    0,
+    "Q28573",
+    [
+      -75.34433743807257, -10.836090130238418, -75.26614340635511,
+      -10.77180205147289
+    ],
+    56.89582563012787,
+    0
+  ]
+}
