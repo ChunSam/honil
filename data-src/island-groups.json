@@ -1,0 +1,465 @@
+{
+  "coast": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+  "groups": [
+    {
+      "id": "ulleung-dokdo",
+      "name_ko": "울릉도·독도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [127.0, 37.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0015953",
+        "https://encykorea.aks.ac.kr/Article/E0040438"
+      ],
+      "members": [3387, 6716]
+    },
+    {
+      "id": "korea-southwest",
+      "name_ko": "서해·남해 섬",
+      "start": 1800,
+      "end": 1913,
+      "follow": [127.0, 37.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0001792",
+        "https://encykorea.aks.ac.kr/Article/E0060047",
+        "https://encykorea.aks.ac.kr/Article/E0035186",
+        "https://encykorea.aks.ac.kr/Article/E0048682"
+      ],
+      "members": [
+        349, 679, 1061, 1064, 1065, 1362, 1363, 1364, 1448, 1979, 1980, 1981,
+        1983, 2630, 2631, 2632, 2633, 2634, 2635, 2637, 2638, 2639, 2643, 2644,
+        2645, 2646, 2647, 2650, 2959, 2960, 2962, 2964, 2965, 2968, 2969, 2970,
+        2977, 2978, 2979, 2981, 2982, 3384, 3386, 3388, 3606, 3747, 5639, 5662,
+        5668, 5669, 5684, 5685, 5695, 5696, 5701, 5702, 5706, 5707, 5713, 5716,
+        5719, 5720, 5725, 5731, 5733, 5735, 5742, 5744, 5752, 5753, 5758, 5759,
+        5777, 5778, 5788, 5850, 5852, 5857, 5862, 5864, 5871
+      ]
+    },
+    {
+      "id": "tsushima",
+      "name_ko": "쓰시마",
+      "start": 1800,
+      "end": 1913,
+      "follow": [129.28, 34.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://encykorea.aks.ac.kr/Article/E0008372"],
+      "members": [1060, 1063, 5680]
+    },
+    {
+      "id": "seto",
+      "name_ko": "세토내해 섬",
+      "start": 1800,
+      "end": 1913,
+      "follow": [133.9, 34.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.city.kure.lg.jp/uploaded/life/56599_145319_misc.pdf",
+        "https://www.mlit.go.jp/tagengo-db/R2-01864.html"
+      ],
+      "members": [
+        348, 1059, 1316, 1977, 2958, 2961, 2963, 2966, 2967, 2971, 2974, 3383,
+        5621, 5625, 5632, 5636, 5638, 5641, 5654, 5657, 5658, 5661, 5663, 5675,
+        5690, 5692, 5705, 5724, 5726, 5730, 5740
+      ]
+    },
+    {
+      "id": "izu",
+      "name_ko": "이즈 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [138.4, 35.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/02_izusyotonituite"
+      ],
+      "members": [347, 1978, 2629, 3382, 3385, 5664]
+    },
+    {
+      "id": "oki",
+      "name_ko": "오키 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [133.28, 36.25],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.hi.u-tokyo.ac.jp/publication/kiyo/23/kiyo0023-06.pdf"
+      ],
+      "members": [158, 1066, 1446, 1447, 1982]
+    },
+    {
+      "id": "euboea",
+      "name_ko": "에비아섬",
+      "start": 1830,
+      "end": 1913,
+      "follow": [23.6, 38.46],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/London_Protocol_(1830)"],
+      "members": [42]
+    },
+    {
+      "id": "goto",
+      "name_ko": "고토 열도·히라도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [130.6, 32.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.mlit.go.jp/tagengo-db/common/001781510.pdf",
+        "https://www8.cao.go.jp/ocean/kokkyouritou/ritou_kankou/area/area_10.html",
+        "https://www.mlit.go.jp/tagengo-db/common/001553843.pdf"
+      ],
+      "members": [
+        1055, 1056, 1057, 1377, 2953, 2954, 2955, 2956, 5575, 5581, 5587, 5588,
+        5594, 5599, 5601, 5608
+      ]
+    },
+    {
+      "id": "amami",
+      "name_ko": "아마미 군도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [130.6, 32.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/gaikyou/documents/01.pdf"
+      ],
+      "members": [342, 343, 1049, 2609, 3379, 5480, 5481]
+    },
+    {
+      "id": "kuril-south",
+      "name_ko": "쿠릴 열도 남부",
+      "start": 1855,
+      "end": 1913,
+      "follow": [142.8, 43.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimoda"],
+      "members": [350, 1069, 3619, 3620, 3621, 3749, 3750]
+    },
+    {
+      "id": "kuril-north",
+      "name_ko": "쿠릴 열도 중북부",
+      "start": 1876,
+      "end": 1913,
+      "follow": [142.8, 43.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Saint_Petersburg_(1875)"
+      ],
+      "members": [
+        352, 353, 354, 355, 1073, 1074, 1076, 1324, 1988, 3389, 3555, 3751
+      ]
+    },
+    {
+      "id": "zhoushan",
+      "name_ko": "저우산 군도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [119.0, 26.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
+      "members": [
+        154, 155, 345, 2941, 2944, 2946, 3380, 3381, 5516, 5518, 5523, 5526,
+        5528, 5530, 5532, 5543, 5544
+      ]
+    },
+    {
+      "id": "penghu",
+      "name_ko": "펑후 제도와 타이완 부속 섬",
+      "start": 1800,
+      "end": 1913,
+      "follow": [120.9, 23.8],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki"],
+      "members": [
+        1048, 1961, 2592, 2875, 2901, 3545, 3546, 3547, 5070, 5103, 5106, 5121
+      ]
+    },
+    {
+      "id": "philippines",
+      "name_ko": "필리핀 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [121.0, 15.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://avalon.law.yale.edu/19th_century/sp1898.asp"],
+      "members": [
+        142, 143, 427, 428, 429, 523, 524, 595, 601, 602, 660, 662, 1210, 1211,
+        1217, 1218, 1226, 1422, 1426, 2198, 2199, 2200, 2201, 2327, 2577, 2578,
+        2805, 2806, 2807, 2816, 3202, 3476, 3477, 3478, 3479, 3616, 4517, 4579,
+        4627, 4633, 4649, 4652, 4655, 4659, 4660, 4661, 4662, 4663, 4665, 4666,
+        4667, 4670, 4673, 4675, 4677, 4687, 4695, 4701, 4705, 4707, 4709, 4714,
+        4722, 4723, 4726, 4728, 4733, 4735, 4739, 4751, 4754, 4755, 4758, 4764,
+        4774, 4776, 4781, 4810, 4861, 4986
+      ]
+    },
+    {
+      "id": "ionian",
+      "name_ko": "이오니아 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [20.55, 38.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Septinsular_Republic",
+        "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)"
+      ],
+      "members": [881, 901, 905, 1789, 1812, 2990, 2991, 3292, 3696, 5941, 5943]
+    },
+    {
+      "id": "cyclades",
+      "name_ko": "키클라데스 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [25.5, 37.05],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
+      "members": [
+        883, 885, 887, 888, 889, 890, 1790, 1791, 1792, 1794, 1796, 1797, 1798,
+        1800, 1801, 2988, 3282, 3284, 3286, 3288, 3289, 3290, 5876, 5888
+      ]
+    },
+    {
+      "id": "dodecanese",
+      "name_ko": "도데카니사 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [28.0, 36.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago",
+        "https://en.wikipedia.org/wiki/Dodecanese"
+      ],
+      "members": [
+        271, 272, 607, 879, 882, 884, 2984, 2985, 2987, 3283, 3287, 3694, 5776,
+        5783, 5785, 5855, 5858, 5859
+      ]
+    },
+    {
+      "id": "north-aegean",
+      "name_ko": "에게해 북동부 섬",
+      "start": 1800,
+      "end": 1913,
+      "follow": [26.3, 39.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago"],
+      "members": [43, 907, 1815, 3697, 5896, 5900, 5901]
+    },
+    {
+      "id": "dalmatia",
+      "name_ko": "달마티아 섬",
+      "start": 1816,
+      "end": 1913,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces"
+      ],
+      "members": [
+        278, 279, 280, 911, 912, 913, 914, 915, 916, 917, 918, 1818, 1821, 3010,
+        3012, 3013, 3298, 3299, 3300, 5981, 5987, 5989, 5991, 5993, 5996, 6002,
+        6007, 6009, 6012, 6017, 6018
+      ]
+    },
+    {
+      "id": "norway",
+      "name_ko": "노르웨이 연안 섬",
+      "start": 1800,
+      "end": 1913,
+      "follow": [8.5, 61.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Kiel"],
+      "members": [
+        292, 293, 295, 297, 299, 306, 309, 365, 556, 557, 559, 560, 616, 741,
+        952, 953, 955, 966, 967, 968, 973, 974, 975, 977, 981, 1088, 1090, 1092,
+        1093, 1099, 1505, 1870, 1875, 1876, 1878, 1890, 1891, 1894, 1908, 1909,
+        2010, 2011, 2021, 2025, 2030, 2031, 2033, 2034, 2035, 2685, 2686, 2691,
+        2692, 2701, 2702, 2705, 2709, 2710, 2721, 2722, 2733, 3077, 3081, 3091,
+        3097, 3100, 3130, 3320, 3327, 3328, 3329, 3330, 3332, 3333, 3336, 3339,
+        3340, 3342, 3392, 3393, 3642, 3713, 3717, 3718, 3719, 3720, 3722, 3725,
+        3757, 3762, 5813, 5838, 5839, 5846, 6115, 6124, 6186, 6188, 6190, 6204,
+        6213, 6335, 6340, 6346, 6356, 6364, 6369, 6372, 6376, 6380, 6382, 6387,
+        6388, 6393, 6397, 6400, 6401, 6405, 6411, 6426, 6439, 6440, 6442, 6461,
+        6518, 6536, 6554, 6593, 6616, 6621, 6646, 6653, 6655, 6658, 6659, 6662,
+        6664, 6666, 6669, 6673, 6680, 6688, 6692, 6693, 6694, 6696, 6698, 6699,
+        6700, 6702, 6703, 6705, 6709, 6758, 6780, 6782, 6784, 6785, 6802, 6831,
+        6832
+      ]
+    },
+    {
+      "id": "faroe",
+      "name_ko": "페로 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-19.0, 64.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Kiel"],
+      "members": [961, 962, 963, 2693, 2694, 2697, 2698, 2699, 3331]
+    },
+    {
+      "id": "aland",
+      "name_ko": "올란드 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [24.5, 62.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_%C3%85land",
+        "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
+      ],
+      "members": [
+        956, 1884, 1885, 1888, 1889, 2008, 2009, 2016, 2018, 2023, 2024, 3086,
+        3090, 3394, 3395, 3396, 3610, 6203, 6268, 6276, 6298, 6299, 6305, 6307,
+        6323, 6328, 6344
+      ]
+    },
+    {
+      "id": "hebrides",
+      "name_ko": "헤브리디스 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-4.0, 56.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Outer_Hebrides"],
+      "members": [
+        288, 289, 944, 946, 947, 1856, 1864, 1866, 1867, 1868, 3316, 3317, 3318,
+        3319, 3708, 3710, 3712
+      ]
+    },
+    {
+      "id": "northern-isles",
+      "name_ko": "오크니·셰틀랜드 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-4.0, 56.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/History_of_Shetland"],
+      "members": [
+        290, 948, 949, 950, 951, 959, 960, 1874, 1877, 1892, 2688, 2689, 2690,
+        3321, 3322, 3714
+      ]
+    },
+    {
+      "id": "azores-madeira",
+      "name_ko": "아조레스·마데이라 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-25.4, 37.79],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Districts_of_Portugal"],
+      "members": [275, 886, 896, 898, 900, 904, 1785, 1786, 1814, 3693]
+    },
+    {
+      "id": "cape-verde",
+      "name_ko": "카보베르데",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-23.62, 15.08],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Portuguese_Cape_Verde"],
+      "members": [270, 868, 871, 872, 873, 3686, 3978, 3980]
+    },
+    {
+      "id": "bahamas",
+      "name_ko": "바하마·터크스 케이커스 제도",
+      "start": 1800,
+      "end": 1913,
+      "follow": [-78.0, 24.6],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Bahamas",
+        "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands"
+      ],
+      "members": [
+        146, 223, 669, 671, 773, 774, 775, 776, 777, 779, 780, 781, 782, 784,
+        788, 1436, 1633, 1637, 1640, 1645, 1646, 1647, 1648, 1649, 1650, 1654,
+        1655, 2844, 2845, 2857, 2863, 2866, 2867, 2877, 2882, 2904, 2914, 2915,
+        3204, 3206, 3207, 3239, 3652, 3654, 3904, 3985, 5090, 5093, 5098, 5445,
+        6734, 6735
+      ]
+    },
+    {
+      "id": "alaska",
+      "name_ko": "알래스카 부속 섬",
+      "start": 1826,
+      "end": 1913,
+      "follow": [-153.5, 57.4],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://avalon.law.yale.edu/19th_century/treatywi.asp"],
+      "members": [
+        23, 164, 167, 171, 172, 176, 177, 178, 179, 180, 181, 182, 198, 285,
+        286, 356, 359, 360, 614, 621, 622, 631, 687, 693, 702, 704, 705, 706,
+        707, 708, 709, 710, 711, 712, 713, 714, 716, 717, 718, 719, 720, 721,
+        722, 723, 726, 727, 728, 729, 731, 732, 733, 734, 735, 748, 814, 923,
+        924, 925, 926, 927, 928, 929, 933, 939, 1077, 1079, 1081, 1083, 1085,
+        1086, 1087, 1094, 1482, 1483, 1486, 1487, 1488, 1491, 1492, 1493, 1495,
+        1497, 1498, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716, 1717,
+        1719, 1721, 1722, 1741, 1749, 1827, 1828, 1829, 1830, 1831, 1832, 1833,
+        1834, 1846, 1851, 1854, 1989, 1990, 1991, 1993, 1994, 3056, 3057, 3058,
+        3067, 3069, 3070, 3073, 3076, 3078, 3079, 3082, 3087, 3089, 3092, 3094,
+        3095, 3104, 3115, 3120, 3121, 3123, 3216, 3217, 3218, 3302, 3303, 3309,
+        3312, 3314, 3390, 3391, 3611, 3612, 3633, 3634, 3635, 3636, 3637, 3638,
+        3639, 3641, 3700, 3701, 3703, 3753, 3894, 3895, 3896, 3897, 3899, 5794,
+        6068, 6070, 6071, 6077, 6078, 6079, 6084, 6088, 6090, 6221, 6224, 6234,
+        6237, 6244, 6390, 6391, 6395, 6412, 6415, 6743, 6744
+      ]
+    },
+    {
+      "id": "galapagos",
+      "name_ko": "갈라파고스 제도",
+      "start": 1834,
+      "end": 1913,
+      "follow": [-78.6, -1.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"],
+      "members": [121, 129, 130, 646, 647, 648, 649, 3624, 3627, 6731]
+    },
+    {
+      "id": "fiji",
+      "name_ko": "피지 제도",
+      "start": 1877,
+      "end": 1913,
+      "follow": [178.0, -17.8],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Colony_of_Fiji"],
+      "members": [
+        509, 510, 1295, 1296, 1297, 1298, 1368, 2066, 2272, 2273, 2274, 2275,
+        2276, 2277, 2278, 2285, 2288, 2289, 2290, 2291, 2296, 2366, 2367, 2369,
+        2370, 2371, 2372, 3425, 3426, 3427, 3428, 3429, 3431, 3525, 3526, 3594,
+        3947, 3948, 6757, 6829
+      ]
+    }
+  ]
+}

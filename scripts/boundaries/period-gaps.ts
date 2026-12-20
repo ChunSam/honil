@@ -9,6 +9,11 @@ import { toPolities } from "../../src/data/loader.ts";
 import { mergeDisplayYear, runtimeOverlays } from "../../src/data/merge.ts";
 import { displayBorders } from "../../src/globe/border-display.ts";
 import { fitsWholeCoast, isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+import built from "../../src/data/island-groups.json" with { type: "json" };
+import {
+  setIslandGroups,
+  type IslandGroups,
+} from "../../src/data/island-groups.ts";
 import { epochs } from "../remaining/fingerprint.ts";
 import {
   area,
@@ -129,6 +134,8 @@ type Gap = { km2: number; wide: number; box: number[]; near: string[] };
 const cache = new Map<string, Gap[]>();
 const islands = new Map<string, { from: number; to: number; gap: Gap }[]>();
 const strips = new Map<string, { from: number; to: number; gap: Gap }[]>();
+if (!process.argv.includes("--before"))
+  setIslandGroups(built as IslandGroups, true);
 for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
   const year = Math.max(e.start, from);
   const shown = shoreFit(

@@ -8,6 +8,7 @@ import {
   runtimeOverlays,
   type OverlayFeature,
 } from "./merge.ts";
+import { loadIslandGroups } from "./island-groups.ts";
 import type { Names } from "./names";
 import type { Theory } from "./theories";
 import type { HistoryEvent } from "./events";
@@ -120,7 +121,7 @@ export function loadEpochs() {
 
 // Bound decoded data while preserving in-flight deduplication during rapid seeks.
 const pendingEpochs = new Map<string, Promise<PolityFeature[]>>();
-export function loadEpoch({ file }: EpochEntry) {
+export function loadEpoch({ file, start, end }: EpochEntry) {
   const cached = cache.get(file);
   if (cached) {
     cache.delete(file);
@@ -129,11 +130,15 @@ export function loadEpoch({ file }: EpochEntry) {
   }
   const loading = pendingEpochs.get(file);
   if (loading) return loading;
+  const groups = loadIslandGroups({ start, end }).catch((error) =>
+    console.warn("Could not load island groups", error),
+  );
   const request: Promise<PolityFeature[]> = fetchData<PolityTopology>(
     `base/${file}`,
   )
     .then(toPolities)
-    .then((rows) => {
+    .then(async (rows) => {
+      await groups;
       cache.set(file, request);
       if (cache.size > 12) cache.delete(cache.keys().next().value!);
       return rows;

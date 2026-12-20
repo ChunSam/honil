@@ -1,5 +1,6 @@
 import { peninsulaRules } from "../data/peninsula.ts";
 import { omissionNote } from "../data/display-omissions";
+import { groupNotes } from "../data/island-groups";
 import {
   easternNotes,
   romanNotes,
@@ -92,6 +93,19 @@ function renderEvidence(
     );
     for (const rule of islands)
       line.append(sourceLink(rule.name_ko, rule.source), " ");
+    line.append(sourceLink("Natural Earth", romanCoastSource));
+  }
+  const groups = groupNotes(row);
+  if (groups.length) {
+    const line = paragraph(
+      "아래 군도의 작은 섬들은 자료에서 빠져 있어, 군도 전체의 소속에 맞춰 표시했습니다. 섬마다 사정이 달랐을 수 있습니다. ",
+    );
+    for (const group of groups)
+      for (const [i, source] of group.sources.entries())
+        line.append(
+          sourceLink(group.name_ko + (i ? ` ${i + 1}` : ""), source),
+          " ",
+        );
     line.append(sourceLink("Natural Earth", romanCoastSource));
   }
   if (row.source !== "overlay") {

@@ -1,6 +1,7 @@
 import { fitPockets } from "../data/coastal-pockets.ts";
 import { fitPeninsula } from "../data/peninsula.ts";
 import { applyOmissions } from "../data/display-omissions.ts";
+import { fillIslandGroups } from "../data/island-groups.ts";
 import { fitRomanIslands } from "../data/roman-islands.ts";
 import { restoreCentral, restoreWest } from "./central-junctions.ts";
 import { applyDisplayCuts } from "../data/display-cuts.ts";
@@ -425,7 +426,9 @@ export function shoreFit(
       ? islands
       : fitPeninsula(islands, undefined, pilot, peninsula !== "preEurope500"),
   );
-  const final = peninsula === "current" ? fitPockets(coast) : coast;
+  const final = fillIslandGroups(
+    peninsula === "current" ? fitPockets(coast) : coast,
+  );
   for (const [i, f] of final.entries())
     if (f !== fitted[i])
       displayKeys.set(f, JSON.stringify(f.geometry.coordinates));

@@ -9,6 +9,7 @@ import {
   markEasternIslands,
 } from "./roman-islands.ts";
 import { contactVersions, markDisplayCuts } from "./display-cuts.ts";
+import { islandGroupVersions, markIslandGroups } from "./island-groups.ts";
 import slivers from "./slivers.json" with { type: "json" };
 import { visibleGroups } from "./groups.ts";
 import clipping from "polygon-clipping";
@@ -603,6 +604,7 @@ export function displayVersions(
     ...contactVersions(year, query?.has("southPreview")),
     ...pocketVersions(year),
     ...peninsulaVersions(year),
+    ...islandGroupVersions(year),
     ...islandVersions(
       year,
       query?.has("romanPreview") || query?.has("easternPreview"),
@@ -611,16 +613,19 @@ export function displayVersions(
 }
 
 export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
-  return markOuterIslands(
-    divideRyukyu(
-      mergeYear(...args),
+  return markIslandGroups(
+    markOuterIslands(
+      divideRyukyu(
+        mergeYear(...args),
+        args[2],
+        import.meta.env?.DEV &&
+          new URLSearchParams(globalThis.location?.search).has("ryukyuPreview"),
+      ),
       args[2],
       import.meta.env?.DEV &&
-        new URLSearchParams(globalThis.location?.search).has("ryukyuPreview"),
+        new URLSearchParams(globalThis.location?.search).has("easternPreview"),
     ),
     args[2],
-    import.meta.env?.DEV &&
-      new URLSearchParams(globalThis.location?.search).has("easternPreview"),
   );
 }
 

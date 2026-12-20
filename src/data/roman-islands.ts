@@ -177,6 +177,13 @@ export function islandVersions(year: number, preview = false) {
     .map((r) => "island:" + r.id);
 }
 const east = new WeakMap<Props, typeof regional>();
+// A later tagging pass must keep the notes of the passes before it.
+export function retagIslands(p: Props) {
+  const copy = copyForIslands(p);
+  if (marks.has(p)) marks.set(copy, romanNotes(p));
+  if (east.has(p)) east.set(copy, easternNotes(p));
+  return copy;
+}
 export const easternNotes = (p: Props) => east.get(p) ?? [];
 function sourceKey(p: Props) {
   if (p.source === "cliopatria") return p.row;
