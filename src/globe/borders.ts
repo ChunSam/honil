@@ -1,4 +1,5 @@
-import { splitEdges } from "../data/merge";
+import { easternNotes } from "../data/roman-islands";
+import { fittedBaseSegments, splitEdges } from "../data/merge";
 import { geoLength } from "d3-geo";
 import type { PolityFeature } from "../data/loader";
 import type { Position } from "geojson";
@@ -9,16 +10,23 @@ export function borderPaths({
   geometry,
   properties: p,
 }: PolityFeature): BorderPath[] {
-  if (p.baseSegments)
-    return p.baseSegments.map((points) => ({ points, dashed: false }));
+  if (p.baseSegments) {
+    const masks = easternNotes(p)
+      .filter((r) => r.id.startsWith("later-") || r.id.startsWith("maritime-"))
+      .map((r) => r.ring);
+    const lines = masks.length
+      ? fittedBaseSegments(geometry, p.baseSegments, masks)
+      : p.baseSegments;
+    return lines.map((points) => ({ points, dashed: false }));
+  }
   if (p.source !== "overlay") return [];
-  if (
-    p.confidence === 1 &&
-    !p.clipOnly &&
-    !p.relabel &&
-    geometry.type === "Polygon"
-  )
-    return [{ points: geometry.coordinates[0], dashed: true }];
+  if (p.confidence === 1 && !p.clipOnly && !p.relabel) {
+    if (geometry.type === "Polygon")
+      return [{ points: geometry.coordinates[0], dashed: true }];
+    // An island supplement must not change the mainland evidence style.
+    if (easternNotes(p).length)
+      return geometry.coordinates.map(([points]) => ({ points, dashed: true }));
+  }
   if (!p.unsupportedSegments) return [];
   return [
     ...(p.supportedSegments ?? []).map((points) => ({ points, dashed: false })),

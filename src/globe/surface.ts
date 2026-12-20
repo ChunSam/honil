@@ -51,6 +51,90 @@ function protectCorners(ring: number[][]) {
   return out ?? ring;
 }
 
+// Delaunay triangles can bridge narrow straits as well as enclaves.
+// Keep long sides sampled even on simple coastlines without holes.
+function protectPolygon(poly: number[][][]) {
+  const rings = poly.map(protectCorners);
+  const spacing = rings.length > 1 ? 0.25 : 0.22;
+  const sampled = rings.map((ring) =>
+    ring.flatMap((p, i) => {
+      if (!i) return [p];
+      const a = ring[i - 1],
+        dx = p[0] - a[0],
+        dy = p[1] - a[1];
+      const length = Math.hypot(dx, dy);
+      if (length <= spacing || length > 180) return [p];
+      const n = Math.ceil(length / spacing);
+      const out = [];
+      for (let j = 1; j < n; j++)
+        out.push([a[0] + (dx * j) / n, a[1] + (dy * j) / n]);
+      out.push(p);
+      return out;
+    }),
+  );
+  // A distant part of this ring or a different ring can pass close to an
+  // edge. Split when another contour point lies inside its diameter disk.
+  // Index new midpoints as well, so narrow channels stay open on both sides.
+  const grid = new Map<number, number[][]>();
+  const cell = (x: number) => Math.floor(x * 4);
+  function add(p: number[]) {
+    const key = cell(p[0]) * 1024 + cell(p[1]);
+    const list = grid.get(key) ?? [];
+    list.push(p);
+    grid.set(key, list);
+  }
+  for (const ring of sampled) for (const p of ring) add(p);
+  function split(a: number[], b: number[], out: number[][]) {
+    const x = (a[0] + b[0]) / 2,
+      y = (a[1] + b[1]) / 2;
+    const r2 = (a[0] - x) ** 2 + (a[1] - y) ** 2;
+    if (r2 < 0.000025 || r2 > 0.016) return;
+    const r = Math.sqrt(r2);
+    for (let u = cell(x - r); u <= cell(x + r); u++)
+      for (let v = cell(y - r); v <= cell(y + r); v++) {
+        const nearby = grid.get(u * 1024 + v);
+        const inside = (p: number[]) =>
+          (p[0] - x) ** 2 + (p[1] - y) ** 2 < r2 - 1e-12;
+        if (!nearby?.some(inside) && !interior.get(u * 1024 + v)?.some(inside))
+          continue;
+        const mid = [x, y];
+        add(mid);
+        split(a, mid, out);
+        out.push(mid);
+        split(mid, b, out);
+        return;
+      }
+  }
+  let current = sampled;
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    current = current.map((ring) => {
+      const out: number[][] = [];
+      for (let i = 0; i < ring.length; i++) {
+        if (i) split(ring[i - 1], ring[i], out);
+        out.push(ring[i]);
+      }
+      if (out.length !== ring.length) changed = true;
+      return out;
+    });
+    if (!changed) break;
+  }
+  return current;
+}
+
+// Match the renderer's one-degree Fibonacci sampling grid. A sample near
+// a border can steal a triangle even if all contour points are outside.
+const interior = new Map<number, number[][]>();
+const samples = Math.round(360 ** 2 / Math.PI);
+for (let i = 0; i < samples; i++) {
+  const x = (((i * 360) / ((1 + Math.sqrt(5)) / 2)) % 360) - 180;
+  const y = (Math.acos((2 * i) / samples - 1) * 180) / Math.PI - 90;
+  const key = Math.floor(x * 4) * 1024 + Math.floor(y * 4);
+  const list = interior.get(key) ?? [];
+  list.push([x, y]);
+  interior.set(key, list);
+}
+
 type Shape = Polygon | MultiPolygon;
 const caps = new WeakMap<Shape, Shape>();
 export function capGeometry(g: Shape): Shape {
@@ -58,10 +142,10 @@ export function capGeometry(g: Shape): Shape {
   if (previous) return previous;
   const result: Shape =
     g.type === "Polygon"
-      ? { type: g.type, coordinates: g.coordinates.map(protectCorners) }
+      ? { type: g.type, coordinates: protectPolygon(g.coordinates) }
       : {
           type: g.type,
-          coordinates: g.coordinates.map((poly) => poly.map(protectCorners)),
+          coordinates: g.coordinates.map(protectPolygon),
         };
   caps.set(g, result);
   return result;

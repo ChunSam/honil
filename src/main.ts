@@ -1,3 +1,9 @@
+import { milestoneCamera } from "./data/history";
+import { comparisonYears } from "./data/changes";
+import type { Visit } from "./panel/chronology";
+import { setupPlayer } from "./panel/player";
+import { mapPresenter } from "./timeline/present";
+import { setupComparison } from "./panel/comparison";
 import { showRoute } from "./panel/trade";
 import { trade } from "./data/trade";
 import type { Location } from "./data/geography";
@@ -24,6 +30,7 @@ import { setupHelp } from "./panel/help";
 import { setupTip } from "./panel/tip";
 import {
   loadExtras,
+  loadHistories,
   loadGeography,
   loadEpoch,
   loadEpochs,
@@ -31,9 +38,8 @@ import {
   loadNames,
 } from "./data/loader";
 import {
-  activeOverlays,
-  recipeVersion,
-  mergeYear,
+  displayVersions,
+  mergeDisplayYear,
   type OverlayFeature,
 } from "./data/merge";
 import { findEpoch } from "./data/epochs";
@@ -79,13 +85,19 @@ async function start() {
     else timer = window.setTimeout(saveUrl, delay);
   }
 
+  let player: ReturnType<typeof setupPlayer> | undefined;
+  let presenting = false;
+  let ready = Promise.resolve();
+  let comparison: ReturnType<typeof setupComparison> | undefined;
   let currentYear = parseYear(url.search);
   let initialized = false;
   let syncYearForm: (year: number) => void = () => {};
   const setYear = setupSlider(currentYear, (year) => {
+    if (!presenting && !comparison?.active) player?.manual(year);
     currentYear = year;
     syncYearForm(year);
     url.searchParams.set("year", String(year));
+    comparison?.change(year);
     scheduleSave();
     if (initialized) render(year);
   });
@@ -110,7 +122,10 @@ async function start() {
   const container = document.querySelector("main")!;
   const theories: Theory[] = [];
   let overlays: OverlayFeature[] = [];
-  const panel = setupPanel(container, names, theories);
+  let visit: Visit = () => {};
+  const panel = setupPanel(container, names, theories, (...args) =>
+    visit(...args),
+  );
   const sheets = setupSheets(() => globe.clearSelection());
   let geographyData = emptyGeography;
   let nameMode: Layers["names"] = "past";
@@ -121,6 +136,7 @@ async function start() {
     names,
   );
   function openDetail(item: Location) {
+    player?.pause();
     const route = trade.routes.find((r) => r.id === item.id);
     if (!route) return showPlace(item);
     const original = currentYear;
@@ -134,19 +150,24 @@ async function start() {
       },
     );
   }
+  function selectFeature(
+    feature: import("./data/loader").PolityFeature | null,
+  ) {
+    player?.pause();
+    if (feature) {
+      sheets.open("polity");
+      dismissTip?.();
+    }
+    panel.select(feature);
+    if (!feature) sheets.closePolity();
+  }
   const globe = createGlobe(
     container,
     land,
     names,
-    (feature) => {
-      if (feature) {
-        sheets.open("polity");
-        dismissTip?.();
-      }
-      panel.select(feature);
-      if (!feature) sheets.closePolity();
-    },
+    selectFeature,
     (camera) => {
+      comparison?.second?.move(camera);
       url.searchParams.set("camera", camera);
       scheduleSave();
     },
@@ -173,6 +194,13 @@ async function start() {
       if (trade.routes.some((r) => r.id === location.id)) openDetail(location);
       else globe.geography.locate(location);
     },
+    (id, trigger) => {
+      dismissTip?.();
+      globe.clearSelection();
+      sheets.open("polity");
+      panel.openHistory(id);
+      panel.returnTo(trigger);
+    },
   );
 
   let pinned: HistoryEvent | null = null;
@@ -183,7 +211,7 @@ async function start() {
     epochs,
     loadEpoch,
     (base, year) => {
-      const features = mergeYear(base, overlays, year, theoryIds);
+      const features = mergeDisplayYear(base, overlays, year, theoryIds);
       globe.setPolities(features, panel.update(features));
       picker.update(features);
       if (!container.dataset.ready) {
@@ -193,10 +221,7 @@ async function start() {
         void addLayers().catch(reportLayerError);
       }
     },
-    (year) =>
-      activeOverlays(overlays, year, theoryIds).map((f) =>
-        recipeVersion(f.properties, year),
-      ),
+    (year) => displayVersions(overlays, year, theoryIds),
     picker.clear,
   );
   const showTheories = setupTheories(choices, (theory) => {
@@ -221,7 +246,11 @@ async function start() {
       groups.map((group) => effectiveTheory(group, choices).id),
     );
     message.remove();
-    select(year).catch(reportError);
+    if (comparison?.active) comparison.render();
+    else {
+      ready = select(year);
+      void ready.catch(reportError);
+    }
   }
 
   function reportLayerError(error: unknown) {
@@ -235,11 +264,16 @@ async function start() {
   }
 
   async function addLayers() {
+    const histories = loadHistories().catch((error) => {
+      reportLayerError(error);
+      return [];
+    });
     const geography = loadGeography().catch((error) => {
       reportLayerError(error);
       return emptyGeography;
     });
     const extra = await loadExtras(reportLayerError);
+    let layers = loadLayerSettings();
     if (loadLayerSettings().seas === "on") globe.setSeas(extra.seas);
     const available: (keyof Layers)[] = extra.seas.length ? ["seas"] : [];
     void geography.then((data) => {
@@ -253,6 +287,9 @@ async function start() {
       document.querySelector<HTMLElement>(".river-note")!.hidden =
         !data.rivers.length;
       setupLayers(available, (settings) => {
+        layers = settings;
+        const peer = comparison?.second;
+        if (peer) applyLayers(peer);
         globe.setSeas(settings.seas === "on" ? extra.seas : []);
         nameMode = settings.names;
         void globe.terrain.set(settings.terrain === "on");
@@ -265,7 +302,7 @@ async function start() {
           dismissTip?.();
           pinned = event;
           setYear(event.year);
-          globe.pinEvent(event);
+          globe.pinEvent(event, true, !!returning);
         },
         onClear() {
           pinned = null;
@@ -284,6 +321,206 @@ async function start() {
       scheduleSave();
     }
     overlays = extra.overlays;
+    function applyLayers(peer: typeof globe) {
+      peer.setSeas(
+        layers.seas === "on" ? extra.seas.map((s) => ({ ...s })) : [],
+      );
+      peer.geography.set(geographyData, layers);
+      void peer.terrain.set(layers.terrain === "on");
+    }
+    type Reading = {
+      country: ReturnType<typeof panel.current>;
+      pin: typeof pinned;
+    };
+    const readings: Reading[] = [];
+    const remember = (): Reading => ({ country: panel.current(), pin: pinned });
+    function restore(reading: Reading) {
+      panel.restore(reading.country);
+      pinned = reading.pin;
+      globe.pinEvent(pinned, false);
+    }
+    let initial: Reading;
+    comparison = setupComparison({
+      main: container,
+      globe,
+      epochs,
+      params: url.searchParams,
+      events: extra.events ?? [],
+      theories,
+      choices,
+      overlays,
+      year: () => currentYear,
+      setYear,
+      switchSide(from, to, swapping) {
+        readings[from] = remember();
+        if (swapping) readings.reverse();
+        else
+          restore({
+            ...readings[to],
+            country: readings[to].country ?? panel.current(),
+          });
+      },
+      finish() {
+        restore(initial);
+        readings.length = 0;
+      },
+      reset() {
+        player?.pause();
+        initial = remember();
+        readings.push(initial, { country: initial.country, pin: null });
+        dismissTip?.();
+        select.reset();
+      },
+      make(el) {
+        const peer = createGlobe(
+          el,
+          land,
+          names,
+          (feature) => {
+            comparison?.activateOther();
+            selectFeature(feature);
+          },
+          (camera) => globe.move(camera),
+          (item) => {
+            comparison?.activateOther();
+            openDetail(item);
+          },
+        );
+        applyLayers(peer);
+        return peer;
+      },
+      clear() {
+        panel.suspend();
+        picker.clear();
+      },
+      publish(features) {
+        globe.setPolities(features, panel.update(features));
+        picker.update(features);
+      },
+    });
+    if (extra.events) {
+      document
+        .querySelector(".play-open")!
+        .addEventListener("click", () => dismissTip?.());
+      player = setupPlayer(
+        extra.events,
+        () => currentYear,
+        mapPresenter(
+          epochs,
+          (year) => {
+            presenting = true;
+            try {
+              setYear(year);
+            } finally {
+              presenting = false;
+            }
+          },
+          () => ready,
+        ),
+        (event) => {
+          sheets.openEvents();
+          eventPanel?.open(event);
+        },
+      );
+      for (const el of document.querySelectorAll(
+        ".find-country,.year-jump,.layers-open,.help-open,.theory-context,.tabs button",
+      ))
+        el.addEventListener("click", player.pause);
+    }
+    const back = document.querySelector<HTMLButtonElement>(".history-back")!;
+    const countryPanel = document.querySelector<HTMLElement>(".polity")!;
+    let returning: (() => void) | undefined;
+    back.onclick = () => returning?.();
+    visit = (entry, action, button, range) => {
+      if (!returning) {
+        const pair = comparison?.snapshot(),
+          savedReadings = readings.slice(),
+          oldInitial = initial;
+        const closePlayback =
+          document.querySelector<HTMLElement>(".play-bar")!.hidden;
+        const sourceYear = currentYear,
+          sourceCamera = globe.camera(),
+          scroll = countryPanel.scrollTop;
+        const saved = remember(),
+          theory = new Map(choices);
+        back.hidden = false;
+        returning = () => {
+          returning = undefined;
+          back.hidden = true;
+          if (closePlayback) player?.close();
+          else player?.pause();
+          if (comparison?.active)
+            document.querySelector<HTMLButtonElement>(".end-compare")!.click();
+          choices.clear();
+          for (const [k, v] of theory) choices.set(k, v);
+          writeTheoryChoices(url.searchParams, theories, choices);
+          globe.geography.clear();
+          restore(saved);
+          select.reset();
+          globe.move(sourceCamera);
+          sheets.open("polity");
+          let loaded: Promise<unknown>;
+          if (pair && comparison) {
+            loaded = comparison.resume(pair);
+            initial = oldInitial;
+            readings.splice(0, readings.length, ...savedReadings);
+          } else {
+            setYear(sourceYear);
+            loaded = ready;
+          }
+          void loaded
+            .then(() => {
+              countryPanel.scrollTop = scroll;
+              const target = button.isConnected
+                ? button
+                : countryPanel.querySelector<HTMLElement>(
+                    '[data-entry="' +
+                      entry.id +
+                      '"] [data-action="' +
+                      action +
+                      '"]',
+                  );
+              (target ?? countryPanel).focus({ preventScroll: true });
+            })
+            .catch(reportError);
+        };
+      }
+      if (action === "play" && range) {
+        if (window.matchMedia(sheetQuery).matches) sheets.collapse();
+        setYear(range[0]);
+        globe.move(milestoneCamera(entry, extra.events ?? []));
+        player?.preset(range);
+      } else if (action === "compare") {
+        const years = comparisonYears(entry.event);
+        if (years) {
+          if (window.matchMedia(sheetQuery).matches) sheets.collapse();
+          comparison?.openYears(years);
+        }
+      } else if (action === "event") {
+        const e = extra.events?.find((e) => e.id === entry.event);
+        if (e) {
+          sheets.open("events");
+          eventPanel?.open(e);
+        }
+      } else if (entry.from !== null) {
+        setYear(entry.from);
+        if (action === "capital") {
+          const city = geographyData.cities.find((c) => c.id === entry.capital);
+          if (city) globe.geography.locate(city);
+          if (window.matchMedia(sheetQuery).matches) sheets.collapse();
+        }
+      }
+    };
+    void Promise.all([histories, geography])
+      .then(([rows, data]) =>
+        panel.setHistories(
+          rows,
+          (extra.events ?? []).map((e) => e.id),
+          data.cities.map((c) => c.id),
+        ),
+      )
+      .catch(reportLayerError);
+    comparison.start();
     render(currentYear);
   }
 

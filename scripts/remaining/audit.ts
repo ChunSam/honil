@@ -307,11 +307,13 @@ for (const { view, hit: h, cut, periods, count, duration } of groups.values()) {
 }
 const entries = [...pairs].sort(([a], [b]) => a - b);
 console.log({ frames: slices.length, pairs: pairs.size, changes, maximum });
-writeFileSync("docs/review/overlap-remaining.csv", csv.join("\n") + "\n");
+writeFileSync("docs/review/full-border-overlaps.csv", csv.join("\n") + "\n");
 writeFileSync(
   "src/data/slivers.json",
-  "[\n" +
-    entries.map(([a, b]) => "  [" + a + ", " + b + "]").join(",\n") +
-    "\n]\n",
+  entries.length
+    ? "[\n" +
+        entries.map(([a, b]) => "  [" + a + ", " + b + "]").join(",\n") +
+        "\n]\n"
+    : "[]\n",
 );
 writeFileSync("scripts/remaining/slivers.sha256", fingerprint(entries) + "\n");

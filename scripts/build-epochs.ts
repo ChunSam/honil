@@ -1,9 +1,8 @@
-import { restoreSharedBorders } from "./shared-borders.ts";
 import { prepareGroups, type Links } from "./groups.ts";
 import { feature } from "topojson-client";
 import type { PolityFeature } from "../src/data/loader.ts";
 import { polityId } from "./polity-id.ts";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Feature, Polygon, MultiPolygon } from "geojson";
 import mapshaper from "mapshaper";
@@ -111,7 +110,19 @@ export function epochTopology(
   };
 }
 
-async function simplify() {
+// Keep every usable contour vertex. The same global grid applies to both
+// sides of a frontier, without snapping unrelated states across centuries.
+export async function polityTopology(
+  features: ReturnType<typeof selectPolities>,
+): Promise<Topo.Topology> {
+  const output = await mapshaper.applyCommands(
+    "-i polities.geojson no-topology -o format=topojson quantization=360000001",
+    { "polities.geojson": { type: "FeatureCollection", features } },
+  );
+  return JSON.parse(output["polities.json"]);
+}
+
+async function loadPolities() {
   const path = join(
     import.meta.dirname,
     "../data-raw/cliopatria/cliopatria.geojson",
@@ -121,12 +132,7 @@ async function simplify() {
   ).features;
   const features = selectPolities(raw);
   const links = raw.map((f) => f.properties);
-  // Overlapping borders from different centuries must simplify independently.
-  const output = await mapshaper.applyCommands(
-    "-i polities.geojson no-topology -simplify 65% keep-shapes no-repair -o format=topojson quantization=100000",
-    { "polities.geojson": { type: "FeatureCollection", features } },
-  );
-  const topology: Topo.Topology = JSON.parse(output["polities.json"]);
+  const topology = await polityTopology(features);
   const layer = topology.objects.polities;
   if (
     layer.type !== "GeometryCollection" ||
@@ -135,16 +141,22 @@ async function simplify() {
       (g) => g.type !== "Polygon" && g.type !== "MultiPolygon",
     )
   ) {
-    throw new Error("Simplification lost polity geometry");
+    throw new Error("Conversion lost polity geometry");
   }
-  restoreSharedBorders(topology, layer.geometries as Shape[], raw);
   return { topology, links, shapes: layer.geometries as Shape[] };
 }
 
+// Other generators own land, coast tiles and seas under the same directory.
+export function obsoleteEpochs(files: string[], epochs: { file: string }[]) {
+  const active = new Set(epochs.map((epoch) => epoch.file));
+  return files.filter(
+    (file) => /^-?\d+\.topojson$/.test(file) && !active.has(file),
+  );
+}
+
 async function main() {
-  const { topology, shapes, links } = await simplify();
+  const { topology, shapes, links } = await loadPolities();
   const output = join(import.meta.dirname, "../public/data/base");
-  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   const epochs = [];
   const sizes = [];
@@ -176,6 +188,8 @@ async function main() {
     sizes.push(Buffer.byteLength(json));
   }
   await writeFile(join(output, "epochs.json"), JSON.stringify(epochs));
+  for (const file of obsoleteEpochs(await readdir(output), epochs))
+    await unlink(join(output, file));
   sizes.sort((a, b) => a - b);
   const total = sizes.reduce((sum, size) => sum + size, 0);
   const n = sizes.length;

@@ -29,6 +29,7 @@ type Polity = Partial<
 > & {
   // Zero-based row in the pinned source, before filtering RELATION records.
   row?: number;
+  ryukyuOffset?: number;
   // Empty means fully covered. An absent residual means the cut failed.
   group?: { members: number[]; residual?: MultiPolygon["coordinates"] };
   parents?: PolityFeature[];
@@ -49,6 +50,9 @@ type Polity = Partial<
   source?: "overlay" | "cliopatria";
   reviewed?: boolean;
   overlayId?: string;
+  islandSupplement?: boolean;
+  landContour?: boolean;
+  coastParents?: Position[][];
   originalName?: string;
 };
 export type PolityTopology = Topology<{ polities: GeometryCollection<Polity> }>;
@@ -114,16 +118,28 @@ export function loadEpochs() {
   ));
 }
 
+// Bound decoded data while preserving in-flight deduplication during rapid seeks.
+const pendingEpochs = new Map<string, Promise<PolityFeature[]>>();
 export function loadEpoch({ file }: EpochEntry) {
   const cached = cache.get(file);
-  if (cached) return cached;
-  const request = fetchData<PolityTopology>(`base/${file}`)
+  if (cached) {
+    cache.delete(file);
+    cache.set(file, cached);
+    return cached;
+  }
+  const loading = pendingEpochs.get(file);
+  if (loading) return loading;
+  const request: Promise<PolityFeature[]> = fetchData<PolityTopology>(
+    `base/${file}`,
+  )
     .then(toPolities)
-    .catch((error) => {
-      cache.delete(file);
-      throw error;
-    });
-  cache.set(file, request);
+    .then((rows) => {
+      cache.set(file, request);
+      if (cache.size > 12) cache.delete(cache.keys().next().value!);
+      return rows;
+    })
+    .finally(() => pendingEpochs.delete(file));
+  pendingEpochs.set(file, request);
   return request;
 }
 
@@ -216,4 +232,7 @@ export async function loadGeography() {
       throw Error("Invalid geography period");
   }
   return data;
+}
+export function loadHistories() {
+  return fetchData<import("./history").Milestone[]>("histories.json");
 }

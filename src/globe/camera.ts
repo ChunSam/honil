@@ -42,6 +42,11 @@ export function eventCamera({ lat, lng }: Location, altitude: number) {
   return clampCamera({ lat, lng, altitude });
 }
 
+// Show the region around an event when arriving from a country history.
+export function historyCamera(location: Location) {
+  return formatCamera(eventCamera(location, 0.2));
+}
+
 export function formatCamera({
   lat,
   lng,

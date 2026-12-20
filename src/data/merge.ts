@@ -1,3 +1,14 @@
+import { divideRyukyu, ryukyuRule } from "./ryukyu.ts";
+import { markPockets, pocketVersions } from "./coastal-pockets.ts";
+import { peninsulaVersions } from "./peninsula.ts";
+import {
+  islandVersions,
+  keepVertices,
+  markOuterIslands,
+  markRomanIslands,
+  markEasternIslands,
+} from "./roman-islands.ts";
+import { contactVersions, markDisplayCuts } from "./display-cuts.ts";
 import slivers from "./slivers.json" with { type: "json" };
 import { visibleGroups } from "./groups.ts";
 import clipping from "polygon-clipping";
@@ -32,7 +43,7 @@ export type OverlayFeature = Feature<
     | "segments"
     | "polityFrom"
     | "polityTo"
-  >
+  > & { anchors?: { kind: string; layer?: string }[] }
 >;
 
 export function runtimeOverlays(features: OverlayFeature[], dev: boolean) {
@@ -229,10 +240,29 @@ function relabel(
     : [feature];
 }
 
+// Retain the input for display fitting. Applying the southern buffer before
+// fitting would disable smoothing along the entire shared northern frontier.
+const southernMasks = new WeakMap<
+  PolityFeature["properties"],
+  { row: PolityFeature; mask: Polygon; p: Recipe }
+>();
+export function southernMask(f: PolityFeature) {
+  return southernMasks.get(f.properties);
+}
+export function clipSouthernDisplay(
+  f: PolityFeature,
+  source: NonNullable<ReturnType<typeof southernMask>>,
+) {
+  const parts = subtractMask(f, source.mask, source.p, false);
+  if (parts.length !== 1)
+    throw new Error("Southern buffer removed the entire polity");
+  return parts[0];
+}
 function subtractMask(
   row: PolityFeature,
   mask: Polygon,
   p: Recipe,
+  logical = true,
 ): PolityFeature[] {
   const b = row.properties;
   const parts = wind(
@@ -248,6 +278,15 @@ function subtractMask(
     row.geometry.type === "Polygon"
       ? row.geometry.coordinates
       : row.geometry.coordinates.flat();
+  if (!logical) {
+    for (const part of parts)
+      for (const [i, r] of part.entries()) {
+        part[i] = original.reduce<clipping.Ring>(
+          (ring, source) => keepVertices(ring, source as clipping.Ring),
+          r,
+        );
+      }
+  }
   const edges = new Set(
     original.flatMap((r) =>
       r.slice(1).map((v, i) => JSON.stringify([r[i], v])),
@@ -257,28 +296,29 @@ function subtractMask(
     parts,
     (a, b) => !edges.has(JSON.stringify([a, b])),
   );
-  return [
-    {
-      ...row,
-      geometry,
-      properties: {
-        ...b,
-        source: "overlay",
-        clipOnly: true,
-        from: Math.max(p.from, b.from),
-        to: Math.min(p.to, b.to),
-        overlayId: JSON.stringify([p.id, b.id, b.from, b.to]),
-        theory: p.theory,
-        reviewed: p.reviewed,
-        confidence: p.confidence,
-        note_ko: p.note_ko,
-        sources: p.sources,
-        unsupportedShare: p.unsupportedShare,
-        supportedSegments,
-        unsupportedSegments,
-      },
+  const result: PolityFeature = {
+    ...row,
+    geometry,
+    properties: {
+      ...b,
+      source: "overlay",
+      clipOnly: true,
+      from: Math.max(p.from, b.from),
+      to: Math.min(p.to, b.to),
+      overlayId: JSON.stringify([p.id, b.id, b.from, b.to]),
+      theory: p.theory,
+      reviewed: p.reviewed,
+      confidence: p.confidence,
+      note_ko: p.note_ko,
+      sources: p.sources,
+      unsupportedShare: p.unsupportedShare,
+      supportedSegments,
+      unsupportedSegments,
     },
-  ];
+  };
+  if (logical && p.id === "goguryeo-south-han")
+    southernMasks.set(result.properties, { row, mask, p });
+  return [result];
 }
 
 export function splitEdges<T extends number[]>(ring: T[], points: T[]) {
@@ -329,12 +369,35 @@ function outline(
   return { supportedSegments, unsupportedSegments };
 }
 
+// A coastal union can bury a previously inherited edge. Restrict the
+// solid stroke to the new exterior without restroking an overlay cut.
+export function fittedBaseSegments(
+  geometry: Area,
+  inherited: number[][][],
+  masks: number[][][],
+) {
+  const key = (a: number[], b: number[]) =>
+    [a.join(), b.join()].sort().join("|");
+  const edges = new Set(
+    inherited.flatMap((path) => path.slice(1).map((b, i) => key(path[i], b))),
+  );
+  return outline(
+    partsOf(geometry),
+    (a, b) =>
+      !edges.has(key(a, b)) && !covers(masks, a, b) && !covers(inherited, a, b),
+  ).supportedSegments;
+}
+
 function overlayProperties(
   p: Recipe,
   span?: PolityFeature["properties"],
 ): PolityFeature["properties"] {
   return {
     source: "overlay",
+    ...(p.anchors?.[0]?.kind === "island" ? { islandSupplement: true } : {}),
+    ...(p.anchors?.[0]?.kind === "island" && p.anchors[0].layer === "land"
+      ? { landContour: true }
+      : {}),
     reviewed: p.reviewed,
     note_ko: p.note_ko,
     confidence: p.confidence,
@@ -429,9 +492,19 @@ function preferOverlays(rows: PolityFeature[]) {
       return true;
     });
     if (!masks.length) return [row];
-    const parts = wind(
-      clipping.difference(original, ...masks.map((m) => m.parts)),
-    );
+    // A coastline supplement must preserve the shared vertices of distant
+    // frontiers. Clipping a full multi-polygon drops collinear junctions.
+    const cuts = masks.map((m) => m.parts);
+    const parts = masks.every(({ f }) => f.properties.islandSupplement)
+      ? original.flatMap((part) => {
+          if (!cuts.some((cut) => clipping.intersection(part, cut).length))
+            return [part];
+          const points = part.flat();
+          return wind(clipping.difference(part, ...cuts)).map((poly) =>
+            poly.map((ring) => splitEdges(ring, points)),
+          );
+        })
+      : wind(clipping.difference(original, ...cuts));
     if (!parts.length) return [];
     // Let the overlay alone stroke the cut, preserving its exact dash phase,
     // confidence and review colour. Keep partial inherited edges solid.
@@ -440,7 +513,7 @@ function preferOverlays(rows: PolityFeature[]) {
     // identify and hide their internal boundaries.
     const samePolity = masks.every(
       ({ f }) =>
-        f.properties.relabel &&
+        (f.properties.relabel || f.properties.islandSupplement) &&
         f.properties.wikidata &&
         f.properties.wikidata === row.properties.wikidata,
     );
@@ -459,6 +532,9 @@ function preferOverlays(rows: PolityFeature[]) {
         properties: {
           ...row.properties,
           baseSegments,
+          ...(samePolity && masks.some(({ f }) => f.properties.landContour)
+            ? { coastParents: inherited }
+            : {}),
           overlaps: notes.get(row),
         },
       },
@@ -473,7 +549,9 @@ function preferOverlays(rows: PolityFeature[]) {
 
 // Pinned source indices [trim, retain]. The overlap lies entirely inside
 // the retained raw polygon. Recheck scripts/remaining on any data change.
-const borders = new Map(slivers.map(([trim, retain]) => [trim, retain]));
+const borders = new Map<number, number>(
+  (slivers as number[][]).map(([trim, retain]) => [trim, retain]),
+);
 
 export function restoreBorders(
   rows: PolityFeature[],
@@ -507,8 +585,76 @@ export function restoreBorders(
   return result;
 }
 
+export function displayVersions(
+  overlays: OverlayFeature[],
+  year: number,
+  theories: TheoryIds,
+) {
+  const query = import.meta.env?.DEV
+    ? new URLSearchParams(globalThis.location?.search)
+    : undefined;
+  return [
+    ...activeOverlays(overlays, year, theories).map((f) =>
+      recipeVersion(f.properties, year),
+    ),
+    ...[ryukyuRule(year, query?.has("ryukyuPreview"))].flatMap((r) =>
+      r ? [r.id] : [],
+    ),
+    ...contactVersions(year, query?.has("southPreview")),
+    ...pocketVersions(year),
+    ...peninsulaVersions(year),
+    ...islandVersions(
+      year,
+      query?.has("romanPreview") || query?.has("easternPreview"),
+    ),
+  ];
+}
+
+export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
+  return markOuterIslands(
+    divideRyukyu(
+      mergeYear(...args),
+      args[2],
+      import.meta.env?.DEV &&
+        new URLSearchParams(globalThis.location?.search).has("ryukyuPreview"),
+    ),
+    args[2],
+    import.meta.env?.DEV &&
+      new URLSearchParams(globalThis.location?.search).has("easternPreview"),
+  );
+}
+
 export function mergeYear(...args: Parameters<typeof mergeFills>) {
-  return restoreBorders(mergeFills(...args));
+  return mergeWithPockets(undefined, ...args);
+}
+export function mergeWithPockets(
+  draft: boolean | undefined,
+  ...args: Parameters<typeof mergeFills>
+) {
+  const original = restoreBorders(mergeFills(...args));
+  return markEasternIslands(
+    markRomanIslands(
+      markPockets(
+        markDisplayCuts(
+          original,
+          args[2],
+          import.meta.env?.DEV &&
+            new URLSearchParams(globalThis.location?.search).has(
+              "southPreview",
+            ),
+        ),
+        original,
+        args[2],
+        draft,
+      ),
+      args[2],
+      import.meta.env?.DEV &&
+        new URLSearchParams(globalThis.location?.search).has("romanPreview"),
+    ),
+    args[2],
+    import.meta.env?.DEV &&
+      new URLSearchParams(globalThis.location?.search).has("easternPreview"),
+  );
 }
 
 export function mergeFills(

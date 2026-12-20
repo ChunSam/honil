@@ -171,7 +171,7 @@ ${credits}</svg>`;
 
 const credits = `<g font-size="12">
 <text x="16" y="665">세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 <a href="https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256">Cliopatria v0.2.2</a>(<a href="https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/README.md">Seshat Global History Databank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)를 사용했습니다.</text>
-<text x="16" y="686">혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. <a href="https://zenodo.org/records/24518977">자료 인용 정보</a> · <a href="https://doi.org/10.1038/s41597-025-04516-9">연구 논문</a></text>
+<text x="16" y="686">혼일은 원본 경계의 굴곡을 유지하고 시기별로 나누어 TopoJSON으로 변환했습니다. <a href="https://zenodo.org/records/24518977">자료 인용 정보</a> · <a href="https://doi.org/10.1038/s41597-025-04516-9">연구 논문</a></text>
 <text x="16" y="707">자연 지형은 <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>(CC0)를 사용했습니다.</text>
 <text x="16" y="728">비교 대상의 경계선을 골라 등거리 원통 도법으로 표시했습니다. 혼일 (Honil), CC BY 4.0, https://github.com/ChunSam/honil</text>
 </g>`;

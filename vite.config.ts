@@ -1,6 +1,39 @@
+import { readFileSync } from "node:fs";
+import { reviewedIslands } from "./scripts/reviewed-islands.ts";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  plugins: [
+    {
+      name: "reviewed-islands",
+      apply: "build",
+      enforce: "pre",
+      load(id) {
+        if (/\/data-src\/display-(cuts|omissions)\.json$/.test(id))
+          return JSON.stringify(
+            JSON.parse(readFileSync(id, "utf8")).filter(
+              (r: { reviewed: boolean }) => r.reviewed === true,
+            ),
+          );
+        if (
+          id.endsWith("/data-src/european-contacts.json") ||
+          id.endsWith("/data-src/coastal-pockets.json") ||
+          id.endsWith("/data-src/medieval-italian-peninsula.json") ||
+          id.endsWith("/data-src/iberian-peninsula.json") ||
+          id.endsWith("/data-src/italian-peninsula.json") ||
+          id.endsWith("/data-src/medieval-anatolian-peninsula.json") ||
+          id.endsWith("/data-src/anatolian-peninsula.json")
+        )
+          return JSON.stringify(
+            reviewedIslands(JSON.parse(readFileSync(id, "utf8"))),
+          );
+        if (!/\/data-src\/[a-z0-9-]+-islands\.json$/.test(id)) return null;
+        return JSON.stringify(
+          reviewedIslands(JSON.parse(readFileSync(id, "utf8"))),
+        );
+      },
+    },
+  ],
   base: process.env.BASE_PATH ?? "/",
   // The packaged WebGPU module alone minifies to 720 kB. Use the matching
   // source entries together so both renderers share one Three.js core.

@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "nanyue-204-bce-lantau",
+    "wikidata": "Q827040",
+    "name_ko": "남월",
+    "name_en": "Nanyue",
+    "from": -204,
+    "to": -112,
+    "replaces": [],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "기원전 204년부터 기원전 112년까지 홍콩 일대의 판위현 소속 기록과 기존 지도에 따라 란타우섬을 남월의 영역으로 표시했어요. 현대 육지 윤곽을 사용해 당시 해안과 차이가 있어요.",
+    "sources": [
+      {
+        "title": "香港志 · 總述 · 大事記, 公元前214年、204年、111年",
+        "url": "https://www.chunghwabook.com.hk/upload/files/2022/11_04/f463b8a4f47c6200ba4cce4e371aa0f7.pdf#page=10",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Natural Earth · 1:10m Land",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+        "license": "Public domain"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "island",
+        "name_ko": "란타우섬",
+        "source": "https://www.chunghwabook.com.hk/upload/files/2022/11_04/f463b8a4f47c6200ba4cce4e371aa0f7.pdf#page=10",
+        "index": 1371,
+        "sha256": "14b8a232ab506c84b8fb5b3d221f38aa1369a7ffd52449b9bc1eb5d04724f1ea",
+        "layer": "land"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "란타우섬 해안",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson"
+      }
+    ]
+  }
+}

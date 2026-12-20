@@ -67,6 +67,14 @@ const place = z.object({
 const anchors = z
   .array(
     z.discriminatedUnion("kind", [
+      z.object({
+        kind: z.literal("island"),
+        layer: z.literal("land").optional(),
+        name_ko: text,
+        source: url,
+        index: z.int().nonnegative(),
+        sha256: z.string().regex(/^[a-f0-9]{64}$/),
+      }),
       place.extend({ includeIsland: z.literal(true).optional() }),
       z.object({
         kind: z.literal("river"),

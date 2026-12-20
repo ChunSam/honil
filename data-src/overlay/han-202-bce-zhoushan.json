@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "han-202-bce-zhoushan",
+    "wikidata": "Q7209",
+    "name_ko": "한나라",
+    "name_en": "Han Dynasty",
+    "from": -202,
+    "to": -1,
+    "replaces": [],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "기원전 202년부터 기원전 1년까지 기존 지도에서 한나라에 속한 저우산 본섬의 윤곽을 현대 해안선에 맞췄어요. 당시 해안선의 정확한 위치는 알 수 없어요.",
+    "sources": [
+      {
+        "title": "舟山年鉴（2022）· 市情综述 · 历史沿革, p. 25",
+        "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/4nj-1-2/%E8%88%9F%E5%B1%B1%E5%B9%B4%E9%89%B4%EF%BC%882022%EF%BC%89.pdf#page=68",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Natural Earth · 1:10m Coastline",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson",
+        "license": "Public domain"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "island",
+        "name_ko": "저우산 본섬",
+        "source": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/4nj-1-2/%E8%88%9F%E5%B1%B1%E5%B9%B4%E9%89%B4%EF%BC%882022%EF%BC%89.pdf#page=68",
+        "index": 1742,
+        "sha256": "ab8294652372bb2a5c6230b99937baaadc9d6dfac49c07bff32d94aea8ea88cf"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "저우산 본섬 해안",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      }
+    ]
+  }
+}

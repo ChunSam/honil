@@ -1,6 +1,15 @@
+import { displayKeys } from "./border-display";
 import type { PolityFeature } from "../data/loader";
 
 export function materialKey(p: PolityFeature["properties"]) {
+  // The two contemporary Kushan records share a colour but have separate panels.
+  if (
+    !p.group &&
+    p.source === "cliopatria" &&
+    p.id === "Q25979" &&
+    (p.row === 1279 || p.row === 1284)
+  )
+    return "kushan:" + p.row;
   return p.group ? "group:" + p.id : p.id;
 }
 
@@ -11,7 +20,7 @@ export function createPolityReuse() {
     const current = new Map<string, PolityFeature[]>();
     const used = new Set<PolityFeature>();
     const result = features.map((feature) => {
-      // build-epochs simplifies all rows once and only reindexes arcs per epoch,
+      // build-epochs encodes all rows once and only reindexes arcs per epoch,
       // so the same Cliopatria row has identical geometry across epochs.
       const {
         id,
@@ -39,6 +48,7 @@ export function createPolityReuse() {
       const matches = current.get(key) ?? [];
       let match = previous.get(key)?.[matches.length] ?? feature;
       // A cached input can itself have been reused for an earlier duplicate.
+      if (displayKeys.get(match) !== displayKeys.get(feature)) match = feature;
       if (used.has(match)) {
         match = {
           type: "Feature",

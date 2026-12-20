@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "austria-1815-hvar",
+    "wikidata": "Q131964",
+    "name_ko": "오스트리아 제국",
+    "name_en": "Austrian Empire",
+    "from": 1815,
+    "to": 1819,
+    "replaces": [],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "흐바르섬은 1815년부터 1819년까지 오스트리아 제국의 통치를 받았어요. 섬 모양은 현대 해안선을 기준으로 표시했어요.",
+    "sources": [
+      {
+        "title": "Hrvatska enciklopedija · Hvar",
+        "url": "https://www.enciklopedija.hr/clanak/hvar-otok",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Natural Earth · 1:10m Coastline",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson",
+        "license": "Public domain"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "island",
+        "name_ko": "흐바르섬",
+        "source": "https://www.enciklopedija.hr/clanak/hvar-otok",
+        "index": 1214,
+        "sha256": "22bca23ae13ef5d2b7d58efeea0834c8b4309201a3350e8c3d000c055aabf667"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "흐바르섬 해안",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      }
+    ]
+  }
+}

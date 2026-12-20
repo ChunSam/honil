@@ -1,3 +1,4 @@
+import { regionalAccount } from "../data/history";
 import { profileFor } from "../data/profiles";
 import { displayName, type Names } from "../data/names";
 import type { PolityFeature } from "../data/loader";
@@ -11,7 +12,18 @@ export function selectionInEpoch(selected: Row | null, rows: Row[]) {
     (row) => row.id === selected.id && !!row.group === !!selected.group,
   );
 
-  const same = matches.find(
+  const profile = profileFor(selected.id);
+  if (!matches.length && profile && !selected.group) {
+    const alias = rows.find((r) => !r.group && profileFor(r.id) === profile);
+    if (alias) return { row: alias, present: true };
+  }
+  if (selected.overlayId) {
+    const exact = matches.find((row) => row.overlayId === selected.overlayId);
+    if (exact) return { row: exact, present: true };
+  }
+  const general = matches.filter((row) => !regionalAccount(row));
+  const choices = general.length ? general : matches;
+  const same = choices.find(
     (row) =>
       row.name === selected.name &&
       row.from === selected.from &&
@@ -20,21 +32,24 @@ export function selectionInEpoch(selected: Row | null, rows: Row[]) {
   return {
     row:
       same ??
-      matches.find((r) => r.name === selected.name) ??
-      matches[0] ??
+      choices.find((r) => r.name === selected.name) ??
+      choices[0] ??
       selected,
     present: matches.length > 0,
   };
 }
 
 export function spanText(row: Row) {
+  const hasProfile = !!profileFor(row.id);
+  const boundary =
+    hasProfile && row.source === "overlay" ? "혼일 보완 경계" : "이 경계";
   const gap =
     row.id === "Q28208" && row.polityFrom === 922 && row.polityTo === 1394
       ? " (1260년 ~ 1362년에는 고려가 별도로 표시되지 않습니다.)"
       : "";
   return {
-    lifespan: `${profileFor(row.id) ? "지도 자료 범위" : "존속 기간"}: ${formatYear(row.polityFrom)} ~ ${formatYear(row.polityTo)}${gap}`,
-    border: `이 경계: ${formatYear(row.from)} ~ ${formatYear(row.to)}`,
+    lifespan: `${row.id === "Q28025" ? "지도 자료 범위" : hasProfile ? "기본 지도 자료 범위" : "존속 기간"}: ${formatYear(row.polityFrom)} ~ ${formatYear(row.polityTo)}${gap}`,
+    border: `${boundary}: ${formatYear(row.from)} ~ ${formatYear(row.to)}`,
   };
 }
 

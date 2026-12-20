@@ -39,7 +39,31 @@
           </p>
           <button type="button" aria-label="안내 닫기">×</button>
         </aside>
+        <button class="history-back" hidden>← 원래 연표로</button>
+        <div class="play-bar" hidden>
+          <button class="play-edit" title="구간과 사건 설정"></button>
+          <button class="play-toggle">재생</button>
+          <button class="play-restart" aria-label="처음부터 다시 재생">
+            ↺
+          </button>
+          <select aria-label="재생 속도">
+            <option value="1">1년/초</option>
+            <option value="5">5년/초</option>
+            <option value="10">10년/초</option>
+          </select>
+          <button class="play-close" aria-label="재생 종료">×</button>
+          <div class="play-status" role="status" aria-atomic="true"></div>
+          <div class="play-events"></div>
+        </div>
+        <div class="compare-bar" hidden>
+          <button class="side-a"></button>
+          <button class="swap" aria-label="두 연도 맞바꾸기">⇄</button>
+          <button class="side-b"></button>
+          <button class="end-compare">종료</button>
+        </div>
         <div class="map-view">
+          <button class="play-open" hidden>연도 재생</button>
+          <button class="compare-open" hidden>연도 비교</button>
           <button
             hidden
             type="button"
@@ -83,6 +107,7 @@
         </svg>
       </button>
       <section class="side-panel" id="side-panel" aria-label="설명">
+        <div class="side-caption" hidden></div>
         <div class="panel-bar">
           <div class="tabs" role="tablist" aria-label="설명 종류">
             <button
@@ -183,6 +208,7 @@
               <p class="border"></p>
               <p role="status"></p>
               <div class="evidence"></div>
+              <section class="chronology" hidden></section>
             </article>
           </div>
           <div
@@ -212,7 +238,7 @@
           <span></span> <small>연도 입력</small>
         </button>
         <button class="year-next" aria-label="1년 후">+</button>
-        <output class="visually-hidden" for="year"></output>
+        <output class="visually-hidden" for="year" aria-live="off"></output>
         <form class="year-form" id="year-form" novalidate hidden>
           <select aria-label="기원전 또는 서기">
             <option value="bce">기원전</option>
@@ -284,6 +310,14 @@
             <h3 id="geo-hits-title">지명·교역로 · 지도에서 보기</h3>
             <ul></ul>
           </section>
+          <section
+            class="history-hits"
+            hidden
+            aria-labelledby="history-hits-title"
+          >
+            <h3 id="history-hits-title">모든 연도의 나라 역사</h3>
+            <ul></ul>
+          </section>
           <section class="event-hits" aria-labelledby="event-hits-title">
             <h3 id="event-hits-title">모든 연도의 사건</h3>
             <ul></ul>
@@ -329,6 +363,39 @@
             긴 설명 창에서는 ↑↓와 Page Up/Down으로 글을 넘기고, ←→로 연도를
             바꿔요. 사건·나라·학설 비교 단추에서는 ←→로 종류를 바꿔요.
           </p>
+          <h3>나라 연표</h3>
+          <p>
+            ‘나라·사건·지명’에 나라 이름을 입력하고 ‘모든 연도의 나라 역사’에서
+            골라 보세요. 지도에 표시되지 않는 시기에도 연표를 읽을 수 있어요.
+            연표에서 사건이나 수도 위치를 살펴본 뒤 ‘원래 연표로’를 누르면 처음
+            읽던 곳으로 돌아가요.
+          </p>
+          <p>
+            연표에서 비교를 열면 해당 사건의 위치를 보여 줘요. ‘재생 준비’를
+            누르면 구간의 첫해로 이동하고, 연결된 사건이 있으면 그 위치도 보여
+            줘요. ‘재생’을 눌러야 시작돼요. 비교 중에는 비교를 종료한 뒤 재생할
+            수 있어요.
+          </p>
+          <h3>연도 재생</h3>
+          <p>
+            ‘연도 재생’에서 시작과 끝을 정하고, 멈춰 볼 사건을 선택하세요.
+            구간을 설정한 뒤 ‘재생’을 누르면 지도가 바뀌어요. 속도는 초당 1년,
+            5년, 10년 중에서 고를 수 있어요.
+          </p>
+          <p>
+            사건 제목을 눌러 출처를 읽고 ‘계속’을 누르세요. 검색이나 연도 비교를
+            열면 재생이 멈춰요. 구간 표시를 눌러 범위를 바꿀 수 있어요.
+          </p>
+          <h3>연도 비교</h3>
+          <p>
+            ‘연도 비교’를 누르고 A나 B를 골라 연도를 바꿔 보세요. 두 지도가 함께
+            움직여요. 화면이 좁으면 A와 B를 번갈아 볼 수 있어요. ⇄로 순서를
+            바꾸고 ‘종료’를 누르면 원래 시점으로 돌아와요.
+          </p>
+          <p>
+            475년과 476년, 1391년과 1392년은 ‘비교 근거’를 열어 사건과 출처를
+            확인할 수 있어요.
+          </p>
           <h3>지도 표시</h3>
           <p>
             확대하면 하천과 수도(★)가 보여요. 주요 도시(●)를 켜고 더 확대하면
@@ -359,59 +426,61 @@
             <h2 id="layers-heading">지도 표시</h2>
             <button aria-label="닫기">×</button>
           </header>
-          <label
-            >강·하천<select name="rivers">
-              <option value="auto">확대하면 표시</option>
-              <option value="on">표시</option>
-              <option value="off">숨김</option>
-            </select></label
-          ><label
-            >★ 수도<select name="capitals">
-              <option value="auto">확대하면 표시</option>
-              <option value="on">표시</option>
-              <option value="off">숨김</option>
-            </select></label
-          ><label
-            >● 주요 도시<select name="cities">
-              <option value="on">표시</option>
-              <option value="off">숨김</option>
-            </select></label
-          ><label
-            >바다 이름<select name="seas">
-              <option value="on">표시</option>
-              <option value="off">숨김</option>
-            </select></label
-          ><label
-            >지명 기준<select name="names">
-              <option value="past">당시 지명</option>
-              <option value="modern">현대 지명</option>
-            </select></label
-          >
-          <label
-            >지형<select name="terrain">
-              <option value="off">숨김</option>
-              <option value="on">표시</option>
-            </select></label
-          >
-          <p>
-            문경새재 일대의 현대 지형을 음영으로 표시합니다.
-            <span role="status" class="terrain-status"></span>
-          </p>
-          <label
-            >교역로<select name="routes">
-              <option value="off">숨김</option>
-              <option value="all">모두 표시</option>
-              <option value="land">육로만</option>
-              <option value="sea">해로만</option>
-            </select></label
-          >
-          <p>
-            영남대로(1894~1895년 자료)와 신안선(1323년)을 해당 연도에
-            표시합니다.
-          </p>
-          <p class="river-note" hidden>
-            현대 하천을 기준으로 표시하며, 과거 물길과 다를 수 있습니다.
-          </p>
+          <div class="layer-options">
+            <label
+              >강·하천<select name="rivers">
+                <option value="auto">확대하면 표시</option>
+                <option value="on">표시</option>
+                <option value="off">숨김</option>
+              </select></label
+            ><label
+              >★ 수도<select name="capitals">
+                <option value="auto">확대하면 표시</option>
+                <option value="on">표시</option>
+                <option value="off">숨김</option>
+              </select></label
+            ><label
+              >● 주요 도시<select name="cities">
+                <option value="on">표시</option>
+                <option value="off">숨김</option>
+              </select></label
+            ><label
+              >바다 이름<select name="seas">
+                <option value="on">표시</option>
+                <option value="off">숨김</option>
+              </select></label
+            ><label
+              >지명 기준<select name="names">
+                <option value="past">당시 지명</option>
+                <option value="modern">현대 지명</option>
+              </select></label
+            >
+            <label
+              >지형<select name="terrain">
+                <option value="off">숨김</option>
+                <option value="on">표시</option>
+              </select></label
+            >
+            <p>
+              문경새재 일대의 현대 지형을 음영으로 표시합니다.
+              <span role="status" class="terrain-status"></span>
+            </p>
+            <label
+              >교역로<select name="routes">
+                <option value="off">숨김</option>
+                <option value="all">모두 표시</option>
+                <option value="land">육로만</option>
+                <option value="sea">해로만</option>
+              </select></label
+            >
+            <p>
+              영남대로(1894~1895년 자료)와 신안선(1323년)을 해당 연도에
+              표시합니다.
+            </p>
+            <p class="river-note" hidden>
+              현대 하천을 기준으로 표시하며, 과거 물길과 다를 수 있습니다.
+            </p>
+          </div>
           <footer>
             <button type="button">초기화</button><button>완료</button>
           </footer>
@@ -425,6 +494,42 @@
           <button aria-label="지도로 돌아가기">×</button>
         </header>
         <section></section>
+      </div>
+    </dialog>
+    <dialog class="play-settings" aria-labelledby="play-heading">
+      <div>
+        <header>
+          <h2 id="play-heading">연도 재생</h2>
+          <button aria-label="닫기">×</button>
+        </header>
+        <form>
+          <div>
+            시작<select class="era" aria-label="시작 시대">
+              <option value="bce">기원전</option>
+              <option value="ce">서기</option></select
+            ><input
+              inputmode="numeric"
+              aria-label="시작 연도"
+              maxlength="4"
+            />년
+          </div>
+          <div>
+            끝<select class="era" aria-label="끝 시대">
+              <option value="bce">기원전</option>
+              <option value="ce">서기</option></select
+            ><input inputmode="numeric" aria-label="끝 연도" maxlength="4" />년
+          </div>
+          <label
+            >사건에서 멈추기<select class="stop-mode">
+              <option value="none">멈추지 않음</option>
+              <option value="all">모든 사건</option>
+              <option value="some">직접 선택</option>
+            </select></label
+          >
+          <div class="stop-choices" hidden></div>
+          <p role="alert"></p>
+          <button type="submit">구간 설정</button>
+        </form>
       </div>
     </dialog>
     <script type="module" src="./src/main.ts"></script>

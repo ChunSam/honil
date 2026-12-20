@@ -21,7 +21,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test
       # Fails on purpose while a PR still waits for the human reviewer.
       - run: npm run validate:reviews
       - uses: actions/cache@v6
@@ -31,12 +30,84 @@ jobs:
           restore-keys: |
             raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/relief.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-
       - run: npm run build:data
+      - run: npm test
+      - run: npm run audit:borders
+      - run: npm run audit:inventory
+      - run: node scripts/boundaries/east-ce-check.ts
+      - run: node scripts/boundaries/east-ce-check.ts --medieval
+      - run: node scripts/boundaries/east-ce-check.ts --jeju
+      - run: node scripts/boundaries/east-ce-check.ts --lantau
+      - run: node scripts/boundaries/east-ce-check.ts --medieval-dongshan
+      - run: node scripts/boundaries/east-ce-check.ts --awaji
+      - run: node scripts/boundaries/east-ce-check.ts --yashiro
+      - run: node scripts/boundaries/east-ce-check.ts --kyushu
+      - run: node scripts/boundaries/archipelago-check.mjs
+      - run: node scripts/boundaries/archipelago-check.mjs --offshore
+      - run: node scripts/boundaries/archipelago-check.mjs --goryeo
+      - run: node scripts/boundaries/east-ce-check.ts --geoje
+      - run: node scripts/boundaries/east-ce-check.ts --namhae
+      - run: node scripts/boundaries/east-ce-check.ts --jindo
+      - run: node scripts/boundaries/east-ce-check.ts --ganghwa
+      - run: node scripts/boundaries/east-ce-check.ts --dongshan
+      - run: node scripts/boundaries/east-ce-check.ts --lanka
+      - run: node scripts/boundaries/mediterranean-check.mjs
+      - run: node scripts/boundaries/mediterranean-check.mjs --aegean
+      - run: node scripts/boundaries/mediterranean-check.mjs --italian
+      - run: node scripts/boundaries/peninsula-check.mjs
+      - run: node scripts/boundaries/mediterranean-check.mjs --greek
+      - run: node scripts/boundaries/maltese-check.mjs
+      - run: node scripts/boundaries/maltese-check.mjs --tunisia
+      - run: node scripts/boundaries/burgundy-preview.mjs
+      - run: npm run audit:baseline
+      - run: npm run audit:evidence
+      - run: npm run audit:graph
+      - run: npm run audit:control
+      - run: npm run audit:batches
+      - run: npm run audit:east-bce
+      - run: npm run audit:reverse
+      - run: node scripts/boundaries/zhoushan.ts
+      - run: node scripts/boundaries/lantau.ts
+      - run: npm run audit:coast-review
+      - run: npm run audit:patches
+      - run: npm run audit:disposition
+      - run: npm run audit:frontiers
+      - run: npm run audit:islands
+      - run: npm run audit:views
+      - run: npm run audit:sea-bce
+      - run: npm run audit:sea-frontiers
+      - run: npm run audit:sea-islands
+      - run: npm run audit:sea-views
+      - run: npm run audit:south-bce
+      - run: npm run audit:south-check
+      - run: npm run audit:south-frontiers
+      - run: npm run audit:south-islands
+      - run: npm run audit:south-views
+      - run: npm run audit:central-bce
+      - run: node scripts/boundaries/regional-frontiers.ts --batch=0,3
+      - run: node scripts/boundaries/central-check.ts
+      - run: node scripts/boundaries/regional-islands.ts --batch=0,3
+      - run: node scripts/boundaries/regional-views.ts --batch=0,3
+      - run: npm run audit:west-bce
+      - run: npm run audit:west-check
+      - run: node scripts/boundaries/regional-frontiers.ts --batch=0,4
+      - run: node scripts/boundaries/crimea-check.ts
+      - run: node scripts/boundaries/regional-islands.ts --batch=0,4
+      - run: node scripts/boundaries/regional-views.ts --batch=0,4
+      - run: node scripts/boundaries/roman-check.ts
+      - run: node scripts/boundaries/eastern-check.ts
+      - run: node scripts/boundaries/europe.ts
+      - run: npm test -- tests/boundary-graph.test.ts tests/shared-borders.test.ts
       - run: npm test -- tests/remaining.test.ts
       - run: npm run validate:overlay
       - run: npm run validate:events
+      - run: npm run validate:histories
       - run: npm run build
         env:
           BASE_PATH: /honil/
+      - run: node scripts/boundaries/check-release-islands.ts
+      - run: node scripts/boundaries/yan-preview.mjs
+      - run: node scripts/boundaries/south-ce-check.ts
+      - run: node scripts/boundaries/south-ce-regression.mjs
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

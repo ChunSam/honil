@@ -10,7 +10,7 @@ export function createEpochSwitcher<E extends Epoch, T>(
 ) {
   let selected: string | undefined;
   let revision = 0;
-  return async (year: number) => {
+  const select = async (year: number) => {
     const epoch = findEpoch(epochs, year);
     if (!epoch) throw new Error(`No epoch for ${year}`);
     const key = JSON.stringify([epoch.start, overlayIds(year).slice().sort()]);
@@ -34,4 +34,10 @@ export function createEpochSwitcher<E extends Epoch, T>(
       if (neighbor) void load(neighbor).catch(() => {});
     }
   };
+  return Object.assign(select, {
+    reset() {
+      selected = undefined;
+      revision++;
+    },
+  });
 }

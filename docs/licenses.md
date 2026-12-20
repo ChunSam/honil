@@ -35,7 +35,7 @@ The [Zenodo v0.2.2 record][release] also lists CC BY 4.0. Its default citation i
 
 The public-domain Natural Earth [1:10m river and lake centerlines](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson) and [1:10m coastline](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson) use the same pin as land. Each download has a separate SHA-256 pin and source record. Honil projects anchors onto these lines and extracts oriented sections. Place coordinates use Wikidata P625 (CC0). The dated response cache is `data-raw/wikidata/places.json`.
 
-Review SVGs also filter and project the simplified Cliopatria boundaries for comparison. Each SVG carries the credit, license and change notice below.
+Review SVGs also filter and project the Cliopatria boundaries for comparison. Each SVG carries the credit, license and change notice below.
 
 ## Implications for Honil
 
@@ -43,7 +43,7 @@ The [free, non-commercial MVP][plan] and future commercial use are both permitte
 
 Use this exact linked About text for the [planned transformations][plan] of [v0.2.2][release]. Update it if the inputs or processing change.
 
-> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다. 혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다. 경계를 단순화하면서 생긴 일부 겹침은 원본 경계에 맞춰 한쪽에만 표시했습니다.
+> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 원본 경계의 굴곡을 유지하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다. 혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다. 원본에서 직선으로 표현된 경계나 서로 겹치는 영토는 확대해도 남을 수 있습니다.
 >
 > 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다.
 
@@ -74,3 +74,19 @@ The river display uses the same pinned public-domain Natural Earth centerlines a
 - [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed 2026-12-16. [Provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. The [conversion](../scripts/relief.ts) pins four Korean Skadi HGT tiles and generates one shaded grayscale texture. This attribution applies to this extract only.
 - [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected modern points for [Chungju](https://www.geonames.org/1845033), [Ningbo](https://www.geonames.org/1799397/ningbo.html) and [Hakata](https://www.geonames.org/7407401/hakata-ku.html) have Korean labels and interpretation supplied by Honil.
 - [Terrain records](../data-src/landforms.json), [route records](../data-src/trade.json) and the [inventory](review/terrain-routes-inventory.md) link the Academy of Korean Studies, Korea Meteorological Administration, National Museum of Korea and a modern Mungyeong office address. Only factual reference points, original summaries and links are included. No historic maps or images are reproduced.
+
+### Southern India display intersections
+
+[Cliopatria source archive](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip) rows 509, 515, 518, 520, 599 and 663 use the same attribution and licence as the base map. The [display rules](../data-src/display-cuts.json) retain the Chera outline within overlapping fills only for the approved BCE intervals. Twelve original junctions are restored after quantization. Historical ownership remains uncertain.
+
+The same [Cliopatria archive][commit] and CC BY 4.0 terms cover rows 51, 58, 115, 116, 121, 137, 138 and 149. Display cuts preserve the Hyksos and Neo-Hittite outlines in the three approved intervals only. Quantized Tabal contacts reuse original Assyrian vertices. These adjustments do not establish historical ownership.
+
+The approved [Crimean display rules](../data-src/display-cuts.json) clip [Cliopatria][commit] row 406 against the 25 paired Greek city or colony rows named in those rules from 350 through 224 BCE. The Greek perimeter takes display priority in the overlap. Historical ownership remains uncertain. The same CC BY 4.0 attribution applies.
+
+The [Roman island rules](../data-src/roman-islands.json) use public-domain [Natural Earth 1:10m Land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson) polygons 3913–3915. The additional [Mallorca and Menorca](https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/abs/buildings-of-faith-early-christianity-in-the-countryside-of-the-balearic-islands/62F20B34CB7F13D1A09B80AC241FC089) and [Elba](https://refubium.fu-berlin.de/bitstream/handle/fub188/29757/becker_fabian_diss_iron_environment_elba.pdf?isAllowed=y&save=y&sequence=4#page=131) recipes reference polygons 3698, 3699 and 910 respectively. The display merges the pinned main islands with the listed [Cliopatria][commit] components under the base attribution. The [Sicilian provincial chronology](https://www.aegeussociety.org/wp-content/uploads/2021/12/Burgersdijk-et-al-2015-Sicily.pdf#page=92) and [Sardinia and Corsica](https://www.treccani.it/enciclopedia/sardinia-et-corsica_%28Enciclopedia-dell%27-Arte-Antica%29/) are references only. Modern coasts approximate ancient topography.
+
+The [eastern Mediterranean rules](../data-src/eastern-islands.json) use the same public-domain coast polygons 3911 and 3912. [Research references and date limits](review/boundaries/africa-coast.md) concern the political interpretation only. The modified Cliopatria components retain the attribution above.
+
+The [Malta display proposals](../data-src/malta-islands.json) use Natural Earth public-domain land component 880. The linked historical studies inform dates and attribution. The underlying Cliopatria attribution remains unchanged.
+
+The [Gozo rules](../data-src/gozo-islands.json) add Natural Earth public-domain component 3281 separately from Malta. See [Roman attribution and dates](review/boundaries/gozo.md).
