@@ -50,6 +50,10 @@ export function pieceKey(ring: number[][]) {
 }
 type Mark = { group: Group; islands: string[]; replaces: string[] };
 const marks = new WeakMap<Props, Mark[]>();
+export function copyGroupMarks(from: Props, to: Props) {
+  const list = marks.get(from);
+  if (list) marks.set(to, list);
+}
 export const groupNotes = (p: Props) =>
   (marks.get(p) ?? []).map((m) => m.group);
 
@@ -100,12 +104,8 @@ export function fillIslandGroups(rows: PolityFeature[]) {
       ...parts.filter(([ring]) => !replaced.has(pieceKey(ring))),
       ...added,
     ];
-    // Keep one feature per input row, so never empty a row.
-    if (
-      !coordinates.length ||
-      (!added.length && coordinates.length === parts.length)
-    )
-      return f;
+    // A row can end up empty, but it stays: callers pair rows by position.
+    if (!added.length && coordinates.length === parts.length) return f;
     return { ...f, geometry: { type: "MultiPolygon" as const, coordinates } };
   });
 }

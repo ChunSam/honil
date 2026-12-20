@@ -8,6 +8,7 @@ import {
   runtimeOverlays,
   type OverlayFeature,
 } from "./merge.ts";
+import { loadCoastDetours } from "./coast-detours.ts";
 import { loadIslandGroups } from "./island-groups.ts";
 import type { Names } from "./names";
 import type { Theory } from "./theories";
@@ -130,9 +131,10 @@ export function loadEpoch({ file, start, end }: EpochEntry) {
   }
   const loading = pendingEpochs.get(file);
   if (loading) return loading;
-  const groups = loadIslandGroups({ start, end }).catch((error) =>
-    console.warn("Could not load island groups", error),
-  );
+  const groups = Promise.all([
+    loadIslandGroups({ start, end }),
+    loadCoastDetours({ start, end }),
+  ]).catch((error) => console.warn("Could not load coast details", error));
   const request: Promise<PolityFeature[]> = fetchData<PolityTopology>(
     `base/${file}`,
   )

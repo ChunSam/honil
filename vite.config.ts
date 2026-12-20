@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
-import { reviewedIslands } from "./scripts/reviewed-islands.ts";
+import { reviewedGroups, reviewedIslands } from "./scripts/reviewed-islands.ts";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -27,6 +27,13 @@ export default defineConfig({
         )
           return JSON.stringify(
             reviewedIslands(JSON.parse(readFileSync(id, "utf8"))),
+          );
+        if (
+          id.endsWith("/src/data/island-groups.json") &&
+          process.env.VITE_ISLAND_PREVIEW !== "1"
+        )
+          return JSON.stringify(
+            reviewedGroups(JSON.parse(readFileSync(id, "utf8"))),
           );
         if (!/\/data-src\/[a-z0-9-]+-islands\.json$/.test(id)) return null;
         return JSON.stringify(

@@ -3,384 +3,384 @@
     "n": 1,
     "zone": "east-asia",
     "year": 1874,
-    "lat": 42.866,
-    "lng": 131.4683,
+    "lat": 43.0566,
+    "lng": 131.9146,
     "country": "Russian Empire"
   },
   {
     "n": 2,
     "zone": "southeast-asia",
     "year": 1828,
-    "lat": 12.5921,
-    "lng": 101.6017,
+    "lat": 15.9424,
+    "lng": 106.0401,
     "country": "Rattanakosin Kingdom"
   },
   {
     "n": 3,
     "zone": "south-asia",
     "year": 1860,
-    "lat": 27.6724,
-    "lng": 91.7104,
+    "lat": 27.4065,
+    "lng": 91.9087,
     "country": "Qing Dynasty"
   },
   {
     "n": 4,
     "zone": "central-north-asia",
     "year": 1817,
-    "lat": 52.2535,
-    "lng": 60.3703,
+    "lat": 69.72,
+    "lng": 162.6991,
     "country": "Russian Empire"
   },
   {
     "n": 5,
     "zone": "west-asia",
     "year": 1876,
-    "lat": 36.946,
-    "lng": 27.8511,
+    "lat": 25.8079,
+    "lng": 50.2682,
     "country": "Ottoman Empire"
   },
   {
     "n": 6,
     "zone": "europe",
     "year": 1885,
-    "lat": 51.482,
-    "lng": -9.5738,
+    "lat": 52.3126,
+    "lng": -9.9787,
     "country": "United Kingdom"
   },
   {
     "n": 7,
     "zone": "africa",
     "year": 1876,
-    "lat": -29.7688,
-    "lng": 29.8872,
+    "lat": -29.4153,
+    "lng": 29.2222,
     "country": "Colony of Natal"
   },
   {
     "n": 8,
     "zone": "north-america-caribbean",
     "year": 1855,
-    "lat": 34.7323,
-    "lng": -76.5129,
+    "lat": 46.7101,
+    "lng": -90.967,
     "country": "United States of America"
   },
   {
     "n": 9,
     "zone": "south-america",
     "year": 1842,
-    "lat": -16.3648,
-    "lng": -57.5791,
+    "lat": -18.1659,
+    "lng": -57.1354,
     "country": "Bolivia"
   },
   {
     "n": 10,
     "zone": "oceania-pacific",
     "year": 1861,
-    "lat": -46.4225,
-    "lng": 169.9407,
+    "lat": -41.3672,
+    "lng": 171.8886,
     "country": "British Colonial Empire"
   },
   {
     "n": 11,
     "zone": "polar-remote",
     "year": 1905,
-    "lat": 75.122,
-    "lng": 144.6057,
+    "lat": 74.8738,
+    "lng": 139.794,
     "country": "Russian Empire"
   },
   {
     "n": 12,
     "zone": "east-asia",
     "year": 1911,
-    "lat": 40.946,
-    "lng": 140.2287,
+    "lat": 31.2076,
+    "lng": 130.3015,
     "country": "Empire of Japan"
   },
   {
     "n": 13,
     "zone": "southeast-asia",
     "year": 1839,
-    "lat": 18.8969,
-    "lng": 101.3759,
+    "lat": 16.1004,
+    "lng": 98.7869,
     "country": "Rattanakosin Kingdom"
   },
   {
     "n": 14,
     "zone": "south-asia",
     "year": 1909,
-    "lat": 8.3216,
-    "lng": 78.0268,
+    "lat": 29.9865,
+    "lng": 80.7409,
     "country": "British Raj"
   },
   {
     "n": 15,
     "zone": "central-north-asia",
     "year": 1865,
-    "lat": 57.8,
-    "lng": 156.7699,
+    "lat": 43.1793,
+    "lng": 80.7112,
     "country": "Russian Empire"
   },
   {
     "n": 16,
     "zone": "west-asia",
     "year": 1800,
-    "lat": 23.172,
-    "lng": 41.4089,
+    "lat": 25.1328,
+    "lng": 51.7044,
     "country": "Emirate of Diriyah"
   },
   {
     "n": 17,
     "zone": "europe",
     "year": 1838,
-    "lat": 66.5133,
-    "lng": -22.9855,
+    "lat": 66.2171,
+    "lng": -17.0582,
     "country": "Denmark"
   },
   {
     "n": 18,
     "zone": "africa",
     "year": 1864,
-    "lat": 5.9186,
-    "lng": 0.1173,
+    "lat": 5.7844,
+    "lng": 0.107,
     "country": "Dutch Gold Coast"
   },
   {
     "n": 19,
     "zone": "north-america-caribbean",
     "year": 1902,
-    "lat": 69.4493,
-    "lng": -51.0488,
+    "lat": 67.9951,
+    "lng": -51.45,
     "country": "Greenland"
   },
   {
     "n": 20,
     "zone": "south-america",
     "year": 1829,
-    "lat": -22.6971,
-    "lng": -53.0727,
+    "lat": -2.145,
+    "lng": -44.5724,
     "country": "Empire of Brazil"
   },
   {
     "n": 21,
     "zone": "oceania-pacific",
     "year": 1908,
-    "lat": 20.8255,
-    "lng": -156.7495,
+    "lat": 21.4684,
+    "lng": -157.7177,
     "country": "United States of America"
   },
   {
     "n": 22,
     "zone": "polar-remote",
     "year": 1856,
-    "lat": 70.4384,
-    "lng": 31.0823,
+    "lat": 70.3278,
+    "lng": 31.0784,
     "country": "United Kingdoms of Sweden and Norway"
   },
   {
     "n": 23,
     "zone": "east-asia",
     "year": 1867,
-    "lat": 48.2347,
-    "lng": 139.8718,
+    "lat": 48.6247,
+    "lng": 140.2145,
     "country": "Russian Empire"
   },
   {
     "n": 24,
     "zone": "southeast-asia",
     "year": 1822,
-    "lat": -0.9679,
-    "lng": 110.029,
+    "lat": -2.1573,
+    "lng": 110.4241,
     "country": "Sultanate of Sukadana"
   },
   {
     "n": 25,
     "zone": "south-asia",
     "year": 1814,
-    "lat": 26.3865,
-    "lng": 79.4362,
+    "lat": 21.0827,
+    "lng": 75.9973,
     "country": "British East India Company"
   },
   {
     "n": 26,
     "zone": "central-north-asia",
     "year": 1861,
-    "lat": 51.7142,
-    "lng": 90.6753,
+    "lat": 46.9865,
+    "lng": 50.8647,
     "country": "Russian Empire"
   },
   {
     "n": 27,
     "zone": "west-asia",
     "year": 1820,
-    "lat": 42.9313,
-    "lng": 42.0773,
+    "lat": 42.6722,
+    "lng": 42.0844,
     "country": "Russian Empire"
   },
   {
     "n": 28,
     "zone": "europe",
     "year": 1879,
-    "lat": 63.3975,
-    "lng": -18.8465,
+    "lat": 65.4069,
+    "lng": -23.656,
     "country": "Denmark"
   },
   {
     "n": 29,
     "zone": "africa",
     "year": 1870,
-    "lat": -19.0971,
-    "lng": 44.1357,
+    "lat": -12.5992,
+    "lng": 49.6533,
     "country": "Merina Kingdom"
   },
   {
     "n": 30,
     "zone": "north-america-caribbean",
     "year": 1836,
-    "lat": 45.7262,
-    "lng": -70.494,
+    "lat": 30.2346,
+    "lng": -87.631,
     "country": "United States of America"
   },
   {
     "n": 31,
     "zone": "south-america",
     "year": 1878,
-    "lat": -3.668,
-    "lng": -80.2484,
+    "lat": -3.7838,
+    "lng": -80.2275,
     "country": "Republic of Peru"
   },
   {
     "n": 32,
     "zone": "oceania-pacific",
     "year": 1912,
-    "lat": -23.004,
-    "lng": 150.7998,
+    "lat": -18.197,
+    "lng": 122.1266,
     "country": "Commonwealth of Australia"
   },
   {
     "n": 33,
     "zone": "polar-remote",
     "year": 1907,
-    "lat": 75.0807,
-    "lng": 150.9626,
+    "lat": 74.7913,
+    "lng": 147.9632,
     "country": "Russian Empire"
   },
   {
     "n": 34,
     "zone": "east-asia",
     "year": 1865,
-    "lat": 37.1582,
-    "lng": 137.0587,
+    "lat": 34.2583,
+    "lng": 132.8344,
     "country": "Tokugawa Shogunate"
   },
   {
     "n": 35,
     "zone": "southeast-asia",
     "year": 1872,
-    "lat": 8.7073,
-    "lng": 104.7802,
+    "lat": 13.7861,
+    "lng": 107.5236,
     "country": "French Indochina"
   },
   {
     "n": 36,
     "zone": "south-asia",
     "year": 1897,
-    "lat": 35.1619,
-    "lng": 61.1785,
+    "lat": 34.6471,
+    "lng": 60.9189,
     "country": "Emirate of Afghanistan"
   },
   {
     "n": 37,
     "zone": "central-north-asia",
     "year": 1906,
-    "lat": 58.1114,
-    "lng": 140.7634,
+    "lat": 41.8481,
+    "lng": 52.3785,
     "country": "Russian Empire"
   },
   {
     "n": 38,
     "zone": "west-asia",
     "year": 1830,
-    "lat": 24.0077,
-    "lng": 55.8626,
+    "lat": 23.6542,
+    "lng": 55.7941,
     "country": "Sultanate of Oman"
   },
   {
     "n": 39,
     "zone": "europe",
     "year": 1849,
-    "lat": 64.1824,
-    "lng": -15.5014,
+    "lat": 65.5388,
+    "lng": -24.4813,
     "country": "Denmark"
   },
   {
     "n": 40,
     "zone": "africa",
     "year": 1898,
-    "lat": 31.3844,
-    "lng": 30.2797,
+    "lat": 29.632,
+    "lng": 32.6396,
     "country": "British Africa"
   },
   {
     "n": 41,
     "zone": "north-america-caribbean",
     "year": 1877,
-    "lat": 49.3163,
-    "lng": -95.2089,
+    "lat": 36.7715,
+    "lng": -75.8673,
     "country": "United States of America"
   },
   {
     "n": 42,
     "zone": "south-america",
     "year": 1872,
-    "lat": -21.9899,
-    "lng": -66.3705,
+    "lat": -34.3328,
+    "lng": -65.0172,
     "country": "Argentine Republic"
   },
   {
     "n": 43,
     "zone": "oceania-pacific",
     "year": 1812,
-    "lat": 19.0255,
-    "lng": -155.4626,
+    "lat": 18.9291,
+    "lng": -155.6023,
     "country": "Kingdom of Hawaï'i"
   },
   {
     "n": 44,
     "zone": "polar-remote",
     "year": 1846,
-    "lat": 76.6699,
-    "lng": 112.4138,
+    "lat": 76.3375,
+    "lng": 112.9551,
     "country": "Russian Empire"
   },
   {
     "n": 45,
     "zone": "east-asia",
     "year": 1841,
-    "lat": 50.4145,
-    "lng": 119.1812,
+    "lat": 50.7693,
+    "lng": 119.4592,
     "country": "Russian Empire"
   },
   {
     "n": 46,
     "zone": "southeast-asia",
     "year": 1900,
-    "lat": 13.4003,
-    "lng": 105.3116,
+    "lat": 12.8539,
+    "lng": 104.2226,
     "country": "French Indochina"
   },
   {
     "n": 47,
     "zone": "south-asia",
     "year": 1842,
-    "lat": 29.633,
-    "lng": 69.6841,
+    "lat": 31.7562,
+    "lng": 69.9555,
     "country": "Sikh Empire"
   },
   {
     "n": 48,
     "zone": "central-north-asia",
     "year": 1896,
-    "lat": 59.6871,
-    "lng": 149.2849,
+    "lat": 40.2696,
+    "lng": 52.6872,
     "country": "Russian Empire"
   },
   {
@@ -395,168 +395,168 @@
     "n": 50,
     "zone": "europe",
     "year": 1850,
-    "lat": 51.079,
-    "lng": 10.8648,
+    "lat": 54.4435,
+    "lng": 16.2172,
     "country": "German Confederation"
   },
   {
     "n": 51,
     "zone": "africa",
     "year": 1896,
-    "lat": -26.876,
-    "lng": 32.3939,
+    "lat": -22.9543,
+    "lng": 27.9315,
     "country": "South African Republic"
   },
   {
     "n": 52,
     "zone": "north-america-caribbean",
     "year": 1880,
-    "lat": 17.7719,
-    "lng": -90.0538,
+    "lat": 28.7652,
+    "lng": -113.1141,
     "country": "Mexico"
   },
   {
     "n": 53,
     "zone": "south-america",
     "year": 1816,
-    "lat": -33.1432,
-    "lng": -60.193,
+    "lat": -32.7896,
+    "lng": -61.7469,
     "country": "Federal League"
   },
   {
     "n": 54,
     "zone": "oceania-pacific",
     "year": 1907,
-    "lat": -22.0575,
-    "lng": 166.9645,
+    "lat": -20.3396,
+    "lng": 164.6229,
     "country": "French Indochina"
   },
   {
     "n": 55,
     "zone": "polar-remote",
     "year": 1834,
-    "lat": 71.8999,
-    "lng": 72.5941,
+    "lat": 72.9645,
+    "lng": 70.744,
     "country": "Russian Empire"
   },
   {
     "n": 56,
     "zone": "east-asia",
     "year": 1817,
-    "lat": 49.4489,
-    "lng": 111.9737,
+    "lat": 49.7144,
+    "lng": 112.9967,
     "country": "Russian Empire"
   },
   {
     "n": 57,
     "zone": "southeast-asia",
     "year": 1835,
-    "lat": 11.3871,
-    "lng": 124.7054,
+    "lat": 12.5692,
+    "lng": 124.4755,
     "country": "Spanish Empire"
   },
   {
     "n": 58,
     "zone": "south-asia",
     "year": 1861,
-    "lat": 28.3795,
-    "lng": 62.3364,
+    "lat": 29.7937,
+    "lng": 60.981,
     "country": "Qajar Dynasty"
   },
   {
     "n": 59,
     "zone": "central-north-asia",
     "year": 1803,
-    "lat": 39.5,
-    "lng": 70.6836,
+    "lat": 39.5789,
+    "lng": 69.9484,
     "country": "Emirate of Bukhara"
   },
   {
     "n": 60,
     "zone": "west-asia",
     "year": 1880,
-    "lat": 25.8079,
-    "lng": 45.1357,
+    "lat": 27.2866,
+    "lng": 44.2078,
     "country": "Emirate of Nejd"
   },
   {
     "n": 61,
     "zone": "europe",
     "year": 1830,
-    "lat": 44.8426,
-    "lng": 12.1978,
+    "lat": 43.1143,
+    "lng": 12.1014,
     "country": "Papal States"
   },
   {
     "n": 62,
     "zone": "africa",
     "year": 1840,
-    "lat": 35.2905,
-    "lng": -2.8288,
-    "country": "Kingdom of Spain"
+    "lat": 14.2361,
+    "lng": -0.1837,
+    "country": "Sokoto Caliphate"
   },
   {
     "n": 63,
     "zone": "north-america-caribbean",
     "year": 1815,
-    "lat": 20.922,
-    "lng": -99.2654,
+    "lat": 16.0683,
+    "lng": -97.9672,
     "country": "Mexicans"
   },
   {
     "n": 64,
     "zone": "south-america",
     "year": 1830,
-    "lat": -37.5201,
-    "lng": -72.3046,
-    "country": "Republic of Chile"
+    "lat": -22.9864,
+    "lng": -43.9274,
+    "country": "Empire of Brazil"
   },
   {
     "n": 65,
     "zone": "oceania-pacific",
     "year": 1805,
-    "lat": -43.4118,
-    "lng": 147.3118,
+    "lat": -43.4442,
+    "lng": 147.1756,
     "country": "British Colonial Empire"
   },
   {
     "n": 66,
     "zone": "polar-remote",
     "year": 1912,
-    "lat": 76.0562,
-    "lng": -78.94,
+    "lat": 82.8989,
+    "lng": -63.7222,
     "country": "British Colonial Empire"
   },
   {
     "n": 67,
     "zone": "east-asia",
     "year": 1907,
-    "lat": 50.246,
-    "lng": 114.4583,
+    "lat": 28.3153,
+    "lng": 121.1636,
     "country": "Qing Dynasty"
   },
   {
     "n": 68,
     "zone": "southeast-asia",
     "year": 1815,
-    "lat": -7.3324,
-    "lng": 110.2554,
+    "lat": -7.4931,
+    "lng": 110.6306,
     "country": "Surakarta Sunanate"
   },
   {
     "n": 69,
     "zone": "south-asia",
     "year": 1864,
-    "lat": 30.1472,
-    "lng": 82.2553,
+    "lat": 29.7616,
+    "lng": 82.8876,
     "country": "Qing Dynasty"
   },
   {
     "n": 70,
     "zone": "central-north-asia",
     "year": 1864,
-    "lat": 69.2965,
-    "lng": 168.8169,
+    "lat": 62.5576,
+    "lng": 163.5353,
     "country": "Russian Empire"
   },
   {
@@ -571,288 +571,288 @@
     "n": 72,
     "zone": "europe",
     "year": 1837,
-    "lat": 69.8232,
-    "lng": 30.9466,
+    "lat": 62.9497,
+    "lng": 18.5828,
     "country": "United Kingdoms of Sweden and Norway"
   },
   {
     "n": 73,
     "zone": "africa",
     "year": 1886,
-    "lat": -13.2147,
-    "lng": 12.6028,
+    "lat": -7.5253,
+    "lng": 19.3042,
     "country": "Kingdom of Portugal"
   },
   {
     "n": 74,
     "zone": "north-america-caribbean",
     "year": 1822,
-    "lat": 18.0933,
-    "lng": -62.9638,
-    "country": "Netherlands Antilles"
+    "lat": 60.5944,
+    "lng": -145.919,
+    "country": "Russian Empire"
   },
   {
     "n": 75,
     "zone": "south-america",
     "year": 1810,
-    "lat": -1.2689,
-    "lng": -45.5574,
+    "lat": -7.2681,
+    "lng": -68.7276,
     "country": "Portuguese Empire"
   },
   {
     "n": 76,
     "zone": "oceania-pacific",
     "year": 1833,
-    "lat": -35.6592,
-    "lng": 174.4476,
+    "lat": -35.3351,
+    "lng": 173.5883,
     "country": "British Colonial Empire"
   },
   {
     "n": 77,
     "zone": "polar-remote",
     "year": 1889,
-    "lat": 76.2107,
-    "lng": 96.51,
+    "lat": 76.2951,
+    "lng": 98.7197,
     "country": "Russian Empire"
   },
   {
     "n": 78,
     "zone": "east-asia",
     "year": 1905,
-    "lat": 38.6973,
-    "lng": 125.1277,
+    "lat": 34.6928,
+    "lng": 127.7224,
     "country": "Korean Empire"
   },
   {
     "n": 79,
     "zone": "southeast-asia",
     "year": 1854,
-    "lat": 6.6174,
-    "lng": 100.36,
+    "lat": 11.5554,
+    "lng": 99.7568,
     "country": "Rattanakosin Kingdom"
   },
   {
     "n": 80,
     "zone": "south-asia",
     "year": 1810,
-    "lat": 26.8366,
-    "lng": 90.6313,
+    "lat": 26.9009,
+    "lng": 90.4565,
     "country": "Kingdom of Bhutan"
   },
   {
     "n": 81,
     "zone": "central-north-asia",
     "year": 1858,
-    "lat": 44.3528,
-    "lng": 65.9849,
+    "lat": 44.3855,
+    "lng": 60.8989,
     "country": "Khanate of Khiva"
   },
   {
     "n": 82,
     "zone": "west-asia",
     "year": 1892,
-    "lat": 38.9361,
-    "lng": 45.6641,
+    "lat": 26.9652,
+    "lng": 56.3161,
     "country": "Qajar Dynasty"
   },
   {
     "n": 83,
     "zone": "europe",
     "year": 1889,
-    "lat": 43.4072,
-    "lng": 22.6419,
+    "lat": 42.9447,
+    "lng": 27.9472,
     "country": "Principality of Bulgaria"
   },
   {
     "n": 84,
     "zone": "africa",
     "year": 1897,
-    "lat": -15.4005,
-    "lng": 35.7772,
+    "lat": -20.7639,
+    "lng": 35.0534,
     "country": "Kingdom of Portugal"
   },
   {
     "n": 85,
     "zone": "north-america-caribbean",
     "year": 1820,
-    "lat": 26.4069,
-    "lng": -112.8019,
+    "lat": 25.3453,
+    "lng": -110.8963,
     "country": "Spanish Empire"
   },
   {
     "n": 86,
     "zone": "south-america",
     "year": 1835,
-    "lat": 4.5929,
-    "lng": -67.8477,
+    "lat": 2.6967,
+    "lng": -67.6039,
     "country": "Republic of New Granada"
   },
   {
     "n": 87,
     "zone": "oceania-pacific",
     "year": 1879,
-    "lat": -12.0256,
-    "lng": 143.2607,
+    "lat": -31.8255,
+    "lng": 131.6573,
     "country": "British Colonial Empire"
   },
   {
     "n": 88,
     "zone": "polar-remote",
     "year": 1874,
-    "lat": 71.4271,
-    "lng": 75.4304,
+    "lat": 72.5917,
+    "lng": 75.7151,
     "country": "Russian Empire"
   },
   {
     "n": 89,
     "zone": "east-asia",
     "year": 1837,
-    "lat": 49.3494,
-    "lng": 108.8993,
+    "lat": 30.565,
+    "lng": 121.1213,
     "country": "Qing Dynasty"
   },
   {
     "n": 90,
     "zone": "southeast-asia",
     "year": 1832,
-    "lat": 13.7399,
-    "lng": 105.5011,
+    "lat": 14.4404,
+    "lng": 107.2297,
     "country": "Cambodia"
   },
   {
     "n": 91,
     "zone": "south-asia",
     "year": 1874,
-    "lat": 35.194,
-    "lng": 77.138,
+    "lat": 35.7916,
+    "lng": 76.0644,
     "country": "Kashmir and Jammu"
   },
   {
     "n": 92,
     "zone": "central-north-asia",
     "year": 1903,
-    "lat": 52.0829,
-    "lng": 93.4982,
+    "lat": 49.5228,
+    "lng": 89.0104,
     "country": "Qing Dynasty"
   },
   {
     "n": 93,
     "zone": "west-asia",
     "year": 1823,
-    "lat": 41.9415,
-    "lng": 41.9228,
+    "lat": 42.0779,
+    "lng": 42.1217,
     "country": "Principality of Guria"
   },
   {
     "n": 94,
     "zone": "europe",
     "year": 1875,
-    "lat": 56.1136,
-    "lng": 8.0334,
+    "lat": 61.9878,
+    "lng": -6.6863,
     "country": "Denmark"
   },
   {
     "n": 95,
     "zone": "africa",
     "year": 1805,
-    "lat": -8.0074,
-    "lng": 38.9805,
+    "lat": -3.9895,
+    "lng": 39.2792,
     "country": "Sultanate of Oman"
   },
   {
     "n": 96,
     "zone": "north-america-caribbean",
     "year": 1899,
-    "lat": 35.3549,
-    "lng": -75.5022,
+    "lat": 35.5441,
+    "lng": -75.4911,
     "country": "United States of America"
   },
   {
     "n": 97,
     "zone": "south-america",
     "year": 1811,
-    "lat": -22.89,
-    "lng": -67.1711,
+    "lat": -34.3971,
+    "lng": -63.958,
     "country": "Río de la Plata"
   },
   {
     "n": 98,
     "zone": "oceania-pacific",
     "year": 1849,
-    "lat": -33.4743,
-    "lng": 151.4806,
+    "lat": -33.111,
+    "lng": 148.2444,
     "country": "British Colonial Empire"
   },
   {
     "n": 99,
     "zone": "polar-remote",
     "year": 1814,
-    "lat": 71.7881,
-    "lng": 72.4858,
+    "lat": 72.9645,
+    "lng": 70.744,
     "country": "Russian Empire"
   },
   {
     "n": 100,
     "zone": "east-asia",
     "year": 1802,
-    "lat": 21.4168,
-    "lng": 101.2218,
+    "lat": 37.0615,
+    "lng": 122.5203,
     "country": "Qing Dynasty"
   },
   {
     "n": 101,
     "zone": "southeast-asia",
     "year": 1865,
-    "lat": 11.1154,
-    "lng": 119.6899,
+    "lat": 11.0159,
+    "lng": 119.2676,
     "country": "Spanish Empire"
   },
   {
     "n": 102,
     "zone": "south-asia",
     "year": 1801,
-    "lat": 22.0791,
-    "lng": 90.4771,
+    "lat": 26.0329,
+    "lng": 83.314,
     "country": "British East India Company"
   },
   {
     "n": 103,
     "zone": "central-north-asia",
     "year": 1837,
-    "lat": 55.1573,
-    "lng": 165.8308,
+    "lat": 60.2761,
+    "lng": 169.6903,
     "country": "Russian Empire"
   },
   {
     "n": 104,
     "zone": "west-asia",
     "year": 1892,
-    "lat": 23.9113,
-    "lng": 35.7064,
+    "lat": 24.3292,
+    "lng": 35.503,
     "country": "British Africa"
   },
   {
     "n": 105,
     "zone": "europe",
     "year": 1876,
-    "lat": 38.8856,
-    "lng": 16.9835,
+    "lat": 44.908,
+    "lng": 6.8013,
     "country": "Kingdom of Italy"
   },
   {
     "n": 106,
     "zone": "africa",
     "year": 1880,
-    "lat": 31.5997,
-    "lng": 26.3594,
+    "lat": 18.4791,
+    "lng": 27.1508,
     "country": "Khedivate of Egypt"
   },
   {
     "n": 107,
     "zone": "north-america-caribbean",
     "year": 1837,
-    "lat": 29.2152,
-    "lng": -80.8781,
+    "lat": 43.6678,
+    "lng": -92.3067,
     "country": "United States of America"
   },
   {
@@ -867,264 +867,264 @@
     "n": 109,
     "zone": "oceania-pacific",
     "year": 1895,
-    "lat": -45.7564,
-    "lng": 166.5003,
+    "lat": -40.7186,
+    "lng": 173.9744,
     "country": "British Colonial Empire"
   },
   {
     "n": 110,
     "zone": "polar-remote",
     "year": 1888,
-    "lat": 76.55,
-    "lng": 68.9787,
+    "lat": 74.592,
+    "lng": 59.6809,
     "country": "Russian Empire"
   },
   {
     "n": 111,
     "zone": "east-asia",
     "year": 1848,
-    "lat": 32.3324,
-    "lng": 121.453,
+    "lat": 49.4915,
+    "lng": 140.5819,
     "country": "Qing Dynasty"
   },
   {
     "n": 112,
     "zone": "southeast-asia",
     "year": 1832,
-    "lat": 10.411,
-    "lng": 98.454,
+    "lat": 13.0789,
+    "lng": 99.2244,
     "country": "British Colonial Empire"
   },
   {
     "n": 113,
     "zone": "south-asia",
     "year": 1885,
-    "lat": 21.6145,
-    "lng": 88.1823,
+    "lat": 31.2719,
+    "lng": 67.297,
     "country": "British Raj"
   },
   {
     "n": 114,
     "zone": "central-north-asia",
     "year": 1803,
-    "lat": 41.5828,
-    "lng": 48.9163,
+    "lat": 40.8941,
+    "lng": 49.4583,
     "country": "Qajar Dynasty"
   },
   {
     "n": 115,
     "zone": "west-asia",
     "year": 1804,
-    "lat": 33.6503,
-    "lng": 45.8653,
+    "lat": 36.7995,
+    "lng": 28.0108,
     "country": "Ottoman Empire"
   },
   {
     "n": 116,
     "zone": "europe",
     "year": 1854,
-    "lat": 43.3436,
-    "lng": 16.8349,
+    "lat": 43.142,
+    "lng": 17.1326,
     "country": "Austrian Empire"
   },
   {
     "n": 117,
     "zone": "africa",
     "year": 1849,
-    "lat": -30.1866,
-    "lng": 28.3207,
+    "lat": -28.4511,
+    "lng": 21.17,
     "country": "British Cape Colony"
   },
   {
     "n": 118,
     "zone": "north-america-caribbean",
     "year": 1906,
-    "lat": 46.4802,
-    "lng": -61.9806,
+    "lat": 46.1502,
+    "lng": -63.5326,
     "country": "British Colonial Empire"
   },
   {
     "n": 119,
     "zone": "south-america",
     "year": 1884,
-    "lat": -30.6365,
-    "lng": -56.2354,
+    "lat": -31.0864,
+    "lng": -55.5361,
     "country": "Oriental Republic of Uruguay"
   },
   {
     "n": 120,
     "zone": "oceania-pacific",
     "year": 1875,
-    "lat": -31.8255,
-    "lng": 131.6573,
+    "lat": -20.0573,
+    "lng": 148.3167,
     "country": "British Colonial Empire"
   },
   {
     "n": 121,
     "zone": "polar-remote",
     "year": 1896,
-    "lat": 70.3332,
-    "lng": 58.4779,
+    "lat": 76.4224,
+    "lng": 97.1335,
     "country": "Russian Empire"
   },
   {
     "n": 122,
     "zone": "east-asia",
     "year": 1804,
-    "lat": 24.7891,
-    "lng": 121.9402,
+    "lat": 24.1803,
+    "lng": 121.7779,
     "country": "Qing Dynasty"
   },
   {
     "n": 123,
     "zone": "southeast-asia",
     "year": 1818,
-    "lat": 16.3576,
-    "lng": 98.7855,
+    "lat": 23.1077,
+    "lng": 99.2566,
     "country": "Konbaung Dynasty"
   },
   {
     "n": 124,
     "zone": "south-asia",
     "year": 1806,
-    "lat": 20.1184,
-    "lng": 73.0725,
-    "country": "Portuguese Colonies"
+    "lat": 32.9488,
+    "lng": 71.9012,
+    "country": "Sikh Empire"
   },
   {
     "n": 125,
     "zone": "central-north-asia",
     "year": 1872,
-    "lat": 41.0032,
-    "lng": 77.3303,
+    "lat": 45.1673,
+    "lng": 51.2225,
     "country": "Russian Empire"
   },
   {
     "n": 126,
     "zone": "west-asia",
     "year": 1891,
-    "lat": 17.0647,
-    "lng": 47.2359,
+    "lat": 13.2075,
+    "lng": 44.0848,
     "country": "British Empire"
   },
   {
     "n": 127,
     "zone": "europe",
     "year": 1898,
-    "lat": 43.1917,
-    "lng": 16.6869,
+    "lat": 43.2657,
+    "lng": 16.7207,
     "country": "Austria-Hungary"
   },
   {
     "n": 128,
     "zone": "africa",
     "year": 1806,
-    "lat": 31.2514,
-    "lng": 20.0785,
+    "lat": 31.8825,
+    "lng": 14.2074,
     "country": "Karamanli Dynasty"
   },
   {
     "n": 129,
     "zone": "north-america-caribbean",
     "year": 1857,
-    "lat": 20.9438,
-    "lng": -73.5688,
+    "lat": 24.1741,
+    "lng": -75.4924,
     "country": "British Colonial Empire"
   },
   {
     "n": 130,
     "zone": "south-america",
     "year": 1805,
-    "lat": -35.4909,
-    "lng": -58.005,
+    "lat": -23.34,
+    "lng": -70.78,
     "country": "Spanish Empire"
   },
   {
     "n": 131,
     "zone": "oceania-pacific",
     "year": 1885,
-    "lat": -9.9482,
-    "lng": 151.265,
+    "lat": -9.3127,
+    "lng": 150.4748,
     "country": "British Colonial Empire"
   },
   {
     "n": 132,
     "zone": "polar-remote",
     "year": 1817,
-    "lat": 74.5037,
-    "lng": 84.7879,
+    "lat": 73.4027,
+    "lng": 75.3681,
     "country": "Russian Empire"
   },
   {
     "n": 133,
     "zone": "east-asia",
     "year": 1801,
-    "lat": 22.225,
-    "lng": 113.9977,
+    "lat": 39.6552,
+    "lng": 122.9949,
     "country": "Qing Dynasty"
   },
   {
     "n": 134,
     "zone": "southeast-asia",
     "year": 1839,
-    "lat": 1.3786,
-    "lng": 103.6005,
+    "lat": 2.2464,
+    "lng": 101.9227,
     "country": "British Colonial Empire"
   },
   {
     "n": 135,
     "zone": "south-asia",
     "year": 1859,
-    "lat": 14.1511,
-    "lng": 74.4465,
+    "lat": 35.5158,
+    "lng": 72.4681,
     "country": "British Raj"
   },
   {
     "n": 136,
     "zone": "central-north-asia",
     "year": 1858,
-    "lat": 46.8743,
-    "lng": 60.5525,
+    "lat": 69.2093,
+    "lng": 75.3149,
     "country": "Russian Empire"
   },
   {
     "n": 137,
     "zone": "west-asia",
     "year": 1871,
-    "lat": 38.061,
-    "lng": 55.7519,
+    "lat": 32.2165,
+    "lng": 47.5898,
     "country": "Qajar Dynasty"
   },
   {
     "n": 138,
     "zone": "europe",
     "year": 1844,
-    "lat": 63.5217,
-    "lng": -20.2022,
+    "lat": 65.4871,
+    "lng": -22.4688,
     "country": "Denmark"
   },
   {
     "n": 139,
     "zone": "africa",
     "year": 1837,
-    "lat": 9.6717,
-    "lng": 16.3491,
+    "lat": 12.8217,
+    "lng": 9.5016,
     "country": "Sokoto Caliphate"
   },
   {
     "n": 140,
     "zone": "north-america-caribbean",
     "year": 1803,
-    "lat": 51.5971,
-    "lng": -56.5606,
+    "lat": 52.2359,
+    "lng": -55.6469,
     "country": "British Colonial Empire"
   },
   {
     "n": 141,
     "zone": "south-america",
     "year": 1840,
-    "lat": -11.5111,
-    "lng": -77.559,
+    "lat": -9.9682,
+    "lng": -78.3496,
     "country": "Republic of Peru"
   },
   {
@@ -1139,216 +1139,216 @@
     "n": 143,
     "zone": "polar-remote",
     "year": 1820,
-    "lat": 70.8111,
-    "lng": 23.4274,
+    "lat": 70.8211,
+    "lng": 23.4447,
     "country": "United Kingdoms of Sweden and Norway"
   },
   {
     "n": 144,
     "zone": "east-asia",
     "year": 1813,
-    "lat": 41.3924,
-    "lng": 126.4701,
+    "lat": 36.4172,
+    "lng": 126.4401,
     "country": "Joseon"
   },
   {
     "n": 145,
     "zone": "southeast-asia",
     "year": 1863,
-    "lat": 20.9702,
-    "lng": 110.5424,
-    "country": "Qing Dynasty"
+    "lat": 5.284,
+    "lng": 97.4888,
+    "country": "Sultanate of Aceh"
   },
   {
     "n": 146,
     "zone": "south-asia",
     "year": 1863,
     "lat": 35.2905,
-    "lng": 62.2475,
+    "lng": 62.6341,
     "country": "Emirate of Afghanistan"
   },
   {
     "n": 147,
     "zone": "central-north-asia",
     "year": 1802,
-    "lat": 53.0912,
-    "lng": 70.9867,
+    "lat": 69.1875,
+    "lng": 75.241,
     "country": "Russian Empire"
   },
   {
     "n": 148,
     "zone": "west-asia",
     "year": 1910,
-    "lat": 34.0039,
-    "lng": 40.4159,
+    "lat": 32.1098,
+    "lng": 34.6739,
     "country": "Ottoman Empire"
   },
   {
     "n": 149,
     "zone": "europe",
     "year": 1863,
-    "lat": 58.4934,
-    "lng": -6.5216,
+    "lat": 58.2504,
+    "lng": -6.9781,
     "country": "United Kingdom"
   },
   {
     "n": 150,
     "zone": "africa",
     "year": 1862,
-    "lat": -22.1507,
-    "lng": 43.8607,
+    "lat": -13.5105,
+    "lng": 47.9378,
     "country": "Merina Kingdom"
   },
   {
     "n": 151,
     "zone": "north-america-caribbean",
     "year": 1883,
-    "lat": 68.4985,
-    "lng": -141.1012,
+    "lat": 55.4607,
+    "lng": -160.5026,
     "country": "United States of America"
   },
   {
     "n": 152,
     "zone": "south-america",
     "year": 1897,
-    "lat": -39.1083,
-    "lng": -62.2503,
+    "lat": -25.8795,
+    "lng": -57.8911,
     "country": "Argentine Republic"
   },
   {
     "n": 153,
     "zone": "oceania-pacific",
     "year": 1862,
-    "lat": -27.5189,
-    "lng": 128.3459,
+    "lat": -28.9654,
+    "lng": 114.7351,
     "country": "British Colonial Empire"
   },
   {
     "n": 154,
     "zone": "polar-remote",
     "year": 1861,
-    "lat": 70.5263,
-    "lng": -150.3721,
+    "lat": 70.8433,
+    "lng": -152.2504,
     "country": "Russian Empire"
   },
   {
     "n": 155,
     "zone": "east-asia",
     "year": 1836,
-    "lat": 43.7286,
-    "lng": 135.45,
+    "lat": 23.1399,
+    "lng": 105.5952,
     "country": "Qing Dynasty"
   },
   {
     "n": 156,
     "zone": "southeast-asia",
     "year": 1911,
-    "lat": 15.1404,
-    "lng": 119.9693,
+    "lat": 14.6289,
+    "lng": 120.2759,
     "country": "United States of America"
   },
   {
     "n": 157,
     "zone": "south-asia",
     "year": 1806,
-    "lat": 24.6506,
-    "lng": 92.2816,
+    "lat": 26.9009,
+    "lng": 76.5569,
     "country": "British East India Company"
   },
   {
     "n": 158,
     "zone": "central-north-asia",
     "year": 1816,
-    "lat": 61.9929,
-    "lng": 163.2012,
+    "lat": 53.7999,
+    "lng": 75.73,
     "country": "Russian Empire"
   },
   {
     "n": 159,
     "zone": "west-asia",
     "year": 1894,
-    "lat": 13.1667,
-    "lng": 43.2396,
+    "lat": 40.494,
+    "lng": 27.0829,
     "country": "Ottoman Empire"
   },
   {
     "n": 160,
     "zone": "europe",
     "year": 1805,
-    "lat": 47.763,
-    "lng": 9.2079,
-    "country": "Holy Roman Empire Minor States"
+    "lat": 66.5133,
+    "lng": 42.7264,
+    "country": "Russian Empire"
   },
   {
     "n": 161,
     "zone": "africa",
     "year": 1811,
-    "lat": 32.3324,
-    "lng": 12.1119,
-    "country": "Karamanli Dynasty"
+    "lat": 35.7011,
+    "lng": 10.9908,
+    "country": "Beylik of Tunis"
   },
   {
     "n": 162,
     "zone": "north-america-caribbean",
     "year": 1859,
-    "lat": 65.8849,
-    "lng": -167.7572,
+    "lat": 67.5196,
+    "lng": -144.865,
     "country": "Russian Empire"
   },
   {
     "n": 163,
     "zone": "south-america",
     "year": 1809,
-    "lat": -35.5943,
-    "lng": -57.1944,
+    "lat": -24.3043,
+    "lng": -70.681,
     "country": "Spanish Empire"
   },
   {
     "n": 164,
     "zone": "oceania-pacific",
     "year": 1819,
-    "lat": -34.272,
-    "lng": 150.7434,
+    "lat": -34.3941,
+    "lng": 150.9907,
     "country": "British Colonial Empire"
   },
   {
     "n": 165,
     "zone": "polar-remote",
     "year": 1801,
-    "lat": 73.2075,
-    "lng": 128.9058,
+    "lat": 72.4647,
+    "lng": 129.4439,
     "country": "Russian Empire"
   },
   {
     "n": 166,
     "zone": "east-asia",
     "year": 1848,
-    "lat": 22.2398,
-    "lng": 101.6812,
+    "lat": 21.6673,
+    "lng": 101.8545,
     "country": "Kingdom of Luang Phrabang"
   },
   {
     "n": 167,
     "zone": "southeast-asia",
     "year": 1850,
-    "lat": 16.7112,
-    "lng": 97.7297,
+    "lat": 17.0326,
+    "lng": 97.775,
     "country": "British Colonial Empire"
   },
   {
     "n": 168,
     "zone": "south-asia",
     "year": 1848,
-    "lat": 26.9009,
-    "lng": 92.8608,
+    "lat": 29.633,
+    "lng": 65.5575,
     "country": "British East India Company"
   },
   {
     "n": 169,
     "zone": "central-north-asia",
     "year": 1882,
-    "lat": 48.9736,
-    "lng": 153.957,
+    "lat": 45.7692,
+    "lng": 149.8563,
     "country": "Empire of Japan"
   },
   {
@@ -1363,152 +1363,152 @@
     "n": 171,
     "zone": "europe",
     "year": 1850,
-    "lat": 37.1676,
-    "lng": 15.2983,
+    "lat": 40.7949,
+    "lng": 17.7778,
     "country": "Kingdom of the Two Sicilies"
   },
   {
     "n": 172,
     "zone": "africa",
     "year": 1870,
-    "lat": 28.7974,
-    "lng": 21.0478,
+    "lat": 32.9109,
+    "lng": 13.0718,
     "country": "Ottoman Tripolitania"
   },
   {
     "n": 173,
     "zone": "north-america-caribbean",
     "year": 1871,
-    "lat": 31.8503,
-    "lng": -107.4168,
+    "lat": 15.6504,
+    "lng": -96.4685,
     "country": "Mexico"
   },
   {
     "n": 174,
     "zone": "south-america",
     "year": 1816,
-    "lat": -18.5506,
-    "lng": -57.1893,
+    "lat": -3.1778,
+    "lng": -39.2902,
     "country": "Portuguese Empire"
   },
   {
     "n": 175,
     "zone": "oceania-pacific",
     "year": 1840,
-    "lat": 20.7612,
-    "lng": -155.8036,
+    "lat": 20.9862,
+    "lng": -156.4064,
     "country": "Kingdom of Hawaï'i"
   },
   {
     "n": 176,
     "zone": "polar-remote",
     "year": 1878,
-    "lat": 70.4883,
-    "lng": -51.5831,
+    "lat": 70.6814,
+    "lng": -52.861,
     "country": "Greenland"
   },
   {
     "n": 177,
     "zone": "east-asia",
     "year": 1892,
-    "lat": 38.3839,
-    "lng": 128.6019,
+    "lat": 41.7816,
+    "lng": 126.9226,
     "country": "Joseon"
   },
   {
     "n": 178,
     "zone": "southeast-asia",
     "year": 1848,
-    "lat": 17.4505,
-    "lng": 94.9577,
+    "lat": 17.0005,
+    "lng": 94.711,
     "country": "British East India Company"
   },
   {
     "n": 179,
     "zone": "south-asia",
     "year": 1880,
-    "lat": 33.7146,
-    "lng": 70.0674,
+    "lat": 32.2038,
+    "lng": 69.3153,
     "country": "Emirate of Afghanistan"
   },
   {
     "n": 180,
     "zone": "central-north-asia",
     "year": 1883,
-    "lat": 69.0808,
-    "lng": 74.8288,
+    "lat": 57.558,
+    "lng": 156.8085,
     "country": "Russian Empire"
   },
   {
     "n": 181,
     "zone": "west-asia",
     "year": 1819,
-    "lat": 29.9744,
-    "lng": 34.7702,
+    "lat": 30.4043,
+    "lng": 34.4191,
     "country": "Muhammad Ali Dynasty"
   },
   {
     "n": 182,
     "zone": "europe",
     "year": 1844,
-    "lat": 50.1291,
-    "lng": 9.5274,
+    "lat": 50.2723,
+    "lng": 8.5652,
     "country": "Electorate of Hesse"
   },
   {
     "n": 183,
     "zone": "africa",
     "year": 1846,
-    "lat": -34.2257,
-    "lng": 22.1535,
+    "lat": -29.2868,
+    "lng": 23.731,
     "country": "British Cape Colony"
   },
   {
     "n": 184,
     "zone": "north-america-caribbean",
     "year": 1841,
-    "lat": 42.2037,
-    "lng": -79.868,
+    "lat": 29.3759,
+    "lng": -89.244,
     "country": "United States of America"
   },
   {
     "n": 185,
     "zone": "south-america",
     "year": 1830,
-    "lat": -26.4581,
-    "lng": -59.4134,
+    "lat": -29.2407,
+    "lng": -70.0795,
     "country": "Río de la Plata"
   },
   {
     "n": 186,
     "zone": "oceania-pacific",
     "year": 1809,
-    "lat": 13.6334,
-    "lng": 144.9588,
-    "country": "Spanish Empire"
+    "lat": -50.624,
+    "lng": 166.3315,
+    "country": "British Colonial Empire"
   },
   {
     "n": 187,
     "zone": "polar-remote",
     "year": 1862,
-    "lat": 71.696,
-    "lng": 138.3394,
+    "lat": 71.8139,
+    "lng": 139.5144,
     "country": "Russian Empire"
   },
   {
     "n": 188,
     "zone": "east-asia",
     "year": 1825,
-    "lat": 41.7816,
-    "lng": 140.0257,
+    "lat": 41.6193,
+    "lng": 140.5078,
     "country": "Tokugawa Shogunate"
   },
   {
     "n": 189,
     "zone": "southeast-asia",
     "year": 1913,
-    "lat": -5.3846,
-    "lng": 133.0516,
+    "lat": -5.4191,
+    "lng": 134.4077,
     "country": "Dutch East Indies"
   },
   {
@@ -1523,25 +1523,25 @@
     "n": 191,
     "zone": "central-north-asia",
     "year": 1906,
-    "lat": 36.8682,
-    "lng": 60.18,
+    "lat": 68.2717,
+    "lng": 77.72,
     "country": "Russian Empire"
   },
   {
     "n": 192,
     "zone": "west-asia",
     "year": 1900,
-    "lat": 38.1894,
-    "lng": 57.2258,
+    "lat": 38.061,
+    "lng": 55.7519,
     "country": "Russian Empire"
   },
   {
     "n": 193,
     "zone": "europe",
     "year": 1831,
-    "lat": 53.3946,
-    "lng": 8.5959,
-    "country": "Free City of Bremen"
+    "lat": 49.7019,
+    "lng": 7.3518,
+    "country": "Duchy of Oldenburg"
   },
   {
     "n": 194,
@@ -1555,24 +1555,24 @@
     "n": 195,
     "zone": "north-america-caribbean",
     "year": 1808,
-    "lat": 20.9578,
-    "lng": -105.3876,
+    "lat": 15.9718,
+    "lng": -85.6595,
     "country": "Spanish Empire"
   },
   {
     "n": 196,
     "zone": "south-america",
     "year": 1887,
-    "lat": 6.2981,
-    "lng": -77.4885,
+    "lat": 7.8395,
+    "lng": -80.1705,
     "country": "Republic of Colombia"
   },
   {
     "n": 197,
     "zone": "oceania-pacific",
     "year": 1842,
-    "lat": 21.7577,
-    "lng": -160.2933,
+    "lat": 21.9602,
+    "lng": -160.1745,
     "country": "Kingdom of Hawaï'i"
   },
   {
@@ -1587,16 +1587,16 @@
     "n": 199,
     "zone": "east-asia",
     "year": 1802,
-    "lat": 36.0952,
-    "lng": 129.4796,
+    "lat": 42.1713,
+    "lng": 129.001,
     "country": "Joseon"
   },
   {
     "n": 200,
     "zone": "southeast-asia",
     "year": 1873,
-    "lat": 19.3148,
-    "lng": 101.2929,
-    "country": "Kingdom of Luang Phrabang"
+    "lat": -8.6503,
+    "lng": 113.9607,
+    "country": "Dutch East Indies"
   }
 ]

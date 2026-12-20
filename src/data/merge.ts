@@ -10,6 +10,7 @@ import {
 } from "./roman-islands.ts";
 import { contactVersions, markDisplayCuts } from "./display-cuts.ts";
 import { islandGroupVersions, markIslandGroups } from "./island-groups.ts";
+import { coastDetourVersions, markCoastDetours } from "./coast-detours.ts";
 import slivers from "./slivers.json" with { type: "json" };
 import { visibleGroups } from "./groups.ts";
 import clipping from "polygon-clipping";
@@ -605,6 +606,7 @@ export function displayVersions(
     ...pocketVersions(year),
     ...peninsulaVersions(year),
     ...islandGroupVersions(year),
+    ...coastDetourVersions(year),
     ...islandVersions(
       year,
       query?.has("romanPreview") || query?.has("easternPreview"),
@@ -612,8 +614,10 @@ export function displayVersions(
   ];
 }
 
+const hasTheory = (ids: TheoryIds) =>
+  typeof ids === "string" || Boolean(ids?.size);
 export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
-  return markIslandGroups(
+  const rows = markIslandGroups(
     markOuterIslands(
       divideRyukyu(
         mergeYear(...args),
@@ -627,6 +631,8 @@ export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
     ),
     args[2],
   );
+  // The detours were measured without a theory on show.
+  return hasTheory(args[3]) ? rows : markCoastDetours(rows, args[2]);
 }
 
 export function mergeYear(...args: Parameters<typeof mergeFills>) {

@@ -78,6 +78,15 @@ describe("island groups", () => {
     expect(a.geometry.coordinates).toEqual([[ring]]);
     expect(b.geometry.coordinates).toEqual([[[[9, 9]]]]);
   });
+  it("empties a row whose every piece was replaced, but keeps the row", () => {
+    const next = groups(true);
+    next.groups[0].spans[0].replaces = ["0,0,0,0"];
+    setIslandGroups(next);
+    const [, b] = fillIslandGroups(
+      markIslandGroups([row("A"), row("A")], 1818),
+    );
+    expect(b.geometry).toEqual({ type: "MultiPolygon", coordinates: [] });
+  });
   it("hides drafts unless the preview asks for them", () => {
     setIslandGroups(groups(false));
     expect(islandGroupVersions(1818)).toEqual([]);

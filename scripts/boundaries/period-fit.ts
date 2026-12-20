@@ -2,34 +2,19 @@
 // Usage: node scripts/boundaries/period-fit.ts START END [--full-speed]
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { geoArea } from "d3-geo";
 import type { MultiPolygon } from "polygon-clipping";
-import { toPolities, type PolityFeature } from "../../src/data/loader.ts";
-import { mergeDisplayYear, runtimeOverlays } from "../../src/data/merge.ts";
-import { displayBorders } from "../../src/globe/border-display.ts";
+import type { PolityFeature } from "../../src/data/loader.ts";
 import { firstCrossing } from "../../src/globe/ring-check.ts";
-import { isLand, shoreFit } from "../../src/globe/shore-fit.ts";
-import built from "../../src/data/island-groups.json" with { type: "json" };
-import {
-  setIslandGroups,
-  type IslandGroups,
-} from "../../src/data/island-groups.ts";
-import { epochs } from "../remaining/fingerprint.ts";
+import { displayStates, draw, useStep } from "./states.ts";
 import { area, bounds, intersect, overlaps } from "../remaining/measure.ts";
 import { auditBudget } from "./budget.ts";
 import { newOverlap } from "./overlap.ts";
 
 const [from, to] = process.argv.slice(2, 4).map(Number);
 assert(from <= to);
-const read = (file: string) =>
-  JSON.parse(readFileSync("public/data/" + file, "utf8"));
-const atlas = read("base/coast.json");
-const land = (x: number, y: number) => isLand(atlas, x, y);
-const overlays = runtimeOverlays(
-  read("overlay/east-asia.geojson").features,
-  false,
-);
+useStep("detours");
 const parts = (f: PolityFeature) =>
   (f.geometry.type === "Polygon"
     ? [f.geometry.coordinates]
@@ -49,17 +34,14 @@ const seen = new Set<string>();
 const problems: unknown[] = [];
 const rows = [];
 let seam = 0;
-for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
-  const year = Math.max(e.start, from);
-  const base = toPolities(read("base/" + e.file));
-  const merged = displayBorders(
-    mergeDisplayYear(base, overlays, year, new Set()),
-  );
+for (const e of displayStates(from, to)) {
+  const year = e.start;
   let t = performance.now();
-  const before = shoreFit(merged, land).map(parts);
+  const before = draw(e, "before").map(parts);
   const old = performance.now() - t;
   t = performance.now();
-  const after = shoreFit(merged, land, true).map(parts);
+  const fitted = draw(e, "fit");
+  const after = fitted.map(parts);
   const ms = performance.now() - t;
   let changed = 0;
   const moved = after.map((group, i) => {
@@ -68,7 +50,7 @@ for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
       if (JSON.stringify(poly) === JSON.stringify(before[i][j])) return false;
       changed++;
       const [ring] = poly;
-      const id = [year, merged[i].properties.id, j];
+      const id = [year, fitted[i].properties.id, j];
       if (firstCrossing(ring)) problems.push(["crossing", ...id]);
       if (geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI)
         problems.push(["inverted", ...id]);
@@ -98,22 +80,19 @@ for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
             problems.push([
               "overlap",
               year,
-              merged[i].properties.id,
-              merged[k].properties.id,
+              fitted[i].properties.id,
+              fitted[k].properties.id,
               gain,
               bounds(shared),
             ]);
         }
-  // Island outlines may replace rough pieces, so match the rest by shape.
-  setIslandGroups(built as IslandGroups, true);
-  const full = shoreFit(
-    displayBorders(mergeDisplayYear(base, overlays, year, new Set())),
-    land,
-    true,
-  );
-  setIslandGroups();
+  // Island outlines replace rough pieces and detours extend them, so match the rest by shape.
+  const full = draw(e, "detours");
+  useStep("detours");
   let islands = 0;
   const known = new Set(after.flat().map(digest));
+  const owned = (id: string) =>
+    after.flatMap((group, i) => (fitted[i].properties.id === id ? group : []));
   const pieces = full.flatMap((f) =>
     parts(f).map((poly) => ({
       id: f.properties.id,
@@ -126,13 +105,25 @@ for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
   for (const [i, a] of pieces.entries()) {
     if (!a.added) continue;
     islands++;
+    if (!seen.has(a.key)) {
+      seen.add(a.key);
+      if (firstCrossing(a.poly[0])) problems.push(["crossing", year, a.id]);
+      if (geoArea({ type: "Polygon", coordinates: [a.poly[0]] }) > 2 * Math.PI)
+        problems.push(["inverted", year, a.id]);
+    }
     for (const [j, b] of pieces.entries()) {
       if (i === j || (b.added && j < i) || !overlaps(a.box, b.box)) continue;
       const key = a.key + b.key + (a.id === b.id);
       if (seen.has(key)) continue;
       seen.add(key);
       await pace();
-      const shared = area(intersect([a.poly], [b.poly]));
+      let shared = area(intersect([a.poly], [b.poly]));
+      // Only count overlap that the fitted source did not already have.
+      if (a.id !== b.id && shared > 1e-6)
+        shared = newOverlap(
+          intersect(owned(a.id), owned(b.id)),
+          intersect([a.poly], [b.poly]),
+        );
       // Rounded patches of one country may share an eleven metre seam.
       if (a.id === b.id) seam = Math.max(seam, shared);
       if (shared > (a.id === b.id ? 0.5 : 1e-6)) {

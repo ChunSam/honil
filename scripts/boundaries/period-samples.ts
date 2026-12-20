@@ -3,18 +3,9 @@
 // Usage: node scripts/boundaries/period-samples.ts START END
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import type { MultiPolygon, Polygon } from "polygon-clipping";
-import built from "../../src/data/island-groups.json" with { type: "json" };
-import {
-  setIslandGroups,
-  type IslandGroups,
-} from "../../src/data/island-groups.ts";
-import { toPolities } from "../../src/data/loader.ts";
-import { mergeDisplayYear, runtimeOverlays } from "../../src/data/merge.ts";
-import { displayBorders } from "../../src/globe/border-display.ts";
-import { fitsWholeCoast, isLand, shoreFit } from "../../src/globe/shore-fit.ts";
-import { epochs } from "../remaining/fingerprint.ts";
+import { displayStates, draw, useStep } from "./states.ts";
 import {
   area,
   bounds,
@@ -27,15 +18,7 @@ import { auditBudget } from "./budget.ts";
 
 const [from, to] = process.argv.slice(2, 4).map(Number);
 assert(from <= to);
-const read = (file: string) =>
-  JSON.parse(readFileSync("public/data/" + file, "utf8"));
-const atlas = read("base/coast.json");
-const overlays = runtimeOverlays(
-  read("overlay/east-asia.geojson").features,
-  false,
-);
-setIslandGroups(built as IslandGroups, true);
-
+useStep("detours");
 // Mulberry32. The seed is the first year of the period.
 let state = from;
 const random = () => {
@@ -56,21 +39,9 @@ const samples: object[] = [];
 const faults = new Map<string, object>();
 const seen = new Set<string>();
 const pace = auditBudget();
-for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
-  const start = Math.max(e.start, from);
-  const end = Math.min(e.end, to);
-  const rows = shoreFit(
-    displayBorders(
-      mergeDisplayYear(
-        toPolities(read("base/" + e.file)),
-        overlays,
-        start,
-        new Set(),
-      ),
-    ),
-    (x, y) => isLand(atlas, x, y),
-    fitsWholeCoast(start),
-  );
+for (const e of displayStates(from, to)) {
+  const { start, end } = e;
+  const rows = draw(e, "detours");
   const fills: (Fill & { b: ReturnType<typeof bounds> })[] = rows.flatMap(
     ({ geometry: g, properties: p }) =>
       (
@@ -83,8 +54,6 @@ for (const e of epochs().filter((e) => e.end >= from && e.start <= to)) {
         key: createHash("sha1").update(JSON.stringify(poly)).digest("base64"),
       })),
   );
-  // Overlays that start inside an epoch are not redrawn here, so the capture
-  // reads the year itself and only the place comes from this state.
   const here = wanted
     .map((w, i) => ({ ...w, i }))
     .filter((w) => w.year >= start && w.year <= end);

@@ -3,35 +3,30 @@
 import { strict as assert } from "node:assert";
 import { readFileSync, writeFileSync } from "node:fs";
 import clip, { type MultiPolygon, type Polygon } from "polygon-clipping";
-import { toPolities } from "../src/data/loader.ts";
-import { mergeDisplayYear, runtimeOverlays } from "../src/data/merge.ts";
-import { displayBorders } from "../src/globe/border-display.ts";
-import { fitsWholeCoast, isLand, shoreFit } from "../src/globe/shore-fit.ts";
 import { detailedLand } from "./build-land.ts";
-import { epochs } from "./remaining/fingerprint.ts";
+import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, overlaps } from "./remaining/measure.ts";
 import { pieceKey } from "../src/data/island-groups.ts";
 import { inRing, type Group, type Span } from "./island-groups.ts";
 
-const read = (file: string) =>
-  JSON.parse(readFileSync("public/data/" + file, "utf8"));
+useStep("fit");
 const { coast, groups } = JSON.parse(
   readFileSync("data-src/island-groups.json", "utf8"),
 ) as { coast: string; groups: Group[] };
-const atlas = read("base/coast.json");
-const overlays = runtimeOverlays(
-  read("overlay/east-asia.geojson").features,
-  false,
-);
 const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
   g.type === "Polygon" ? [g.coordinates] : g.coordinates,
 ) as MultiPolygon;
-const seen = new Set<number>();
-for (const id of groups.flatMap((g) => g.members)) {
-  assert(land[id], "unknown island " + id);
-  assert(!seen.has(id), "island in two groups " + id);
-  seen.add(id);
-}
+// Split agreements may list an island twice, but never for the same year.
+for (const g of groups)
+  for (const id of g.members) {
+    assert(land[id], "unknown island " + id);
+    const others = groups.filter((o) => o !== g && o.members.includes(id));
+    for (const o of others)
+      assert(
+        o.end < g.start || o.start > g.end,
+        `island ${id} in ${g.id} and ${o.id}`,
+      );
+  }
 // Whole islands only. A patch must keep the edge it shares with a fill.
 // Drop bends below 0.002 degrees, about a third of a pixel at full zoom.
 function simplify(ring: number[][]) {
@@ -117,25 +112,20 @@ function replaceable(
   return found;
 }
 const spans = new Map<string, Span[]>(groups.map((g) => [g.id, []]));
-for (const e of epochs().filter((e) => e.end >= 1800 && e.start <= 1913)) {
-  // Agreements can start inside an epoch, so also sample each group start.
-  const year = Math.max(e.start, 1800);
-  const shown = shoreFit(
-    displayBorders(
-      mergeDisplayYear(
-        toPolities(read("base/" + e.file)),
-        overlays,
-        year,
-        new Set(),
-      ),
-    ),
-    (x, y) => isLand(atlas, x, y),
-    fitsWholeCoast(year),
-  );
+// Overlays and agreements can start inside an epoch.
+for (const e of displayStates(1800, 1913, groups)) {
+  const year = e.start;
+  const shown = draw(e, "fit");
   const fills = shown.flatMap(({ geometry: g, properties: p }) =>
     (
       (g.type === "Polygon" ? [g.coordinates] : g.coordinates) as MultiPolygon
-    ).map((poly) => ({ id: p.id, name: p.name, poly, b: bounds([poly]) })),
+    ).map((poly) => ({
+      id: p.id,
+      name: p.name,
+      poly,
+      b: bounds([poly]),
+      overlay: p.source === "overlay",
+    })),
   );
   for (const g of groups) {
     const from = Math.max(year, g.start),
@@ -175,7 +165,9 @@ for (const e of epochs().filter((e) => e.end >= 1800 && e.start <= 1913)) {
     for (let size = -1; size !== drop.size;) {
       size = drop.size;
       for (const f of drop)
-        if (!replaceable(f.poly as Polygon, f.b, whole)) drop.delete(f);
+        // A reviewed overlay outranks a draft outline.
+        if (f.overlay || !replaceable(f.poly as Polygon, f.b, whole))
+          drop.delete(f);
       for (const id of whole)
         if (touching.get(id)!.some((f) => !drop.has(f))) whole.delete(id);
     }
