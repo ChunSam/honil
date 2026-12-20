@@ -126,3 +126,35 @@ test("malformed optional geography cannot reach the map", async () => {
     await expect(loadGeography()).rejects.toThrow();
   }
 });
+import { mapPresenter } from "../src/timeline/present";
+test("playback waits for map readiness and a frame before advancing", async () => {
+  const fetch = vi.fn(async () => Response.json(topology));
+  vi.stubGlobal("fetch", fetch);
+  const frame = vi.fn((cb: () => void) => cb());
+  vi.stubGlobal("requestAnimationFrame", frame);
+  const results: number[] = [];
+  const show = mapPresenter(
+    [{ start: 674, end: 681, file: "674.topojson" }],
+    (year) => results.push(year),
+    async () => {
+      expect(frame.mock.calls.length).toBe(results.length - 1);
+    },
+  );
+  await show(675, () => true);
+  await show(676, () => true);
+  expect(results).toEqual([675, 676]);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(frame).toHaveBeenCalledTimes(2);
+});
+test("evicts old frames and retains recently used epochs", async () => {
+  const fetch = vi.fn(async () => Response.json(topology));
+  vi.stubGlobal("fetch", fetch);
+  const epoch = (i: number) => ({ start: i, end: i, file: "long-" + i });
+  for (let i = 1; i <= 12; i++) await loadEpoch(epoch(i));
+  await loadEpoch(epoch(1));
+  await loadEpoch(epoch(13));
+  await loadEpoch(epoch(1));
+  expect(fetch).toHaveBeenCalledTimes(13);
+  await loadEpoch(epoch(2));
+  expect(fetch).toHaveBeenCalledTimes(14);
+});

@@ -40,7 +40,7 @@ it("does not call the 347 start of Baekje coverage its founding", () => {
     from: 475,
     to: 538,
   };
-  expect(spanText(row).lifespan).toBe("지도 자료 범위: 347년 ~ 660년");
+  expect(spanText(row).lifespan).toBe("기본 지도 자료 범위: 347년 ~ 660년");
 });
 it("distinguishes the gap in base coverage from the end of Goryeo", () => {
   expect(
@@ -70,4 +70,21 @@ it("keeps distinct profiles and cited entries for each account", () => {
     for (const source of profile.sources)
       expect(source.title).toMatch(/^한국민족문화대백과사전 · \S/);
   }
+});
+it("distinguishes the early Joseon supplement from the base dataset", () => {
+  const row = {
+    id: "Q28179",
+    wikidata: "Q28179",
+    name: "조선",
+    wikipedia: "",
+    polityFrom: 1395,
+    polityTo: 1897,
+    from: 1392,
+    to: 1408,
+    source: "overlay" as const,
+  };
+  expect(spanText(row)).toEqual({
+    lifespan: "기본 지도 자료 범위: 1395년 ~ 1897년",
+    border: "혼일 보완 경계: 1392년 ~ 1408년",
+  });
 });

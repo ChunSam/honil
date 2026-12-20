@@ -55,3 +55,7 @@ it.skipIf(!existsSync("public/data/base/epochs.json"))(
     );
   },
 );
+it("records newly visible source intersections without choosing an owner", () => {
+  expect(cause("French India", "Mughal Empire", 326)).toBe("v");
+  expect(cause("German Democratic Republic", "British Empire", 129)).toBe("v");
+});

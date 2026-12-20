@@ -159,3 +159,66 @@ test("all border rows share their ID's full span, including fallback slugs", () 
     ["north-south", -3, 6],
   ]);
 });
+import { polityTopology } from "../scripts/build-epochs";
+import { feature as decode } from "topojson-client";
+test("preserves both directions of a shared, detailed frontier and a small island", async () => {
+  const edge = Array.from({ length: 101 }, (_, i) => [
+    10 + (i % 2) * 0.00013,
+    30 + i / 100,
+  ]);
+  const island = [
+    [10.5, 30.5],
+    [10.5, 30.5003],
+    [10.5003, 30.5],
+    [10.5, 30.5],
+  ];
+  const input = selectPolities(
+    [
+      [[...edge, [9, 31], [9, 30], edge[0]]],
+      [[...edge.slice().reverse(), [11, 30], [11, 31], edge.at(-1)!]],
+    ].map((coordinates, i) => ({
+      ...feature,
+      geometry: {
+        type: "MultiPolygon" as const,
+        coordinates: i ? [coordinates, [island]] : [coordinates],
+      },
+    })),
+  );
+  const t = await polityTopology(input);
+  const layer = t.objects.polities;
+  if (layer.type !== "GeometryCollection") throw Error("missing collection");
+  const [left, right] = decode(t, layer).features.map((f) => f.geometry);
+  const border = (g: typeof left) => {
+    if (g.type !== "Polygon" && g.type !== "MultiPolygon") throw Error();
+    const points = (g.type === "Polygon" ? g.coordinates : g.coordinates[0])[0];
+    return points
+      .filter(([x]) => Math.abs(x - 10) < 0.001)
+      .slice(0, 101)
+      .sort((a, b) => a[1] - b[1]);
+  };
+  const a = border(left);
+  expect(a).toEqual(border(right));
+  expect(a.length).toBe(edge.length);
+  for (const [i, p] of a.entries())
+    expect(Math.hypot(p[0] - edge[i][0], p[1] - edge[i][1])).toBeLessThan(
+      0.00001,
+    );
+  expect(right.type === "MultiPolygon" && right.coordinates.length).toBe(2);
+});
+import { obsoleteEpochs } from "../scripts/build-epochs";
+test("rebuilding borders never removes shared coast and sea assets", () => {
+  expect(
+    obsoleteEpochs(
+      [
+        "-100.topojson",
+        "1815.topojson",
+        "land.topojson",
+        "coast",
+        "coast.json",
+        "seas.json",
+        "epochs.json",
+      ],
+      [{ file: "1815.topojson" }],
+    ),
+  ).toEqual(["-100.topojson"]);
+});
