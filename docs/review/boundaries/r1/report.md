@@ -25,7 +25,7 @@ The triangulated area is unchanged in 1913 and 2000. Views:## Checks
 
 ## Known limits
 
-- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). They need the user's decision on rule 3.
+- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The 11 narrow one-country strips per year and the 2 lost places (Puná, Cook Inlet) are listed in [coast.md](coast.md) as known limits too.
 - Inland borders and attributions follow the source.
 - Year switches still exceed the 200 ms target.
 
