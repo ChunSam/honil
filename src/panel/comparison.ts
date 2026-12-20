@@ -37,7 +37,7 @@ export function setupComparison(opts: {
   reset: () => void;
   switchSide: (from: Side, to: Side, swap: boolean) => void;
   finish: () => void;
-  publish: (features: PolityFeature[]) => void;
+  publish: (features: PolityFeature[], year: number) => void;
   clear: () => void;
 }) {
   const { main, globe, params } = opts;
@@ -165,8 +165,8 @@ export function setupComparison(opts: {
         return;
       // Renderer metadata must not be shared by two WebGL scenes.
       const copy = rows.map((f) => ({ ...f }));
-      if (target === globe) opts.publish(copy);
-      else target.setPolities(copy);
+      if (target === globe) opts.publish(copy, y);
+      else target.setPolities(copy, y);
       el.inert = false;
       el.removeAttribute("aria-busy");
     } catch {

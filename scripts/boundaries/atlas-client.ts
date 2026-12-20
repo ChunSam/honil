@@ -322,6 +322,7 @@ async function run(register: (dispose: () => void) => void) {
             ? { ...f, properties: { ...f.properties, row: -1 } }
             : f,
         ),
+        b.start,
         undefined,
         before && b.europe500
           ? "preEurope500"

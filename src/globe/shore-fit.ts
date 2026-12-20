@@ -47,6 +47,9 @@ export function isLand(atlas: CoastAtlas, x: number, y: number) {
   return false;
 }
 
+// Fit every open shore only in periods whose whole map has been checked.
+export const fitsWholeCoast = (year: number) => year >= 1800 && year <= 1913;
+
 type Edge = { a: Position; b: Position; ring?: Position[] };
 type Land = (x: number, y: number) => boolean;
 
@@ -339,7 +342,8 @@ export function shoreFit(
     )
       return f;
     let changed = false;
-    const parts = rings(f.geometry).map(([outer, ...holes]) => {
+    const shores = rings(f.geometry).map(([outer]) => outer);
+    const fitPart = ([outer, ...holes]: Position[][], index: number) => {
       const out = [outer[0]];
       const patches = new Map<number, Position[]>();
       for (let i = 1; i < outer.length; i++) {
@@ -375,8 +379,18 @@ export function shoreFit(
         area(r) <= 2 * Math.PI &&
         area(r) >= area(outer) &&
         !firstCrossing(r);
-      if (shore !== outer && valid(shore)) {
+      // Separate pieces of one country can share a delta. Pin the shore
+      // beside the other piece instead of painting the same ground twice.
+      const siblings = (r: Position[]) =>
+        shores.filter((s, j) => j !== index && touchesRing(r, s));
+      if (shore !== outer) {
+        const near = siblings(shore).flat();
+        if (near.length && near.length < 500)
+          shore = bank(outer, patches, [...blocked, ...near]);
+      }
+      if (shore !== outer && valid(shore) && !siblings(shore).length) {
         changed = true;
+        shores[index] = shore;
         for (let j = 1; j < shore.length; j++)
           add(shore[j - 1], shore[j], outer);
         return [shore, ...holes];
@@ -385,7 +399,14 @@ export function shoreFit(
         out.length !== outer.length && !valid(out) ? outer : out,
         ...holes,
       ];
-    });
+    };
+    // Let the mainland move first, so a small neighbour yields to it.
+    const source = rings(f.geometry);
+    const parts: Position[][][] = [];
+    for (const index of source
+      .map((_, i) => i)
+      .sort((a, b) => source[b][0].length - source[a][0].length))
+      parts[index] = fitPart(source[index], index);
     if (!changed) return f;
     const g = f.geometry;
     const geometry =
@@ -409,6 +430,67 @@ export function shoreFit(
     if (f !== fitted[i])
       displayKeys.set(f, JSON.stringify(f.geometry.coordinates));
   return final;
+}
+// Countries with hundreds of islands compare each pair of pieces.
+const ringBoxes = new WeakMap<Position[], number[]>();
+function ringBox(r: Position[]) {
+  let found = ringBoxes.get(r);
+  if (!found) {
+    let [w, s] = r[0],
+      [e, n] = r[0];
+    for (const [x, y] of r) {
+      w = Math.min(w, x);
+      e = Math.max(e, x);
+      s = Math.min(s, y);
+      n = Math.max(n, y);
+    }
+    ringBoxes.set(r, (found = [w, s, e, n]));
+  }
+  return found;
+}
+// True when two rings cross or one contains the other.
+function touchesRing(a: Position[], b: Position[]) {
+  const p = ringBox(a),
+    q = ringBox(b);
+  const w = Math.max(p[0], q[0]),
+    s = Math.max(p[1], q[1]),
+    e = Math.min(p[2], q[2]),
+    n = Math.min(p[3], q[3]);
+  if (w >= e || s >= n) return false;
+  const inside = ([x, y]: Position, r: Position[]) => {
+    let odd = false;
+    for (let i = 1; i < r.length; i++) {
+      const [u, v] = r[i - 1],
+        [c, d] = r[i];
+      if (v > y !== d > y && x < ((c - u) * (y - v)) / (d - v) + u) odd = !odd;
+    }
+    return odd;
+  };
+  const local = (r: Position[]) =>
+    r.slice(1).flatMap((v, i) => {
+      const u = r[i];
+      return Math.max(u[0], v[0]) > w &&
+        Math.min(u[0], v[0]) < e &&
+        Math.max(u[1], v[1]) > s &&
+        Math.min(u[1], v[1]) < n
+        ? [[u, v]]
+        : [];
+    });
+  const side = (p: Position, q: Position, t: Position) =>
+    (q[0] - p[0]) * (t[1] - p[1]) - (q[1] - p[1]) * (t[0] - p[0]);
+  const edges = local(b);
+  if (
+    local(a).some(([p, q]) =>
+      edges.some(
+        ([u, v]) =>
+          side(p, q, u) * side(p, q, v) < 0 &&
+          side(u, v, p) * side(u, v, q) < 0,
+      ),
+    )
+  )
+    return true;
+  // Without a crossing, one vertex decides whether a ring holds the other.
+  return inside(a[0], b) || inside(b[0], a);
 }
 // Adjacent samples may cross in a concave turn. Trim only a local loop
 // of moved samples. Never discard a fixed anchor or a distant ring section.

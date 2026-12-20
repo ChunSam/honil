@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 import { reviewedIslands } from "./scripts/reviewed-islands.ts";
 import { defineConfig } from "vite";
@@ -40,6 +41,13 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^three$/, replacement: "three/src/Three.js" },
+      // Same answers, but indexed by latitude. See point-in-polygon.ts.
+      {
+        find: /^@turf\/boolean-point-in-polygon$/,
+        replacement: fileURLToPath(
+          new URL("src/globe/point-in-polygon.ts", import.meta.url),
+        ),
+      },
       { find: /^three\/webgpu$/, replacement: "three/src/Three.WebGPU.js" },
       { find: /^three\/tsl$/, replacement: "three/src/Three.TSL.js" },
     ],

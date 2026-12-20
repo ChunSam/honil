@@ -1,5 +1,5 @@
 import { createRelief, shade } from "./relief";
-import { isLand, shoreFit } from "./shore-fit";
+import { fitsWholeCoast, isLand, shoreFit } from "./shore-fit";
 import { displayBorders } from "./border-display";
 import { surface, capGeometry } from "./surface";
 import { setupGeography } from "./geography";
@@ -368,6 +368,7 @@ export function createGlobe(
     },
     setPolities(
       polities: PolityFeature[],
+      year: number,
       selection?: PolityFeature["properties"],
       peninsula: "current" | "baseline" | "preEurope500" = "current",
     ) {
@@ -375,7 +376,7 @@ export function createGlobe(
         shoreFit(
           displayBorders(polities),
           (x, y) => isLand(land, x, y),
-          import.meta.env.VITE_BOUNDARY_PILOT === "1",
+          fitsWholeCoast(year) || import.meta.env.VITE_BOUNDARY_PILOT === "1",
           peninsula,
         ),
       );

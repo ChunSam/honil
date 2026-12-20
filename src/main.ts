@@ -212,7 +212,7 @@ async function start() {
     loadEpoch,
     (base, year) => {
       const features = mergeDisplayYear(base, overlays, year, theoryIds);
-      globe.setPolities(features, panel.update(features));
+      globe.setPolities(features, year, panel.update(features));
       picker.update(features);
       if (!container.dataset.ready) {
         container.dataset.ready = "true";
@@ -393,8 +393,8 @@ async function start() {
         panel.suspend();
         picker.clear();
       },
-      publish(features) {
-        globe.setPolities(features, panel.update(features));
+      publish(features, year) {
+        globe.setPolities(features, year, panel.update(features));
         picker.update(features);
       },
     });
