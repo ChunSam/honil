@@ -48,6 +48,19 @@ export default defineConfig({
           new URL("src/globe/point-in-polygon.ts", import.meta.url),
         ),
       },
+      // Swaps long diagonals that sink below the land. See cap-triangles.ts.
+      {
+        find: /^delaunator$/,
+        replacement: fileURLToPath(
+          new URL("src/globe/cap-triangles.ts", import.meta.url),
+        ),
+      },
+      {
+        find: /^earcut$/,
+        replacement: fileURLToPath(
+          new URL("src/globe/cap-ears.ts", import.meta.url),
+        ),
+      },
       { find: /^three\/webgpu$/, replacement: "three/src/Three.WebGPU.js" },
       { find: /^three\/tsl$/, replacement: "three/src/Three.TSL.js" },
     ],
