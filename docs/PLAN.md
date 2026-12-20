@@ -840,13 +840,21 @@ from similar names, geographic overlap or adjacent dates.
 Follow the [detailed plan and approval checklist](review/boundary-rebuild.md).
 The previous geometry audits are baselines. Keep this work open until every
 country, period, interpretation and component has a recorded disposition.
-Run each step's tests and obtain explicit approval from a separate review
-session for the exact revision before advancing, including each regional batch.
+Since 2026-12-20 the remaining work runs one whole period at a time (R1–R4),
+fixes defects visible at maximum zoom and replaces exhaustive screenshots with
+changed views, fixed cases and a sample. Obtain explicit approval from a separate
+review session for each period and for the final audit before advancing.
+Publish unsupported frontiers as known limitations; they alone do not block 1.0.
 Keep historical recipe approval and release authorization separate.
 
 - [x] **B01–B03** Inventory all views and source rows, reproduce failures and qualify dated sources.
 - [x] **B04–B05** Build shared geometry and independent coverage tests, then prove them on regression cases.
-- [ ] **B06–B09** Rebuild coasts, inland frontiers, islands and disputed or composite territories in every batch.
+- [ ] **B06–B09** Rebuild coasts, inland frontiers, islands and disputed or composite territories.
+  Approved with holds through 1499 and for East Asia 1500–1799 up to B08. Remaining periods:
+  - [ ] **R1** 1800–1913, starting with the reported 1818 Mediterranean and Seto views
+  - [ ] **R2** 1946–2024
+  - [ ] **R3** 1914–1945
+  - [ ] **R4** 1500–1799
 - [ ] **B10–B12** Reconcile all batches, verify production rendering and obtain independent final approval.
 
 ### Phases 17–20 — Ideas for later releases
