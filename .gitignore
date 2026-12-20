@@ -6,3 +6,4 @@ data-raw/
 coverage/
 public/data/
 .claude/proposals/
+.claude/handoff.md
