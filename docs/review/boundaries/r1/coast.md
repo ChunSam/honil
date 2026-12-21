@@ -1,6 +1,6 @@
 # R1 · 1800–1913 · coast
 
-Status: changed after the first R1 review and the first re-review (both CHANGES REQUESTED). Awaiting re-review. Nothing here is approved.
+Status: technically approved by the third independent re-review (2026-12-21, commit c6d2f0c). Not yet approved by the user.
 
 ## Change
 
