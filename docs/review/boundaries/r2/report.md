@@ -1,6 +1,6 @@
 # R2 · 1946–2024 · report for review
 
-Status: technically approved by the first independent review (2026-12-21, commit 6cfdd8a). Not yet approved by the user.
+Status: technically approved by the first independent review (2026-12-21, commit 6cfdd8a) and approved by the user on 2026-12-21.
 
 R2 reuses the R1 tools unchanged. Nothing in R1's output changed: the first 5,111 detour paths, the first 426 patches and the 52 R1 states are byte-identical to commit 6df7f3e.
 
@@ -21,7 +21,7 @@ Blank land at least 1.8 km wide (3 px at altitude 0.08), not a wholly blank isla
 | 2000  | 3,273 → 9                              | 37                   | 92                             | 22 → 0 |
 | 2024  | → 9                                    | 37                   | 94                             | 0      |
 
-"Before" is with the coast fit on and no detours or patches. The 16 distinct one-country strips left all have an edge on a 4° tile line (northern Canada, the Panama Canal Zone, Tornio, Karelia, the Turkish–Bulgarian coast, the Caucasus coast 2014–2024, Iran 1946, Java–Bali 1946, eastern Cuba 1958–1959); as in R1 the patch builder joined each with its neighbouring tiles and rejected the result as 12 km or thicker or touching several countries. List: `coverage/boundaries/gaps-1946-2024.json`.
+"Before" is with the coast fit on and no detours or patches. The 16 distinct one-country strips left all have an edge on a 4° tile line (northern Canada, the Panama Canal Zone, Tornio, Karelia, the Turkish–Bulgarian coast, the Caucasus coast 2014–2024, Iran 1946, Java–Bali 1946, eastern Cuba 1958–1959); as in R1 the patch builder joined each with its neighbouring tiles and rejected the result as 12 km or thicker or touching several countries. Checked on 2026-12-22 from the gap list: across the tile line each one meets blank land that is wider than 12 km or touches a second country. List: `coverage/boundaries/gaps-1946-2024.json`.
 
 `period-fit.ts 1946 2024`: 17 entries.
 
@@ -37,7 +37,7 @@ Captures: 211 of 279 countries change outline ([list](countries.json)). 422 view
 
 ## Known limits
 
-- Filled square holes inside one country (Spain, Ireland and others) keep the source's thin square outline. Cosmetic, also present in R1.
+- Filled square holes inside one country (Spain, Ireland and others) keep the source's thin square outline. Cosmetic. Whether R1 has the same was not checked.
 
 - As in R1 (rule 3 as amended on 2026-12-21): strips touching several countries and one-country ground 12–40 km thick stay blank without ownership evidence.
 - Overlaps from the source (Berlin, neutral zone, Suez, Alexandria) are drawn as the source draws them.

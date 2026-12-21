@@ -8,7 +8,7 @@ import { fitsWholeCoast, isLand, shoreFit } from "../src/globe/shore-fit";
 it("limits the general coast fit to the reviewed periods", () => {
   expect(
     [1799, 1800, 1913, 1914, 1945, 1946, 2024, 2025].map(fitsWholeCoast),
-  ).toEqual([false, true, true, false, false, true, true, false]);
+  ).toEqual([false, true, true, true, true, true, true, false]);
 });
 
 it("tells whether an epoch reaches a fitted period", () => {
@@ -16,7 +16,7 @@ it("tells whether an epoch reaches a fitted period", () => {
     [
       [1700, 1799],
       [1790, 1800],
-      [1914, 1945],
+      [1700, 1700],
       [1940, 1950],
       [2024, 2030],
     ].map(([a, b]) => touchesFitPeriod(a, b)),

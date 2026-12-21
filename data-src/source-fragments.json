@@ -1,0 +1,19 @@
+[
+  {
+    "id": "nazi-germany-raster-1936",
+    "owner": "Q7318",
+    "before": "Q41304",
+    "start": 1936,
+    "end": 1944,
+    "prewar_end": 1939,
+    "max_km2": 400,
+    "keep": [{ "name_ko": "쥘트섬", "box": [8.18, 54.81, 8.45, 55.03] }],
+    "confidence": 1,
+    "reviewed": false,
+    "sources": [
+      "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion",
+      "https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939"
+    ],
+    "note_ko": "원자료에는 독일 땅이 아니었던 호숫가와 해안에 독일로 표시된 작은 조각이 있습니다. 한 나라에만 닿은 조각은 그 나라 땅으로 표시하고, 나머지는 비워 두었습니다."
+  }
+]

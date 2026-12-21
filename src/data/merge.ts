@@ -1,3 +1,4 @@
+import { applyFragments } from "./source-fragments.ts";
 import { divideRyukyu, ryukyuRule } from "./ryukyu.ts";
 import { markPockets, pocketVersions } from "./coastal-pockets.ts";
 import { peninsulaVersions } from "./peninsula.ts";
@@ -635,8 +636,13 @@ export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
   return hasTheory(args[3]) ? rows : markCoastDetours(rows, args[2]);
 }
 
-export function mergeYear(...args: Parameters<typeof mergeFills>) {
-  return mergeWithPockets(undefined, ...args);
+export function mergeYear(
+  base: Parameters<typeof mergeFills>[0],
+  ...rest: Parameters<typeof mergeFills> extends [unknown, ...infer R]
+    ? R
+    : never
+) {
+  return mergeWithPockets(undefined, applyFragments(base), ...rest);
 }
 export function mergeWithPockets(
   draft: boolean | undefined,

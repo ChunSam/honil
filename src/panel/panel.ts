@@ -1,5 +1,6 @@
 import { peninsulaRules } from "../data/peninsula.ts";
 import { omissionNote } from "../data/display-omissions";
+import { fragmentNote } from "../data/source-fragments";
 import { groupNotes } from "../data/island-groups";
 import {
   easternNotes,
@@ -63,6 +64,14 @@ function renderEvidence(
         omission.rings ? "라루스" : "국사편찬위원회",
         omission.additional,
       ),
+    );
+  const fragment = fragmentNote(row);
+  if (fragment?.note_ko)
+    paragraph(fragment.note_ko + " ").append(
+      ...(fragment.sources ?? []).flatMap((url, i) => [
+        i ? " " : "",
+        sourceLink(i ? "독일사 문서 자료" : "홀로코스트 백과사전", url),
+      ]),
     );
   const cut = displayCutNote(row);
   if (cut) paragraph(cut);

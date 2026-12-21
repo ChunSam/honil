@@ -29,6 +29,15 @@ export default defineConfig({
             reviewedIslands(JSON.parse(readFileSync(id, "utf8"))),
           );
         if (
+          id.endsWith("/src/data/source-fragments.json") &&
+          process.env.VITE_FRAGMENT_PREVIEW !== "1"
+        )
+          return JSON.stringify(
+            JSON.parse(readFileSync(id, "utf8")).filter(
+              (r: { reviewed: boolean }) => r.reviewed === true,
+            ),
+          );
+        if (
           id.endsWith("/src/data/island-groups.json") &&
           process.env.VITE_ISLAND_PREVIEW !== "1"
         )

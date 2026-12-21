@@ -3,6 +3,8 @@
 export const FIT_PERIODS: readonly (readonly [number, number])[] = [
   [1800, 1913],
   [1946, 2024],
+  // Listed last so the earlier periods keep their generated order.
+  [1914, 1945],
 ];
 
 export const inFitPeriod = (year: number) =>
