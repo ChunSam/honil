@@ -9,7 +9,7 @@ One source per archipelago, approved by the user. `node scripts/build-island-gro
 ## Changes after review
 
 - Members checked one by one against the modern country (Natural Earth). Removed: everything south of 54°40′ and all Canadian islands from `alaska` (finding 1); Swedish, Finnish, Estonian, Russian and Åland islands from `norway` (finding 3); Uzunada and Turkish islets from `north-aegean`, with Imbros and Tenedos in their own group to 1911 (finding 4); Cuban cays from `bahamas`; Fujian islands from `penghu`; Balabac and Bugsuk from `philippines`; one Yamaguchi islet from `seto`.
-- `ionian` covers 1800–1806 only; `ionian-british` covers 1820–1913 with sources for 1815 and 1864.
+- `ionian` covers 1800–1806 only; `ionian-british` covers 1820–1913 with sources for 1815 and 1864. Known limit: 1815–1819 (British rule) is drawn blank.
 - Added sources: Korea southwest (four Encykorea entries, Pyeongildo entry dropped), Tsushima domain, Azores captaincy and Madeira, Orkney, Norway–Sweden union.
 - New `korea-north`: Sinmido, Gado, Tando, Daehwado, Chodo, Changnindo, Mayangdo.
 

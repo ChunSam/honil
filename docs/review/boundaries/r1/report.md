@@ -14,7 +14,9 @@ The 200-view sample showed grey slits in northern Siberia. The data has no holes
 | 1913  | 74 → 3                                        | 185,477 → 672   |
 | 2000  | 182 → 2                                       | 742,264 → 635   |
 
-The triangulated area is unchanged in 1913 and 2000. Views:## Checks
+The triangulated area is unchanged in 1913 and 2000. Views: [Taymyr](caps-taymyr.jpg), [Flores](caps-flores.jpg).
+
+## Checks
 
 - Every displayed state is audited, including states that begin inside a source epoch.
 - 200 fixed-seed places ([list](samples.json), seed 1800, 11 regions) at altitude 0.08, 1366×800. Overlaps between countries ([list](overlaps.json)): 100 places, 20 at least 1.8 km wide, the same 20 as before R1 (Lippe, Hesse and Saxon enclaves, Tianjin concessions, Hooghly settlements).
@@ -25,11 +27,10 @@ The triangulated area is unchanged in 1913 and 2000. Views:## Checks
 
 ## Known limits
 
-- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The 11 narrow one-country strips per year and the 2 lost places (Puná, Cook Inlet) are listed in [coast.md](coast.md) as known limits too.
+- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The 11 narrow one-country strips per year and the 2 lost places (Puná, Cook Inlet) are not covered by the amendment and await the user's decision.
 - Inland borders and attributions follow the source.
 - Year switches still exceed the 200 ms target.
-
-ecked source stay blank. See [islands.md](islands.md).
+- Islands without a checked source stay blank. See [islands.md](islands.md).
 
 ## Reproduce
 
