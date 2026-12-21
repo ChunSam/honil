@@ -8,7 +8,7 @@
       "end": 1913,
       "follow": [127.0, 37.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0015953",
         "https://encykorea.aks.ac.kr/Article/E0040438"
@@ -22,7 +22,7 @@
       "end": 1913,
       "follow": [127.0, 37.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0001792",
         "https://encykorea.aks.ac.kr/Article/E0035186",
@@ -49,7 +49,7 @@
       "end": 1913,
       "follow": [127.0, 37.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0032957",
         "https://encykorea.aks.ac.kr/Article/E0000077",
@@ -67,7 +67,7 @@
       "end": 1913,
       "follow": [129.28, 34.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0008372",
         "https://en.wikipedia.org/wiki/Tsushima-Fuch%C5%AB_Domain"
@@ -81,7 +81,7 @@
       "end": 1913,
       "follow": [133.9, 34.9],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://www.city.kure.lg.jp/uploaded/life/56599_145319_misc.pdf",
         "https://www.mlit.go.jp/tagengo-db/R2-01864.html"
@@ -99,7 +99,7 @@
       "end": 1913,
       "follow": [138.4, 35.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/02_izusyotonituite"
       ],
@@ -112,7 +112,7 @@
       "end": 1913,
       "follow": [133.28, 36.25],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://www.hi.u-tokyo.ac.jp/publication/kiyo/23/kiyo0023-06.pdf"
       ],
@@ -125,7 +125,7 @@
       "end": 1913,
       "follow": [23.6, 38.46],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/London_Protocol_(1830)"],
       "members": [42]
     },
@@ -136,7 +136,7 @@
       "end": 1913,
       "follow": [130.6, 32.9],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://www.mlit.go.jp/tagengo-db/common/001781510.pdf",
         "https://www8.cao.go.jp/ocean/kokkyouritou/ritou_kankou/area/area_10.html",
@@ -154,7 +154,7 @@
       "end": 1913,
       "follow": [130.6, 32.0],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/gaikyou/documents/01.pdf"
       ],
@@ -167,7 +167,7 @@
       "end": 1913,
       "follow": [142.8, 43.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimoda"],
       "members": [350, 1069, 3619, 3620, 3621, 3749, 3750]
     },
@@ -178,7 +178,7 @@
       "end": 1913,
       "follow": [142.8, 43.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Treaty_of_Saint_Petersburg_(1875)"
       ],
@@ -193,7 +193,7 @@
       "end": 1913,
       "follow": [119.0, 26.3],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
       "members": [
         154, 155, 345, 2941, 2944, 2946, 3380, 3381, 5516, 5518, 5523, 5526,
@@ -207,7 +207,7 @@
       "end": 1913,
       "follow": [120.9, 23.8],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki"],
       "members": [1961, 2592, 2875, 3545, 3546, 3547, 5070, 5103, 5106, 5121]
     },
@@ -218,7 +218,7 @@
       "end": 1913,
       "follow": [121.0, 15.5],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://avalon.law.yale.edu/19th_century/sp1898.asp",
         "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)"
@@ -239,7 +239,7 @@
       "end": 1806,
       "follow": [20.55, 38.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Septinsular_Republic"],
       "members": [881, 901, 905, 1789, 1812, 2990, 2991, 3292, 3696]
     },
@@ -250,7 +250,7 @@
       "end": 1913,
       "follow": [20.55, 38.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/United_States_of_the_Ionian_Islands",
         "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)"
@@ -264,7 +264,7 @@
       "end": 1913,
       "follow": [25.5, 37.05],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
       "members": [
         883, 885, 887, 888, 889, 890, 1790, 1791, 1792, 1794, 1796, 1797, 1798,
@@ -278,7 +278,7 @@
       "end": 1913,
       "follow": [28.0, 36.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago",
         "https://en.wikipedia.org/wiki/Dodecanese"
@@ -295,7 +295,7 @@
       "end": 1913,
       "follow": [26.3, 39.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago"],
       "members": [43, 3697, 5900]
     },
@@ -306,7 +306,7 @@
       "end": 1911,
       "follow": [26.3, 39.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Imbros",
         "https://en.wikipedia.org/wiki/Tenedos"
@@ -320,7 +320,7 @@
       "end": 1913,
       "follow": [16.6, 43.7],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
         "https://en.wikipedia.org/wiki/Illyrian_Provinces"
@@ -338,7 +338,7 @@
       "end": 1913,
       "follow": [8.5, 61.0],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
         "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden"
@@ -363,7 +363,7 @@
       "end": 1913,
       "follow": [-19.0, 64.9],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Kiel"],
       "members": [961, 962, 963, 2693, 2694, 2697, 2698, 2699, 3331]
     },
@@ -374,7 +374,7 @@
       "end": 1913,
       "follow": [24.5, 62.0],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/History_of_%C3%85land",
         "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
@@ -392,7 +392,7 @@
       "end": 1913,
       "follow": [-4.0, 56.9],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Outer_Hebrides"],
       "members": [
         288, 289, 944, 946, 947, 1856, 1864, 1866, 1867, 1868, 3316, 3317, 3318,
@@ -406,7 +406,7 @@
       "end": 1913,
       "follow": [-4.0, 56.9],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/History_of_Shetland",
         "https://en.wikipedia.org/wiki/Orkney"
@@ -423,7 +423,7 @@
       "end": 1913,
       "follow": [-25.4, 37.79],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/Districts_of_Portugal",
         "https://en.wikipedia.org/wiki/Captaincy_General_of_the_Azores",
@@ -438,7 +438,7 @@
       "end": 1913,
       "follow": [-23.62, 15.08],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Portuguese_Cape_Verde"],
       "members": [270, 868, 871, 872, 873, 3686, 3978, 3980]
     },
@@ -449,7 +449,7 @@
       "end": 1913,
       "follow": [-78.0, 24.6],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://en.wikipedia.org/wiki/History_of_the_Bahamas",
         "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands"
@@ -468,7 +468,7 @@
       "end": 1913,
       "follow": [-153.5, 57.4],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://avalon.law.yale.edu/19th_century/treatywi.asp"],
       "members": [
         23, 167, 171, 172, 176, 177, 178, 179, 180, 181, 182, 198, 285, 286,
@@ -494,7 +494,7 @@
       "end": 1913,
       "follow": [-78.6, -1.2],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"],
       "members": [121, 129, 130, 646, 647, 648, 649, 3624, 3627, 6731]
     },
@@ -505,7 +505,7 @@
       "end": 1913,
       "follow": [178.0, -17.8],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": ["https://en.wikipedia.org/wiki/Colony_of_Fiji"],
       "members": [
         509, 510, 1295, 1296, 1297, 1298, 1368, 2066, 2272, 2273, 2274, 2275,

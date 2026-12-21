@@ -1,6 +1,6 @@
 # R1 · 1800–1913 · report for review
 
-Status: technically approved by the third independent re-review (2026-12-21, commit c6d2f0c) after three rounds of changes. Not yet approved by the user; the island groups stay `reviewed: false` until the user approves them.
+Status: technically approved by the third independent re-review (2026-12-21, commit c6d2f0c) after three rounds of changes. The user approved R1 and all 33 island groups (`reviewed: true`) on 2026-12-21.
 
 Parts: [coast fit](coast.md), [island groups](islands.md) (drafts, hidden in production), and the drawing fix below.
 

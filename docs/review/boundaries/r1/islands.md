@@ -1,6 +1,6 @@
 # R1 · 1800–1913 · island groups
 
-Status: drafts, changed after the first R1 review. Every group is `reviewed: false`. Production builds now drop them from the bundle as well (finding 7); preview with `VITE_ISLAND_PREVIEW=1 npx vite build`.
+Status: approved by the user in chat on 2026-12-21; all 33 groups are `reviewed: true` and ship in production builds. Any later change to a group returns it to `reviewed: false`.
 
 ## Method
 

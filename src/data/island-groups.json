@@ -9,7 +9,7 @@
         "https://encykorea.aks.ac.kr/Article/E0040438"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -47,7 +47,7 @@
         "https://encykorea.aks.ac.kr/Article/E0051430"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -337,7 +337,7 @@
         "https://encykorea.aks.ac.kr/Article/E0017404"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -378,7 +378,7 @@
         "https://en.wikipedia.org/wiki/Tsushima-Fuch%C5%AB_Domain"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -404,7 +404,7 @@
         "https://www.mlit.go.jp/tagengo-db/R2-01864.html"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -523,7 +523,7 @@
         "https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/02_izusyotonituite"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -548,7 +548,7 @@
         "https://www.hi.u-tokyo.ac.jp/publication/kiyo/23/kiyo0023-06.pdf"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -571,7 +571,7 @@
       "name_ko": "에비아섬",
       "sources": ["https://en.wikipedia.org/wiki/London_Protocol_(1830)"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1830,
@@ -598,7 +598,7 @@
         "https://www.mlit.go.jp/tagengo-db/common/001553843.pdf"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -678,7 +678,7 @@
         "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/gaikyou/documents/01.pdf"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -708,7 +708,7 @@
       "name_ko": "쿠릴 열도 남부",
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimoda"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1856,
@@ -741,7 +741,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_Saint_Petersburg_(1875)"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1876,
@@ -791,7 +791,7 @@
       "name_ko": "저우산 군도",
       "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -897,7 +897,7 @@
       "name_ko": "펑후 제도와 타이완 부속 섬",
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -981,7 +981,7 @@
         "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1564,7 +1564,7 @@
       "name_ko": "이오니아 제도",
       "sources": ["https://en.wikipedia.org/wiki/Septinsular_Republic"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1587,7 +1587,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1820,
@@ -1665,7 +1665,7 @@
       "name_ko": "키클라데스 제도",
       "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1773,7 +1773,7 @@
         "https://en.wikipedia.org/wiki/Dodecanese"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1830,7 +1830,7 @@
       "name_ko": "에게해 북동부 섬",
       "sources": ["https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1856,7 +1856,7 @@
         "https://en.wikipedia.org/wiki/Tenedos"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -1875,7 +1875,7 @@
         "https://en.wikipedia.org/wiki/Illyrian_Provinces"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1816,
@@ -2041,7 +2041,7 @@
         "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2615,7 +2615,7 @@
       "name_ko": "페로 제도",
       "sources": ["https://en.wikipedia.org/wiki/Treaty_of_Kiel"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2663,7 +2663,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2746,7 +2746,7 @@
       "name_ko": "헤브리디스 제도",
       "sources": ["https://en.wikipedia.org/wiki/Outer_Hebrides"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2824,7 +2824,7 @@
         "https://en.wikipedia.org/wiki/Orkney"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2891,7 +2891,7 @@
         "https://en.wikipedia.org/wiki/History_of_Madeira"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -2946,7 +2946,7 @@
       "name_ko": "카보베르데",
       "sources": ["https://en.wikipedia.org/wiki/Portuguese_Cape_Verde"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -3024,7 +3024,7 @@
         "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1800,
@@ -3101,7 +3101,7 @@
       "name_ko": "알래스카 부속 섬",
       "sources": ["https://avalon.law.yale.edu/19th_century/treatywi.asp"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1826,
@@ -5111,7 +5111,7 @@
       "name_ko": "갈라파고스 제도",
       "sources": ["https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1834,
@@ -5143,7 +5143,7 @@
       "name_ko": "피지 제도",
       "sources": ["https://en.wikipedia.org/wiki/Colony_of_Fiji"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1877,
