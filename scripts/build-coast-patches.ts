@@ -5,7 +5,7 @@
 // wholly bare islands stay blank: rule 3, amended 2026-12-21.
 // Usage: node scripts/build-coast-patches.ts (after build-coast-detours.ts)
 import { writeFileSync } from "node:fs";
-import type { Pair, Polygon } from "polygon-clipping";
+import clip, { type Pair, type Polygon } from "polygon-clipping";
 import { locate, type CoastDetours } from "../src/data/coast-detours.ts";
 import loaded from "../src/data/coast-detours.json" with { type: "json" };
 import built from "../src/data/island-groups.json" with { type: "json" };
@@ -30,6 +30,11 @@ const pace = auditBudget();
 const data = loaded as unknown as CoastDetours;
 delete data.patches;
 for (const s of data.states) delete s.patches;
+// Draft island groups are hidden in production, so measure without them.
+const spans = built.groups.flatMap((g) =>
+  g.spans.map((s) => ({ start: s.from, end: s.to })),
+);
+built.groups = [];
 useStep("detours");
 
 const round = (poly: Polygon): Polygon =>
@@ -47,29 +52,46 @@ function formerOwner(gap: Polygon, old: Fill[]) {
 }
 
 type Found = { id: string; poly: Polygon }[];
-const cache = new Map<string, Found>();
+// Ground cut by a 4-degree tile line is judged only after joining the tiles,
+// or a corner of a wide blank area would pass as a narrow strip.
+type Edge = { poly: Polygon; wide: number; ids: string[]; root: string };
+const cache = new Map<string, { found: Found; edges: Edge[] }>();
+const onTile = (poly: Polygon) =>
+  poly[0].some(
+    ([x, y], i) =>
+      i > 0 &&
+      ((x === poly[0][i - 1][0] && x % 4 === 0) ||
+        (y === poly[0][i - 1][1] && y % 4 === 0)),
+  );
+const joined = new Map<string, Found>();
 const patches: Polygon[] = [];
 const patchIds = new Map<string, number>();
 const states: CoastDetours["states"] = [];
 const notes: unknown[] = [];
-for (const e of displayStates(
-  1800,
-  1913,
-  built.groups.flatMap((g) =>
-    g.spans.map((s) => ({ start: s.from, end: s.to })),
-  ),
-)) {
+for (const e of displayStates(1800, 1913, spans)) {
   const fills = fillsOf(draw(e, "detours"));
   const old = fillsOf(draw(e, "before"));
   const rows: Record<string, number[]> = {};
+  const add = ({ id, poly }: Found[number]) => {
+    const k = JSON.stringify(poly);
+    let index = patchIds.get(k);
+    if (index === undefined) {
+      index = patches.length;
+      patches.push(poly);
+      patchIds.set(k, index);
+    }
+    (rows[id] ??= []).push(index);
+  };
+  const edges: Edge[] = [];
   for (const piece of pieces) {
     const { near, key } = nearby(piece, fills);
     const prior = nearby(piece, old);
     const pair = key + "||" + prior.key;
-    let found = cache.get(pair);
-    if (!found) {
+    let cached = cache.get(pair);
+    if (!cached) {
       await pace();
-      found = [];
+      const found: Found = [];
+      const edge: Edge[] = [];
       // Ground that the fit took away goes back to its former owner first.
       const given: Fill[] = [];
       if (key !== prior.key && prior.near.length) {
@@ -95,7 +117,6 @@ for (const e of displayStates(
         const km2 = area([g]);
         if (piece.whole && km2 > piece.km2 * 0.98) continue;
         const wide = thickness(g, 40);
-        if (wide < NARROW || wide >= WIDE) continue;
         const ids = new Set(
           all
             .filter((f) =>
@@ -103,6 +124,16 @@ for (const e of displayStates(
             )
             .map((f) => f.id),
         );
+        if (!piece.whole && onTile(g)) {
+          edge.push({
+            poly: g,
+            wide,
+            ids: [...ids],
+            root: piece.id.split("/")[0],
+          });
+          continue;
+        }
+        if (wide < NARROW || wide >= WIDE) continue;
         const id =
           ids.size === 1
             ? [...ids][0]
@@ -111,18 +142,39 @@ for (const e of displayStates(
               : formerOwner(g, prior.near);
         if (id) found.push({ id, poly: round(g) });
       }
-      cache.set(pair, found);
+      cache.set(pair, (cached = { found, edges: edge }));
     }
-    for (const { id, poly } of found) {
-      const k = JSON.stringify(poly);
-      let index = patchIds.get(k);
-      if (index === undefined) {
-        index = patches.length;
-        patches.push(poly);
-        patchIds.set(k, index);
+    cached.found.forEach(add);
+    edges.push(...cached.edges);
+  }
+  // Join the cut ground of each land mass and judge every joined area whole.
+  const roots = new Map<string, Edge[]>();
+  for (const g of edges) roots.set(g.root, [...(roots.get(g.root) ?? []), g]);
+  for (const list of roots.values()) {
+    const key = JSON.stringify(list.map((g) => [g.poly, g.ids]));
+    let found = joined.get(key);
+    if (!found) {
+      await pace();
+      found = [];
+      const [first, ...rest] = list.map((g) => g.poly);
+      for (const whole of clip.union(first, ...rest)) {
+        const b = bounds([whole]);
+        const parts = list.filter(
+          (g) =>
+            overlaps(b, bounds([g.poly])) &&
+            intersect([whole], [g.poly]).length,
+        );
+        if (parts.some((g) => g.wide >= WIDE)) continue;
+        const wide = thickness(whole, 40);
+        if (wide < NARROW || wide >= WIDE) continue;
+        const ids = new Set(parts.flatMap((g) => g.ids));
+        if (ids.size !== 1) continue;
+        const [id] = ids;
+        for (const g of parts) found.push({ id, poly: round(g.poly) });
       }
-      (rows[id] ??= []).push(index);
+      joined.set(key, found);
     }
+    found.forEach(add);
   }
   const detours =
     data.states.find((s) => e.start >= s.from && e.start <= s.to)?.rows ?? {};
