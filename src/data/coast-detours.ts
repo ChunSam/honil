@@ -1,3 +1,4 @@
+import { touchesFitPeriod } from "./fit-periods.ts";
 import type { Position } from "geojson";
 import type { Epoch } from "./epochs";
 import { copyGroupMarks } from "./island-groups.ts";
@@ -27,7 +28,7 @@ export function setCoastDetours(next?: CoastDetours) {
   data = next;
 }
 export async function loadCoastDetours({ start, end }: Epoch) {
-  if (data || end < 1800 || start > 1913) return;
+  if (data || !touchesFitPeriod(start, end)) return;
   const loaded = await import("./coast-detours.json");
   setCoastDetours(loaded.default as unknown as CoastDetours);
 }

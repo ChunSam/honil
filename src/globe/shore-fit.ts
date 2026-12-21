@@ -1,3 +1,4 @@
+import { inFitPeriod } from "../data/fit-periods.ts";
 import { fitPockets } from "../data/coastal-pockets.ts";
 import { fitPeninsula } from "../data/peninsula.ts";
 import { applyOmissions } from "../data/display-omissions.ts";
@@ -50,7 +51,7 @@ export function isLand(atlas: CoastAtlas, x: number, y: number) {
 }
 
 // Fit every open shore only in periods whose whole map has been checked.
-export const fitsWholeCoast = (year: number) => year >= 1800 && year <= 1913;
+export const fitsWholeCoast = inFitPeriod;
 
 type Edge = { a: Position; b: Position; ring?: Position[] };
 type Land = (x: number, y: number) => boolean;

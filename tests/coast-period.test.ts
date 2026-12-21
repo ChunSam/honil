@@ -2,15 +2,25 @@ import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { toPolities } from "../src/data/loader";
 import { displayBorders } from "../src/globe/border-display";
+import { touchesFitPeriod } from "../src/data/fit-periods";
 import { fitsWholeCoast, isLand, shoreFit } from "../src/globe/shore-fit";
 
-it("limits the general coast fit to the reviewed period", () => {
-  expect([1799, 1800, 1913, 1914].map(fitsWholeCoast)).toEqual([
-    false,
-    true,
-    true,
-    false,
-  ]);
+it("limits the general coast fit to the reviewed periods", () => {
+  expect(
+    [1799, 1800, 1913, 1914, 1945, 1946, 2024, 2025].map(fitsWholeCoast),
+  ).toEqual([false, true, true, false, false, true, true, false]);
+});
+
+it("tells whether an epoch reaches a fitted period", () => {
+  expect(
+    [
+      [1700, 1799],
+      [1790, 1800],
+      [1914, 1945],
+      [1940, 1950],
+      [2024, 2030],
+    ].map(([a, b]) => touchesFitPeriod(a, b)),
+  ).toEqual([false, true, false, true, true]);
 });
 
 it("does not move a shore into another piece of the same country", () => {

@@ -4,6 +4,7 @@
 // country. Ground touching several countries, ground 12 km or thicker and
 // wholly bare islands stay blank: rule 3, amended 2026-12-21.
 // Usage: node scripts/build-coast-patches.ts (after build-coast-detours.ts)
+import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { writeFileSync } from "node:fs";
 import clip, { type Pair, type Polygon } from "polygon-clipping";
 import { locate, type CoastDetours } from "../src/data/coast-detours.ts";
@@ -68,7 +69,7 @@ const patches: Polygon[] = [];
 const patchIds = new Map<string, number>();
 const states: CoastDetours["states"] = [];
 const notes: unknown[] = [];
-for (const e of displayStates(1800, 1913, spans)) {
+for (const e of FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b, spans))) {
   const fills = fillsOf(draw(e, "detours"));
   const old = fillsOf(draw(e, "before"));
   const rows: Record<string, number[]> = {};

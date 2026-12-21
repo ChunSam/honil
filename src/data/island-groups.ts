@@ -1,3 +1,4 @@
+import { inFitPeriod, touchesFitPeriod } from "./fit-periods.ts";
 import type { Epoch } from "./epochs";
 import type { PolityFeature } from "./loader";
 import { retagIslands } from "./roman-islands.ts";
@@ -30,9 +31,9 @@ export function setIslandGroups(next?: IslandGroups, drafts = false) {
   preview = drafts;
 }
 
-// Only this period uses the groups, so keep them out of the first download.
+// Only these periods use the groups, so keep them out of the first download.
 export async function loadIslandGroups({ start, end }: Epoch) {
-  if (data || end < 1800 || start > 1913) return;
+  if (data || !touchesFitPeriod(start, end)) return;
   const loaded = await import("./island-groups.json");
   setIslandGroups(
     loaded.default as IslandGroups,
@@ -58,7 +59,7 @@ export const groupNotes = (p: Props) =>
   (marks.get(p) ?? []).map((m) => m.group);
 
 function active(year: number) {
-  if (!data || year < 1800 || year > 1913) return [];
+  if (!data || !inFitPeriod(year)) return [];
   return data.groups.flatMap((group) => {
     if (!group.reviewed && !preview) return [];
     const span = group.spans.find((s) => year >= s.from && year <= s.to);

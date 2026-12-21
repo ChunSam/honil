@@ -1,6 +1,7 @@
 // Extend a country to the real coast where the source drew its shore inland.
 // Only bare ground that touches one country and the sea is used.
 // Usage: node scripts/build-coast-detours.ts
+import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import clip, { type Pair, type Polygon } from "polygon-clipping";
@@ -266,12 +267,11 @@ const onTile = (poly: Polygon) =>
         (y === poly[0][i - 1][1] && y % 4 === 0)),
   );
 const states: CoastDetours["states"] = [];
-for (const e of displayStates(
-  1800,
-  1913,
-  built.groups.flatMap((g) =>
-    g.spans.map((s) => ({ start: s.from, end: s.to })),
-  ),
+const groupSpans = built.groups.flatMap((g) =>
+  g.spans.map((s) => ({ start: s.from, end: s.to })),
+);
+for (const e of FIT_PERIODS.flatMap(([a, b]) =>
+  displayStates(a, b, groupSpans),
 )) {
   const shown = draw(e, "islands");
   const fills = fillsOf(shown).filter((f) => f.poly[0].length > 3);
