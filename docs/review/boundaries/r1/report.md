@@ -23,11 +23,11 @@ The triangulated area is unchanged in 1913 and 2000. Views: [Taymyr](caps-taymyr
 - 233 of 329 countries change outline ([list](countries.json)). 466 captures before and after: no land became blank or sea; 3 colour changes were the hover tint.
 - Changed views were opened in a browser, linked from [coast.md](coast.md) and [islands.md](islands.md). One capture of Korea 1912 showed the "extra information failed" notice; three reloads did not, and the local test server is the likely cause.
 - Finding 7: production builds ship only reviewed groups. Finding 8: `earcut` and `delaunator` are declared in `package.json`.
-- 1,064 tests, types, lint and format pass.
+- 1,065 tests, types, lint and format pass.
 
 ## Known limits
 
-- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The 11 narrow one-country strips per year and the 2 lost places (Puná, Cook Inlet) are not covered by the amendment and await the user's decision.
+- Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The narrow one-country strips and the 2 lost places (Puná, Cook Inlet) are now painted by coast patches ([coast.md](coast.md)).
 - Inland borders and attributions follow the source.
 - Year switches still exceed the 200 ms target.
 - Islands without a checked source stay blank. See [islands.md](islands.md).

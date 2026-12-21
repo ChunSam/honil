@@ -93,6 +93,46 @@ describe("coast detours", () => {
     // The reviewed recipe itself stays as it was.
     expect(overlay.geometry.coordinates[0]).toHaveLength(5);
   });
+  it("adds the ground a detour could not reach as a part of its country", () => {
+    const patch = [
+      [
+        [4, 0],
+        [6, 1],
+        [6, 0],
+        [4, 0],
+      ],
+    ];
+    setCoastDetours({
+      ...data(),
+      patches: [patch],
+      states: [{ from: 1800, to: 1810, rows: {}, patches: { B: [0] } }],
+    });
+    const rows = [row("A"), row("B"), row("B")];
+    const [a, b, b2] = apply(rows, 1805);
+    expect(a).toBe(rows[0]);
+    expect(b.geometry).toEqual({
+      type: "MultiPolygon",
+      coordinates: [[square], patch],
+    });
+    // A patch winds like the country's own outline, or the globe would fill
+    // everything outside it.
+    const reversed = [[...patch[0]].reverse()];
+    setCoastDetours({
+      ...data(),
+      patches: [reversed],
+      states: [{ from: 1800, to: 1810, rows: {}, patches: { B: [0] } }],
+    });
+    const [, turned] = apply([row("A"), row("B")], 1805);
+    expect(turned.geometry.coordinates[1]).toEqual(patch);
+    setCoastDetours({
+      ...data(),
+      patches: [patch],
+      states: [{ from: 1800, to: 1810, rows: {}, patches: { B: [0] } }],
+    });
+    // Each patch is drawn once even if the country has several rows.
+    expect(b2.geometry.coordinates).toEqual([square]);
+    expect(apply(rows, 1811)).toEqual(rows);
+  });
   it("names the active state", () => {
     expect(coastDetourVersions(1805)).toEqual(["detours:1800"]);
     expect(coastDetourVersions(1811)).toEqual([]);

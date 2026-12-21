@@ -11,7 +11,15 @@ export type Detour = { from: Position; to: Position; path: Position[] };
 export type CoastDetours = {
   coast: string;
   paths: Detour[];
-  states: { from: number; to: number; rows: Record<string, number[]> }[];
+  // Bare ground of one country that no detour could reach, drawn as an
+  // extra part of that country.
+  patches?: Position[][][];
+  states: {
+    from: number;
+    to: number;
+    rows: Record<string, number[]>;
+    patches?: Record<string, number[]>;
+  }[];
 };
 
 let data: CoastDetours | undefined;
@@ -74,24 +82,61 @@ export const coastDetourVersions = (year: number) => {
 type Props = PolityFeature["properties"];
 // Rows of one country share a set, so each detour is used once.
 const marks = new WeakMap<Props, Set<number>>();
+const extras = new WeakMap<Props, Set<number>>();
 export function markCoastDetours(rows: PolityFeature[], year: number) {
   const state = stateAt(year);
   if (!state) return rows;
-  const left = new Map(
-    Object.entries(state.rows).map(([id, list]) => [id, new Set(list)]),
-  );
+  const sets = (from?: Record<string, number[]>) =>
+    new Map(
+      Object.entries(from ?? {}).map(([id, list]) => [id, new Set(list)]),
+    );
+  const left = sets(state.rows),
+    added = sets(state.patches);
   return rows.map((f) => {
-    const list = left.get(f.properties.id);
-    if (!list) return f;
+    const list = left.get(f.properties.id),
+      more = added.get(f.properties.id);
+    if (!list && !more) return f;
     const properties = retagIslands(f.properties);
     copyGroupMarks(f.properties, properties);
-    marks.set(properties, list);
+    if (list) marks.set(properties, list);
+    if (more) extras.set(properties, more);
     return { ...f, properties };
   });
 }
 
 // Detours were measured on the fitted outline, so this must run last.
-export function applyCoastDetours(rows: PolityFeature[]) {
+export function applyCoastDetours(rows: PolityFeature[]): PolityFeature[] {
+  const done = new Set<Set<number>>();
+  return paths(rows).map((f) => {
+    const more = extras.get(f.properties);
+    if (!more || done.has(more) || !data?.patches) return f;
+    done.add(more);
+    const g = f.geometry;
+    const parts = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    return {
+      ...f,
+      geometry: {
+        type: "MultiPolygon" as const,
+        coordinates: [
+          ...parts,
+          ...[...more].map((i) => wind(data!.patches![i], parts[0][0])),
+        ],
+      },
+    };
+  });
+}
+const twice = (ring: Position[]) =>
+  ring
+    .slice(1)
+    .reduce((sum, [x, y], i) => sum + (ring[i][0] - x) * (ring[i][1] + y), 0);
+// Wind a patch like the country's outer ring, holes the other way.
+function wind(poly: Position[][], like: Position[]) {
+  const sign = Math.sign(twice(like));
+  return poly.map((ring, i) =>
+    Math.sign(twice(ring)) === (i ? -sign : sign) ? ring : [...ring].reverse(),
+  );
+}
+function paths(rows: PolityFeature[]) {
   const used = new Map<Set<number>, Set<number>>();
   return rows.map((f) => {
     const all = marks.get(f.properties);
