@@ -1,8 +1,8 @@
 # R3 · 1914–1945 · report for review
 
-Status: the first independent review (2026-12-22, commit 2097739) asked for one change: Naxos was blanked in 1944. Fixed; awaiting the re-review.
+Status: technically approved by the independent re-review (2026-12-22, commit 64992ba). The first review (commit 2097739) had found that Naxos was blanked in 1944. The user's approval of the changed recipe is still open, and `npm run validate:reviews` fails until then.
 
-R3 reuses the R1 tools, and adds one approved source correction for 1936–1944. Nothing in the output of R1 and R2 changed: their states and the paths and patches they use are byte-identical to commit 4039801.
+R3 reuses the R1 tools, and adds one source correction (a draft) for 1936–1944. Nothing in the output of R1 and R2 changed: their states and the paths and patches they use are byte-identical to commit 4039801.
 
 ## Change
 

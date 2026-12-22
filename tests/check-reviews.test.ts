@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { awaitsReview } from "../scripts/check-reviews";
+import { awaitsReview, draftIds } from "../scripts/check-reviews";
 
 it.each([
   ["# Awaiting human review\n\n## Korea", true],
@@ -13,4 +13,13 @@ it.each([
   ["", false],
 ])("reads only the status line of %j", (markdown, expected) => {
   expect(awaitsReview(markdown)).toBe(expected);
+});
+
+it("reports source fragment recipes that are still drafts", () => {
+  expect(
+    draftIds([
+      { id: "a", reviewed: true },
+      { id: "b", reviewed: false },
+    ]),
+  ).toEqual(["b"]);
 });
