@@ -81,6 +81,21 @@ it("keeps Sylt with Germany", () => {
     }
 });
 
+it("keeps Naxos German in 1944 only", () => {
+  const { box: b, start, end } = recipes[0].keep[1];
+  expect([start, end]).toEqual([1944, 1944]);
+  const hits = Object.values(built[0].rows).map(
+    (list) =>
+      (list as unknown as [number, string][]).filter(([, key]) => {
+        const [w, s, e, n] = key.split(",").map((v) => Number(v) / 1e3);
+        return w < b[2] && e > b[0] && s < b[3] && n > b[1];
+      }).length,
+  );
+  // Stray before the war, German-held in the last row.
+  expect(hits.at(0)).toBeGreaterThan(0);
+  expect(hits.at(-1)).toBe(0);
+});
+
 it("gives every recipe sources, a note and capped confidence", () => {
   expect(built.map((r) => [r.id, r.reviewed])).toEqual(
     recipes.map((r) => [r.id, r.reviewed]),

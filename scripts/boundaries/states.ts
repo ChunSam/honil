@@ -10,6 +10,7 @@ import {
   type IslandGroups,
 } from "../../src/data/island-groups.ts";
 import { toPolities } from "../../src/data/loader.ts";
+import { setFragments } from "../../src/data/source-fragments.ts";
 import {
   displayVersions,
   mergeDisplayYear,
@@ -22,6 +23,8 @@ import { epochs } from "../remaining/fingerprint.ts";
 const read = (file: string) =>
   JSON.parse(readFileSync("public/data/" + file, "utf8"));
 const atlas = read("base/coast.json");
+// Coasts are built with the draft recipes, so approval needs no rebuild.
+setFragments(undefined, true);
 const overlays = runtimeOverlays(
   read("overlay/east-asia.geojson").features,
   false,

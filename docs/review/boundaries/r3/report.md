@@ -1,14 +1,14 @@
 # R3 · 1914–1945 · report for review
 
-Status: awaiting the independent technical review.
+Status: the first independent review (2026-12-22, commit 2097739) asked for one change: Naxos was blanked in 1944. Fixed; awaiting the re-review.
 
 R3 reuses the R1 tools, and adds one approved source correction for 1936–1944. Nothing in the output of R1 and R2 changed: their states and the paths and patches they use are byte-identical to commit 4039801.
 
 ## Change
 
-1. `src/data/fit-periods.ts` adds 1914–1945. `src/data/coast-detours.json` holds 6,729 paths (431 new), 552 patches (52 new) and 102 states (24 new).
-2. Stray Nazi German pieces of 1936–1944 return to their neighbours or become blank: [fragments.md](fragments.md). The user approved the exact recipe on 2026-12-22.
-3. `--from YEAR` (`scripts/boundaries/resume.ts`, `tests/coast-resume.test.ts`) lets both coast builders keep earlier generated states. The 1936–1945 rebuild used it. A full rebuild from nothing is due before the final review, to confirm the same bytes.
+1. `src/data/fit-periods.ts` adds 1914–1945. `src/data/coast-detours.json` holds 6,731 paths (433 new), 552 patches (52 new) and 102 states (24 new).
+2. Stray Nazi German pieces of 1936–1944 return to their neighbours or become blank: [fragments.md](fragments.md). The user approved the first version on 2026-12-22. After the review it keeps Naxos German in 1944, so it is a draft again and needs the user's approval before a merge. Coasts are built with it, so approval changes only the flag. Until then, look at it with `VITE_FRAGMENT_PREVIEW=1`.
+3. `--from YEAR` (`scripts/boundaries/resume.ts`, `tests/coast-resume.test.ts`) lets both coast builders keep earlier generated states. The 1936–1945 rebuild used it, and after the review the 1944–1945 rebuild, which changed only the 1944 state. The builders join two equal states only when their years follow each other. A full rebuild from nothing is due before the final review, to confirm the same bytes.
 4. No island groups were added. Islands without a checked source stay as the source draws them.
 
 ## Checks
@@ -37,11 +37,11 @@ The 4.42 km² overlap at Lefkada came from a stray German piece and is gone.
 
 Overlaps between countries in all states ([list](overlaps.json)): 95, 19 at least 1.8 km wide, all in the source (the Chinese opposition of 1930, the Tianjin concessions, the Kuwait neutral zone, the Suez Canal zone).
 
-Captures: 109 of 141 countries change outline ([list](countries.json)). 218 views before and after at 1366×800 (production builds of R2 and this change): no land became sea. Six views lost colour, all of it stray German pieces that the recipe blanks (Golan, Andorra, Lefkada, Apennines). Colour changes in 14 views are the same recipe or the hover tint. I opened 11 of these 16 views by eye and did not open 099w, 106w, 092p, 102w and 103p at full size; the pixel comparison covered them. Before left, after right: [Lebanon, Provence, Greece 1936 and 1932, Italy](coasts.jpg).
+Captures (taken before the Naxos fix, which changes only 1944; Naxos 1943 and 1944 were opened again after it): 109 of 141 countries change outline ([list](countries.json)). 218 views before and after at 1366×800 (production builds of R2 and this change): no land became sea. Six views lost colour, all of it stray German pieces that the recipe blanks (Golan, Andorra, Lefkada, Apennines). Colour changes in 14 views are the same recipe or the hover tint. I opened 11 of these 16 views by eye and did not open 099w, 106w, 092p, 102w and 103p at full size; the pixel comparison covered them. Before left, after right: [Lebanon, Provence, Greece 1936 and 1932, Italy](coasts.jpg).
 
 The country panel for Nazi Germany 1936 shows the note and both source links.
 
-1,074 tests, types, lint and format pass.
+1,075 tests, types, lint and format pass.
 
 ## Known limits
 
@@ -59,5 +59,5 @@ node scripts/boundaries/period-gaps.ts 1914 1945
 node scripts/boundaries/period-fit.ts 1914 1945
 node scripts/boundaries/period-samples.ts 1914 1945
 node scripts/boundaries/period-countries.ts 1914 1945
-npx vite build
+VITE_FRAGMENT_PREVIEW=1 npx vite build
 ```

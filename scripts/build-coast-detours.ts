@@ -422,7 +422,11 @@ for (const e of kept.todo) {
   }
   // The patch builder joins equal states across the cut.
   const last = states.length > kept.states.length ? states.at(-1) : undefined;
-  if (last && JSON.stringify(last.rows) === JSON.stringify(rows))
+  if (
+    last &&
+    last.to === e.start - 1 &&
+    JSON.stringify(last.rows) === JSON.stringify(rows)
+  )
     last.to = e.end;
   else states.push({ from: e.start, to: e.end, rows });
   const count = Object.values(rows).flat().length;

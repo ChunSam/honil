@@ -189,6 +189,7 @@ for (const e of kept.todo) {
   const last = states.at(-1);
   if (
     last &&
+    last.to === e.start - 1 &&
     JSON.stringify(last.rows) === JSON.stringify(detours) &&
     JSON.stringify(last.patches) === JSON.stringify(rows)
   )

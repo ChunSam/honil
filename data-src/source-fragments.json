@@ -7,9 +7,17 @@
     "end": 1944,
     "prewar_end": 1939,
     "max_km2": 400,
-    "keep": [{ "name_ko": "쥘트섬", "box": [8.18, 54.81, 8.45, 55.03] }],
+    "keep": [
+      { "name_ko": "쥘트섬", "box": [8.18, 54.81, 8.45, 55.03] },
+      {
+        "name_ko": "낙소스섬",
+        "box": [25.32, 36.99, 25.58, 37.2],
+        "start": 1944,
+        "end": 1944
+      }
+    ],
     "confidence": 1,
-    "reviewed": true,
+    "reviewed": false,
     "sources": [
       "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion",
       "https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939"

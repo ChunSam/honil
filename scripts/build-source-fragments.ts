@@ -92,8 +92,21 @@ for (const r of recipes) {
         if (size > r.max_km2) continue;
         const [w, s, east, north] = bounds([poly]);
         const named = r.keep.some(
-          ({ box: b }: { box: number[] }) =>
-            w < b[2] && east > b[0] && s < b[3] && north > b[1],
+          ({
+            box: b,
+            start = r.start,
+            end = r.end,
+          }: {
+            box: number[];
+            start?: number;
+            end?: number;
+          }) =>
+            e.start >= start &&
+            e.end <= end &&
+            w < b[2] &&
+            east > b[0] &&
+            s < b[3] &&
+            north > b[1],
         );
         // Islands and pieces of the country itself before the period.
         if (
