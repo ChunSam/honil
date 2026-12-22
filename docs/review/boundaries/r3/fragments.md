@@ -1,6 +1,6 @@
 # R3 · 1914–1945 · stray German pieces
 
-Status: draft. The recipe is `reviewed: false`; production builds drop it. It needs the user's approval of this exact recipe.
+Status: the user approved this exact recipe on 2026-12-22 after seeing the preview (`reviewed: true`).
 
 ## Finding
 
@@ -29,9 +29,8 @@ In 1936, 116 pieces join a country and 72 become blank.
 
 - Wherever the 1932 row paints the place of a joined piece, the owner given in 1936 and 1939 is the 1932 owner or the regime that followed it (Greece, Spain).
 - The area gained equals the area given in every row; no crossing or inverted ring; 7–23 ms per year change, once per row. 1932 and 1945 are untouched.
-- Preview (`VITE_FRAGMENT_PREVIEW=1 npx vite build`), before left and after right: [lakes, Greece, IJsselmeer](fragments-lakes.jpg), [Sylt, Onega 1942, Middle East, Europe](fragments-wide.jpg).
+- Preview (`npx vite build`), before left and after right: [lakes, Greece, IJsselmeer](fragments-lakes.jpg), [Sylt, Onega 1942, Middle East, Europe](fragments-wide.jpg).
 
 ## Known limits
 
 - The rims and beds of Ladoga and Onega stay partly blank, with a stepped outline from the source.
-- Coast detours, patches and the gap audit for 1936–1944 were built with the stray pieces. They must be rebuilt after approval.
