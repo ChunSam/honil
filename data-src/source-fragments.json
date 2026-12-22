@@ -9,7 +9,7 @@
     "max_km2": 400,
     "keep": [{ "name_ko": "쥘트섬", "box": [8.18, 54.81, 8.45, 55.03] }],
     "confidence": 1,
-    "reviewed": false,
+    "reviewed": true,
     "sources": [
       "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion",
       "https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939"

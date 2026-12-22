@@ -3,7 +3,8 @@
 // ground touches that country alone, or where the fit took it from that
 // country. Ground touching several countries, ground 12 km or thicker and
 // wholly bare islands stay blank: rule 3, amended 2026-12-21.
-// Usage: node scripts/build-coast-patches.ts (after build-coast-detours.ts)
+// Usage: node scripts/build-coast-patches.ts [--from YEAR]
+// Run after build-coast-detours.ts, with the same --from.
 import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { writeFileSync } from "node:fs";
 import clip, { type Pair, type Polygon } from "polygon-clipping";
@@ -21,6 +22,7 @@ import {
   type Fill,
 } from "./boundaries/bare-land.ts";
 import { auditBudget } from "./boundaries/budget.ts";
+import { fromYear, keepBefore } from "./boundaries/resume.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 
 const FILE = "src/data/coast-detours.json";
@@ -29,13 +31,18 @@ const NARROW = 1.2,
 const pace = auditBudget();
 // The audit helpers draw from this same object: measure without old patches.
 const data = loaded as unknown as CoastDetours;
-delete data.patches;
-for (const s of data.states) delete s.patches;
 // Draft island groups are hidden in production, so measure without them.
 const spans = built.groups.flatMap((g) =>
   g.spans.map((s) => ({ start: s.from, end: s.to })),
 );
 built.groups = [];
+const kept = keepBefore(
+  data,
+  FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b, spans)),
+  fromYear(process.argv),
+);
+delete data.patches;
+for (const s of data.states) delete s.patches;
 useStep("detours");
 
 const round = (poly: Polygon): Polygon =>
@@ -65,11 +72,11 @@ const onTile = (poly: Polygon) =>
         (y === poly[0][i - 1][1] && y % 4 === 0)),
   );
 const joined = new Map<string, Found>();
-const patches: Polygon[] = [];
-const patchIds = new Map<string, number>();
-const states: CoastDetours["states"] = [];
+const patches = [...kept.patches] as Polygon[];
+const patchIds = new Map(patches.map((p, i) => [JSON.stringify(p), i]));
+const states: CoastDetours["states"] = [...kept.states];
 const notes: unknown[] = [];
-for (const e of FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b, spans))) {
+for (const e of kept.todo) {
   const fills = fillsOf(draw(e, "detours"));
   const old = fillsOf(draw(e, "before"));
   const rows: Record<string, number[]> = {};

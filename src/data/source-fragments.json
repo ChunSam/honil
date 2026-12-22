@@ -2,7 +2,7 @@
   {
     "id": "nazi-germany-raster-1936",
     "owner": "Q7318",
-    "reviewed": false,
+    "reviewed": true,
     "note_ko": "원자료에는 독일 땅이 아니었던 호숫가와 해안에 독일로 표시된 작은 조각이 있습니다. 한 나라에만 닿은 조각은 그 나라 땅으로 표시하고, 나머지는 비워 두었습니다.",
     "sources": [
       "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion",

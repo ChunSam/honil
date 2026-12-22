@@ -1,9 +1,10 @@
 // Extend a country to the real coast where the source drew its shore inland.
 // Only bare ground that touches one country and the sea is used.
-// Usage: node scripts/build-coast-detours.ts
+// Usage: node scripts/build-coast-detours.ts [--from YEAR]
+// --from keeps the generated states before YEAR in build order.
 import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { createHash } from "node:crypto";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import clip, { type Pair, type Polygon } from "polygon-clipping";
 import { detour, locate } from "../src/data/coast-detours.ts";
 import type { CoastDetours, Detour } from "../src/data/coast-detours.ts";
@@ -18,6 +19,7 @@ import {
   thickness,
   type Fill,
 } from "./boundaries/bare-land.ts";
+import { fromYear, keepBefore } from "./boundaries/resume.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, intersect, overlaps } from "./remaining/measure.ts";
 
@@ -110,8 +112,16 @@ function outward(points: Pair[], side: number, by: number) {
   });
 }
 
-const paths: Detour[] = [];
-const pathIds = new Map<string, number>();
+const groupSpans = built.groups.flatMap((g) =>
+  g.spans.map((s) => ({ start: s.from, end: s.to })),
+);
+const kept = keepBefore(
+  JSON.parse(readFileSync("src/data/coast-detours.json", "utf8")),
+  FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b, groupSpans)),
+  fromYear(process.argv),
+);
+const paths: Detour[] = [...kept.paths];
+const pathIds = new Map(paths.map((d, i) => [JSON.stringify(d), i]));
 const skipped = new Map<string, unknown>();
 // Every safe path of one gap, the roomiest first.
 type Made = { options: Detour[]; id: string } | undefined;
@@ -266,13 +276,8 @@ const onTile = (poly: Polygon) =>
       ((x === poly[0][i - 1][0] && x % 4 === 0) ||
         (y === poly[0][i - 1][1] && y % 4 === 0)),
   );
-const states: CoastDetours["states"] = [];
-const groupSpans = built.groups.flatMap((g) =>
-  g.spans.map((s) => ({ start: s.from, end: s.to })),
-);
-for (const e of FIT_PERIODS.flatMap(([a, b]) =>
-  displayStates(a, b, groupSpans),
-)) {
+const states: CoastDetours["states"] = [...kept.states];
+for (const e of kept.todo) {
   const shown = draw(e, "islands");
   const fills = fillsOf(shown).filter((f) => f.poly[0].length > 3);
   const single: Strip[] = [];
@@ -415,7 +420,8 @@ for (const e of FIT_PERIODS.flatMap(([a, b]) =>
       (rows[id] ??= []).push(index);
     }
   }
-  const last = states.at(-1);
+  // The patch builder joins equal states across the cut.
+  const last = states.length > kept.states.length ? states.at(-1) : undefined;
   if (last && JSON.stringify(last.rows) === JSON.stringify(rows))
     last.to = e.end;
   else states.push({ from: e.start, to: e.end, rows });
@@ -436,6 +442,7 @@ writeFileSync(
     coast: built.coast,
     paths: order.map((i) => paths[i]),
     states,
+    ...(kept.patches.length && { patches: kept.patches }),
   }) + "\n",
 );
 writeFileSync(
