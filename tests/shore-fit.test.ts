@@ -291,3 +291,35 @@ it.skipIf(!existsSync("public/data/base/536.topojson"))(
     expect(overlap(true)).toBeLessThanOrEqual(overlap(false) + 1e-6);
   },
 );
+it("does not grow a claim into ground another country already holds", () => {
+  // The strip lies inside the other claim, whose own edges are far away.
+  const strip = shape([
+    [0.5, 0.6],
+    [1.5, 0.6],
+    [1.5, 0.4],
+    [0.5, 0.4],
+    [0.5, 0.6],
+  ]);
+  const wide = shape([
+    [0, 1.5],
+    [2, 1.5],
+    [2, -1],
+    [0, -1],
+    [0, 1.5],
+  ]);
+  const land = (_x: number, y: number) => y < 0.7;
+  const top = (f: PolityFeature) =>
+    Math.max(...(f.geometry.coordinates[0] as number[][]).map(([, y]) => y));
+  expect(top(shoreFit([strip], land, true)[0])).toBeGreaterThan(0.69);
+  expect(top(shoreFit([strip, wide], land, true)[0])).toBe(0.6);
+  // Ground in a hole of the other claim is free.
+  const hole = structuredClone(wide);
+  (hole.geometry.coordinates as number[][][]).push([
+    [0.2, 1.2],
+    [0.2, 0],
+    [1.8, 0],
+    [1.8, 1.2],
+    [0.2, 1.2],
+  ]);
+  expect(top(shoreFit([strip, hole], land, true)[0])).toBeGreaterThan(0.69);
+});

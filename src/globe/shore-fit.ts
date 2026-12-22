@@ -224,6 +224,34 @@ export function shoreFit(
       return path;
     }
   }
+  // Ground inside another country's claim is not an open shore, even when
+  // that country's edges are too far away to stop the bank.
+  type Claim = { f: PolityFeature; poly: Position[][]; box: number[] };
+  // Large claims fill many one-degree cells, so index the boxes by row only.
+  const claims = new Map<number, Claim[]>();
+  if (pilot)
+    for (const f of features)
+      for (const poly of rings(f.geometry)) {
+        const box = ringBox(poly[0]);
+        for (let y = Math.floor(box[1]); y <= box[3]; y++) {
+          const row = claims.get(y) ?? [];
+          row.push({ f, poly, box });
+          claims.set(y, row);
+        }
+      }
+  const held = (p: Position, f: PolityFeature) =>
+    claims
+      .get(Math.floor(p[1]))
+      ?.some(
+        ({ f: other, poly: [outer, ...holes], box }) =>
+          other !== f &&
+          p[0] > box[0] &&
+          p[0] < box[2] &&
+          p[1] > box[1] &&
+          p[1] < box[3] &&
+          inside(p, outer) &&
+          !holes.some((h) => inside(p, h)),
+      ) ?? false;
   // Follow an uninterrupted bank outward from sampled dry edges. Use a
   // bisector at original vertices. Keep junctions pinned and bound the
   // displacement by clearance to unrelated borders, including other rings.
@@ -231,11 +259,14 @@ export function shoreFit(
     r: Position[],
     patches: Map<number, Position[]>,
     blocked: Position[],
+    f: PolityFeature,
   ) {
     const n = r.length - 1;
     const result: Position[] = [];
     const fixed = new Set<Position>();
     let moved = false;
+    // Entering a claim passes near its edge, so test only where a bank starts.
+    let free = false;
     for (let i = 0; i < n; i++) {
       const prev = r[(i + n - 1) % n],
         a = r[i],
@@ -317,11 +348,17 @@ export function shoreFit(
               );
             }) ?? false,
         );
-        if (close || Math.abs(x + h * u) >= 180) {
+        if (
+          close ||
+          Math.abs(x + h * u) >= 180 ||
+          (!free && held([x + h * u, y + h * v], f))
+        ) {
+          free = false;
           fixed.add(p);
           segment.push(p);
           continue;
         }
+        free = true;
         segment.push([x + h * u, y + h * v]);
         adjusted = true;
       }
@@ -362,7 +399,7 @@ export function shoreFit(
       // Retry without moving the neighbourhood of each conflict. If the
       // loop persists, discard the trial rather than cutting across a border.
       const blocked: Position[] = [];
-      let shore = bank(outer, patches, blocked);
+      let shore = bank(outer, patches, blocked, f);
       for (let k = 0; k < 8 && shore !== outer; k++) {
         const hit = firstCrossing(shore);
         if (
@@ -371,7 +408,7 @@ export function shoreFit(
         )
           break;
         blocked.push(...hit);
-        shore = bank(outer, patches, blocked);
+        shore = bank(outer, patches, blocked, f);
       }
       // A simple ring can still be inside out. D3 would interpret that as
       // the entire globe outside the island. Reject shrinking trials too.
@@ -389,7 +426,7 @@ export function shoreFit(
       if (shore !== outer) {
         const near = siblings(shore).flat();
         if (near.length && near.length < 500)
-          shore = bank(outer, patches, [...blocked, ...near]);
+          shore = bank(outer, patches, [...blocked, ...near], f);
       }
       if (shore !== outer && valid(shore) && !siblings(shore).length) {
         changed = true;
@@ -453,6 +490,15 @@ function ringBox(r: Position[]) {
   }
   return found;
 }
+function inside([x, y]: Position, r: Position[]) {
+  let odd = false;
+  for (let i = 1; i < r.length; i++) {
+    const [u, v] = r[i - 1],
+      [c, d] = r[i];
+    if (v > y !== d > y && x < ((c - u) * (y - v)) / (d - v) + u) odd = !odd;
+  }
+  return odd;
+}
 // True when two rings cross or one contains the other.
 function touchesRing(a: Position[], b: Position[]) {
   const p = ringBox(a),
@@ -462,15 +508,6 @@ function touchesRing(a: Position[], b: Position[]) {
     e = Math.min(p[2], q[2]),
     n = Math.min(p[3], q[3]);
   if (w >= e || s >= n) return false;
-  const inside = ([x, y]: Position, r: Position[]) => {
-    let odd = false;
-    for (let i = 1; i < r.length; i++) {
-      const [u, v] = r[i - 1],
-        [c, d] = r[i];
-      if (v > y !== d > y && x < ((c - u) * (y - v)) / (d - v) + u) odd = !odd;
-    }
-    return odd;
-  };
   const local = (r: Position[]) =>
     r.slice(1).flatMap((v, i) => {
       const u = r[i];
