@@ -23,9 +23,10 @@ const islands = held.islands.map(({ mask, from, to, area }) => {
 const active = (year: number) =>
   islands.filter(({ from, to }) => from <= year && year <= to);
 
-// The coast builders leave these masks alone as well.
-export const isHeld = (mask: string | number, year: number) =>
-  active(year).some((i) => String(i.mask) === String(mask));
+// The coast builders leave these masks alone as well. They cut a large island
+// into tiles named mask/x/y.
+export const isHeld = (piece: string | number, year: number) =>
+  active(year).some((i) => String(i.mask) === String(piece).split("/")[0]);
 
 // The display changes in a year when an island starts or ends being held.
 export const heldVersions = (year: number) =>

@@ -1,6 +1,6 @@
 # B10–B12 · whole map · report for the final review
 
-Status: draft. R4 waits for its re-review, and the final review has not started.
+Status: draft. R4 waits for its third review, and the final review has not started.
 
 ## B10 · joins between periods
 
@@ -12,7 +12,7 @@ Status: draft. R4 waits for its re-review, and the final review has not started.
 
 ## B11 · screens and speed
 
-- The CI workflow has 82 commands. On this version 81 pass, including 1,101 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
+- The CI workflow has 82 commands. On this version 81 pass, including 1,103 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
 - Six screen sizes (360×740, 390×844, 844×390, 1024×768, 1366×800, 1138×955): selection, search, compare, playback, theories, layers, sidebar and share links work. One fault was found and fixed: the error text in the play settings floated over the form.
 - Compare opened and closed 20 times: memory 69, 71, 71 MB. 180 year changes: memory is flat after the first 60.
 - The first load on a slow network takes 54 s (56 s before).

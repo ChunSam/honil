@@ -1,5 +1,5 @@
 {
-  "note": "The coast fit follows the real shore, so it can reach an island that the source leaves blank or paints only in part. These islands stay as the source draws them in the years given, because the evidence contradicts the nearest owner or leaves the owner open. The first five come from the approved East Asia B08 review (docs/review/boundaries/east-1500-islands.md).",
+  "note": "The coast fit follows the real shore, so it can reach an island that the source leaves blank or paints only in part. These islands stay as the source draws them in the years given, because the evidence contradicts the nearest owner or leaves the owner open. For Hokkaido, a large island, this keeps the source outline. The first five come from the approved East Asia B08 review (docs/review/boundaries/east-1500-islands.md).",
   "islands": [
     {
       "mask": 93,
@@ -47,12 +47,21 @@
       "source": "https://historyzh.sysu.edu.cn/article/2180"
     },
     {
+      "mask": 17,
+      "at": [142.5, 43.2],
+      "from": 1500,
+      "to": 1799,
+      "place": "Hokkaido",
+      "why": "Japan held only part of it, and its limits in each year are not established. The approved East Asia B06 review says not to fill the island from that part. The fit had added up to 1,900 km2, mostly inland.",
+      "source": "https://www.town.yakumo.lg.jp/html-contents/ainuhistory/eng/mosir/"
+    },
+    {
       "mask": 5770,
       "at": [29.581, 36.144],
       "from": 1913,
       "to": 2024,
       "place": "Kastellorizo",
-      "why": "Rose against the Ottomans in 1913. Then French from 1915, Italian from 1921 and Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
+      "why": "Rose against the Ottomans in 1913. The cited page says it went back to them in early 1914; that short spell stays blank too. Then French from 1915, Italian from 1921 and Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
       "source": "https://www.greeknewsagenda.gr/kastellorizo/"
     },
     {
@@ -115,17 +124,17 @@
       "from": 1500,
       "to": 1863,
       "place": "Kastos",
-      "why": "One of the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland.",
-      "source": "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)"
+      "why": "Part of the state of Lefkada in the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland.",
+      "source": "https://el.wikipedia.org/wiki/%CE%97%CE%BD%CF%89%CE%BC%CE%AD%CE%BD%CE%BF%CE%BD_%CE%9A%CF%81%CE%AC%CF%84%CE%BF%CF%82_%CF%84%CF%89%CE%BD_%CE%99%CE%BF%CE%BD%CE%AF%CF%89%CE%BD_%CE%9D%CE%AE%CF%83%CF%89%CE%BD"
     },
     {
       "mask": 2990,
       "at": [20.91, 38.617],
       "from": 1500,
-      "to": 1819,
+      "to": 1863,
       "place": "Kalamos",
-      "why": "One of the Ionian Islands, which had other rulers than the mainland. The approved Ionian group starts in 1820.",
-      "source": "https://en.wikipedia.org/wiki/United_States_of_the_Ionian_Islands"
+      "why": "Part of the state of Lefkada in the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland. The approved Ionian groups paint it in 1800-1806 and from 1820.",
+      "source": "https://el.wikipedia.org/wiki/%CE%97%CE%BD%CF%89%CE%BC%CE%AD%CE%BD%CE%BF%CE%BD_%CE%9A%CF%81%CE%AC%CF%84%CE%BF%CF%82_%CF%84%CF%89%CE%BD_%CE%99%CE%BF%CE%BD%CE%AF%CF%89%CE%BD_%CE%9D%CE%AE%CF%83%CF%89%CE%BD"
     },
     {
       "mask": 2340,

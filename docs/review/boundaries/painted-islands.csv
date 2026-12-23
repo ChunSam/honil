@@ -1994,12 +1994,15 @@ mask,lat,lng,km2,from,to,owner,part,km_to_owner,rival
 2988,37.613,24.7,18,1830,1833,First Hellenic Republic,0.98,11.9,
 2988,37.613,24.7,18,1834,1913,Kingdom of Greece,0.98,11.9,
 2990,38.617,20.91,23,1800,1806,Septinsular Republic,0.97,11.9,Ottoman Empire 6.4
-2990,38.617,20.91,23,1820,1821,Ottoman Empire,1,6.4,
-2990,38.617,20.91,23,1822,1823,First Hellenic Republic,1,5.2,
-2990,38.617,20.91,23,1824,1827,British Colonial Empire,0.97,11.9,Ottoman Empire 3.2
-2990,38.617,20.91,23,1828,1829,First Hellenic Republic,1,6.4,
-2990,38.617,20.91,23,1830,1833,Ottoman Empire,1,4.8,
-2990,38.617,20.91,23,1834,1913,Kingdom of Greece,1,6.4,
+2990,38.617,20.91,23,1820,1821,British Empire,0.97,11.9,Ottoman Empire 6.4
+2990,38.617,20.91,23,1822,1833,British Colonial Empire,0.97,11.9,First Hellenic Republic 5.2
+2990,38.617,20.91,23,1834,1835,British Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1836,1841,British Colonial Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1842,1845,British Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1846,1855,British Colonial Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1856,1858,British Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1859,1863,British Colonial Empire,0.97,11.9,Kingdom of Greece 6.4
+2990,38.617,20.91,23,1864,1913,Kingdom of Greece,1,6.4,
 2991,38.635,20.771,20,1800,1806,Septinsular Republic,0.97,0.2,
 2991,38.635,20.771,20,1820,1821,British Empire,0.97,0.2,
 2991,38.635,20.771,20,1822,1833,British Colonial Empire,0.97,0.2,

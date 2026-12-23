@@ -11,7 +11,7 @@ Islands of at least 3 km² that the source leaves blank and the display paints b
 | Period    | Islands | First year | Last year | Spans | Spans over 5 km from the owner's source outline | Another country within 5 km of that distance |
 | --------- | ------- | ---------- | --------- | ----- | ----------------------------------------------- | -------------------------------------------- |
 | 1500–1799 | 179     | 94         | 130       | 557   | 175 (at most 26.3 km)                           | 4                                            |
-| 1800–1913 | 772     | 520        | 719       | 2,737 | 1,741 (approved island groups included)         | 58 (approved island groups included)         |
+| 1800–1913 | 772     | 520        | 719       | 2,740 | 1,745 (approved island groups included)         | 65 (approved island groups included)         |
 | 1914–1945 | 188     | 174        | 173       | 606   | 268 (at most 23.2 km)                           | 3                                            |
 | 1946–2024 | 187     | 177        | 179       | 309   | 139 (at most 23.2 km)                           | 2                                            |
 
@@ -19,15 +19,16 @@ All four lists were read by eye for islands known to have had another owner than
 
 ## Islands held back
 
-[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 24 entries on 21 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. That is mostly nothing. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
+[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 25 entries on 22 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. On 10 of the 22 islands that is nothing at all. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
 
 | Island                                                                   | Held years           | Fit had given it to               |
 | ------------------------------------------------------------------------ | -------------------- | --------------------------------- |
 | Coloane, an island west of it, two off Leizhou, one in the Yangtze mouth | 1500–1799            | Portugal or Spain; Ming, Qing     |
+| Hokkaido (keeps the partial source outline)                              | 1500–1799            | Japan                             |
 | Hormuz                                                                   | 1500–1621, 1794–1868 | Aq Qoyunlu, Safavids; Qajars      |
 | Island of the Bissagos                                                   | 1500–1686            | Mali; Portugal, Spain             |
 | Kastos                                                                   | 1500–1863            | Ottoman Empire, Greece            |
-| Kalamos (the approved Ionian group fills it in 1800–1806 and from 1820)  | 1500–1819            | Ottoman Empire                    |
+| Kalamos (the approved Ionian groups paint it in 1800–1806 and from 1820) | 1500–1863            | Ottoman Empire, Greece            |
 | Sebatik                                                                  | 1891–1941, 1946–2024 | Dutch East Indies, Indonesia      |
 | Tenedos (Bozcaada)                                                       | 1912–1923            | Ottoman Empire, British Empire    |
 | Kastellorizo                                                             | 1913–2024            | Ottoman Empire, Turkey            |
@@ -41,20 +42,22 @@ All four lists were read by eye for islands known to have had another owner than
 
 The first five were found by the B08 review of 1500–1799 East Asia.
 
-Where the source itself paints part of a held island for the wrong country, that part stays: Sylt (5%), Farasan (a strip), Boigu (a strip), Grande Comore (40%) and Sebatik (two thirds). Giving these islands to a country needs recipes with sources and the user's approval.
+Hokkaido is a large island that Japan held only in part. The approved [B06 review](east-1500-coast.md) says not to fill it from that part, because dated limits are missing. The fit had added 189 km² in 1500–1551, 600 km² in 1552–1798 and 1,864 km² in 1799, mostly inland and up to 18.6 km thick. The re-review of commit a421765 found this. The price is that a few narrow shore strips of the source stay blank there, most of them in 1799. From 1800 the approved R1 result still has the added ground.
+
+Where the source itself paints part of a held island, that part stays, right or wrong: the five East Asian islands (30–87%), Hokkaido (2–43%), the Bissagos island (84% for Mali until the source drops it), Sylt (6%), Farasan (59%), Boigu (30%), Grande Comore (40%) and Sebatik (65%). Giving these islands to a country needs recipes with sources and the user's approval.
 
 ## Also corrected
 
 - **Swapped names, 1895–1897.** Cliopatria labels the outline of Iran "Dutch East Indies" and the archipelago "Qajar Dynasty", and puts Iran inside "(Netherlands)". `restoreSwappedNames` in `scripts/build-epochs.ts` swaps them back. The neighbouring years show the right pairs. A search of all polities found no other swap. Only `public/data/base/1895.topojson` changes.
 - **Double islands, 1800–1913.** Coast patches were measured without the island groups, which were drafts then. After the user approved the groups on 2026-12-21, 375 patches repeated an island that a group of the same country already painted. The colour and the selected country were the same, so nothing showed. The builder now counts approved groups.
-- **Kalamos, 1800–1806.** It belongs to the approved Ionian recipe, but the generated file lacked it in these years.
+- **Kalamos, 1800–1806, 1820–1823 and 1828–1863.** It belongs to the approved Ionian recipes, but the generated file lacked it in these years. The fit had painted it for the holder of the mainland first, so the group builder left it alone.
 
 - **Rejected fits.** A tiny piece that overlapped its own mainland in the source made the fit of the whole mainland fail. The Caspian coast of the Soviet Union then stayed grey in most states of 1932–1972 and 1976–1991, and so did coasts of the Tsardom of Russia, Russia after 1991, Muhammad Ali's Egypt, Aceh, Hawaii and Daman. The fit now accepts an overlap that the source already had. If a trial fails, it starts trimming at two other places on the ring before it gives up. Tests: `tests/shore-fit.test.ts`.
 - **Lines inside one country.** Patches and moved coasts met other pieces of the same country, and the map drew a border between them. Such pieces are now joined into one (`src/data/join-parts.ts`), and the evidence lines along an old coast follow the new one (`borderPaths` in `src/globe/borders.ts`). In Korea of 1932–1945, 442 km of old coast had stayed as a line inside the land; now none does. Tests: `tests/coast-detours.test.ts`.
 
 ## Effect on R1–R3
 
-Every displayed state of 1500–2024 was compared with commit e630277. The changes are the held islands, Kalamos, the names of 1895–1897, the coasts that the rejected fits had left grey, the joined pieces, and coast paths and patches that were rebuilt on the new fit (7,307 paths and 163 patches instead of 7,800 and 562). To look for lost colour, about 4.5 million points just inside the changed old outlines were tested. Points without colour now lie on held islands, or where the old outline ran out over water. `period-gaps.ts` counts no blank land that the source paints.
+Every displayed state of 1500–2024 was compared with commit e630277. The changes are the held islands, Kalamos, the names of 1895–1897, the coasts that the rejected fits had left grey, the joined pieces, and coast paths and patches that were rebuilt on the new fit (7,305 paths and 163 patches instead of 7,800 and 562). To look for lost colour, about 4.5 million points just inside the changed old outlines were tested. Points without colour now lie on held islands, where the old outline ran out over water, or in two places that the source leaves blank and that touch two countries, so rule 3 leaves them blank: 31.6°N 25.1°E in 1840–1841 (70 km², was Ottoman Tripolitania) and 45.5°N 37.6°E in 1944 (62 km², was Nazi Germany). `period-gaps.ts` counts no blank land that the source paints.
 
 ## Source errors left in place
 

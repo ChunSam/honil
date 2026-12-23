@@ -1,10 +1,12 @@
 import { expect, it } from "vitest";
 import source from "../data-src/held-islands.json";
+import islandGroups from "../src/data/island-groups.json";
 import { heldVersions, isHeld, keepHeld } from "../src/data/held-islands";
 import { displayVersions } from "../src/data/merge";
 import { shoreFit } from "../src/globe/shore-fit";
 import type { PolityFeature } from "../src/data/loader";
 
+type Span = { from: number; to: number; islands: string[] };
 const square = (
   [x, y]: number[],
   r: number,
@@ -51,12 +53,12 @@ it("holds islands in their years only", () => {
 });
 it("clears a held island that only the fit had reached", () => {
   for (const { at, from } of source.islands) {
-    const before = [square([at[0] - 3, at[1]], 1)],
-      after = [square(at, 1.2)];
+    const before = [square([at[0] - 12, at[1]], 1)],
+      after = [square(at, 8)];
     const [kept] = keepHeld(before, after, from);
     expect(paints(after[0], at)).toBe(true);
     expect(paints(kept, at)).toBe(false);
-    expect(paints(kept, [at[0] - 1.1, at[1]])).toBe(true);
+    expect(paints(kept, [at[0] - 7.9, at[1]])).toBe(true);
   }
 });
 it("restores the part of a held island that the source paints", () => {
@@ -96,4 +98,24 @@ it("leaves a border across Coloane where the source drew it", () => {
     shoreFit([claim], land, true, "current", year)[0];
   expect(paints(shown(1700), spot)).toBe(false);
   expect(paints(shown(1800), spot)).toBe(true);
+});
+it("gives Kalamos to the Ionian group until it joins Greece", () => {
+  const spans = (islandGroups.groups as { id: string; spans: Span[] }[])
+    .filter(({ id }) => id.startsWith("ionian"))
+    .flatMap((g) => g.spans);
+  for (const year of [1800, 1806, 1820, 1821, 1823, 1828, 1840, 1863])
+    expect(
+      spans.find((s) => s.from <= year && year <= s.to)?.islands,
+      String(year),
+    ).toContain("2990");
+  // Without the hold the fit gives the island to the holder of the mainland.
+  for (const year of [1807, 1821, 1840, 1863])
+    expect(isHeld(2990, year)).toBe(true);
+});
+it("does not grow the partial claim on Hokkaido before 1800", () => {
+  for (const year of [1500, 1552, 1799]) expect(isHeld(17, year)).toBe(true);
+  expect(isHeld(17, 1800)).toBe(false);
+  // The coast builders cut large islands into tiles named mask/x/y.
+  expect(isHeld("17/140/40", 1600)).toBe(true);
+  expect(isHeld("170/140/40", 1600)).toBe(false);
 });
