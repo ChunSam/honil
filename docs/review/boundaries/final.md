@@ -1,6 +1,6 @@
 # B10–B12 · whole map · report for the final review
 
-Status: R1–R4 are technically approved. The first final review, of commit 4ca5042, asked for changes. The second look, at 63e4a6f, accepted them except one held islet, İç Ada, which had been mistaken for Strongili. That is corrected here, with the names of two other held islands, and waits for a last check.
+Status: R1–R4 are technically approved. The final review technically approved B10–B12 at b3a0570 on 2026-12-23. It had asked for changes twice: at 4ca5042, and at 63e4a6f because one held islet, İç Ada, had been mistaken for Strongili.
 
 ## B10 · joins between periods
 
@@ -36,7 +36,7 @@ The plan asks for counts of what was rebuilt, held, failed or not checked. Work 
 
 ## B11 · screens and speed
 
-- The CI workflow has 82 commands. On this version 81 pass, including 1,110 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
+- The CI workflow has 82 commands. On the approved version 81 pass, including 1,110 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
 - Six screen sizes (360×740, 390×844, 844×390, 1024×768, 1366×800, 1138×955): selection, search, compare, playback, theories, layers, sidebar and share links work. One fault was found and fixed: the error text in the play settings floated over the form.
 - Compare opened and closed 20 times: memory 69, 71, 71 MB. 180 year changes: memory is flat after the first 60.
 - The seven fixed views of the plan (1818 southern France, southern Italy and the Seto Inland Sea; 2024 Seto Inland Sea and north-east Asia; 538 Korea; 1815 central Europe) were captured again. The grey coast strips and old lines reported for 1818 are gone. In 2024 some Seto islands are grey, because the approved island groups end in 1913.

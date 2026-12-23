@@ -849,13 +849,15 @@ Keep historical recipe approval and release authorization separate.
 
 - [x] **B01–B03** Inventory all views and source rows, reproduce failures and qualify dated sources.
 - [x] **B04–B05** Build shared geometry and independent coverage tests, then prove them on regression cases.
-- [ ] **B06–B09** Rebuild coasts, inland frontiers, islands and disputed or composite territories.
-  Approved with holds through 1499 and for East Asia 1500–1799 up to B08. Remaining periods:
-  - [ ] **R1** 1800–1913, starting with the reported 1818 Mediterranean and Seto views
-  - [ ] **R2** 1946–2024
-  - [ ] **R3** 1914–1945
-  - [ ] **R4** 1500–1799
-- [ ] **B10–B12** Reconcile all batches, verify production rendering and obtain independent final approval.
+- [x] **B06–B09** Rebuild coasts, inland frontiers, islands and disputed or composite territories.
+  Approved with holds. Coasts of 1500–2024 were rebuilt; inland borders follow the source. Periods since 2026-12-20:
+  - [x] **R1** 1800–1913, starting with the reported 1818 Mediterranean and Seto views
+  - [x] **R2** 1946–2024
+  - [x] **R3** 1914–1945
+  - [x] **R4** 1500–1799
+- [x] **B10–B12** Reconcile all batches, verify production rendering and obtain independent final approval.
+  Technically approved at b3a0570 ([report](review/boundaries/final.md)). The 200 ms goal for year changes is missed.
+  The user's approval of `nazi-germany-raster-1936` and of the release is separate.
 
 ### Phases 17–20 — Ideas for later releases
 
