@@ -77,6 +77,19 @@ export default defineConfig({
           new URL("src/globe/cap-ears.ts", import.meta.url),
         ),
       },
+      // Same caps and strokes, but kept while their outline stays the same.
+      {
+        find: /^three-conic-polygon-geometry$/,
+        replacement: fileURLToPath(
+          new URL("src/globe/cap-mesh.ts", import.meta.url),
+        ),
+      },
+      {
+        find: /^three-geojson-geometry$/,
+        replacement: fileURLToPath(
+          new URL("src/globe/cap-stroke.ts", import.meta.url),
+        ),
+      },
       { find: /^three\/webgpu$/, replacement: "three/src/Three.WebGPU.js" },
       { find: /^three\/tsl$/, replacement: "three/src/Three.TSL.js" },
     ],

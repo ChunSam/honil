@@ -1589,7 +1589,11 @@ dialog header button {
   margin-top: 0.7rem;
   width: 100%;
 }
+/* The map error above floats over the page. This one sits in the form. */
 .play-settings [role="alert"] {
+  position: static;
+  padding: 0;
+  background: none;
   color: #ffb7a9;
 }
 .play-bar:not([hidden]) {

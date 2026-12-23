@@ -30,9 +30,10 @@ jobs:
           restore-keys: |
             raw-${{ hashFiles('scripts/fetch-*.ts', 'scripts/build-land.ts', 'scripts/relief.ts', 'scripts/build-seas.ts', 'scripts/overlay/sources.ts') }}-
       - run: npm run build:data
+      # Some tests read the inventory that this audit writes.
+      - run: npm run audit:inventory
       - run: npm test
       - run: npm run audit:borders
-      - run: npm run audit:inventory
       - run: node scripts/boundaries/east-ce-check.ts
       - run: node scripts/boundaries/east-ce-check.ts --medieval
       - run: node scripts/boundaries/east-ce-check.ts --jeju

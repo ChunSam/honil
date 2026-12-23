@@ -3,7 +3,11 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { frames } from "../remaining/export.ts";
 import { epochs, overlays, theories } from "../remaining/fingerprint.ts";
-import { selectPolities, partitionEpochs } from "../build-epochs.ts";
+import {
+  partitionEpochs,
+  restoreSwappedNames,
+  selectPolities,
+} from "../build-epochs.ts";
 import { activeGroups } from "../../src/data/theories.ts";
 import { activeOverlays, restoreBorders } from "../../src/data/merge.ts";
 import type { PolityFeature } from "../../src/data/loader.ts";
@@ -46,7 +50,7 @@ if (import.meta.main) {
   const path = "docs/review/boundaries/";
   mkdirSync(path, { recursive: true });
   const raw = readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8");
-  const source = selectPolities(JSON.parse(raw).features);
+  const source = selectPolities(restoreSwappedNames(JSON.parse(raw).features));
   const index = [...partitionEpochs(source.map((f) => f.properties))];
   deepStrictEqual(
     epochs(),

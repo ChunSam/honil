@@ -1,4 +1,5 @@
 import type { Polygon, MultiPolygon } from "geojson";
+import { sameCoordinates } from "../data/ring-box.ts";
 
 // In globe radii. Keep depth separation just above the chord error of
 // one-degree facets. Labels and strokes share the same projection.
@@ -75,13 +76,16 @@ function protectPolygon(poly: number[][][]) {
   // A distant part of this ring or a different ring can pass close to an
   // edge. Split when another contour point lies inside its diameter disk.
   // Index new midpoints as well, so narrow channels stay open on both sides.
-  const grid = new Map<number, number[][]>();
-  const cell = (x: number) => Math.floor(x * 4);
+  // Each cell remembers the last pass that added a point to it.
+  const grid = new Map<number, { xy: number[]; pass: number }>();
+  let pass = 0;
   function add(p: number[]) {
     const key = cell(p[0]) * 1024 + cell(p[1]);
-    const list = grid.get(key) ?? [];
-    list.push(p);
-    grid.set(key, list);
+    const found = grid.get(key);
+    if (found) {
+      found.xy.push(p[0], p[1]);
+      found.pass = pass;
+    } else grid.set(key, { xy: [p[0], p[1]], pass });
   }
   for (const ring of sampled) for (const p of ring) add(p);
   function split(a: number[], b: number[], out: number[][]) {
@@ -89,13 +93,25 @@ function protectPolygon(poly: number[][][]) {
       y = (a[1] + b[1]) / 2;
     const r2 = (a[0] - x) ** 2 + (a[1] - y) ** 2;
     if (r2 < 0.000025 || r2 > 0.016) return;
-    const r = Math.sqrt(r2);
-    for (let u = cell(x - r); u <= cell(x + r); u++)
-      for (let v = cell(y - r); v <= cell(y + r); v++) {
-        const nearby = grid.get(u * 1024 + v);
-        const inside = (p: number[]) =>
-          (p[0] - x) ** 2 + (p[1] - y) ** 2 < r2 - 1e-12;
-        if (!nearby?.some(inside) && !interior.get(u * 1024 + v)?.some(inside))
+    const r = Math.sqrt(r2),
+      limit = r2 - 1e-12;
+    const left = cell(x - r),
+      right = cell(x + r),
+      bottom = cell(y - r),
+      top = cell(y + r);
+    for (let u = left; u <= right; u++)
+      for (let v = bottom; v <= top; v++) {
+        const key = u * 1024 + v,
+          found = grid.get(key);
+        // An edge that reached this pass was already free of older points.
+        const fresh = pass === 0 || (found && found.pass >= pass - 1);
+        if (
+          !fresh ||
+          !(
+            (found && holds(found.xy, x, y, limit)) ||
+            (pass === 0 && holds(interior.get(key), x, y, limit))
+          )
+        )
           continue;
         const mid = [x, y];
         add(mid);
@@ -106,7 +122,7 @@ function protectPolygon(poly: number[][][]) {
       }
   }
   let current = sampled;
-  for (let pass = 0; pass < 4; pass++) {
+  for (; pass < 4; pass++) {
     let changed = false;
     current = current.map((ring) => {
       const out: number[][] = [];
@@ -121,31 +137,67 @@ function protectPolygon(poly: number[][][]) {
   }
   return current;
 }
+const cell = (x: number) => Math.floor(x * 4);
+function holds(xy: number[] | undefined, x: number, y: number, limit: number) {
+  if (xy)
+    for (let i = 0; i < xy.length; i += 2) {
+      const dx = xy[i] - x,
+        dy = xy[i + 1] - y;
+      if (dx * dx + dy * dy < limit) return true;
+    }
+  return false;
+}
 
 // Match the renderer's one-degree Fibonacci sampling grid. A sample near
 // a border can steal a triangle even if all contour points are outside.
-const interior = new Map<number, number[][]>();
+const interior = new Map<number, number[]>();
 const samples = Math.round(360 ** 2 / Math.PI);
 for (let i = 0; i < samples; i++) {
   const x = (((i * 360) / ((1 + Math.sqrt(5)) / 2)) % 360) - 180;
   const y = (Math.acos((2 * i) / samples - 1) * 180) / Math.PI - 90;
   const key = Math.floor(x * 4) * 1024 + Math.floor(y * 4);
   const list = interior.get(key) ?? [];
-  list.push([x, y]);
+  list.push(x, y);
   interior.set(key, list);
 }
 
 type Shape = Polygon | MultiPolygon;
+// Most islands stay the same when a country changes. Hand out the same rings
+// for the same outline, so that its mesh can stay as well. Keep two batches
+// and drop the older one when the newer is full.
+type Known = { source: number[][][]; result: number[][][] };
+const batch = 200_000;
+let recent = new Map<string, Known[]>(),
+  older = recent,
+  size = 0;
+function protectPart(source: number[][][]) {
+  const [ring] = source,
+    middle = ring[ring.length >> 1];
+  const key = [source.length, ring.length, ring[0], middle].join();
+  const match = (list?: Known[]) =>
+    list?.find((k) => sameCoordinates(k.source, source));
+  let known = match(recent.get(key));
+  if (known) return known.result;
+  known = match(older.get(key)) ?? { source, result: protectPolygon(source) };
+  size += known.result.reduce((sum, r) => sum + r.length, 0);
+  if (size > batch) {
+    older = recent;
+    recent = new Map();
+    size = 0;
+  }
+  recent.set(key, [...(recent.get(key) ?? []), known]);
+  return known.result;
+}
 const caps = new WeakMap<Shape, Shape>();
 export function capGeometry(g: Shape): Shape {
   const previous = caps.get(g);
   if (previous) return previous;
   const result: Shape =
     g.type === "Polygon"
-      ? { type: g.type, coordinates: protectPolygon(g.coordinates) }
+      ? { type: g.type, coordinates: protectPart(g.coordinates) }
       : {
           type: g.type,
-          coordinates: g.coordinates.map(protectPolygon),
+          coordinates: g.coordinates.map(protectPart),
         };
   caps.set(g, result);
   return result;

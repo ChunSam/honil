@@ -2,8 +2,8 @@ import type { Polygon, Position } from "geojson";
 
 // three-conic-polygon-geometry tests every sample and triangle against the
 // same outline. Index the edges by latitude once instead of rescanning them.
-type Edge = [x: number, y: number, u: number, v: number];
-type Index = { scale: number; south: number; bands: Edge[][] };
+// Each band lists its edges as four numbers in a row: x, y, u, v.
+type Index = { scale: number; south: number; bands: number[][] };
 const indices = new WeakMap<Polygon, Index[]>();
 
 function index(ring: Position[]): Index {
@@ -15,13 +15,13 @@ function index(ring: Position[]): Index {
   }
   const count = Math.max(1, Math.ceil(ring.length / 8));
   const scale = north > south ? count / (north - south) : 0;
-  const bands = Array.from({ length: count + 1 }, (): Edge[] => []);
+  const bands = Array.from({ length: count + 1 }, (): number[] => []);
   for (let i = 1; i < ring.length; i++) {
     const [x, y] = ring[i - 1],
       [u, v] = ring[i];
     const last = Math.floor((Math.max(y, v) - south) * scale);
     for (let b = Math.floor((Math.min(y, v) - south) * scale); b <= last; b++)
-      bands[b].push([x, y, u, v]);
+      bands[b].push(x, y, u, v);
   }
   return { scale, south, bands };
 }
@@ -29,7 +29,14 @@ function index(ring: Position[]): Index {
 // 0 outside, 1 inside, 2 on the outline.
 function locate({ scale, south, bands }: Index, x: number, y: number) {
   let odd = 0;
-  for (const [a, b, c, d] of bands[Math.floor((y - south) * scale)] ?? []) {
+  const band = bands[Math.floor((y - south) * scale)];
+  if (!band) return 0;
+  for (let i = 0; i < band.length; i += 4) {
+    const b = band[i + 1],
+      d = band[i + 3];
+    if ((b > y && d > y) || (b < y && d < y)) continue;
+    const a = band[i],
+      c = band[i + 2];
     const cross = (c - a) * (y - b) - (d - b) * (x - a);
     if (
       cross === 0 &&

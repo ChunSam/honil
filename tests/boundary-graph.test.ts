@@ -126,7 +126,12 @@ it("compares projected pixels and pick IDs to independent expected owners on bot
   expect(probeScreen(image, camera, [sample], () => false)).toEqual([0]);
   expect(() => probeScreen(image, camera, [], () => true)).toThrow();
 });
-import { control, observations } from "../scripts/boundaries/control";
+import anatolia from "../data-src/anatolian-peninsula.json";
+import {
+  control,
+  observations,
+  ringChange,
+} from "../scripts/boundaries/control";
 it("rejects omitted picks, absent pixels, a shifted seam and invalid swatches", () => {
   const land = (x: number, y: number) => y > 44.2;
   expect(control(observations, land)).toEqual([]);
@@ -139,4 +144,32 @@ it("rejects omitted picks, absent pixels, a shifted seam and invalid swatches", 
       land,
     ),
   ).toEqual([0]);
+});
+
+it("accepts ring differences only from the approved recipe of that part", () => {
+  type Props = Parameters<typeof ringChange>[0];
+  const props = (id: string, row: number, from: number, to: number) =>
+    ({ source: "cliopatria", id, row, from, to }) as Props;
+  const yan = props("Q1534482", 1480, 387, 389);
+  expect(ringChange(yan, [1, 1, 1], [1, 1, 1])).toBeNull();
+  expect(ringChange(yan, [2, 1, 1], [2, 1])).toBe("later-yan-altai-387");
+  expect(() => ringChange(yan, [2, 1, 1], [1, 1])).toThrow("Unexplained");
+  expect(() => ringChange(yan, [2, 1, 1], [2])).toThrow("Unexplained");
+  const franks = props("Q46370", 3046, 860, 865);
+  const eight = Array(8).fill(1);
+  expect(ringChange(franks, eight, eight.slice(4))).toBe(
+    "west-franks-iceland-860",
+  );
+  expect(() => ringChange(franks, eight, eight.slice(3))).toThrow();
+  const rule = anatolia.rules[0];
+  const [row, at] = Object.entries(rule.parts)[0];
+  const empire = props(rule.owner, Number(row), rule.start, rule.end);
+  const source: number[] = Array(at + 2).fill(1);
+  const grow = (part: number, by: number) =>
+    source.map((n, i) => (i === part ? n + by : n));
+  expect(ringChange(empire, source, grow(at, 1))).toBe(rule.id);
+  expect(() => ringChange(empire, source, grow(at, 2))).toThrow();
+  expect(() => ringChange(empire, source, grow(at + 1, 1))).toThrow();
+  const other = { ...empire, id: "Q1" };
+  expect(() => ringChange(other, source, grow(at, 1))).toThrow();
 });

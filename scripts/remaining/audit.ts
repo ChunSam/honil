@@ -16,6 +16,7 @@ import {
 } from "./measure.ts";
 import type { PolityFeature } from "../../src/data/loader.ts";
 import { cause } from "./classify.ts";
+import { restoreSwappedNames } from "../build-epochs.ts";
 
 type Props = {
   Name: string;
@@ -27,9 +28,10 @@ type Props = {
   Type: string;
 };
 const raw: { geometry: PolityFeature["geometry"]; properties: Props }[] =
-  JSON.parse(
-    readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8"),
-  ).features;
+  restoreSwappedNames(
+    JSON.parse(readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8"))
+      .features,
+  );
 const relations = raw
   .map((r) => r.properties)
   .filter((p) => p.Type === "RELATION");

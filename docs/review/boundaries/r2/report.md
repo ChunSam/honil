@@ -2,13 +2,15 @@
 
 Status: technically approved by the first independent review (2026-12-21, commit 6cfdd8a) and approved by the user on 2026-12-21.
 
+Update, 2026-12-23: R4 changed the output of this period after approval (held islands, coasts whose fit had been rejected, joined pieces, rebuilt paths and patches). The numbers below are those at approval. See [held-islands.md](../held-islands.md).
+
 R2 reuses the R1 tools unchanged. Nothing in R1's output changed: the first 5,111 detour paths, the first 426 patches and the 52 R1 states are byte-identical to commit 6df7f3e.
 
 ## Change
 
 1. `src/data/fit-periods.ts` lists the checked periods, 1800–1913 and 1946–2024. The coast fit (`fitsWholeCoast`), the detour loader and the island-group loader use it instead of a fixed 1800–1913 test. Tests: `tests/coast-period.test.ts`.
 2. `scripts/build-coast-detours.ts` and `scripts/build-coast-patches.ts` walk every displayed state of both periods. `src/data/coast-detours.json` now holds 6,298 paths (1,187 new) and 500 patches (74 new), 26 new states. It is 483 kB compressed (was 368 kB) and still loads only when a fitted year is shown; the default year is 476, so the first load is unchanged.
-3. No island groups were added for R2. Islands without a checked source stay as the source draws them.
+3. No island groups were added for R2. Islands without a checked source stay as the source draws them. (Corrected in R4: the coast fit does paint many such islands. See [held-islands.md](../held-islands.md).)
 
 ## Checks
 

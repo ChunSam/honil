@@ -378,6 +378,7 @@ export function createGlobe(
           (x, y) => isLand(land, x, y),
           fitsWholeCoast(year) || import.meta.env.VITE_BOUNDARY_PILOT === "1",
           peninsula,
+          year,
         ),
       );
       displayed = new Map(polities.map((f, i) => [f.geometry, features[i]]));

@@ -1,5 +1,6 @@
 import { displayKeys } from "./border-display";
 import type { PolityFeature } from "../data/loader";
+import { sameCoordinates } from "../data/ring-box.ts";
 
 export function materialKey(p: PolityFeature["properties"]) {
   // The two contemporary Kushan records share a colour but have separate panels.
@@ -48,7 +49,8 @@ export function createPolityReuse() {
       const matches = current.get(key) ?? [];
       let match = previous.get(key)?.[matches.length] ?? feature;
       // A cached input can itself have been reused for an earlier duplicate.
-      if (displayKeys.get(match) !== displayKeys.get(feature)) match = feature;
+      if (!sameCoordinates(displayKeys.get(match), displayKeys.get(feature)))
+        match = feature;
       if (used.has(match)) {
         match = {
           type: "Feature",

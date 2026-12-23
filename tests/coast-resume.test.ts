@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { keepBefore } from "../scripts/boundaries/resume";
+import { joinParts, keepBefore, partYears } from "../scripts/boundaries/resume";
 import type { CoastDetours } from "../src/data/coast-detours";
 
 const plan = [
@@ -40,4 +40,24 @@ it("keeps nothing without a year and rejects an unknown one", () => {
   expect(kept).toMatchObject({ states: [], paths: [], patches: [] });
   expect(kept.todo).toEqual(plan);
   expect(() => keepBefore(data, plan, 1915)).toThrow();
+});
+
+it("joins separate builds into the same numbering as one build", () => {
+  const [a, b, c] = data.states;
+  // Each part numbers its own lists and splits a state at its first year.
+  const first = { ...data, states: [{ ...a, to: 1809 }] };
+  const second = {
+    ...data,
+    paths: [point(1), point(0)],
+    patches: [data.patches![0]],
+    states: [{ ...a, from: 1810, rows: { a: [1, 0] } }],
+  };
+  const third = { ...data, states: [b, c] };
+  expect(joinParts([first, second, third])).toEqual(data);
+});
+
+it("reads the years of a part", () => {
+  expect(partYears(["--part", "1500", "1599"])).toEqual([1500, 1599]);
+  expect(partYears([])).toBeUndefined();
+  expect(() => partYears(["--part", "1599", "1500"])).toThrow();
 });

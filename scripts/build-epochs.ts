@@ -26,6 +26,45 @@ type SourceFeature = Feature<
   }
 >;
 
+// Cliopatria (commit 04b4e06) swaps the labels of these two outlines in
+// 1895-1897: "Qajar Dynasty" holds the archipelago and "Dutch East Indies"
+// holds Iran. Each outline matches the other name in the rows before and after.
+// The parent "(Netherlands)", elsewhere the sum of its two members, holds Iran
+// as well. https://github.com/Seshat-Global-History-Databank/cliopatria
+type Labelled = {
+  geometry: Polygon | MultiPolygon;
+  properties: { Name: string; FromYear: number; ToYear: number };
+};
+export function restoreSwappedNames<T extends Labelled>(features: T[]): T[] {
+  const row = (name: string) =>
+    features.findIndex(
+      ({ properties: p }) =>
+        p.Name === name && p.FromYear <= 1895 && p.ToYear >= 1897,
+    );
+  const parts = ({ geometry: g }: T) =>
+    g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const a = row("Qajar Dynasty"),
+    b = row("Dutch East Indies");
+  if (a < 0 || b < 0) return features;
+  // Only a mislabelled "Qajar" outline reaches east of India.
+  if (!parts(features[a]).some((p) => p[0].some(([x]) => x > 90)))
+    return features;
+  const out = [...features];
+  out[a] = { ...features[a], properties: features[b].properties };
+  out[b] = { ...features[b], properties: features[a].properties };
+  const parent = row("(Netherlands)"),
+    home = row("Netherlands");
+  if (parent >= 0 && home >= 0)
+    out[parent] = {
+      ...features[parent],
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: [...parts(features[home]), ...parts(features[a])],
+      },
+    };
+  return out;
+}
+
 export function selectPolities(features: SourceFeature[]) {
   const rows = features.flatMap(({ geometry, properties: p }, row) => {
     if (p.Type !== "POLITY") return [];
@@ -127,9 +166,9 @@ async function loadPolities() {
     import.meta.dirname,
     "../data-raw/cliopatria/cliopatria.geojson",
   );
-  const raw: SourceFeature[] = JSON.parse(
-    await readFile(path, "utf8"),
-  ).features;
+  const raw = restoreSwappedNames<SourceFeature>(
+    JSON.parse(await readFile(path, "utf8")).features,
+  );
   const features = selectPolities(raw);
   const links = raw.map((f) => f.properties);
   const topology = await polityTopology(features);

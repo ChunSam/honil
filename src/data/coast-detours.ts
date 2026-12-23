@@ -4,6 +4,9 @@ import type { Epoch } from "./epochs";
 import { copyGroupMarks } from "./island-groups.ts";
 import type { PolityFeature } from "./loader";
 import { retagIslands } from "./roman-islands.ts";
+import { joinParts, twice } from "./join-parts.ts";
+import { ringBox } from "./ring-box.ts";
+import { SplicedRing } from "./spliced-ring.ts";
 
 // The source often draws a shore well inland. Each detour replaces that part
 // of one outline with the real coast. It is built offline, and only where the
@@ -105,31 +108,67 @@ export function markCoastDetours(rows: PolityFeature[], year: number) {
   });
 }
 
+// The outlines before the detours, for lines that were made along them.
+const before = new WeakMap<
+  PolityFeature["geometry"],
+  PolityFeature["geometry"]
+>();
+export const beforeDetours = (g: PolityFeature["geometry"]) => before.get(g);
+
 // Detours were measured on the fitted outline, so this must run last.
 export function applyCoastDetours(rows: PolityFeature[]): PolityFeature[] {
   const done = new Set<Set<number>>();
-  return paths(rows).map((f) => {
+  const moved = paths(rows);
+  return rows.map((f, row) => {
+    const { parts, changed } = moved[row];
     const more = extras.get(f.properties);
-    if (!more || done.has(more) || !data?.patches) return f;
-    done.add(more);
-    const g = f.geometry;
-    const parts = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-    return {
-      ...f,
-      geometry: {
-        type: "MultiPolygon" as const,
-        coordinates: [
-          ...parts,
-          ...[...more].map((i) => wind(data!.patches![i], parts[0][0])),
-        ],
-      },
-    };
+    if (more && !done.has(more) && data?.patches) {
+      done.add(more);
+      const like = parts[0][0];
+      for (const i of more) {
+        changed.add(parts.length);
+        parts.push(wind(data.patches[i], like));
+      }
+    }
+    if (!changed.size) return f;
+    const joined = join(parts, changed);
+    const geometry: PolityFeature["geometry"] =
+      f.geometry.type === "Polygon" && joined.length === 1
+        ? { type: "Polygon", coordinates: joined[0] }
+        : { type: "MultiPolygon", coordinates: joined };
+    before.set(geometry, f.geometry);
+    return { ...f, geometry };
   });
 }
-const twice = (ring: Position[]) =>
-  ring
-    .slice(1)
-    .reduce((sum, [x, y], i) => sum + (ring[i][0] - x) * (ring[i][1] + y), 0);
+const meets = (a: number[], b: number[]) =>
+  a[0] < b[2] + 1e-5 &&
+  a[2] > b[0] - 1e-5 &&
+  a[1] < b[3] + 1e-5 &&
+  a[3] > b[1] - 1e-5;
+// Moved coasts and patches can meet another piece of the same country. Make
+// one piece of the two, or the map draws a border between them.
+function join(parts: Position[][][], changed: Set<number>) {
+  const list: (Position[][] | undefined)[] = parts;
+  // Each entry names a piece and the area where it is new.
+  const queue = [...changed].map((i) => ({ i, box: ringBox(parts[i][0]) }));
+  for (let next = queue.pop(); next; next = queue.pop()) {
+    const { i, box } = next;
+    for (let j = 0; j < list.length && list[i]; j++) {
+      const a = list[i],
+        b = list[j];
+      if (!b || i === j) continue;
+      const other = ringBox(b[0]);
+      if (!meets(box, other)) continue;
+      const [large, small] = a[0].length < b[0].length ? [j, i] : [i, j];
+      const joined = joinParts(list[large]!, list[small]!);
+      if (!joined) continue;
+      list[large] = joined;
+      list[small] = undefined;
+      queue.push({ i: large, box: large === i ? other : box });
+    }
+  }
+  return list.filter((p) => p !== undefined);
+}
 // Wind a patch like the country's outer ring, holes the other way.
 function wind(poly: Position[][], like: Position[]) {
   const sign = Math.sign(twice(like));
@@ -137,32 +176,26 @@ function wind(poly: Position[][], like: Position[]) {
     Math.sign(twice(ring)) === (i ? -sign : sign) ? ring : [...ring].reverse(),
   );
 }
+const partsOf = ({ geometry: g }: PolityFeature) =>
+  g.type === "Polygon" ? [g.coordinates] : [...g.coordinates];
 function paths(rows: PolityFeature[]) {
   const used = new Map<Set<number>, Set<number>>();
   return rows.map((f) => {
     const all = marks.get(f.properties);
-    if (!all || !data) return f;
+    const touched = new Set<number>();
+    if (!all || !data) return { parts: partsOf(f), changed: touched };
     let left = used.get(all);
     if (!left) used.set(all, (left = new Set(all)));
-    const g = f.geometry;
-    const parts = g.type === "Polygon" ? [g.coordinates] : [...g.coordinates];
-    let changed = false;
-    for (const index of left)
-      for (const [i, [ring, ...holes]] of parts.entries()) {
-        const next = detour(ring, data.paths[index]);
-        if (!next) continue;
-        parts[i] = [next, ...holes];
-        left.delete(index);
-        changed = true;
-        break;
-      }
-    if (!changed) return f;
-    return {
-      ...f,
-      geometry:
-        g.type === "Polygon"
-          ? { ...g, coordinates: parts[0] }
-          : { ...g, coordinates: parts },
-    };
+    const parts = partsOf(f);
+    const outlines = parts.map(([ring]) => new SplicedRing(ring));
+    for (const index of left) {
+      const i = outlines.findIndex((o) => o.replace(data!.paths[index]));
+      if (i < 0) continue;
+      left.delete(index);
+      touched.add(i);
+    }
+    for (const i of touched)
+      parts[i] = [outlines[i].points(), ...parts[i].slice(1)];
+    return { parts, changed: touched };
   });
 }

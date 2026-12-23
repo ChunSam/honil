@@ -29,6 +29,7 @@ const overlays = runtimeOverlays(
   read("overlay/east-asia.geojson").features,
   false,
 );
+const coast = (x: number, y: number) => isLand(atlas, x, y);
 type State = { start: number; end: number; file: string };
 
 // Split each source epoch wherever an overlay, a local rule, an island group
@@ -63,7 +64,7 @@ export function useStep(step: Step) {
     step === "detours" ? (detours as unknown as CoastDetours) : undefined,
   );
 }
-export function draw(state: State, step: Step) {
+export function draw(state: State, step: Step, held = true) {
   useStep(step);
   return shoreFit(
     displayBorders(
@@ -74,7 +75,10 @@ export function draw(state: State, step: Step) {
         new Set(),
       ),
     ),
-    (x, y) => isLand(atlas, x, y),
+    coast,
     step !== "before" && fitsWholeCoast(state.start),
+    "current",
+    // The old display had no held islands.
+    held && step !== "before" ? state.start : undefined,
   );
 }

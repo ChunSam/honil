@@ -323,3 +323,57 @@ it("does not grow a claim into ground another country already holds", () => {
   ]);
   expect(top(shoreFit([strip, hole], land, true)[0])).toBeGreaterThan(0.69);
 });
+it("checks a claim again after a bank crosses water", () => {
+  const strip = shape([
+    [0.3, 0.6],
+    [3.5, 0.6],
+    [3.5, 0.4],
+    [0.3, 0.4],
+    [0.3, 0.6],
+  ]);
+  // The rival starts in the strait, so its edge is far from both shores.
+  const rival = shape([
+    [1.5, 2],
+    [5, 2],
+    [5, -1.5],
+    [1.5, -1.5],
+    [1.5, 2],
+  ]);
+  const land = (x: number, y: number) => y < 0.7 && !(x > 1.1 && x < 1.9);
+  const ring = shoreFit([strip, rival], land, true)[0].geometry
+    .coordinates[0] as number[][];
+  const top = (from: number, to: number) =>
+    Math.max(...ring.filter(([x]) => x > from && x < to).map(([, y]) => y));
+  expect(top(0, 1)).toBeGreaterThan(0.69);
+  expect(top(2, 4)).toBe(0.6);
+});
+it("fits a mainland that a small piece of the same country already overlaps", () => {
+  const part = (points: number[][]) => [points];
+  const mainland = part([
+    [0, 0.6],
+    [4, 0.6],
+    [4, -1],
+    [0, -1],
+    [0, 0.6],
+  ]);
+  // The source draws this piece across the southern edge.
+  const piece = part([
+    [1.9, -0.9],
+    [2.1, -0.9],
+    [2.1, -1.1],
+    [1.9, -1.1],
+    [1.9, -0.9],
+  ]);
+  const both = {
+    ...shape([]),
+    geometry: { type: "MultiPolygon", coordinates: [mainland, piece] },
+  } as PolityFeature;
+  const land = (_x: number, y: number) => y < 0.7;
+  const top = () =>
+    Math.max(
+      ...(
+        shoreFit([both], land, true)[0].geometry.coordinates[0] as number[][][]
+      )[0].map(([, y]) => y),
+    );
+  expect(top()).toBeGreaterThan(0.69);
+});

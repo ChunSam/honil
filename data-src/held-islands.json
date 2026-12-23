@@ -1,0 +1,221 @@
+{
+  "note": "The coast fit follows the real shore, so it can reach an island that the source leaves blank or paints only in part. These islands stay as the source draws them in the years given, because the evidence contradicts the nearest owner or leaves the owner open. The first five come from the approved East Asia B08 review (docs/review/boundaries/east-1500-islands.md).",
+  "islands": [
+    {
+      "mask": 93,
+      "at": [113.552, 22.128],
+      "from": 1500,
+      "to": 1799,
+      "place": "Coloane",
+      "why": "The land record cannot establish the early boundary of Macao.",
+      "source": "https://hkupress.hku.hk/image/catalog/pdf-preview/9789888028498.pdf#page=9"
+    },
+    {
+      "mask": 147,
+      "at": [113.356, 22.034],
+      "from": 1500,
+      "to": 1799,
+      "place": "island west of Macao",
+      "why": "The land record cannot establish the early boundary of Macao.",
+      "source": "https://hkupress.hku.hk/image/catalog/pdf-preview/9789888028498.pdf#page=9"
+    },
+    {
+      "mask": 336,
+      "at": [110.522, 21.167],
+      "from": 1500,
+      "to": 1799,
+      "place": "island off Leizhou",
+      "why": "Needs dated military and evacuation lines.",
+      "source": "https://historyzh.sysu.edu.cn/article/2180"
+    },
+    {
+      "mask": 605,
+      "at": [121.644, 31.405],
+      "from": 1500,
+      "to": 1799,
+      "place": "island in the Yangtze mouth",
+      "why": "The shoals moved, so the present island is not evidence for this period.",
+      "source": "https://www.shcm.gov.cn/zjcm/006001/enterto.html"
+    },
+    {
+      "mask": 1038,
+      "at": [110.502, 21.029],
+      "from": 1500,
+      "to": 1799,
+      "place": "island off Leizhou",
+      "why": "Needs dated military and evacuation lines.",
+      "source": "https://historyzh.sysu.edu.cn/article/2180"
+    },
+    {
+      "mask": 5770,
+      "at": [29.581, 36.144],
+      "from": 1913,
+      "to": 2024,
+      "place": "Kastellorizo",
+      "why": "Rose against the Ottomans in 1913. Then French from 1915, Italian from 1921 and Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
+      "source": "https://www.greeknewsagenda.gr/kastellorizo/"
+    },
+    {
+      "mask": 1815,
+      "at": [26.031, 39.815],
+      "from": 1912,
+      "to": 1923,
+      "place": "Tenedos (Bozcaada)",
+      "why": "Under Greek administration from 1912 until the Lausanne handover in autumn 1923. The fit gave it to the holder of the nearest coast.",
+      "source": "https://dergipark.org.tr/en/download/article-file/303498"
+    },
+    {
+      "mask": 3600,
+      "at": [42.591, 15.363],
+      "from": 1915,
+      "to": 1915,
+      "place": "Kamaran",
+      "why": "British forces landed in June 1915. The fit kept it Ottoman.",
+      "source": "http://www.jepeterson.net/sitebuildercontent/sitebuilderfiles/islands_of_arabia.pdf"
+    },
+    {
+      "mask": 2011,
+      "at": [29.761, 59.987],
+      "from": 1941,
+      "to": 1944,
+      "place": "Kotlin (Kronstadt)",
+      "why": "Stayed the base of the Soviet Baltic Fleet through the siege. The fit gave it to Germany, which held the coast to the south.",
+      "source": "https://www.nortfort.ru/kronstadt/index_e/"
+    },
+    {
+      "mask": 3009,
+      "at": [16.293, 43.497],
+      "from": 1941,
+      "to": 1943,
+      "place": "Ciovo",
+      "why": "Joined to Trogir, which Italy annexed in the province of Spalato. The fit gave it to the Independent State of Croatia.",
+      "source": "https://hrcak.srce.hr/file/49601"
+    },
+    {
+      "mask": 916,
+      "at": [14.758, 44.779],
+      "from": 1941,
+      "to": 1943,
+      "place": "Rab",
+      "why": "Italy annexed Rab (Arbe) in 1941 and joined it to the province of Fiume. The fit gave it to the Independent State of Croatia.",
+      "source": "https://hrcak.srce.hr/file/49601"
+    },
+    {
+      "mask": 6017,
+      "at": [14.802, 44.91],
+      "from": 1941,
+      "to": 1943,
+      "place": "Prvic",
+      "why": "Lies between Krk and Rab. The 1941 treaty gave Italy both and the smaller islands near them, without naming this one. The fit gave it to the Independent State of Croatia.",
+      "source": "https://hrcak.srce.hr/file/49601"
+    },
+    {
+      "mask": 1809,
+      "at": [20.917, 38.577],
+      "from": 1500,
+      "to": 1863,
+      "place": "Kastos",
+      "why": "One of the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland.",
+      "source": "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)"
+    },
+    {
+      "mask": 2990,
+      "at": [20.91, 38.617],
+      "from": 1500,
+      "to": 1819,
+      "place": "Kalamos",
+      "why": "One of the Ionian Islands, which had other rulers than the mainland. The approved Ionian group starts in 1820.",
+      "source": "https://en.wikipedia.org/wiki/United_States_of_the_Ionian_Islands"
+    },
+    {
+      "mask": 2340,
+      "at": [56.472, 27.075],
+      "from": 1500,
+      "to": 1621,
+      "place": "Hormuz",
+      "why": "Seat of its own kingdom, under Portugal from 1515 until 1622. The fit gave it to the holder of the Persian coast.",
+      "source": "https://en.wikipedia.org/wiki/Kingdom_of_Hormuz"
+    },
+    {
+      "mask": 2340,
+      "at": [56.472, 27.075],
+      "from": 1794,
+      "to": 1868,
+      "place": "Hormuz",
+      "why": "Leased with Bandar Abbas to the Sultan of Muscat, with breaks that the source does not date to the year. The fit gave it to the Qajars.",
+      "source": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bander_Abb%C4%81si"
+    },
+    {
+      "mask": 867,
+      "at": [-16.076, 11.828],
+      "from": 1500,
+      "to": 1686,
+      "place": "island of the Bissagos",
+      "why": "The islanders beat off a Portuguese fleet in 1535 and stayed independent until 1936. The fit gave the island to the holder of the mainland coast. From 1687 the source itself paints it.",
+      "source": "https://en.wikipedia.org/wiki/Bissagos_Islands"
+    },
+    {
+      "mask": 936,
+      "at": [8.308, 54.877],
+      "from": 1922,
+      "to": 1935,
+      "place": "Sylt",
+      "why": "Germany's northernmost municipality, List, lies on Sylt. The source gives Denmark 5% of the island and the fit completed it.",
+      "source": "https://history.state.gov/historicaldocuments/frus1919Parisv13/ch12subch12"
+    },
+    {
+      "mask": 936,
+      "at": [8.308, 54.877],
+      "from": 1945,
+      "to": 2024,
+      "place": "Sylt",
+      "why": "Germany's northernmost municipality, List, lies on Sylt. The source gives Denmark 5% of the island and the fit completed it.",
+      "source": "https://history.state.gov/historicaldocuments/frus1919Parisv13/ch12subch12"
+    },
+    {
+      "mask": 3867,
+      "at": [41.792, 16.818],
+      "from": 1919,
+      "to": 2024,
+      "place": "Farasan al-Kabir",
+      "why": "The Ottomans left it early in the First World War. It passed to the Idrisi emirate and in the 1920s to the Saudis. The source gives Yemen part of the island and the fit completed it.",
+      "source": "http://www.jepeterson.net/sitebuildercontent/sitebuilderfiles/islands_of_arabia.pdf"
+    },
+    {
+      "mask": 580,
+      "at": [142.162, -9.274],
+      "from": 1946,
+      "to": 2024,
+      "place": "Boigu",
+      "why": "Part of Queensland, Australia. The source gives New Guinea a strip of the island and the fit completed it.",
+      "source": "https://www.qld.gov.au/firstnations/cultural-awareness-heritage-arts/community-histories/community-histories-a-b/community-histories-boigu"
+    },
+    {
+      "mask": 3740,
+      "at": [117.665, 4.209],
+      "from": 1891,
+      "to": 1941,
+      "place": "Sebatik",
+      "why": "A border has divided the island since the 1891 convention. The source gives the Dutch and later Indonesian side two thirds and the fit completed it.",
+      "source": "https://lagen.nu/icj/102-20021217-JUD-01-00"
+    },
+    {
+      "mask": 3740,
+      "at": [117.665, 4.209],
+      "from": 1946,
+      "to": 2024,
+      "place": "Sebatik",
+      "why": "A border has divided the island since the 1891 convention. The source gives the Dutch and later Indonesian side two thirds and the fit completed it.",
+      "source": "https://lagen.nu/icj/102-20021217-JUD-01-00"
+    },
+    {
+      "mask": 858,
+      "at": [44.233, -12.17],
+      "from": 1976,
+      "to": 2024,
+      "place": "Grande Comore",
+      "why": "Part of the Comoros. The source gives 40% of it to Cabo Verde, a labelling error, and the fit completed it.",
+      "source": "https://snl.no/Komorenes_historie"
+    }
+  ]
+}

@@ -2,13 +2,15 @@
 // Only bare ground that touches one country and the sea is used.
 // Usage: node scripts/build-coast-detours.ts [--from YEAR]
 // --from keeps the generated states before YEAR in build order.
+// --part START END builds only those years, for boundaries/join-coasts.ts.
 import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import clip, { type Pair, type Polygon } from "polygon-clipping";
 import { detour, locate } from "../src/data/coast-detours.ts";
 import type { CoastDetours, Detour } from "../src/data/coast-detours.ts";
 import built from "../src/data/island-groups.json" with { type: "json" };
+import { isHeld } from "../src/data/held-islands.ts";
 import { firstCrossing } from "../src/globe/ring-check.ts";
 import { auditBudget } from "./boundaries/budget.ts";
 import {
@@ -19,7 +21,12 @@ import {
   thickness,
   type Fill,
 } from "./boundaries/bare-land.ts";
-import { fromYear, keepBefore } from "./boundaries/resume.ts";
+import {
+  fromYear,
+  keepBefore,
+  partFile,
+  partYears,
+} from "./boundaries/resume.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, intersect, overlaps } from "./remaining/measure.ts";
 
@@ -115,9 +122,12 @@ function outward(points: Pair[], side: number, by: number) {
 const groupSpans = built.groups.flatMap((g) =>
   g.spans.map((s) => ({ start: s.from, end: s.to })),
 );
+const part = partYears(process.argv);
 const kept = keepBefore(
   JSON.parse(readFileSync("src/data/coast-detours.json", "utf8")),
-  FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b, groupSpans)),
+  (part ? [part] : FIT_PERIODS).flatMap(([a, b]) =>
+    displayStates(a, b, groupSpans),
+  ),
   fromYear(process.argv),
 );
 const paths: Detour[] = [...kept.paths];
@@ -283,6 +293,7 @@ for (const e of kept.todo) {
   const single: Strip[] = [];
   const split = new Map<string, Strip[]>();
   for (const piece of pieces) {
+    if (isHeld(piece.id, e.start)) continue;
     const { near, key } = nearby(piece, fills);
     if (!near.length) continue;
     let found = tiles.get(key);
@@ -440,8 +451,9 @@ const place = new Map(order.map((v, i) => [v, i]));
 for (const s of states)
   for (const id of Object.keys(s.rows))
     s.rows[id] = s.rows[id].map((v) => place.get(v)!);
+mkdirSync("coverage/boundaries", { recursive: true });
 writeFileSync(
-  "src/data/coast-detours.json",
+  part ? partFile("detours", ...part) : "src/data/coast-detours.json",
   JSON.stringify({
     coast: built.coast,
     paths: order.map((i) => paths[i]),
@@ -450,7 +462,7 @@ writeFileSync(
   }) + "\n",
 );
 writeFileSync(
-  "coverage/boundaries/detours-skipped.json",
+  `coverage/boundaries/detours-skipped${part ? "-" + part.join("-") : ""}.json`,
   JSON.stringify([...skipped.values()], null, 1),
 );
 console.log(order.length + " detours");

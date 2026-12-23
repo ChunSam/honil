@@ -2,11 +2,13 @@ import { inFitPeriod } from "../data/fit-periods.ts";
 import { fitPockets } from "../data/coastal-pockets.ts";
 import { fitPeninsula } from "../data/peninsula.ts";
 import { applyOmissions } from "../data/display-omissions.ts";
+import { keepHeld } from "../data/held-islands.ts";
 import { fillIslandGroups } from "../data/island-groups.ts";
 import { applyCoastDetours } from "../data/coast-detours.ts";
 import { fitRomanIslands } from "../data/roman-islands.ts";
 import { restoreCentral, restoreWest } from "./central-junctions.ts";
 import { applyDisplayCuts } from "../data/display-cuts.ts";
+import { ringBox } from "../data/ring-box.ts";
 import { geoArea } from "d3-geo";
 import { firstCrossing } from "./ring-check.ts";
 import type { Position } from "geojson";
@@ -31,19 +33,19 @@ export function isLand(atlas: CoastAtlas, x: number, y: number) {
   const [points, faces] = cell;
   const u = (x + 180 - i / 2) * 1e6,
     v = (y + 90 - j / 2) * 1e6;
-  function side(a: number, b: number) {
-    return (
-      (points[a] - u) * (points[b + 1] - v) -
-      (points[a + 1] - v) * (points[b] - u)
-    );
-  }
   for (let k = 0; k < faces.length; k += 3) {
     const a = faces[k] * 2,
       b = faces[k + 1] * 2,
       c = faces[k + 2] * 2;
-    const s = side(a, b),
-      t = side(b, c),
-      r = side(c, a);
+    const ax = points[a] - u,
+      ay = points[a + 1] - v,
+      bx = points[b] - u,
+      by = points[b + 1] - v,
+      cx = points[c] - u,
+      cy = points[c + 1] - v;
+    const s = ax * by - ay * bx,
+      t = bx * cy - by * cx,
+      r = cx * ay - cy * ax;
     if ((s >= 0 && t >= 0 && r >= 0) || (s <= 0 && t <= 0 && r <= 0))
       return true;
   }
@@ -55,6 +57,8 @@ export const fitsWholeCoast = inFitPeriod;
 
 type Edge = { a: Position; b: Position; ring?: Position[] };
 type Land = (x: number, y: number) => boolean;
+// Where a sampled bank point would go, and what keeps it from going there.
+type Sample = { to?: Position; close?: boolean; held?: boolean };
 
 // Restrict each change to one water-to-water crossing at a time. Never bridge
 // multiple landfalls, fill an entire unassigned island or move a junction.
@@ -63,18 +67,20 @@ export function shoreFit(
   land: Land,
   pilot = false,
   peninsula: "current" | "baseline" | "preEurope500" = "current",
+  // With a year, islands held in that year stay as the source draws them.
+  year?: number,
 ): PolityFeature[] {
   const masks = features.map(southernMask);
   if (masks.some(Boolean)) {
     const base = features.map(
       (f, i) => masks[i]?.row ?? beforeRounding.get(f) ?? f,
     );
-    const fitted = shoreFit(displayBorders(base), land, pilot, peninsula);
+    const fitted = shoreFit(displayBorders(base), land, pilot, peninsula, year);
     return fitted.map((f, i) => {
       const mask = masks[i];
       if (!mask) return f;
       const clipped = clipSouthernDisplay(f, mask);
-      displayKeys.set(clipped, JSON.stringify(clipped.geometry.coordinates));
+      displayKeys.set(clipped, clipped.geometry.coordinates);
       return clipped;
     });
   }
@@ -260,12 +266,17 @@ export function shoreFit(
     patches: Map<number, Position[]>,
     blocked: Position[],
     f: PolityFeature,
+    // Retries differ only in what is blocked, so keep every other answer.
+    known: Sample[][],
+    // Where to start trimming bends, as a share of the ring.
+    turn = 0,
   ) {
     const n = r.length - 1;
     const result: Position[] = [];
     const fixed = new Set<Position>();
     let moved = false;
-    // Entering a claim passes near its edge, so test only where a bank starts.
+    // A bank that moves without a break cannot enter a claim unnoticed: its
+    // edge would be close. Test again after every sample that stays put.
     let free = false;
     for (let i = 0; i < n; i++) {
       const prev = r[(i + n - 1) % n],
@@ -277,12 +288,16 @@ export function shoreFit(
       const before = Math.hypot(a[0] - prev[0], a[1] - prev[1]);
       if (!len || !before || len > 5 || Math.abs(a[1]) > 80 || patches.has(i)) {
         result.push(a, ...(patches.get(i) ?? []));
+        free = false;
         continue;
       }
       const steps = Math.ceil(len / 0.04);
       const segment: Position[] = [];
+      const samples = (known[i] ??= []);
       let adjusted = false;
       for (let j = 0; j < steps; j++) {
+        const follows = free;
+        free = false;
         const x = a[0] + (dx * j) / steps,
           y = a[1] + (dy * j) / steps;
         const p = j ? [x, y] : a;
@@ -300,67 +315,78 @@ export function shoreFit(
           v /= length;
         }
         if (
-          blocked.some(([u, v]) => Math.hypot(x - u, y - v) < 0.25) ||
-          !land(x, y)
+          blocked.some(
+            (q) =>
+              Math.abs(x - q[0]) < 0.25 &&
+              Math.abs(y - q[1]) < 0.25 &&
+              Math.hypot(x - q[0], y - q[1]) < 0.25,
+          )
         ) {
           segment.push(p);
           continue;
         }
-        let h = 0.015;
-        while (h < 0.245 && land(x + h * u, y + h * v)) h += 0.015;
-        if (h >= 0.245) {
+        const sample = (samples[j] ??= measure());
+        if (!sample.to) {
           segment.push(p);
           continue;
         }
-        for (
-          let k = 0;
-          k < 3 && !land(x + (h + 0.015) * u, y + (h + 0.015) * v);
-          k++
-        )
-          h += 0.015;
-        const close = visit(
-          p,
-          p,
-          h * 2,
-          (id) =>
-            grid.get(id)?.some((e) => {
-              if (
-                e.ring === r ||
-                (e.a === a && e.b === b) ||
-                (e.b === a && e.a === prev) ||
-                (e.a === b && e.b === r[(i + 2) % n])
-              )
-                return false;
-              const s = e.b[0] - e.a[0],
-                t = e.b[1] - e.a[1];
-              const f = Math.min(
-                1,
-                Math.max(
-                  0,
-                  ((x - e.a[0]) * s + (y - e.a[1]) * t) / (s * s + t * t) || 0,
-                ),
-              );
-              const away = (x - e.a[0] - f * s) * u + (y - e.a[1] - f * t) * v;
-              if (away > 0.04) return false;
-              return (
-                (x - e.a[0] - f * s) ** 2 + (y - e.a[1] - f * t) ** 2 <=
-                (h + 0.022) ** 2
-              );
-            }) ?? false,
-        );
         if (
-          close ||
-          Math.abs(x + h * u) >= 180 ||
-          (!free && held([x + h * u, y + h * v], f))
+          sample.close ||
+          (!follows && (sample.held ??= held(sample.to, f)))
         ) {
-          free = false;
           fixed.add(p);
           segment.push(p);
           continue;
         }
         free = true;
-        segment.push([x + h * u, y + h * v]);
+        segment.push(sample.to);
         adjusted = true;
+        function measure(): Sample {
+          if (!land(x, y)) return {};
+          let h = 0.015;
+          while (h < 0.245 && land(x + h * u, y + h * v)) h += 0.015;
+          if (h >= 0.245) return {};
+          for (
+            let k = 0;
+            k < 3 && !land(x + (h + 0.015) * u, y + (h + 0.015) * v);
+            k++
+          )
+            h += 0.015;
+          const close = visit(
+            p,
+            p,
+            h * 2,
+            (id) =>
+              grid.get(id)?.some((e) => {
+                if (
+                  e.ring === r ||
+                  (e.a === a && e.b === b) ||
+                  (e.b === a && e.a === prev) ||
+                  (e.a === b && e.b === r[(i + 2) % n])
+                )
+                  return false;
+                const s = e.b[0] - e.a[0],
+                  t = e.b[1] - e.a[1];
+                const f = Math.min(
+                  1,
+                  Math.max(
+                    0,
+                    ((x - e.a[0]) * s + (y - e.a[1]) * t) / (s * s + t * t) ||
+                      0,
+                  ),
+                );
+                const away =
+                  (x - e.a[0] - f * s) * u + (y - e.a[1] - f * t) * v;
+                if (away > 0.04) return false;
+                return (
+                  (x - e.a[0] - f * s) ** 2 + (y - e.a[1] - f * t) ** 2 <=
+                  (h + 0.022) ** 2
+                );
+              }) ?? false,
+          );
+          const to = [x + h * u, y + h * v];
+          return { to, close: close || Math.abs(to[0]) >= 180 };
+        }
       }
       if (adjusted) {
         result.push(...segment);
@@ -368,10 +394,16 @@ export function shoreFit(
       } else result.push(a);
     }
     if (!moved) return r;
+    if (turn) {
+      const from = Math.floor(result.length * turn);
+      result.push(...result.splice(0, from));
+    }
     result.push(result[0]);
     return trimBends(result, fixed);
   }
-  const fitted = features.map((f) => {
+  // What the display drew before the general coast fit, for held islands.
+  const plain = features.slice();
+  const fitted = features.map((f, row) => {
     const p = f.properties;
     if (
       p.source !== "cliopatria" ||
@@ -382,6 +414,7 @@ export function shoreFit(
     )
       return f;
     let changed = false;
+    const crossed: Position[][][] = [];
     const shores = rings(f.geometry).map(([outer]) => outer);
     const fitPart = ([outer, ...holes]: Position[][], index: number) => {
       const out = [outer[0]];
@@ -395,40 +428,65 @@ export function shoreFit(
         }
         out.push(outer[i]);
       }
-      if (!pilot) return [out, ...holes];
-      // Retry without moving the neighbourhood of each conflict. If the
-      // loop persists, discard the trial rather than cutting across a border.
-      const blocked: Position[] = [];
-      let shore = bank(outer, patches, blocked, f);
-      for (let k = 0; k < 8 && shore !== outer; k++) {
-        const hit = firstCrossing(shore);
-        if (
-          !hit ||
-          hit.every((p) => blocked.some((q) => q[0] === p[0] && q[1] === p[1]))
-        )
-          break;
-        blocked.push(...hit);
-        shore = bank(outer, patches, blocked, f);
-      }
+      crossed[index] = [out, ...holes];
+      if (!pilot) return crossed[index];
+      const known: Sample[][] = [];
       // A simple ring can still be inside out. D3 would interpret that as
       // the entire globe outside the island. Reject shrinking trials too.
       const area = (ring: Position[]) =>
         geoArea({ type: "Polygon", coordinates: [ring] });
-      const valid = (r: Position[]) =>
-        r.length >= 4 &&
-        area(r) <= 2 * Math.PI &&
-        area(r) >= area(outer) &&
-        !firstCrossing(r);
+      const valid = (r: Position[], simple = false) => {
+        if (r.length < 4) return false;
+        const size = area(r);
+        return (
+          size <= 2 * Math.PI &&
+          size >= area(outer) &&
+          (simple || !firstCrossing(r))
+        );
+      };
       // Separate pieces of one country can share a delta. Pin the shore
       // beside the other piece instead of painting the same ground twice.
       const siblings = (r: Position[]) =>
         shores.filter((s, j) => j !== index && touchesRing(r, s));
-      if (shore !== outer) {
-        const near = siblings(shore).flat();
+      // Pieces that overlap in the source say nothing about the fit.
+      const overlapping = siblings(outer);
+      // Retry without moving the neighbourhood of each conflict. If the
+      // loop persists, discard the trial rather than cutting across a border.
+      const attempt = (turn: number) => {
+        const blocked: Position[] = [];
+        let shore = bank(outer, patches, blocked, f, known, turn);
+        let clean: Position[] | undefined;
+        for (let k = 0; k < 8 && shore !== outer; k++) {
+          const hit = firstCrossing(shore);
+          if (!hit) clean = shore;
+          if (
+            !hit ||
+            hit.every((p) =>
+              blocked.some((q) => q[0] === p[0] && q[1] === p[1]),
+            )
+          )
+            break;
+          blocked.push(...hit);
+          shore = bank(outer, patches, blocked, f, known, turn);
+        }
+        if (shore === outer) return shore;
+        const touched = siblings(shore);
+        const near = touched.flat();
         if (near.length && near.length < 500)
-          shore = bank(outer, patches, [...blocked, ...near], f);
-      }
-      if (shore !== outer && valid(shore) && !siblings(shore).length) {
+          shore = bank(outer, patches, [...blocked, ...near], f, known, turn);
+        if (shore === outer) return shore;
+        return valid(shore, shore === clean) &&
+          (near.length ? siblings(shore) : touched).every((s) =>
+            overlapping.includes(s),
+          )
+          ? shore
+          : undefined;
+      };
+      // Bends are trimmed along the ring, so a loop across its first point
+      // can spoil the trial. Start elsewhere before giving up.
+      let shore = attempt(0);
+      shore ??= attempt(1 / 3) ?? attempt(2 / 3);
+      if (shore && shore !== outer) {
         changed = true;
         shores[index] = shore;
         for (let j = 1; j < shore.length; j++)
@@ -448,13 +506,17 @@ export function shoreFit(
       .sort((a, b) => source[b][0].length - source[a][0].length))
       parts[index] = fitPart(source[index], index);
     if (!changed) return f;
+    plain[row] = {
+      ...f,
+      geometry: { type: "MultiPolygon", coordinates: crossed },
+    };
     const g = f.geometry;
     const geometry =
       g.type === "Polygon"
         ? { ...g, coordinates: parts[0] }
         : { ...g, coordinates: parts };
     const result = { type: f.type, id: f.id, properties: p, geometry };
-    displayKeys.set(result, JSON.stringify(geometry.coordinates));
+    displayKeys.set(result, geometry.coordinates);
     return result;
   });
   const islands = fitRomanIslands(
@@ -465,39 +527,53 @@ export function shoreFit(
       ? islands
       : fitPeninsula(islands, undefined, pilot, peninsula !== "preEurope500"),
   );
+  const pocketed = peninsula === "current" ? fitPockets(coast) : coast;
+  // Approved archipelago groups come last, so they can still own an island
+  // that the coast fit must not give away.
   const final = applyCoastDetours(
-    fillIslandGroups(peninsula === "current" ? fitPockets(coast) : coast),
+    fillIslandGroups(
+      year === undefined ? pocketed : keepHeld(plain, pocketed, year),
+    ),
   );
   for (const [i, f] of final.entries())
-    if (f !== fitted[i])
-      displayKeys.set(f, JSON.stringify(f.geometry.coordinates));
+    if (f !== fitted[i]) displayKeys.set(f, f.geometry.coordinates);
   return final;
-}
-// Countries with hundreds of islands compare each pair of pieces.
-const ringBoxes = new WeakMap<Position[], number[]>();
-function ringBox(r: Position[]) {
-  let found = ringBoxes.get(r);
-  if (!found) {
-    let [w, s] = r[0],
-      [e, n] = r[0];
-    for (const [x, y] of r) {
-      w = Math.min(w, x);
-      e = Math.max(e, x);
-      s = Math.min(s, y);
-      n = Math.max(n, y);
-    }
-    ringBoxes.set(r, (found = [w, s, e, n]));
-  }
-  return found;
 }
 function inside([x, y]: Position, r: Position[]) {
   let odd = false;
-  for (let i = 1; i < r.length; i++) {
-    const [u, v] = r[i - 1],
-      [c, d] = r[i];
-    if (v > y !== d > y && x < ((c - u) * (y - v)) / (d - v) + u) odd = !odd;
+  const { south, scale, bands } = bandsOf(r);
+  const band = bands[Math.floor((y - south) * scale)];
+  if (!band) return false;
+  for (const i of band) {
+    const a = r[i - 1],
+      b = r[i],
+      v = a[1],
+      d = b[1];
+    if (v > y !== d > y && x < ((b[0] - a[0]) * (y - v)) / (d - v) + a[0])
+      odd = !odd;
   }
   return odd;
+}
+// List the edges of a ring by latitude, because each ring is tested often.
+type Bands = { south: number; scale: number; bands: number[][] };
+const ringBands = new WeakMap<Position[], Bands>();
+function bandsOf(r: Position[]) {
+  let found = ringBands.get(r);
+  if (!found) {
+    const [, south, , north] = ringBox(r);
+    const count = Math.max(1, Math.ceil(r.length / 8));
+    const scale = north > south ? count / (north - south) : 0;
+    const bands = Array.from({ length: count + 1 }, (): number[] => []);
+    for (let i = 1; i < r.length; i++) {
+      const v = r[i - 1][1],
+        d = r[i][1];
+      const last = Math.floor((Math.max(v, d) - south) * scale);
+      for (let k = Math.floor((Math.min(v, d) - south) * scale); k <= last; k++)
+        bands[k].push(i);
+    }
+    ringBands.set(r, (found = { south, scale, bands }));
+  }
+  return found;
 }
 // True when two rings cross or one contains the other.
 function touchesRing(a: Position[], b: Position[]) {
@@ -508,16 +584,25 @@ function touchesRing(a: Position[], b: Position[]) {
     e = Math.min(p[2], q[2]),
     n = Math.min(p[3], q[3]);
   if (w >= e || s >= n) return false;
-  const local = (r: Position[]) =>
-    r.slice(1).flatMap((v, i) => {
-      const u = r[i];
-      return Math.max(u[0], v[0]) > w &&
-        Math.min(u[0], v[0]) < e &&
-        Math.max(u[1], v[1]) > s &&
-        Math.min(u[1], v[1]) < n
-        ? [[u, v]]
-        : [];
-    });
+  // An edge can come up in several bands, which does not change the answer.
+  const local = (r: Position[]) => {
+    const { south, scale, bands } = bandsOf(r);
+    const found: Position[][] = [];
+    const last = Math.min(bands.length - 1, Math.floor((n - south) * scale));
+    for (let k = Math.max(0, Math.floor((s - south) * scale)); k <= last; k++)
+      for (const i of bands[k]) {
+        const u = r[i - 1],
+          v = r[i];
+        if (
+          Math.max(u[0], v[0]) > w &&
+          Math.min(u[0], v[0]) < e &&
+          Math.max(u[1], v[1]) > s &&
+          Math.min(u[1], v[1]) < n
+        )
+          found.push([u, v]);
+      }
+    return found;
+  };
   const side = (p: Position, q: Position, t: Position) =>
     (q[0] - p[0]) * (t[1] - p[1]) - (q[1] - p[1]) * (t[0] - p[0]);
   const edges = local(b);
@@ -538,31 +623,40 @@ function touchesRing(a: Position[], b: Position[]) {
 // of moved samples. Never discard a fixed anchor or a distant ring section.
 function trimBends(points: Position[], fixed: Set<Position>) {
   const out: Position[] = [];
+  // The last fixed point kept so far. No loop may reach back past it.
+  let anchor = -1;
   for (const b of points) {
     while (out.length >= 3) {
       const a = out[out.length - 1];
-      const dx = b[0] - a[0],
-        dy = b[1] - a[1];
+      const ax = a[0],
+        ay = a[1],
+        dx = b[0] - ax,
+        dy = b[1] - ay;
       let hit = false;
-      for (let i = out.length - 2; i > 0 && i > out.length - 32; i--) {
-        if (fixed.has(out[i + 1])) break;
-        const c = out[i - 1],
-          d = out[i];
-        const sx = d[0] - c[0],
+      const stop = Math.max(0, out.length - 32, anchor - 1);
+      let d = out[out.length - 2];
+      for (let i = out.length - 2; i > stop; i--) {
+        const c = out[i - 1];
+        const cx = c[0] - ax,
+          cy = c[1] - ay,
+          sx = d[0] - c[0],
           sy = d[1] - c[1];
+        d = c;
         const det = dx * sy - dy * sx;
         if (!det) continue;
-        const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / det;
-        const u = ((c[0] - a[0]) * dy - (c[1] - a[1]) * dx) / det;
-        if (t <= 0 || t >= 1 || u <= 0 || u >= 1) continue;
-        if (fixed.has(d)) break;
+        const u = (cx * dy - cy * dx) / det;
+        if (u <= 0 || u >= 1) continue;
+        const t = (cx * sy - cy * sx) / det;
+        if (t <= 0 || t >= 1) continue;
+        if (i === anchor) break;
         out.length = i;
-        out.push([a[0] + dx * t, a[1] + dy * t]);
+        out.push([ax + dx * t, ay + dy * t]);
         hit = true;
         break;
       }
       if (!hit) break;
     }
+    if (fixed.has(b)) anchor = out.length;
     out.push(b);
   }
   return out;

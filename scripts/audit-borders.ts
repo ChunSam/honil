@@ -1,7 +1,11 @@
 import { deepStrictEqual, ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { MultiPolygon, Polygon } from "geojson";
-import { partitionEpochs, selectPolities } from "./build-epochs.ts";
+import {
+  partitionEpochs,
+  restoreSwappedNames,
+  selectPolities,
+} from "./build-epochs.ts";
 import { toPolities, type PolityTopology } from "../src/data/loader.ts";
 
 // Compare the complete boundary on the export grid, independent of ring
@@ -40,8 +44,10 @@ function edges(
 }
 
 const raw = selectPolities(
-  JSON.parse(readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8"))
-    .features,
+  restoreSwappedNames(
+    JSON.parse(readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8"))
+      .features,
+  ),
 );
 const source = new Map(raw.map((f) => [f.properties.row, f]));
 const active = [...partitionEpochs(raw.map(({ properties }) => properties))];

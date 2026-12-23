@@ -24,6 +24,11 @@ const multi = (f) =>
     : f.geometry.coordinates;
 let svg =
   '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470"><rect width="800" height="470" fill="#0b1929"/>';
+// Both approved omissions, by the years in which each one has a source row.
+const omissions = [
+  { id: "later-yan-altai-387", from: 387, to: 409 },
+  { id: "west-franks-iceland-860", from: 860, to: 935 },
+];
 let inspected = 0,
   states = 0,
   years = 0;
@@ -34,12 +39,11 @@ for (let { file, start, end, choices } of fs
   .map(JSON.parse)) {
   const base = toPolities(get("base/" + file));
   inspected++;
-  const expected = start >= 387 && end <= 409;
-  assert.equal(
-    base.filter((f) => omissionNote(f.properties, false)).length,
-    expected ? 1 : 0,
+  assert.deepEqual(
+    base.flatMap((f) => omissionNote(f.properties, false)?.id ?? []),
+    omissions.filter((o) => start >= o.from && end <= o.to).map((o) => o.id),
   );
-  if (!expected) continue;
+  if (start < 387 || end > 409) continue;
   const rows = mergeYear(base, all, start, new Set(choices));
   const before = shoreFit(displayBorders(beforeOmissions(rows)), (x, y) =>
       isLand(atlas, x, y),

@@ -2,6 +2,8 @@
 
 Status: technically approved by the third independent re-review (2026-12-21, commit c6d2f0c) after three rounds of changes. The user approved R1 and all 33 island groups (`reviewed: true`) on 2026-12-21.
 
+Update, 2026-12-23: R4 changed the output of this period after approval (held islands, swapped names in 1895–1897, double islands, Kalamos 1800–1806, coasts whose fit had been rejected, joined pieces, rebuilt paths and patches). The numbers below are those at approval. See [held-islands.md](../held-islands.md).
+
 Parts: [coast fit](coast.md), [island groups](islands.md) (drafts, hidden in production), and the drawing fix below.
 
 ## Drawing fix
@@ -30,7 +32,7 @@ The triangulated area is unchanged in 1913 and 2000. Views: [Taymyr](caps-taymyr
 - Strips touching several countries and one-country ground 12–40 km thick remain (counts in [coast.md](coast.md)). On 2026-12-21 the user amended rule 3: without ownership evidence these stay unpainted and are published as known limits. The narrow one-country strips and the 2 lost places (Puná, Cook Inlet) are now painted by coast patches ([coast.md](coast.md)).
 - Inland borders and attributions follow the source.
 - Year switches still exceed the 200 ms target.
-- Islands without a checked source stay blank. See [islands.md](islands.md).
+- Islands without a checked source stay blank. See [islands.md](islands.md). (Corrected in R4: the coast fit does paint many such islands. See [held-islands.md](../held-islands.md).)
 
 ## Reproduce
 

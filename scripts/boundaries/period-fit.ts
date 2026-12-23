@@ -40,7 +40,8 @@ for (const e of displayStates(from, to)) {
   const before = draw(e, "before").map(parts);
   const old = performance.now() - t;
   t = performance.now();
-  const fitted = draw(e, "fit");
+  // Held islands change the number of parts, so the final step checks them.
+  const fitted = draw(e, "fit", false);
   const after = fitted.map(parts);
   const ms = performance.now() - t;
   let changed = 0;

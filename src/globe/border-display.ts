@@ -63,7 +63,7 @@ function restoreJunction(features: PolityFeature[]) {
     ...xia,
     geometry: { ...xia.geometry, coordinates: [split, ...holes] },
   };
-  displayKeys.set(result, JSON.stringify(result.geometry.coordinates));
+  displayKeys.set(result, result.geometry.coordinates);
   return features.map((f) => (f === xia ? result : f));
 }
 
@@ -199,10 +199,14 @@ export function displayBorders(features: PolityFeature[]) {
       geometry,
     };
     beforeRounding.set(result, f);
-    displayKeys.set(result, JSON.stringify(geometry.coordinates));
+    displayKeys.set(result, geometry.coordinates);
     return result;
   });
 }
 
 // Adjacent features may change even when the original row is unchanged.
-export const displayKeys = new WeakMap<PolityFeature, string>();
+// Kept as coordinates: only a possible reuse needs the comparison.
+export const displayKeys = new WeakMap<
+  PolityFeature,
+  PolityFeature["geometry"]["coordinates"]
+>();

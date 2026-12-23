@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import {
+  restoreSwappedNames,
   selectPolities,
   partitionEpochs,
   epochTopology,
@@ -221,4 +223,64 @@ test("rebuilding borders never removes shared coast and sea assets", () => {
       [{ file: "1815.topojson" }],
     ),
   ).toEqual(["-100.topojson"]);
+});
+
+test("restores the 1895-1897 names that the source swaps", () => {
+  const row = (Name: string, x: number, FromYear = 1895, ToYear = 1897) => ({
+    type: "Feature" as const,
+    geometry: {
+      type: "Polygon" as const,
+      coordinates: [
+        [
+          [x, 0],
+          [x + 1, 0],
+          [x, 1],
+          [x, 0],
+        ],
+      ],
+    },
+    properties: { Type: "POLITY", Name, FromYear, ToYear, Wikipedia: Name },
+  });
+  const names = (list: ReturnType<typeof row>[]) =>
+    restoreSwappedNames(list).map(
+      ({ geometry, properties }) =>
+        properties.Name +
+        " " +
+        (geometry.type === "Polygon" && geometry.coordinates[0][0][0]),
+    );
+  const other = row("Qajar Dynasty", 50, 1898, 1914);
+  expect(
+    names([row("Qajar Dynasty", 105), row("Dutch East Indies", 44), other]),
+  ).toEqual(["Dutch East Indies 105", "Qajar Dynasty 44", "Qajar Dynasty 50"]);
+  // The parent outline is the sum of its members again.
+  const [, , parent] = restoreSwappedNames([
+    row("Qajar Dynasty", 105),
+    row("Dutch East Indies", 44),
+    row("(Netherlands)", 44),
+    row("Netherlands", 5, 1890, 1914),
+  ]);
+  const shape = parent.geometry as unknown as { coordinates: number[][][][] };
+  expect(shape.coordinates.map((p) => p[0][0][0])).toEqual([5, 105]);
+  // A corrected source release must not be swapped back.
+  expect(
+    names([row("Qajar Dynasty", 44), row("Dutch East Indies", 105)]),
+  ).toEqual(["Qajar Dynasty 44", "Dutch East Indies 105"]);
+});
+
+test("ships 1895 with Iran under the Qajars alone", () => {
+  const topology = JSON.parse(
+    readFileSync("public/data/base/1895.topojson", "utf8"),
+  );
+  const [layer] = Object.values(topology.objects) as {
+    geometries: {
+      properties: { name: string; group?: { residual?: number[][][][] } };
+    }[];
+  }[];
+  const parent = layer.geometries.find(
+    (g) => g.properties.name === "(Netherlands)",
+  )!;
+  const east = (parent.properties.group?.residual ?? []).filter(([ring]) =>
+    ring.some(([x]) => x > 44 && x < 64),
+  );
+  expect(east).toEqual([]);
 });
