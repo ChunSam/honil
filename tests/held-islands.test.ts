@@ -80,6 +80,12 @@ it("keeps Kastellorizo out of Turkey", () => {
   expect(isHeld(5770, 1912)).toBe(false);
   for (const year of [1913, 1930, 2024]) expect(isHeld(5770, year)).toBe(true);
 });
+it("holds Ro but not the Turkish islet east of Kastellorizo", () => {
+  for (const year of [1913, 1930, 2024]) {
+    expect(isHeld(5769, year)).toBe(true);
+    expect(isHeld(5768, year)).toBe(false);
+  }
+});
 it("redraws when a held island starts or ends", () => {
   const key = (year: number) => displayVersions([], year, null).join();
   for (const { from, to } of source.islands) {

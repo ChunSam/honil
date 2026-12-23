@@ -15,37 +15,39 @@ Islands of at least 3 km² that the source leaves blank and the display paints b
 | 1914–1945 | 188     | 174        | 173       | 606   | 268 (at most 23.2 km)                           | 3                                            |
 | 1946–2024 | 187     | 177        | 179       | 309   | 139 (at most 23.2 km)                           | 2                                            |
 
-All four lists were read by eye for islands known to have had another owner than the nearest coast. For 2024 the painted islands under 3,000 km² were also compared with the modern country map of Natural Earth. That map leaves out about 300 of the smaller ones. The final review found that one of them, Ro, was painted for Turkey. All of them were then checked against the countries within 60 km: 38 have more than one, and none of the 38 is wrong. This check cannot see an owner whose nearby land the map also leaves out, which is how Ro and Strongili, beside Kastellorizo, had been missed. No such map exists for earlier years, so wrong owners can remain there.
+All four lists were read by eye for islands known to have had another owner than the nearest coast. For 2024 the painted islands under 3,000 km² were also compared with the modern country map of Natural Earth. That map leaves out about 300 of the smaller ones. The final review found that one of them, Ro, was painted for Turkey. All of them were then checked against the countries within 60 km: 38 have more than one, and none of the 38 is wrong. This check cannot see an owner whose nearby land the map also leaves out, which is how Ro, beside Kastellorizo, had been missed. The shore data has no outline for Strongili (36.114°N 29.637°E), the other Greek islet there, so nothing is drawn on it. The islet at 36.13°N 29.75°E is İç Ada, which is Turkish and stays painted. No such map exists for earlier years, so wrong owners can remain there.
 
 ## Islands held back
 
-[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 27 entries on 24 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. On 12 of the 24 islands that is nothing at all. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
+[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 26 entries on 23 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. On 11 of the 23 islands that is nothing at all. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
 
 | Island                                                                   | Held years           | Fit had given it to               |
 | ------------------------------------------------------------------------ | -------------------- | --------------------------------- |
 | Coloane, an island west of it, two off Leizhou, one in the Yangtze mouth | 1500–1799            | Portugal or Spain; Ming, Qing     |
 | Hokkaido (keeps the partial source outline)                              | 1500–1799            | Japan                             |
 | Hormuz                                                                   | 1500–1621, 1794–1868 | Aq Qoyunlu, Safavids; Qajars      |
-| Island of the Bissagos                                                   | 1500–1686            | Mali; Portugal, Spain             |
+| Pecixe                                                                   | 1500–1686            | Mali; Portugal, Spain             |
 | Kastos                                                                   | 1500–1863            | Ottoman Empire, Greece            |
 | Kalamos (the approved Ionian groups paint it in 1800–1806 and from 1820) | 1500–1863            | Ottoman Empire, Greece            |
 | Sebatik                                                                  | 1891–1941, 1946–2024 | Dutch East Indies, Indonesia      |
 | Tenedos (Bozcaada)                                                       | 1912–1923            | Ottoman Empire, British Empire    |
 | Kastellorizo                                                             | 1913–2024            | Ottoman Empire, Turkey            |
-| Ro, Strongili (islets beside Kastellorizo)                               | 1913–2024            | Ottoman Empire, Turkey            |
+| Ro (islet beside Kastellorizo)                                           | 1913–2024            | Ottoman Empire, Turkey            |
 | Kamaran                                                                  | 1915                 | Ottoman Empire                    |
 | Farasan al-Kabir                                                         | 1919–2024            | Yemen                             |
 | Sylt                                                                     | 1922–1935, 1945–2024 | Denmark                           |
 | Kotlin (Kronstadt)                                                       | 1941–1944            | Nazi Germany                      |
 | Rab, Prvić, Čiovo                                                        | 1941–1943            | Independent State of Croatia      |
 | Boigu                                                                    | 1946–2024            | New Guinea                        |
-| Grande Comore                                                            | 1976–2024            | Cabo Verde (a source label error) |
+| Anjouan                                                                  | 1976–2024            | Cabo Verde (a source label error) |
 
 The first five were found by the B08 review of 1500–1799 East Asia.
 
+After the final review every position was looked up in OpenStreetMap. Two entries had the wrong name: Pecixe had been listed as one of the Bissagos, and Anjouan as Grande Comore. The held years stay the same.
+
 Hokkaido is a large island that Japan held only in part. The approved [B06 review](east-1500-coast.md) says not to fill it from that part, because dated limits are missing. The fit had added 189 km² in 1500–1551, 600 km² in 1552–1798 and 1,864 km² in 1799, mostly inland and up to 18.6 km thick. The re-review of commit a421765 found this. The price is that a few narrow shore strips of the source stay blank there, most of them in 1799. From 1800 the approved R1 result still has the added ground.
 
-Where the source itself paints part of a held island, that part stays, right or wrong: the five East Asian islands (30–87%), Hokkaido (2–43%), the Bissagos island (84% for Mali until the source drops it), Sylt (6%), Farasan (59%), Boigu (30%), Grande Comore (40%) and Sebatik (65%). Giving these islands to a country needs recipes with sources and the user's approval.
+Where the source itself paints part of a held island, that part stays, right or wrong: the five East Asian islands (30–87%), Hokkaido (2–43%), Pecixe (84% for Mali until the source drops it), Sylt (6%), Farasan (59%), Boigu (30%), Anjouan (40%) and Sebatik (65%). Giving these islands to a country needs recipes with sources and the user's approval.
 
 ## Also corrected
 

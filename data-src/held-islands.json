@@ -74,15 +74,6 @@
       "source": "https://en.wikipedia.org/wiki/Convention_between_Italy_and_Turkey_(1932)"
     },
     {
-      "mask": 5768,
-      "at": [29.757, 36.133],
-      "from": 1913,
-      "to": 2024,
-      "place": "Strongili",
-      "why": "An islet beside Kastellorizo, held for the same years. Turkey and Italy disputed it until the 1932 convention assigned it to Italy; Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
-      "source": "https://en.wikipedia.org/wiki/Convention_between_Italy_and_Turkey_(1932)"
-    },
-    {
       "mask": 1815,
       "at": [26.031, 39.815],
       "from": 1912,
@@ -177,9 +168,9 @@
       "at": [-16.076, 11.828],
       "from": 1500,
       "to": 1686,
-      "place": "island of the Bissagos",
-      "why": "The islanders beat off a Portuguese fleet in 1535 and stayed independent until 1936. The fit gave the island to the holder of the mainland coast. From 1687 the source itself paints it.",
-      "source": "https://en.wikipedia.org/wiki/Bissagos_Islands"
+      "place": "Pecixe",
+      "why": "A Manjak island off the coast of Guinea-Bissau that Portugal conquered only in the early 20th century. The fit gave it to the holder of the mainland coast. From 1687 the source itself paints it.",
+      "source": "https://en.wikipedia.org/wiki/Pecixe"
     },
     {
       "mask": 936,
@@ -240,7 +231,7 @@
       "at": [44.233, -12.17],
       "from": 1976,
       "to": 2024,
-      "place": "Grande Comore",
+      "place": "Anjouan",
       "why": "Part of the Comoros. The source gives 40% of it to Cabo Verde, a labelling error, and the fit completed it.",
       "source": "https://snl.no/Komorenes_historie"
     }

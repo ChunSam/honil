@@ -1,10 +1,10 @@
 # B10–B12 · whole map · report for the final review
 
-Status: R1–R4 are technically approved. The first final review, of commit 4ca5042, asked for changes. They are made here and wait for its second look.
+Status: R1–R4 are technically approved. The first final review, of commit 4ca5042, asked for changes. The second look, at 63e4a6f, accepted them except one held islet, İç Ada, which had been mistaken for Strongili. That is corrected here, with the names of two other held islands, and waits for a last check.
 
 ## B10 · joins between periods
 
-- In the fitted periods, 1500–2024, no displayed ring crosses itself, holes included: about 12,000 different rings in 179 states. Until the final review `period-fit.ts` tested only the outer rings that the fit had changed, and it missed the ones in the Mughal Empire, the Holy Roman Empire and Franz Josef Land; it now tests every ring. Before 1500 three crossings remain in the approved display (Scandinavian minor kingdoms, 523–792, twice; Polonnaruwa, 1072–1235). None is visible.
+- In the fitted periods, 1500–2024, no displayed ring crosses itself, holes included, in any of the 179 states. Until the final review `period-fit.ts` tested only the outer rings that the fit had changed, and it missed the ones in the Mughal Empire, the Holy Roman Empire and Franz Josef Land; it now tests every ring. Before 1500 three crossings remain in the approved display (Scandinavian minor kingdoms, 523–792, twice; Polonnaruwa, 1072–1235). None is visible.
 - The display before 1500 did not change: the drawn coordinates of all 331 states before 1500 (default theories) are byte-identical to the approved version (commit 67c9aec).
 - `period-gaps.ts` counts no blank land in 1500–2024 that the source paints.
 - The joins showed two faults that the period reviews had missed: coasts left grey by a rejected fit, and lines between pieces of one country. Both are fixed: [held-islands.md](held-islands.md#also-corrected). The final review found more such lines in 1800–1913; they are fixed as well.
@@ -36,7 +36,7 @@ The plan asks for counts of what was rebuilt, held, failed or not checked. Work 
 
 ## B11 · screens and speed
 
-- The CI workflow has 82 commands. On this version 81 pass, including 1,109 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
+- The CI workflow has 82 commands. On this version 81 pass, including 1,110 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
 - Six screen sizes (360×740, 390×844, 844×390, 1024×768, 1366×800, 1138×955): selection, search, compare, playback, theories, layers, sidebar and share links work. One fault was found and fixed: the error text in the play settings floated over the form.
 - Compare opened and closed 20 times: memory 69, 71, 71 MB. 180 year changes: memory is flat after the first 60.
 - The seven fixed views of the plan (1818 southern France, southern Italy and the Seto Inland Sea; 2024 Seto Inland Sea and north-east Asia; 538 Korea; 1815 central Europe) were captured again. The grey coast strips and old lines reported for 1818 are gone. In 2024 some Seto islands are grey, because the approved island groups end in 1913.
