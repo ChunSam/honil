@@ -54,7 +54,7 @@ Approved East Asian islands: Korea 1500, the south coast 1595, Dokdo and Ulleung
 - From 1799 to 1800 Ulleungdo and many Korean and Aegean islets change from blank to painted, because the approved island groups start in 1800. Coloane is blank in part until 1799 and painted from 1800. On Hokkaido the coloured area grows from 33,430 to 35,294 km², mostly inland, because the approved R1 result keeps the ground that the coast fit added.
 - In 1500 the rules for the years before 1500 end, so Samos (476 km²), Gozo (65 km²) and part of the Riviera (158 km²) lose their colour there.
 - In 1914 the island groups approved for 1800–1913 end, so 551 places with 27,798 km² turn grey: the Aleutians, St Lawrence Island, the Cyclades, Dalmatia, islets of south-west Korea and others. Going on needs new groups with sources and approval.
-- A few lines inside one country stay, 11 km or less in each of the twelve states measured: Norway at 68.3°N 14.1°E (4 km), Greenland at 60.8°N 45.9°W (7 km), Latium (4 km, 1799) and Puget Sound (3 km, 1850). The pieces overlap there with a gap between them.
+- A few lines inside one country stay: Norway at 68.3°N 14.1°E (6 km), Greenland at 60.8°N 45.9°W (9 km), Latium (6 km, 1799) and some of 3 km or less. The pieces overlap there with a gap between them. Lines that the source draws also stay, such as 128 km near Aden in 1880 and 17 km in Madagascar. This entry was wrong for 1800–1913 until the final review; see [held-islands.md](../held-islands.md#also-corrected).
 - Switching to a year with many countries still takes longer than the 200 ms goal.
 - Source errors left in place are listed in [held-islands.md](../held-islands.md).
 

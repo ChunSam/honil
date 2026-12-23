@@ -61,3 +61,11 @@ it("leaves long edges to the package", () => {
   const line = CapStroke(square(40, 10), 100, 1);
   expect(line.getAttribute("position").count).toBeGreaterThan(30);
 });
+
+it("draws no line where the data stops at 180 degrees", () => {
+  const { coordinates } = square(179.5, 0.5);
+  const line = CapStroke({ type: "Polygon", coordinates }, 100, 1);
+  const index = [...line.getIndex()!.array];
+  expect(index).toEqual([0, 1, 1, 2, 3, 4]);
+  expect(line.groups).toEqual([{ start: 0, count: 6, materialIndex: 0 }]);
+});

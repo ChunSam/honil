@@ -4,9 +4,7 @@ import { ringBox } from "./ring-box.ts";
 
 type Rings = Position[][];
 // Coordinates are rounded to about this many degrees when they are built.
-const near = 2e-6;
-const same = (a: Position, b: Position) =>
-  Math.abs(a[0] - b[0]) < near && Math.abs(a[1] - b[1]) < near;
+const NEAR = 2e-6;
 
 // Twice the signed area. Heights count from the first point, so that small
 // rings far from the equator stay exact.
@@ -40,7 +38,14 @@ function edgesIn(rings: Rings, [w, s, e, n]: number[]) {
 }
 // Add the points that lie on an edge, so that shared stretches have equal
 // edges. A point beside a vertex becomes that vertex.
-function insert(rings: Rings, edges: Edge[], points: Iterable<Position>) {
+function insert(
+  rings: Rings,
+  edges: Edge[],
+  points: Iterable<Position>,
+  near: number,
+) {
+  const same = (a: Position, b: Position) =>
+    Math.abs(a[0] - b[0]) < near && Math.abs(a[1] - b[1]) < near;
   const extra = new Map<string, { t: number; p: Position }[]>();
   const moved = new Map<Position, Position>();
   for (const p of points)
@@ -90,9 +95,13 @@ function insert(rings: Rings, edges: Edge[], points: Iterable<Position>) {
 // Pieces that already overlapped leave a knot at the end of the shared
 // stretch. A knot that winds like the ring is ground covered twice, so cut it
 // off. One that winds the other way is a gap outside both: only a tiny one
-// may go, or the pieces stay apart.
+// may go, or the pieces stay apart. A knot in a hole is a hole of its own.
 const knot = 4e-4;
-function untie(ring: Position[], box: number[]): Position[] | undefined {
+function untie(
+  ring: Position[],
+  box: number[],
+  knots?: Position[][],
+): Position[] | undefined {
   for (let tries = 0; tries < 20; tries++) {
     const found = crossing(edgesIn([ring], box));
     if (!found) return ring;
@@ -114,7 +123,9 @@ function untie(ring: Position[], box: number[]): Position[] | undefined {
         ? [inner, outer]
         : [outer, inner];
     const extra = twice(small);
-    if (extra * twice(large) < 0 && Math.abs(extra) > knot) return;
+    if (extra * twice(large) < 0) {
+      if (Math.abs(extra) > knot) return;
+    } else knots?.push(small);
     ring = large;
   }
 }
@@ -122,14 +133,15 @@ function untie(ring: Position[], box: number[]): Position[] | undefined {
 // One outline for two pieces of a country that lie side by side. Both wind
 // the same way, so they pass a shared edge in opposite directions: drop those
 // edges and connect the rest. Gives nothing when they share no edge.
-export function joinParts(a: Rings, b: Rings): Rings | undefined {
+// Outlines rounded more roughly need a larger distance.
+export function joinParts(a: Rings, b: Rings, near = NEAR): Rings | undefined {
   const [w, s, e, n] = ringBox(b[0]),
     [w2, s2, e2, n2] = ringBox(a[0]);
   if (w > e2 + near || e < w2 - near || s > n2 + near || n < s2 - near) return;
   const around = [w - near, s - near, e + near, n + near];
   const edges = edgesIn(a, around);
   if (!edges.length || edges.length * b.flat().length > 2e7) return;
-  const first = insert(a, edges, new Set(b.flat()));
+  const first = insert(a, edges, new Set(b.flat()), near);
   const snapped = b.map((r) => r.map((p) => first.moved.get(p) ?? p));
   const box = [Infinity, Infinity, -Infinity, -Infinity];
   for (const { a: p, b: q } of edges)
@@ -140,7 +152,7 @@ export function joinParts(a: Rings, b: Rings): Rings | undefined {
       box[3] = Math.max(box[3], y + near);
     }
   const corners = new Set(edges.flatMap((e) => [e.a, e.b]));
-  const second = insert(snapped, edgesIn(snapped, box), corners);
+  const second = insert(snapped, edgesIn(snapped, box), corners, near);
   if (first.touching + second.touching < 2) return;
 
   const name = (p: Position) => p[0] + "," + p[1];
@@ -206,7 +218,13 @@ export function joinParts(a: Rings, b: Rings): Rings | undefined {
   const sign = Math.sign(twice(a[0]));
   const outer = whole.filter((r) => twice(r) * sign > 0);
   // A sliver between two roundings is not a hole.
-  const holes = whole.filter((r) => twice(r) * sign < -1e-9);
+  const open = whole.filter((r) => twice(r) * sign < -1e-9);
+  const holes: Rings = [];
+  for (let r = open.pop(); r; r = open.pop()) {
+    const hole = untie(r, around, open);
+    if (!hole) return;
+    holes.push(hole);
+  }
   const edge = outer.length === 1 && untie(outer[0], around);
   return edge ? [edge, ...holes] : undefined;
 }

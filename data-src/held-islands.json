@@ -65,6 +65,24 @@
       "source": "https://www.greeknewsagenda.gr/kastellorizo/"
     },
     {
+      "mask": 5769,
+      "at": [29.495, 36.156],
+      "from": 1913,
+      "to": 2024,
+      "place": "Ro",
+      "why": "An islet beside Kastellorizo, held for the same years. Turkey and Italy disputed it until the 1932 convention assigned it to Italy; Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
+      "source": "https://en.wikipedia.org/wiki/Convention_between_Italy_and_Turkey_(1932)"
+    },
+    {
+      "mask": 5768,
+      "at": [29.757, 36.133],
+      "from": 1913,
+      "to": 2024,
+      "place": "Strongili",
+      "why": "An islet beside Kastellorizo, held for the same years. Turkey and Italy disputed it until the 1932 convention assigned it to Italy; Greek since the 1947 peace. The fit gave it to Turkey, the nearest coast.",
+      "source": "https://en.wikipedia.org/wiki/Convention_between_Italy_and_Turkey_(1932)"
+    },
+    {
       "mask": 1815,
       "at": [26.031, 39.815],
       "from": 1912,

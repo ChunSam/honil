@@ -31,6 +31,7 @@ function digest(poly: object) {
   return found;
 }
 const seen = new Set<string>();
+const rings = new Set<string>();
 const problems: unknown[] = [];
 const rows = [];
 let seam = 0;
@@ -52,7 +53,6 @@ for (const e of displayStates(from, to)) {
       changed++;
       const [ring] = poly;
       const id = [year, fitted[i].properties.id, j];
-      if (firstCrossing(ring)) problems.push(["crossing", ...id]);
       if (geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI)
         problems.push(["inverted", ...id]);
       if (ring.some(([x, y]) => Math.abs(x) > 180 || Math.abs(y) > 90))
@@ -89,6 +89,14 @@ for (const e of displayStates(from, to)) {
         }
   // Island outlines replace rough pieces and detours extend them, so match the rest by shape.
   const full = draw(e, "detours");
+  // Every displayed ring, moved or not, holes included.
+  for (const f of full)
+    for (const ring of parts(f).flat()) {
+      if (rings.has(digest(ring))) continue;
+      rings.add(digest(ring));
+      const hit = firstCrossing(ring);
+      if (hit) problems.push(["crossing", year, f.properties.id, hit]);
+    }
   useStep("detours");
   let islands = 0;
   const known = new Set(after.flat().map(digest));
@@ -108,7 +116,6 @@ for (const e of displayStates(from, to)) {
     islands++;
     if (!seen.has(a.key)) {
       seen.add(a.key);
-      if (firstCrossing(a.poly[0])) problems.push(["crossing", year, a.id]);
       if (geoArea({ type: "Polygon", coordinates: [a.poly[0]] }) > 2 * Math.PI)
         problems.push(["inverted", year, a.id]);
     }

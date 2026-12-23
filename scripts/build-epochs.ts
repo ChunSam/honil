@@ -65,6 +65,49 @@ export function restoreSwappedNames<T extends Labelled>(features: T[]): T[] {
   return out;
 }
 
+// The tips of spikes where an outline of the same source release runs out and
+// straight back, which draws a line across a neighbour. The Mughal one is
+// 200 km long. Without its tip the outline follows the Afsharid border.
+const spikes = [
+  { name: "Mughal Empire", from: 1744, to: 1756, tip: [77.7545, 30.4548] },
+  ...["(Holy Roman Empire)", "Holy Roman Empire Minor States"].map((name) => ({
+    name,
+    from: 1741,
+    to: 1743,
+    tip: [9.20343, 48.19175],
+  })),
+];
+export function dropSpikes<T extends Labelled>(features: T[]): T[] {
+  return features.map((f) => {
+    const { Name, FromYear, ToYear } = f.properties;
+    const spike = spikes.find(
+      (s) => s.name === Name && FromYear <= s.to && ToYear >= s.from,
+    );
+    if (!spike) return f;
+    const [x, y] = spike.tip;
+    const clean = (rings: number[][][]) =>
+      rings.map((ring) => {
+        const kept = ring.filter(
+          (p) => Math.abs(p[0] - x) > 1e-4 || Math.abs(p[1] - y) > 1e-4,
+        );
+        if (kept.length === ring.length) return ring;
+        const [first] = kept,
+          last = kept[kept.length - 1];
+        return first[0] === last[0] && first[1] === last[1]
+          ? kept
+          : [...kept, first];
+      });
+    const g = f.geometry;
+    const geometry =
+      g.type === "Polygon"
+        ? { ...g, coordinates: clean(g.coordinates) }
+        : { ...g, coordinates: g.coordinates.map(clean) };
+    return { ...f, geometry };
+  });
+}
+export const correctSource = <T extends Labelled>(features: T[]) =>
+  dropSpikes(restoreSwappedNames(features));
+
 export function selectPolities(features: SourceFeature[]) {
   const rows = features.flatMap(({ geometry, properties: p }, row) => {
     if (p.Type !== "POLITY") return [];
@@ -166,7 +209,7 @@ async function loadPolities() {
     import.meta.dirname,
     "../data-raw/cliopatria/cliopatria.geojson",
   );
-  const raw = restoreSwappedNames<SourceFeature>(
+  const raw = correctSource<SourceFeature>(
     JSON.parse(await readFile(path, "utf8")).features,
   );
   const features = selectPolities(raw);

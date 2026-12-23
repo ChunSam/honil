@@ -1,7 +1,7 @@
 import { touchesFitPeriod } from "./fit-periods.ts";
 import type { Position } from "geojson";
 import type { Epoch } from "./epochs";
-import { copyGroupMarks } from "./island-groups.ts";
+import { copyGroupMarks, REST_GAP, restRings } from "./island-groups.ts";
 import type { PolityFeature } from "./loader";
 import { retagIslands } from "./roman-islands.ts";
 import { joinParts, twice } from "./join-parts.ts";
@@ -119,6 +119,7 @@ export const beforeDetours = (g: PolityFeature["geometry"]) => before.get(g);
 export function applyCoastDetours(rows: PolityFeature[]): PolityFeature[] {
   const done = new Set<Set<number>>();
   const moved = paths(rows);
+  const rests = restRings();
   return rows.map((f, row) => {
     const { parts, changed } = moved[row];
     const more = extras.get(f.properties);
@@ -130,8 +131,12 @@ export function applyCoastDetours(rows: PolityFeature[]): PolityFeature[] {
         parts.push(wind(data.patches[i], like));
       }
     }
-    if (!changed.size) return f;
-    const joined = join(parts, changed);
+    // The rest of an island belongs to the piece that it was cut from.
+    const rough = new Set<number>();
+    if (rests.size)
+      partsOf(f).forEach(([ring], i) => rests.has(ring) && rough.add(i));
+    if (!changed.size && !rough.size) return f;
+    const joined = join(parts, changed, rough);
     const geometry: PolityFeature["geometry"] =
       f.geometry.type === "Polygon" && joined.length === 1
         ? { type: "Polygon", coordinates: joined[0] }
@@ -141,16 +146,19 @@ export function applyCoastDetours(rows: PolityFeature[]): PolityFeature[] {
   });
 }
 const meets = (a: number[], b: number[]) =>
-  a[0] < b[2] + 1e-5 &&
-  a[2] > b[0] - 1e-5 &&
-  a[1] < b[3] + 1e-5 &&
-  a[3] > b[1] - 1e-5;
+  a[0] < b[2] + REST_GAP &&
+  a[2] > b[0] - REST_GAP &&
+  a[1] < b[3] + REST_GAP &&
+  a[3] > b[1] - REST_GAP;
 // Moved coasts and patches can meet another piece of the same country. Make
 // one piece of the two, or the map draws a border between them.
-function join(parts: Position[][][], changed: Set<number>) {
+function join(parts: Position[][][], changed: Set<number>, rough: Set<number>) {
   const list: (Position[][] | undefined)[] = parts;
   // Each entry names a piece and the area where it is new.
-  const queue = [...changed].map((i) => ({ i, box: ringBox(parts[i][0]) }));
+  const queue = [...new Set([...changed, ...rough])].map((i) => ({
+    i,
+    box: ringBox(parts[i][0]),
+  }));
   for (let next = queue.pop(); next; next = queue.pop()) {
     const { i, box } = next;
     for (let j = 0; j < list.length && list[i]; j++) {
@@ -160,8 +168,10 @@ function join(parts: Position[][][], changed: Set<number>) {
       const other = ringBox(b[0]);
       if (!meets(box, other)) continue;
       const [large, small] = a[0].length < b[0].length ? [j, i] : [i, j];
-      const joined = joinParts(list[large]!, list[small]!);
+      const near = rough.has(i) || rough.has(j) ? REST_GAP : undefined;
+      const joined = joinParts(list[large]!, list[small]!, near);
       if (!joined) continue;
+      if (near) rough.add(large);
       list[large] = joined;
       list[small] = undefined;
       queue.push({ i: large, box: large === i ? other : box });

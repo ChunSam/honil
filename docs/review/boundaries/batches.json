@@ -1,9 +1,9 @@
 {
-  "graph": "de799d8fda0c38cda4851544d3822dbd3c2d61b445fdc48b2334e6eeb82bbdbb",
-  "digest": "9f1f8899b4ef07e081e26a5c9a61c1c907f41c85de6a00147c3c97827e58b807",
+  "graph": "a2dc05cde731eef04524eec58777add93fafcd0da43e84f3681a6d76dca6c344",
+  "digest": "1728cf12ba62aa3ef1e7739cd4a027d9521956e5c337f32a5c04815bed0a5f47",
   "parts": 158487,
-  "arcs": 4827706,
-  "edges": 5806574,
+  "arcs": 4827702,
+  "edges": 5806570,
   "groups": [
     {
       "era": 0,
@@ -516,8 +516,8 @@
       "zone": "south-asia",
       "start": 1500,
       "end": 1799,
-      "arcs": 64813,
-      "refs": 85989,
+      "arcs": 64810,
+      "refs": 85986,
       "parts": 2587,
       "countries": 69,
       "views": 76
@@ -549,8 +549,8 @@
       "zone": "europe",
       "start": 1500,
       "end": 1799,
-      "arcs": 280608,
-      "refs": 395065,
+      "arcs": 280607,
+      "refs": 395064,
       "parts": 12379,
       "countries": 104,
       "views": 76

@@ -15,11 +15,11 @@ Islands of at least 3 km² that the source leaves blank and the display paints b
 | 1914–1945 | 188     | 174        | 173       | 606   | 268 (at most 23.2 km)                           | 3                                            |
 | 1946–2024 | 187     | 177        | 179       | 309   | 139 (at most 23.2 km)                           | 2                                            |
 
-All four lists were read by eye for islands known to have had another owner than the nearest coast. For 2024 every painted island under 3,000 km² was also compared with the modern country map of Natural Earth. No such map exists for earlier years, so wrong owners can remain there.
+All four lists were read by eye for islands known to have had another owner than the nearest coast. For 2024 the painted islands under 3,000 km² were also compared with the modern country map of Natural Earth. That map leaves out about 300 of the smaller ones. The final review found that one of them, Ro, was painted for Turkey. All of them were then checked against the countries within 60 km: 38 have more than one, and none of the 38 is wrong. This check cannot see an owner whose nearby land the map also leaves out, which is how Ro and Strongili, beside Kastellorizo, had been missed. No such map exists for earlier years, so wrong owners can remain there.
 
 ## Islands held back
 
-[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 25 entries on 22 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. On 10 of the 22 islands that is nothing at all. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
+[`data-src/held-islands.json`](../../../data-src/held-islands.json) lists 27 entries on 24 islands with years, a reason and a source. In those years the display keeps what it drew before the coast fit on the island and about 300 m of water round it. On 12 of the 24 islands that is nothing at all. No country is assigned. `scripts/build-held-islands.ts` makes `src/data/held-islands.json`, `keepHeld` in `src/data/held-islands.ts` applies it, and both coast builders skip held islands. Tests: `tests/held-islands.test.ts`.
 
 | Island                                                                   | Held years           | Fit had given it to               |
 | ------------------------------------------------------------------------ | -------------------- | --------------------------------- |
@@ -32,6 +32,7 @@ All four lists were read by eye for islands known to have had another owner than
 | Sebatik                                                                  | 1891–1941, 1946–2024 | Dutch East Indies, Indonesia      |
 | Tenedos (Bozcaada)                                                       | 1912–1923            | Ottoman Empire, British Empire    |
 | Kastellorizo                                                             | 1913–2024            | Ottoman Empire, Turkey            |
+| Ro, Strongili (islets beside Kastellorizo)                               | 1913–2024            | Ottoman Empire, Turkey            |
 | Kamaran                                                                  | 1915                 | Ottoman Empire                    |
 | Farasan al-Kabir                                                         | 1919–2024            | Yemen                             |
 | Sylt                                                                     | 1922–1935, 1945–2024 | Denmark                           |
@@ -54,6 +55,9 @@ Where the source itself paints part of a held island, that part stays, right or 
 
 - **Rejected fits.** A tiny piece that overlapped its own mainland in the source made the fit of the whole mainland fail. The Caspian coast of the Soviet Union then stayed grey in most states of 1932–1972 and 1976–1991, and so did coasts of the Tsardom of Russia, Russia after 1991, Muhammad Ali's Egypt, Aceh, Hawaii and Daman. The fit now accepts an overlap that the source already had. If a trial fails, it starts trimming at two other places on the ring before it gives up. Tests: `tests/shore-fit.test.ts`.
 - **Lines inside one country.** Patches and moved coasts met other pieces of the same country, and the map drew a border between them. Such pieces are now joined into one (`src/data/join-parts.ts`), and the evidence lines along an old coast follow the new one (`borderPaths` in `src/globe/borders.ts`). In Korea of 1932–1945, 442 km of old coast had stayed as a line inside the land; now none does. Tests: `tests/coast-detours.test.ts`.
+- **Lines through the approved island groups, 1800–1913.** The first correction missed these; the final review found them on Euboea, in Lofoten and in south-east Alaska. The rest of a partly painted island is stored to four decimals, so its edge lies up to eleven metres from the piece beside it, and the two were not joined. Sometimes the source also splits one owner into two rows, and the rest went to the wrong one. The two are now joined with a wider tolerance and in the row beside them (`src/data/island-groups.ts`). Edges between pieces of one country fell from 1,940 km to 144 km in 1880, which equals the source, and from between 976 and 1,887 km to between 6 and 23 km in 1812, 1829, 1863 and 1913.
+- **Spikes in the source.** The Mughal outline of 1744–1756 runs 200 km out over the Afsharids and straight back, which drew a line. The Holy Roman Empire of 1741–1743 has a 7 km spike. `dropSpikes` in `scripts/build-epochs.ts` removes the three tips. Four files in `public/data/base/` change.
+- **Line at 180 degrees.** The Fiji outlines stop at 180 degrees, which drew a line through Taveuni. `src/globe/cap-stroke.ts` leaves out edges along that meridian.
 
 ## Effect on R1–R3
 

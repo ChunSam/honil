@@ -24,13 +24,18 @@ export default function CapStroke(
   const points = rings.flat();
   const indices: number[] = [];
   const mesh = new BufferGeometry();
-  let start = 0;
+  let start = 0,
+    outer = 0;
   for (const ring of rings) {
-    for (let i = start + 1; i < start + ring.length; i++)
-      indices.push(i - 1, i);
+    for (let i = start + 1; i < start + ring.length; i++) {
+      const [a] = points[i - 1],
+        [b] = points[i];
+      // Data stops at 180 degrees. That is no border, so draw no line there.
+      if (a !== b || Math.abs(a) !== 180) indices.push(i - 1, i);
+    }
+    if (!start) outer = indices.length;
     start += ring.length;
   }
-  const outer = 2 * (rings[0].length - 1);
   mesh.addGroup(0, outer, 0);
   if (rings.length > 1) mesh.addGroup(outer, indices.length - outer, 1);
   mesh.setIndex(indices);

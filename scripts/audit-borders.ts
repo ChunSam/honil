@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import type { MultiPolygon, Polygon } from "geojson";
 import {
   partitionEpochs,
-  restoreSwappedNames,
+  correctSource,
   selectPolities,
 } from "./build-epochs.ts";
 import { toPolities, type PolityTopology } from "../src/data/loader.ts";
@@ -44,7 +44,7 @@ function edges(
 }
 
 const raw = selectPolities(
-  restoreSwappedNames(
+  correctSource(
     JSON.parse(readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8"))
       .features,
   ),

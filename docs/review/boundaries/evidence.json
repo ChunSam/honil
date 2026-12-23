@@ -1,9 +1,9 @@
 {
-  "inventory": "8738f8584035878d4af00d9dd0acfab9001bd92cedada141b269a026a30e056c",
-  "ledger": "c111d6907471a5430ff4b7df7b6ed541b3dcbdbac7ac2f7674f287bb7d53bbc6",
+  "inventory": "d0e81c836d6e1476b744aa5e3470b77cd7eecc8fcca55faa728f49693fa31a43",
+  "ledger": "b01eb5d82dc23291c62f2b11e57f4cd2a9c8b8704a76faef1073d0eeb47bd584",
   "views": 537,
   "parts": 158487,
-  "edges": 5806574,
+  "edges": 5806570,
   "recipes": [
     {
       "id": "austria-1815-brac",

@@ -41,11 +41,11 @@ Review SVGs also filter and project the Cliopatria boundaries for comparison. Ea
 
 The [free, non-commercial MVP][plan] and future commercial use are both permitted under [Cliopatria’s license][license] and the [CC BY terms][by], provided the conditions above are met. Check any new overlay or event sources separately. Keep these credits with standalone exports as well as on the [Task 6-3 About page][plan].
 
-Use this exact linked About text for the [planned transformations][plan] of [v0.2.2][release]. Update it if the inputs or processing change.
+The About page (`about.html`) carries this exact linked text about the changes to [v0.2.2][release]. Update both if the inputs or processing change. `tests/licenses.test.ts` compares them.
 
-> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 원본 경계의 굴곡을 유지하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다. 혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다. 원본에서 직선으로 표현된 경계나 서로 겹치는 영토는 확대해도 남을 수 있습니다.
+> 세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 [Cliopatria v0.2.2][commit]([Seshat Global History Databank][readme], [CC BY 4.0][by])를 사용했습니다. 혼일은 원본 경계의 굴곡을 유지하고 시기별로 나누어 TopoJSON으로 변환했습니다. [자료 인용 정보][release] · [연구 논문][paper] 혼일은 구성국과 상위 집단의 영역이 겹치는 곳에서 구성국을 먼저 표시하고, 상위 집단은 남은 영역과 설명 패널에 표시하도록 경계를 가공했습니다. 혼일이 따로 그린 영역과 겹치는 부분은 기본 지도에서 잘라 내고 표시했습니다. 화면에서는 두 나라가 공유하는 일부 짧은 경계의 모서리를 둥글게 표시합니다. 이 곡선은 실제 국경을 더 정밀하게 복원한 것이 아닙니다. 원본에서 직선으로 표현된 경계나 서로 겹치는 영토는 확대해도 남을 수 있습니다. 해안선과 역사 경계는 서로 다른 자료여서 세밀한 정도가 다릅니다. 1500년부터 2024년까지는 나라의 해안 경계를 Natural Earth의 현대 해안선에 맞춰 다시 그렸습니다. 이때 원본에서 비어 있던 섬 일부를 가까운 나라나 근거를 확인한 나라의 색으로 칠했습니다. 소속이 분명하지 않은 일부 섬은 비워 두었습니다. 원본의 명백한 오류도 고쳤습니다. 1895~1897년에 서로 뒤바뀐 이란과 네덜란드령 동인도의 이름을 바로잡고, 1741~1743년 독일과 1744~1756년 인도 북부에서 경계 밖으로 튀어나온 선을 지웠습니다. 1936~1944년에는 독일 땅이 아니었는데 독일로 표시된 작은 조각을 맞닿은 이웃 나라의 땅으로 바꾸거나 비워 두었습니다. 1500년 이전의 해안에서 나라 색이 끊기는 곳은 주변 경계와 충돌하지 않는 범위에서 표시를 보정합니다. 자료에 포함되지 않은 섬은 회색으로 남을 수 있습니다.
 >
-> 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다.
+> 자연 지형은 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)(CC0)를 사용했습니다. 공주의 현대 위치는 [유엔지명전문가그룹(UNGEGN) · NGA](https://ungegn.un.org/dashboard/cities/details?id=2596) 자료를 참고했습니다. 해안선은 모든 연도에 현대 지형을 사용하며, 당시의 해안선과 다를 수 있습니다.
 
 ## Honil's own data
 

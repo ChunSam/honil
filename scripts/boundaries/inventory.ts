@@ -5,7 +5,7 @@ import { frames } from "../remaining/export.ts";
 import { epochs, overlays, theories } from "../remaining/fingerprint.ts";
 import {
   partitionEpochs,
-  restoreSwappedNames,
+  correctSource,
   selectPolities,
 } from "../build-epochs.ts";
 import { activeGroups } from "../../src/data/theories.ts";
@@ -50,7 +50,7 @@ if (import.meta.main) {
   const path = "docs/review/boundaries/";
   mkdirSync(path, { recursive: true });
   const raw = readFileSync("data-raw/cliopatria/cliopatria.geojson", "utf8");
-  const source = selectPolities(restoreSwappedNames(JSON.parse(raw).features));
+  const source = selectPolities(correctSource(JSON.parse(raw).features));
   const index = [...partitionEpochs(source.map((f) => f.properties))];
   deepStrictEqual(
     epochs(),

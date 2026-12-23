@@ -78,6 +78,37 @@ describe("island groups", () => {
     expect(a.geometry.coordinates).toEqual([[ring]]);
     expect(b.geometry.coordinates).toEqual([[[[9, 9]]]]);
   });
+  it("gives the rest of an island to the row of the owner beside it", () => {
+    const next = groups(true);
+    const rest = [
+      [4.00003, 1],
+      [4.00003, 3],
+      [5, 3],
+      [5, 1],
+      [4.00003, 1],
+    ];
+    next.groups[0].spans[0].islands = ["7-1"];
+    next.rings = { "7-1": rest };
+    setIslandGroups(next);
+    const second = row("A");
+    second.geometry = {
+      type: "Polygon",
+      coordinates: [
+        [
+          [0, 0],
+          [0, 4],
+          [4, 4],
+          [4, 0],
+          [0, 0],
+        ],
+      ],
+    };
+    const far = row("A");
+    far.geometry = { type: "Polygon", coordinates: [ring] };
+    const [a, b] = fillIslandGroups(markIslandGroups([far, second], 1818));
+    expect(a.geometry).toEqual(far.geometry);
+    expect(b.geometry.coordinates).toHaveLength(2);
+  });
   it("empties a row whose every piece was replaced, but keeps the row", () => {
     const next = groups(true);
     next.groups[0].spans[0].replaces = ["0,0,0,0"];

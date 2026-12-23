@@ -1,6 +1,7 @@
 import { inFitPeriod, touchesFitPeriod } from "./fit-periods.ts";
 import type { Epoch } from "./epochs";
 import type { PolityFeature } from "./loader";
+import { joinParts } from "./join-parts.ts";
 import { retagIslands } from "./roman-islands.ts";
 
 type Props = PolityFeature["properties"];
@@ -55,6 +56,14 @@ export function copyGroupMarks(from: Props, to: Props) {
   const list = marks.get(from);
   if (list) marks.set(to, list);
 }
+// The rest of an island beside a piece of the source. It is rounded to four
+// decimals, so it can miss the edge of that piece by this many degrees.
+export const REST_GAP = 1e-4;
+export function restRings() {
+  const rings = new Set<number[][]>();
+  for (const id in data?.rings) if (id.includes("-")) rings.add(data.rings[id]);
+  return rings;
+}
 export const groupNotes = (p: Props) =>
   (marks.get(p) ?? []).map((m) => m.group);
 
@@ -94,19 +103,45 @@ export function markIslandGroups(rows: PolityFeature[], year: number) {
 }
 
 export function fillIslandGroups(rows: PolityFeature[]) {
-  return rows.map((f) => {
-    const list = marks.get(f.properties);
-    if (!list) return f;
-    const added = list.flatMap((m) => m.islands.map((id) => [data!.rings[id]]));
-    const replaced = new Set(list.flatMap((m) => m.replaces));
-    const g = f.geometry;
+  const kept = rows.map(({ geometry: g, properties }) => {
+    const replaced = new Set(
+      (marks.get(properties) ?? []).flatMap((m) => m.replaces),
+    );
     const parts = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-    const coordinates = [
-      ...parts.filter(([ring]) => !replaced.has(pieceKey(ring))),
-      ...added,
-    ];
+    return replaced.size
+      ? parts.filter(([ring]) => !replaced.has(pieceKey(ring)))
+      : parts;
+  });
+  const added = rows.map((): number[][][][] => []);
+  for (const [i, f] of rows.entries())
+    for (const m of marks.get(f.properties) ?? [])
+      for (const id of m.islands) {
+        const part = [data!.rings[id]];
+        added[id.includes("-") ? home(rows, kept, i, part) : i].push(part);
+      }
+  return rows.map((f, i) => {
+    const g = f.geometry;
+    const count = g.type === "Polygon" ? 1 : g.coordinates.length;
     // A row can end up empty, but it stays: callers pair rows by position.
-    if (!added.length && coordinates.length === parts.length) return f;
+    if (!added[i].length && kept[i].length === count) return f;
+    const coordinates = [...kept[i], ...added[i]];
     return { ...f, geometry: { type: "MultiPolygon" as const, coordinates } };
   });
+}
+// The rest of an island goes to the row that holds the piece beside it, or
+// the map draws a border between two rows of one country.
+function home(
+  rows: PolityFeature[],
+  kept: number[][][][][],
+  own: number,
+  part: number[][][],
+) {
+  const { id } = rows[own].properties;
+  const same = rows.flatMap((f, i) =>
+    i !== own && f.properties.id === id ? [i] : [],
+  );
+  if (!same.length) return own;
+  const beside = (i: number) =>
+    kept[i].some((p) => joinParts(p, part, REST_GAP));
+  return beside(own) ? own : (same.find(beside) ?? own);
 }

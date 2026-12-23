@@ -7,6 +7,11 @@ import {
   setCoastDetours,
   type CoastDetours,
 } from "../src/data/coast-detours";
+import {
+  fillIslandGroups,
+  markIslandGroups,
+  setIslandGroups,
+} from "../src/data/island-groups";
 import { joinParts, twice } from "../src/data/join-parts";
 import type { PolityFeature } from "../src/data/loader";
 import { borderPaths } from "../src/globe/borders";
@@ -278,4 +283,73 @@ it("joins two pieces that overlap a lot without counting ground twice", () => {
   expect(firstCrossing(joined[0])).toBeUndefined();
   // The top of the right piece slopes from 1 down to 0.933 at the left one.
   expect(Math.abs(twice(joined[0]) / 2)).toBeCloseTo(1 + (1 + 14 / 15) / 2, 6);
+});
+
+it("joins the rest of an island to the piece that it was cut from", () => {
+  // Built outlines are rounded to four decimals, about eleven metres.
+  const rest = [
+    [4.00004, 1.00003],
+    [4.00004, 3.00002],
+    [5, 3],
+    [5, 1],
+    [4.00004, 1.00003],
+  ];
+  setIslandGroups({
+    coast: "",
+    groups: [
+      {
+        id: "g",
+        name_ko: "섬",
+        sources: [],
+        confidence: 2,
+        reviewed: true,
+        spans: [
+          { from: 1800, to: 1810, owner: "A", islands: ["9-1"], replaces: [] },
+        ],
+      },
+    ],
+    rings: { "9-1": rest },
+  });
+  const [a] = applyCoastDetours(
+    fillIslandGroups(markIslandGroups([row("A")], 1805)),
+  );
+  setIslandGroups();
+  const parts = a.geometry.coordinates as number[][][][];
+  expect(parts).toHaveLength(1);
+  expect(Math.abs(twice(parts[0][0]) / 2)).toBeCloseTo(18, 3);
+  expect(firstCrossing(parts[0][0])).toBeUndefined();
+});
+
+it("splits a hole that a piece closes off in the middle", () => {
+  const outer = [
+      [0, 0],
+      [6, 0],
+      [6, 6],
+      [0, 6],
+      [0, 0],
+    ],
+    hole = [
+      [1, 1],
+      [1, 5],
+      [5, 5],
+      [5, 1],
+      [1, 1],
+    ],
+    // Starts on the lower side of the hole and runs over the upper one.
+    dam = [
+      [3, 1],
+      [3.2, 1],
+      [3.2, 3],
+      [3.4, 5.0001],
+      [2.8, 5.0001],
+      [3, 3],
+      [3, 1],
+    ];
+  const [edge, ...holes] = joinParts([outer, hole], [dam])!;
+  expect(edge).toEqual(outer);
+  expect(holes).toHaveLength(2);
+  for (const ring of holes) expect(firstCrossing(ring)).toBeUndefined();
+  // The dam covers 0.4 below its middle and 0.8 above it.
+  const open = holes.reduce((sum, r) => sum + Math.abs(twice(r) / 2), 0);
+  expect(open).toBeCloseTo(16 - 0.4 - 0.8, 3);
 });

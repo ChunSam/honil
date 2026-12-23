@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import {
+  correctSource,
+  dropSpikes,
   restoreSwappedNames,
   selectPolities,
   partitionEpochs,
@@ -283,4 +285,23 @@ test("ships 1895 with Iran under the Qajars alone", () => {
     ring.some(([x]) => x > 44 && x < 64),
   );
   expect(east).toEqual([]);
+});
+
+test("drops the listed spikes and nothing else", () => {
+  const tip = [77.75451, 30.45476];
+  const ring = [[75, 32], [76, 31.6], tip, [76.9, 31], [76, 30], [75, 32]];
+  const row = (Name: string, FromYear: number, ToYear: number) => ({
+    geometry: { type: "Polygon" as const, coordinates: [ring] },
+    properties: { Name, FromYear, ToYear },
+  });
+  const rows = [
+    row("Mughal Empire", 1744, 1747),
+    row("Mughal Empire", 1757, 1760),
+    row("Afsharid Empire", 1744, 1747),
+  ];
+  const [a, b, c] = dropSpikes(rows);
+  expect(a.geometry.coordinates).toEqual([ring.filter((p) => p !== tip)]);
+  expect(b).toBe(rows[1]);
+  expect(c).toBe(rows[2]);
+  expect(correctSource(rows)).toEqual([a, b, c]);
 });
