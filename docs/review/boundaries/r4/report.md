@@ -1,6 +1,6 @@
 # R4 · 1500–1799 · report for review
 
-Status: the first review (commit e630277) and the re-review (commit a421765) requested changes. This version answers both and waits for the third review. The re-review found the wrong owner of Kalamos in 1820–1823 and 1828–1863, and ground added on Hokkaido in 1500–1799 against the approved B06 review. Both are fixed.
+Status: the first review (commit e630277) and the re-review (commit a421765) requested changes. This version answers both. The third review approved it on 2026-12-23 (commit 7226c97). The re-review found the wrong owner of Kalamos in 1820–1823 and 1828–1863, and ground added on Hokkaido in 1500–1799 against the approved B06 review. Both are fixed.
 
 R4 reuses the R1 tools and the approved East Asian results of B06–B08 (`east-1500-*`). It adds one rule to the coast fit and a list of islands that the fit must leave alone. No recipe or island group was added. The fit itself does paint islands that the source leaves blank, which the first version of this report denied: see [held-islands.md](../held-islands.md).
 
@@ -51,7 +51,7 @@ Approved East Asian islands: Korea 1500, the south coast 1595, Dokdo and Ulleung
 - Overlaps from the source, inland borders and attributions follow the source. The 1757 double claim in Bengal (3,591 km²) stays as the source draws it.
 - 179 islands of at least 3 km² that the source leaves blank are painted for the nearest coast, 94 in 1500 and 130 in 1799 ([list](../painted-islands.csv)). 175 of their 557 spans lie more than 5 km from the owner's source outline, at most 26.3 km. They were read by eye against known history, not checked one by one against sources.
 - Islands further from a painted coast, such as Ulleungdo and many Korean, Aegean and Philippine islets, stay blank as before.
-- From 1799 to 1800 Ulleungdo and many Korean and Aegean islets change from blank to painted, because the approved island groups start in 1800. Coloane is blank in part until 1799 and painted from 1800.
+- From 1799 to 1800 Ulleungdo and many Korean and Aegean islets change from blank to painted, because the approved island groups start in 1800. Coloane is blank in part until 1799 and painted from 1800. On Hokkaido the coloured area grows from 33,430 to 35,294 km², mostly inland, because the approved R1 result keeps the ground that the coast fit added.
 - In 1500 the rules for the years before 1500 end, so Samos (476 km²), Gozo (65 km²) and part of the Riviera (158 km²) lose their colour there.
 - In 1914 the island groups approved for 1800–1913 end, so 551 places with 27,798 km² turn grey: the Aleutians, St Lawrence Island, the Cyclades, Dalmatia, islets of south-west Korea and others. Going on needs new groups with sources and approval.
 - A few lines inside one country stay, 11 km or less in each of the twelve states measured: Norway at 68.3°N 14.1°E (4 km), Greenland at 60.8°N 45.9°W (7 km), Latium (4 km, 1799) and Puget Sound (3 km, 1850). The pieces overlap there with a gap between them.
