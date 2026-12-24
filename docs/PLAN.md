@@ -859,6 +859,11 @@ Keep historical recipe approval and release authorization separate.
   Technically approved at b3a0570 ([report](review/boundaries/final.md)). The 200 ms goal for year changes is missed.
   The user approved `nazi-germany-raster-1936` and the release on 2026-12-24.
 
+### Before 1.0 — Ulleungdo and Dokdo
+
+- [x] Show both islands with their Korean owner from 512 to 2024 and make the 독도 label selectable
+  ([review](review/ulleung-dokdo.md)). The user approved the six groups and the release on 2026-12-25.
+
 ### Phases 17–20 — Ideas for later releases
 
 Tentative sequence. Revisit after the Phase 16 readiness review.

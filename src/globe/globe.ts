@@ -1,6 +1,7 @@
 import { createRelief, shade } from "./relief";
 import { fitsWholeCoast, isLand, shoreFit } from "./shore-fit";
 import { displayBorders } from "./border-display";
+import { ownerAt } from "./places";
 import { surface, capGeometry } from "./surface";
 import { setupGeography } from "./geography";
 import type { Location } from "../data/geography";
@@ -49,8 +50,19 @@ function borderColor(p: PolityFeature["properties"]) {
     : "#172b40";
 }
 
-function geographicLabel(data: object) {
-  const label = data as SeaLabel | (typeof places)[number] | HistoryEvent;
+type Place = (typeof places)[number];
+function geographicLabel(data: object, onPlace: (place: Place) => void) {
+  const label = data as SeaLabel | Place | HistoryEvent;
+  if ("country_ko" in label) {
+    // The island is too small to hit on the map, so its label is the target.
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "place-label";
+    button.textContent = label.ko;
+    button.setAttribute("aria-label", `${label.country_ko} ${label.ko}`);
+    button.addEventListener("click", () => onPlace(label));
+    return button;
+  }
   const element = document.createElement("span");
   if ("title_ko" in label) {
     element.className = "event-pin";
@@ -60,14 +72,8 @@ function geographicLabel(data: object) {
     return element;
   }
   element.textContent = label.ko;
-  if ("rank" in label) {
-    element.className = "sea-label";
-    element.dataset.rank = String(label.rank);
-  } else {
-    element.className = "place-label";
-    element.setAttribute("role", "img");
-    element.setAttribute("aria-label", `${label.country_ko} ${label.ko}`);
-  }
+  element.className = "sea-label";
+  element.dataset.rank = String(label.rank);
   return element;
 }
 
@@ -140,7 +146,12 @@ export function createGlobe(
     .atmosphereAltitude(0.13)
     // Static labels use three-globe's built-in far-side culling.
     .htmlAltitude(surface.path)
-    .htmlElement(geographicLabel)
+    .htmlElement((data) =>
+      geographicLabel(data, ({ inside }) => {
+        const shown = ownerAt([...originals.keys()], inside);
+        if (shown) select(originals.get(shown)!);
+      }),
+    )
     .htmlTransitionDuration(0)
     .htmlElementsData(labels)
     .enablePointerInteraction(true)

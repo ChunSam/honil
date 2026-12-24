@@ -5,11 +5,18 @@ export function reviewedIslands<T extends { reviewed?: boolean }>(data: {
   return { ...data, rules: data.rules.filter((r) => r.reviewed === true) };
 }
 
-// Drop unreviewed groups and every outline that only they use.
-export function reviewedGroups<
-  T extends { reviewed: boolean; spans: { islands: string[] }[] },
->(data: { coast: string; groups: T[]; rings: Record<string, number[][]> }) {
-  const groups = data.groups.filter((g) => g.reviewed === true);
+type Groups<T> = {
+  coast: string;
+  groups: T[];
+  rings: Record<string, number[][]>;
+};
+type Spans = { spans: { islands: string[] }[] };
+// Keep some groups and only the outlines that they use.
+export function pickGroups<T extends Spans>(
+  data: Groups<T>,
+  keep: (group: T) => boolean,
+) {
+  const groups = data.groups.filter(keep);
   const used = new Set(
     groups.flatMap((g) => g.spans.flatMap((s) => s.islands)),
   );
@@ -18,3 +25,6 @@ export function reviewedGroups<
   );
   return { ...data, groups, rings };
 }
+export const reviewedGroups = <T extends Spans & { reviewed: boolean }>(
+  data: Groups<T>,
+) => pickGroups(data, (g) => g.reviewed === true);

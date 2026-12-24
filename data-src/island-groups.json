@@ -2,17 +2,100 @@
   "coast": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
   "groups": [
     {
-      "id": "ulleung-dokdo",
+      "id": "ulleung-dokdo-silla",
       "name_ko": "울릉도·독도",
-      "start": 1800,
-      "end": 1913,
-      "follow": [127.0, 37.3],
+      "start": 512,
+      "end": 891,
+      "follow": [129.21, 35.84],
+      "owners": ["Q28456", "Q715257"],
+      "confidence": 1,
+      "reviewed": true,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0039942",
+        "https://encykorea.aks.ac.kr/Article/E0015953"
+      ],
+      "note_ko": "512년 신라 장군 이사부가 지금의 울릉도에 있던 우산국의 항복을 받았어요. 우산국은 해마다 신라에 토산물을 바치기로 했어요. 신라가 섬을 얼마나 직접 다스렸는지는 분명하지 않아요.",
+      "members": [3387, 6716]
+    },
+    {
+      "id": "ulleung-dokdo-goryeo",
+      "name_ko": "울릉도·독도",
+      "start": 930,
+      "end": 1391,
+      "follow": [126.55, 37.97],
+      "owners": ["Q28208"],
+      "confidence": 1,
+      "reviewed": true,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0015953"
+      ],
+      "note_ko": "930년 울릉도에서 고려에 사람을 보내 토산물을 바쳤고, 태조 왕건은 이들에게 벼슬을 주었어요. 그 뒤 울릉도는 울진현에 속했어요. 11세기에는 여진의 침입으로, 고려 말에는 왜구 때문에 섬이 거의 비었어요.",
+      "members": [3387, 6716]
+    },
+    {
+      "id": "ulleung-dokdo-joseon",
+      "name_ko": "울릉도·독도",
+      "start": 1392,
+      "end": 1897,
+      "follow": [129.21, 35.84],
+      "owners": ["Q28179"],
+      "confidence": 1,
+      "reviewed": true,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0015953",
+        "https://dokdo.mofa.go.kr/kor/dokdo/faq02.jsp"
+      ],
+      "note_ko": "조선은 왜구의 피해를 막으려고 울릉도 주민을 육지로 옮기는 쇄환 정책을 폈지만, 관리를 보내 섬을 계속 살폈어요. 『세종실록』 「지리지」는 우산(독도)과 무릉(울릉도) 두 섬이 울진현 동쪽 바다에 있다고 적었어요.",
+      "members": [3387, 6716]
+    },
+    {
+      "id": "ulleung-dokdo-empire",
+      "name_ko": "울릉도·독도",
+      "start": 1898,
+      "end": 1910,
+      "follow": [129.21, 35.84],
+      "owners": ["Q28233"],
       "confidence": 1,
       "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0015953",
-        "https://encykorea.aks.ac.kr/Article/E0040438"
+        "https://dokdo.mofa.go.kr/kor/dokdo/reason.jsp"
       ],
+      "note_ko": "1900년 대한 제국은 칙령 제41호로 울릉도를 울도군으로 바꾸고, 울릉도와 죽도, 석도(독도)를 다스리게 했어요. 1905년 일본은 독도를 마음대로 자기 땅에 넣었어요.",
+      "members": [3387, 6716]
+    },
+    {
+      "id": "ulleung-dokdo-colonial",
+      "name_ko": "울릉도·독도",
+      "start": 1911,
+      "end": 1945,
+      "follow": [129.21, 35.84],
+      "owners": ["Q503585"],
+      "confidence": 1,
+      "reviewed": true,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0015953"
+      ],
+      "note_ko": "일본은 1905년 독도를 마음대로 자기 땅에 넣었고, 1910년에는 대한 제국의 국권을 빼앗았어요. 이 지도는 독도를 일제에 빼앗긴 한국 땅으로 표시해요.",
+      "members": [3387, 6716]
+    },
+    {
+      "id": "ulleung-dokdo-modern",
+      "name_ko": "울릉도·독도",
+      "start": 1946,
+      "end": 2024,
+      "follow": [129.21, 35.84],
+      "owners": ["Q484104", "Q884"],
+      "confidence": 1,
+      "reviewed": true,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0015953",
+        "https://dokdo.mofa.go.kr/kor/dokdo/reason.jsp"
+      ],
+      "note_ko": "1946년 1월 연합국 최고 사령부는 울릉도와 독도를 일본이 다스리는 범위에서 뺐어요. 지금 독도에는 독도 경비대가 머물며 섬을 지켜요.",
       "members": [3387, 6716]
     },
     {

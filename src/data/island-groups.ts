@@ -1,4 +1,4 @@
-import { inFitPeriod, touchesFitPeriod } from "./fit-periods.ts";
+import { touchesFitPeriod } from "./fit-periods.ts";
 import type { Epoch } from "./epochs";
 import type { PolityFeature } from "./loader";
 import { joinParts } from "./join-parts.ts";
@@ -13,6 +13,8 @@ export type IslandGroups = {
     sources: string[];
     confidence: number;
     reviewed: boolean;
+    // Replaces the general sentence in the panel.
+    note_ko?: string;
     spans: {
       from: number;
       to: number;
@@ -27,15 +29,24 @@ type Group = IslandGroups["groups"][number];
 
 let data: IslandGroups | undefined;
 let preview = false;
+let full = false;
 export function setIslandGroups(next?: IslandGroups, drafts = false) {
   data = next;
   preview = drafts;
 }
 
-// Only these periods use the groups, so keep them out of the first download.
+// Most groups belong to the fitted periods, so keep them out of the first
+// download. Earlier years need only a small part, which the full file repeats.
+const EARLY = 512;
 export async function loadIslandGroups({ start, end }: Epoch) {
-  if (data || !touchesFitPeriod(start, end)) return;
-  const loaded = await import("./island-groups.json");
+  const all = touchesFitPeriod(start, end);
+  if (full || (!all && (data || end < EARLY))) return;
+  const loaded = all
+    ? await import("./island-groups.json")
+    : await import("./early-island-groups.json");
+  // The full file can arrive while the small one is still on its way.
+  if (full) return;
+  full = all;
   setIslandGroups(
     loaded.default as IslandGroups,
     import.meta.env?.VITE_ISLAND_PREVIEW === "1",
@@ -68,7 +79,7 @@ export const groupNotes = (p: Props) =>
   (marks.get(p) ?? []).map((m) => m.group);
 
 function active(year: number) {
-  if (!data || !inFitPeriod(year)) return [];
+  if (!data) return [];
   return data.groups.flatMap((group) => {
     if (!group.reviewed && !preview) return [];
     const span = group.spans.find((s) => year >= s.from && year <= s.to);

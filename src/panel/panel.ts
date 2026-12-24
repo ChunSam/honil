@@ -104,7 +104,15 @@ function renderEvidence(
       line.append(sourceLink(rule.name_ko, rule.source), " ");
     line.append(sourceLink("Natural Earth", romanCoastSource));
   }
-  const groups = groupNotes(row);
+  const marked = groupNotes(row);
+  for (const { note_ko, name_ko, sources } of marked)
+    if (note_ko) {
+      const line = paragraph(`${name_ko}: ${note_ko} `);
+      for (const [i, source] of sources.entries())
+        line.append(sourceLink(`출처 ${i + 1}`, source), " ");
+      line.append(sourceLink("Natural Earth", romanCoastSource));
+    }
+  const groups = marked.filter((g) => !g.note_ko);
   if (groups.length) {
     const line = paragraph(
       "아래 군도의 작은 섬들은 자료에서 빠져 있어, 군도 전체의 소속에 맞춰 표시했습니다. 섬마다 사정이 달랐을 수 있습니다. ",
