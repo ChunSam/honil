@@ -1,6 +1,6 @@
 # R3 · 1914–1945 · report for review
 
-Status: technically approved by the independent re-review (2026-12-22, commit 64992ba). The first review (commit 2097739) had found that Naxos was blanked in 1944. The user's approval of the changed recipe is still open, and `npm run validate:reviews` fails until then.
+Status: technically approved by the independent re-review (2026-12-22, commit 64992ba). The first review (commit 2097739) had found that Naxos was blanked in 1944. The user approved the changed recipe on 2026-12-24.
 
 Update, 2026-12-23: R4 changed the output of this period after approval (held islands, coasts whose fit had been rejected, joined pieces, rebuilt paths and patches). The numbers below are those at approval. See [held-islands.md](../held-islands.md).
 
@@ -9,7 +9,7 @@ R3 reuses the R1 tools, and adds one source correction (a draft) for 1936–1944
 ## Change
 
 1. `src/data/fit-periods.ts` adds 1914–1945. `src/data/coast-detours.json` holds 6,731 paths (433 new), 552 patches (52 new) and 102 states (24 new).
-2. Stray Nazi German pieces of 1936–1944 return to their neighbours or become blank: [fragments.md](fragments.md). The user approved the first version on 2026-12-22. After the review it keeps Naxos German in 1944, so it is a draft again and needs the user's approval before a merge. Coasts are built with it, so approval changes only the flag. Until then, look at it with `VITE_FRAGMENT_PREVIEW=1`.
+2. Stray Nazi German pieces of 1936–1944 return to their neighbours or become blank: [fragments.md](fragments.md). The user approved the first version on 2026-12-22. After the review it keeps Naxos German in 1944; the user approved that version on 2026-12-24. Coasts are built with it, so approval changed only the flag.
 3. `--from YEAR` (`scripts/boundaries/resume.ts`, `tests/coast-resume.test.ts`) lets both coast builders keep earlier generated states. The 1936–1945 rebuild used it, and after the review the 1944–1945 rebuild, which changed only the 1944 state. The builders join two equal states only when their years follow each other. A full rebuild from nothing is due before the final review, to confirm the same bytes.
 4. No island groups were added. Islands without a checked source stay as the source draws them. (Corrected in R4: the coast fit does paint many such islands. See [held-islands.md](../held-islands.md).)
 

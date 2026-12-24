@@ -857,7 +857,7 @@ Keep historical recipe approval and release authorization separate.
   - [x] **R4** 1500–1799
 - [x] **B10–B12** Reconcile all batches, verify production rendering and obtain independent final approval.
   Technically approved at b3a0570 ([report](review/boundaries/final.md)). The 200 ms goal for year changes is missed.
-  The user's approval of `nazi-germany-raster-1936` and of the release is separate.
+  The user approved `nazi-germany-raster-1936` and the release on 2026-12-24.
 
 ### Phases 17–20 — Ideas for later releases
 

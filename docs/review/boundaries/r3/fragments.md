@@ -1,6 +1,6 @@
 # R3 · 1914–1945 · stray German pieces
 
-Status: draft again. The user approved the first version on 2026-12-22 after seeing the preview. The first review then found that it blanked Naxos in 1944, so the recipe gained one exception and is back to `reviewed: false` until the user approves the changed recipe. The generated coasts already include the draft, so approval changes only the flag. **Do not merge while it is a draft:** a production build would show the stray pieces beside coasts built without them.
+Status: approved by the user on 2026-12-24, after seeing the preview of the changed recipe. The user approved the first version on 2026-12-22 after seeing the preview. The first review then found that it blanked Naxos in 1944, so the recipe gained one exception and was a draft again until the second approval, which changed only the flag.
 
 ## Finding
 

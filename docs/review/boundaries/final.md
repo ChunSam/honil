@@ -36,7 +36,7 @@ The plan asks for counts of what was rebuilt, held, failed or not checked. Work 
 
 ## B11 · screens and speed
 
-- The CI workflow has 82 commands. On the approved version 81 pass, including 1,110 tests. The other one, `npm run validate:reviews`, fails on purpose until the user approves the recipe named at the end of this report.
+- The CI workflow has 82 commands. On the approved version 81 pass, including 1,110 tests. The other one, `npm run validate:reviews`, failed on purpose until the user approved the recipe named at the end of this report.
 - Six screen sizes (360×740, 390×844, 844×390, 1024×768, 1366×800, 1138×955): selection, search, compare, playback, theories, layers, sidebar and share links work. One fault was found and fixed: the error text in the play settings floated over the form.
 - Compare opened and closed 20 times: memory 69, 71, 71 MB. 180 year changes: memory is flat after the first 60.
 - The seven fixed views of the plan (1818 southern France, southern Italy and the Seto Inland Sea; 2024 Seto Inland Sea and north-east Asia; 538 Korea; 1815 central Europe) were captured again. The grey coast strips and old lines reported for 1818 are gone. In 2024 some Seto islands are grey, because the approved island groups end in 1913.
@@ -76,6 +76,6 @@ Then commit, `npm ci`, `npm run build:data`, `npm run format:check`, the tests a
 
 A clean build reproduces all 896 files of `public/data/`.
 
-## Open before a merge
+## User decision
 
-- The user has not approved the changed recipe `nazi-germany-raster-1936`, and `npm run validate:reviews` fails until then. Without it, Germany and Greece overlap by 47.4 km² near Euboea in 1936–1940, and the sentence about 1936–1944 must leave the About page and `docs/licenses.md`.
+The user approved the changed recipe `nazi-germany-raster-1936` and the release on 2026-12-24. If the recipe is ever dropped, Germany and Greece overlap by 47.4 km² near Euboea in 1936–1940, and the sentence about 1936–1944 must leave the About page and `docs/licenses.md`.
