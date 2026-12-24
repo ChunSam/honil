@@ -24,7 +24,7 @@ The plan asks for counts of what was rebuilt, held, failed or not checked. Work 
 - **Failed:** 94 coast calculations of 1000–1499 Europe failed. The approved review left these places out of the correction ([list](3-europe-ring-holds.csv)).
 - **Not checked one by one:** the painted islands in [painted-islands.csv](painted-islands.csv) against sources; the captures of R1–R4 beyond those that each report names.
 - **Known limits:** each period report lists them ([R1](r1/report.md), [R2](r2/report.md), [R3](r3/report.md), [R4](r4/report.md)). This is not a map whose every border has been proven.
-- **Ulleungdo** has Korea's colour from 1800 to 1945 and is grey before 1800 and from 1946 to 2024. The source leaves it blank in all years; the approved island groups end in 1913, and Japanese-ruled Korea keeps it to 1945. This is a gap in the data, not a statement about ownership. **Dokdo** is labelled 독도 in every year but its label has a neutral marker, and a click there names no country.
+- **Ulleungdo** had Korea's colour only from 1800 to 1945 in this rebuild, and a click on **Dokdo** named no country. Six groups approved on 2026-12-25 close this gap: both islands have their Korean owner from 512 to 2024, except in 892–929 and 1260–1362, and the 독도 label can be selected ([review](../ulleung-dokdo.md)).
 - **Blank strips left** at least 1.8 km wide, lowest and highest count in any one state. Rule 3 leaves several-country strips and one-country ground of 12–40 km blank for lack of evidence. The narrower one-country strips are held islands or pieces of wider blank land that a 4° tile line cuts:
 
 | Period    | Several countries | One country, 12–40 km thick | One country, under 12 km | No country | Painted by the source, blank now |

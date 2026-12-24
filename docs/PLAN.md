@@ -861,8 +861,8 @@ Keep historical recipe approval and release authorization separate.
 
 ### Before 1.0 — Ulleungdo and Dokdo
 
-- [ ] Show both islands with their Korean owner from 512 to 2024 and make the 독도 label selectable
-  ([review](review/ulleung-dokdo.md)).
+- [x] Show both islands with their Korean owner from 512 to 2024 and make the 독도 label selectable
+  ([review](review/ulleung-dokdo.md)). The user approved the six groups and the release on 2026-12-25.
 
 ### Phases 17–20 — Ideas for later releases
 

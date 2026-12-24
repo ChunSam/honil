@@ -9,7 +9,7 @@
       "follow": [129.21, 35.84],
       "owners": ["Q28456", "Q715257"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0039942",
         "https://encykorea.aks.ac.kr/Article/E0015953"
@@ -25,7 +25,7 @@
       "follow": [126.55, 37.97],
       "owners": ["Q28208"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0040438",
         "https://encykorea.aks.ac.kr/Article/E0015953"
@@ -41,7 +41,7 @@
       "follow": [129.21, 35.84],
       "owners": ["Q28179"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0040438",
         "https://encykorea.aks.ac.kr/Article/E0015953",
@@ -58,7 +58,7 @@
       "follow": [129.21, 35.84],
       "owners": ["Q28233"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0015953",
         "https://dokdo.mofa.go.kr/kor/dokdo/reason.jsp"
@@ -74,7 +74,7 @@
       "follow": [129.21, 35.84],
       "owners": ["Q503585"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0040438",
         "https://encykorea.aks.ac.kr/Article/E0015953"
@@ -90,7 +90,7 @@
       "follow": [129.21, 35.84],
       "owners": ["Q484104", "Q884"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0015953",
         "https://dokdo.mofa.go.kr/kor/dokdo/reason.jsp"
