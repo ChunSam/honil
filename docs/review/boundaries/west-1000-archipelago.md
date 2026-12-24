@@ -1,0 +1,10 @@
+# West Asia B08 · Samos and Imbros
+
+[Draft rules](pre-west-1000/archipelago.json) · [Restoration preview](west-1000-archipelago.png) · [State applications](west-1000-archipelago.csv)
+
+Nominal main-island display, confidence 1. Match Natural Earth 893 and 907 individually, including the earlier Samos digest. The retained partial polygons cover 440.05 of 480.29 km² and 265.43 of 291.08 km². Use their union with the pinned land. A missing Samos component is appended only for the specifically researched intervals below. Leave every neighbouring component unchanged. The mainland shore fit and prior Crete and Argos repairs stay active.
+
+- [Samos](https://islamansiklopedisi.org.tr/sisam). Byzantine 1000–1084 and 1094–1201 including missing components. Treat the reported raid of 1027 separately from settlement. Hold the state spanning the occupation and recovery in 1085–1093. Latin 1206–1219 within the reported 1205–1225 period. Hold mixed and unconfirmed intervals, including Maona control when source identity conflicts. Byzantine 1333–1343 follows the break between the reported Genoese intervals. Genoese 1352–1474 is a nominal association through Chios and the Maona, with local authority uncertain. Ottoman 1482–1499 follows the reported 1479 conquest. Population and settlement continuity remain open.
+- [Imbros](https://islamansiklopedisi.org.tr/imroz). Byzantine 1000–1201, Latin 1206–1259 and Byzantine 1279–1401 and 1407–1452 where the source agrees with the regional sequence. Keep 1402–1406 on hold because the 1403 account contradicts the source assignment. Hold the succession from 1453 including Venetian control in the 1460s. Ottoman 1475–1499 only after the state spanning recovery in 1470.
+
+Run archipelago-1000-scan.mjs and archipelago-1000-draft.mjs (new file only), archipelago-1000-check.mjs --preview and archipelago-preview.ts. Check both endpoints of each state, source part indices, disjointness, unchanged components, mask equality, self-crossings and no loss. Recheck 1497–1501 before continuation. No change to sovereignty dates or historical overlay records.

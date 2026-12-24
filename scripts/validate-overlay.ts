@@ -3,7 +3,8 @@ import type { Epoch } from "../src/data/epochs.ts";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { Layers } from "./overlay/assemble.ts";
+import { detailedLand } from "./build-land.ts";
+import type { Layers, Point } from "./overlay/assemble.ts";
 import { loadLayers, loadPlaces } from "./overlay/sources.ts";
 import {
   parseRecipes,
@@ -78,11 +79,21 @@ export async function validateOverlay(
         a.kind === "coast" ||
         (a.kind === "place" && a.includeIsland),
     );
-  const physical =
+  const physical: Layers | Error =
     layers ??
     (needLayers
       ? await loadLayers(raw).catch(asError)
       : { rivers: [], coasts: [] });
+  if (
+    !layers &&
+    !(physical instanceof Error) &&
+    anchors.some((a) => a.kind === "island" && a.layer === "land")
+  ) {
+    const source = await detailedLand();
+    physical.land = source.features.flatMap(({ geometry: g }) =>
+      g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+    ) as Point[][][];
+  }
   const { issues, features } = validate(
     input,
     places,

@@ -1,0 +1,6 @@
+a1d51ce2cda75ed413bd13d0607fa8e4c72026c49b07c45c674428835256994f  docs/review/boundaries/south-500-lanka.md
+8e10296fb469d139d93e1f8f52ed7a1f3d72e824ddc4525c3b06cf32a0477ebc  docs/review/boundaries/south-ce-lanka.png
+8cb8201325f23cf6310158c3c48a7e85c78237b550125388e8af8b244410163c  docs/review/boundaries/south-500-parts.sha256
+1f25982638d58fc1646cbae05b29bc4d8b2ca1d5b55974248ef62c2f5cea64f5  data-src/lanka-islands.json
+e8b4c399911f28a66f6cd33903ab301dee30586ca14eec6e07aee6c3bd811899  tests/lanka-islands.test.ts
+faac2179b0398cbf8f6dfdb5ea91bef6c651abe821a81ef4ae460b5c00d71b4e  scripts/boundaries/east-ce-check.ts

@@ -17,7 +17,7 @@ export function sliderToYear(position: number) {
   return clampYear(position < 0 ? position : position + 1);
 }
 
-function readYear(raw: string | null) {
+export function readYear(raw: string | null) {
   const year = Number(raw);
   if (raw && /^-?\d+$/.test(raw) && year !== 0 && year === clampYear(year))
     return year;

@@ -1,0 +1,1602 @@
+[
+  {
+    "n": 1,
+    "zone": "east-asia",
+    "year": 1997,
+    "lat": 34.7007,
+    "lng": 134.3521,
+    "country": "Japan"
+  },
+  {
+    "n": 2,
+    "zone": "southeast-asia",
+    "year": 1957,
+    "lat": -2.764,
+    "lng": 100.2156,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 3,
+    "zone": "south-asia",
+    "year": 1964,
+    "lat": 35.4514,
+    "lng": 77.4787,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 4,
+    "zone": "central-north-asia",
+    "year": 2006,
+    "lat": 40.1288,
+    "lng": 70.1523,
+    "country": "Republic of Tajikistan"
+  },
+  {
+    "n": 5,
+    "zone": "west-asia",
+    "year": 1988,
+    "lat": 40.0965,
+    "lng": 43.7558,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 6,
+    "zone": "europe",
+    "year": 1997,
+    "lat": 68.9712,
+    "lng": 15.4005,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 7,
+    "zone": "africa",
+    "year": 2020,
+    "lat": -17.6506,
+    "lng": 24.9415,
+    "country": "Zambia"
+  },
+  {
+    "n": 8,
+    "zone": "north-america-caribbean",
+    "year": 2022,
+    "lat": 43.9286,
+    "lng": -82.7809,
+    "country": "United States of America"
+  },
+  {
+    "n": 9,
+    "zone": "south-america",
+    "year": 1978,
+    "lat": -20.8971,
+    "lng": -62.3611,
+    "country": "Paraguay"
+  },
+  {
+    "n": 10,
+    "zone": "oceania-pacific",
+    "year": 1999,
+    "lat": -46.2463,
+    "lng": 167.3969,
+    "country": "New Zealand"
+  },
+  {
+    "n": 11,
+    "zone": "polar-remote",
+    "year": 2011,
+    "lat": 73.717,
+    "lng": 110.5371,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 12,
+    "zone": "east-asia",
+    "year": 1954,
+    "lat": 42.5612,
+    "lng": 100.2389,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 13,
+    "zone": "southeast-asia",
+    "year": 1967,
+    "lat": -1.0877,
+    "lng": 134.1764,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 14,
+    "zone": "south-asia",
+    "year": 1998,
+    "lat": 23.9874,
+    "lng": 91.391,
+    "country": "People's Republic of Bangladesh"
+  },
+  {
+    "n": 15,
+    "zone": "central-north-asia",
+    "year": 2012,
+    "lat": 69.9172,
+    "lng": 175.0066,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 16,
+    "zone": "west-asia",
+    "year": 1980,
+    "lat": 14.9222,
+    "lng": 42.8875,
+    "country": "Yemen Arab Republic"
+  },
+  {
+    "n": 17,
+    "zone": "europe",
+    "year": 1990,
+    "lat": 36.1918,
+    "lng": -5.5185,
+    "country": "British Empire"
+  },
+  {
+    "n": 18,
+    "zone": "africa",
+    "year": 1957,
+    "lat": 31.6897,
+    "lng": -3.4046,
+    "country": "French Africa"
+  },
+  {
+    "n": 19,
+    "zone": "north-america-caribbean",
+    "year": 2000,
+    "lat": 46.6772,
+    "lng": -91.7602,
+    "country": "United States of America"
+  },
+  {
+    "n": 20,
+    "zone": "south-america",
+    "year": 1965,
+    "lat": -27.3851,
+    "lng": -55.9632,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 21,
+    "zone": "oceania-pacific",
+    "year": 2022,
+    "lat": -38.2942,
+    "lng": 141.1148,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 22,
+    "zone": "polar-remote",
+    "year": 1947,
+    "lat": 80.3224,
+    "lng": -16.3803,
+    "country": "Denmark"
+  },
+  {
+    "n": 23,
+    "zone": "east-asia",
+    "year": 2000,
+    "lat": 36.5984,
+    "lng": 129.4975,
+    "country": "Republic of Korea"
+  },
+  {
+    "n": 24,
+    "zone": "southeast-asia",
+    "year": 1952,
+    "lat": 12.6932,
+    "lng": 98.3768,
+    "country": "Burma"
+  },
+  {
+    "n": 25,
+    "zone": "south-asia",
+    "year": 2002,
+    "lat": 34.5828,
+    "lng": 76.0497,
+    "country": "Republic of India"
+  },
+  {
+    "n": 26,
+    "zone": "central-north-asia",
+    "year": 1948,
+    "lat": 36.6105,
+    "lng": 89.1916,
+    "country": "Tibet"
+  },
+  {
+    "n": 27,
+    "zone": "west-asia",
+    "year": 2019,
+    "lat": 37.9875,
+    "lng": 48.9951,
+    "country": "Islamic Republic of Iran"
+  },
+  {
+    "n": 28,
+    "zone": "europe",
+    "year": 1978,
+    "lat": 65.6262,
+    "lng": 24.6256,
+    "country": "Republic of Finland"
+  },
+  {
+    "n": 29,
+    "zone": "africa",
+    "year": 2020,
+    "lat": 3.5351,
+    "lng": 18.2147,
+    "country": "Republic of the Congo"
+  },
+  {
+    "n": 30,
+    "zone": "north-america-caribbean",
+    "year": 1952,
+    "lat": 20.5776,
+    "lng": -86.9319,
+    "country": "Mexico"
+  },
+  {
+    "n": 31,
+    "zone": "south-america",
+    "year": 1983,
+    "lat": -18.3077,
+    "lng": -70.2261,
+    "country": "Republic of Chile"
+  },
+  {
+    "n": 32,
+    "zone": "oceania-pacific",
+    "year": 2009,
+    "lat": -7.7701,
+    "lng": 144.4522,
+    "country": "Papua New Guinea"
+  },
+  {
+    "n": 33,
+    "zone": "polar-remote",
+    "year": 1963,
+    "lat": 71.2651,
+    "lng": -157.2158,
+    "country": "United States of America"
+  },
+  {
+    "n": 34,
+    "zone": "east-asia",
+    "year": 1991,
+    "lat": 53.1011,
+    "lng": 143.3454,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 35,
+    "zone": "southeast-asia",
+    "year": 1981,
+    "lat": 16.0361,
+    "lng": 108.3483,
+    "country": "Socialist Republic of Vietnam"
+  },
+  {
+    "n": 36,
+    "zone": "south-asia",
+    "year": 1992,
+    "lat": 34.9045,
+    "lng": 76.7903,
+    "country": "Republic of India"
+  },
+  {
+    "n": 37,
+    "zone": "central-north-asia",
+    "year": 1972,
+    "lat": 47.2211,
+    "lng": 85.6784,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 38,
+    "zone": "west-asia",
+    "year": 1973,
+    "lat": 14.0242,
+    "lng": 36.525,
+    "country": "Ethiopia"
+  },
+  {
+    "n": 39,
+    "zone": "europe",
+    "year": 1993,
+    "lat": 48.6633,
+    "lng": -1.7279,
+    "country": "French Fifth Republic"
+  },
+  {
+    "n": 40,
+    "zone": "africa",
+    "year": 1954,
+    "lat": 31.266,
+    "lng": 30.2075,
+    "country": "Republic of Egypt"
+  },
+  {
+    "n": 41,
+    "zone": "north-america-caribbean",
+    "year": 2020,
+    "lat": 41.1555,
+    "lng": -72.2338,
+    "country": "United States of America"
+  },
+  {
+    "n": 42,
+    "zone": "south-america",
+    "year": 1971,
+    "lat": -14.5005,
+    "lng": -69.1907,
+    "country": "Republic of Peru"
+  },
+  {
+    "n": 43,
+    "zone": "oceania-pacific",
+    "year": 1952,
+    "lat": -22.3817,
+    "lng": 150.6815,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 44,
+    "zone": "polar-remote",
+    "year": 1995,
+    "lat": 71.3006,
+    "lng": -117.3127,
+    "country": "Canada"
+  },
+  {
+    "n": 45,
+    "zone": "east-asia",
+    "year": 2016,
+    "lat": 23.1399,
+    "lng": 105.5952,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 46,
+    "zone": "southeast-asia",
+    "year": 1947,
+    "lat": -5.7396,
+    "lng": 105.3299,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 47,
+    "zone": "south-asia",
+    "year": 1995,
+    "lat": 29.5045,
+    "lng": 64.3247,
+    "country": "Afghanistan Mujahideen"
+  },
+  {
+    "n": 48,
+    "zone": "central-north-asia",
+    "year": 1952,
+    "lat": 50.8122,
+    "lng": 92.4182,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 49,
+    "zone": "west-asia",
+    "year": 2024,
+    "lat": 25.979,
+    "lng": 57.1857,
+    "country": "Islamic Republic of Iran"
+  },
+  {
+    "n": 50,
+    "zone": "europe",
+    "year": 1955,
+    "lat": 51.8481,
+    "lng": 6.2784,
+    "country": "Federal Republic of Germany"
+  },
+  {
+    "n": 51,
+    "zone": "africa",
+    "year": 1947,
+    "lat": 13.8503,
+    "lng": 5.544,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 52,
+    "zone": "north-america-caribbean",
+    "year": 1959,
+    "lat": 42.6262,
+    "lng": -87.8506,
+    "country": "United States of America"
+  },
+  {
+    "n": 53,
+    "zone": "south-america",
+    "year": 1953,
+    "lat": -2.3823,
+    "lng": -72.1335,
+    "country": "Republic of Colombia"
+  },
+  {
+    "n": 54,
+    "zone": "oceania-pacific",
+    "year": 2004,
+    "lat": -36.8305,
+    "lng": 174.9141,
+    "country": "New Zealand"
+  },
+  {
+    "n": 55,
+    "zone": "polar-remote",
+    "year": 2019,
+    "lat": 71.226,
+    "lng": -122.1389,
+    "country": "Canada"
+  },
+  {
+    "n": 56,
+    "zone": "east-asia",
+    "year": 2020,
+    "lat": 42.3987,
+    "lng": 129.4314,
+    "country": "Democratic People's Republic of Korea"
+  },
+  {
+    "n": 57,
+    "zone": "southeast-asia",
+    "year": 1982,
+    "lat": -0.827,
+    "lng": 130.899,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 58,
+    "zone": "south-asia",
+    "year": 1978,
+    "lat": 26.7401,
+    "lng": 85.5048,
+    "country": "Republic of India"
+  },
+  {
+    "n": 59,
+    "zone": "central-north-asia",
+    "year": 1950,
+    "lat": 44.9734,
+    "lng": 54.0517,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 60,
+    "zone": "west-asia",
+    "year": 2014,
+    "lat": 20.472,
+    "lng": 58.9477,
+    "country": "Sultanate of Oman"
+  },
+  {
+    "n": 61,
+    "zone": "europe",
+    "year": 1963,
+    "lat": 59.982,
+    "lng": 22.5987,
+    "country": "Republic of Finland"
+  },
+  {
+    "n": 62,
+    "zone": "africa",
+    "year": 1955,
+    "lat": -6.0145,
+    "lng": 12.4776,
+    "country": "Estado Novo"
+  },
+  {
+    "n": 63,
+    "zone": "north-america-caribbean",
+    "year": 1979,
+    "lat": 31.7861,
+    "lng": -107.3138,
+    "country": "Mexico"
+  },
+  {
+    "n": 64,
+    "zone": "south-america",
+    "year": 1990,
+    "lat": -7.5575,
+    "lng": -34.8002,
+    "country": "Republic of Brazil"
+  },
+  {
+    "n": 65,
+    "zone": "oceania-pacific",
+    "year": 1977,
+    "lat": -3.4752,
+    "lng": 151.833,
+    "country": "Papua New Guinea"
+  },
+  {
+    "n": 66,
+    "zone": "polar-remote",
+    "year": 1983,
+    "lat": 74.1356,
+    "lng": -98.6126,
+    "country": "Canada"
+  },
+  {
+    "n": 67,
+    "zone": "east-asia",
+    "year": 2022,
+    "lat": 42.5612,
+    "lng": 100.2389,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 68,
+    "zone": "southeast-asia",
+    "year": 1985,
+    "lat": -8.5643,
+    "lng": 123.1556,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 69,
+    "zone": "south-asia",
+    "year": 2005,
+    "lat": 11.5555,
+    "lng": 75.4789,
+    "country": "Republic of India"
+  },
+  {
+    "n": 70,
+    "zone": "central-north-asia",
+    "year": 1971,
+    "lat": 69.8325,
+    "lng": 72.6911,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 71,
+    "zone": "west-asia",
+    "year": 1980,
+    "lat": 13.3152,
+    "lng": 43.2163,
+    "country": "Yemen Arab Republic"
+  },
+  {
+    "n": 72,
+    "zone": "europe",
+    "year": 1963,
+    "lat": 54.3756,
+    "lng": 21.7194,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 73,
+    "zone": "africa",
+    "year": 1956,
+    "lat": 9.3181,
+    "lng": 3.1551,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 74,
+    "zone": "north-america-caribbean",
+    "year": 2002,
+    "lat": 58.5977,
+    "lng": -78.5646,
+    "country": "Canada"
+  },
+  {
+    "n": 75,
+    "zone": "south-america",
+    "year": 2002,
+    "lat": -46.0939,
+    "lng": -67.5825,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 76,
+    "zone": "oceania-pacific",
+    "year": 1960,
+    "lat": -5.3941,
+    "lng": 147.2701,
+    "country": "Territory of Papua and New Guinea"
+  },
+  {
+    "n": 77,
+    "zone": "polar-remote",
+    "year": 1994,
+    "lat": 73.3342,
+    "lng": -55.4776,
+    "country": "Denmark"
+  },
+  {
+    "n": 78,
+    "zone": "east-asia",
+    "year": 2005,
+    "lat": 21.6613,
+    "lng": 102.8875,
+    "country": "Socialist Republic of Vietnam"
+  },
+  {
+    "n": 79,
+    "zone": "southeast-asia",
+    "year": 2008,
+    "lat": 8.9645,
+    "lng": 105.4949,
+    "country": "Socialist Republic of Vietnam"
+  },
+  {
+    "n": 80,
+    "zone": "south-asia",
+    "year": 1973,
+    "lat": 23.1077,
+    "lng": 91.5084,
+    "country": "People's Republic of Bangladesh"
+  },
+  {
+    "n": 81,
+    "zone": "central-north-asia",
+    "year": 1997,
+    "lat": 46.4063,
+    "lng": 53.0662,
+    "country": "Kazakhstan"
+  },
+  {
+    "n": 82,
+    "zone": "west-asia",
+    "year": 1981,
+    "lat": 33.739,
+    "lng": 39.555,
+    "country": "Syrian Arab Republic"
+  },
+  {
+    "n": 83,
+    "zone": "europe",
+    "year": 1986,
+    "lat": 62.3533,
+    "lng": 21.1629,
+    "country": "Republic of Finland"
+  },
+  {
+    "n": 84,
+    "zone": "africa",
+    "year": 2024,
+    "lat": 4.1002,
+    "lng": 37.3322,
+    "country": "Republic of Kenya"
+  },
+  {
+    "n": 85,
+    "zone": "north-america-caribbean",
+    "year": 1994,
+    "lat": 9.9288,
+    "lng": -82.9239,
+    "country": "Republic of Costa Rica"
+  },
+  {
+    "n": 86,
+    "zone": "south-america",
+    "year": 1951,
+    "lat": -39.0691,
+    "lng": -61.4989,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 87,
+    "zone": "oceania-pacific",
+    "year": 1981,
+    "lat": 6.7787,
+    "lng": 158.2879,
+    "country": "United States of America"
+  },
+  {
+    "n": 88,
+    "zone": "polar-remote",
+    "year": 2001,
+    "lat": 80.3014,
+    "lng": 50.1127,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 89,
+    "zone": "east-asia",
+    "year": 1962,
+    "lat": 37.545,
+    "lng": 121.8252,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 90,
+    "zone": "southeast-asia",
+    "year": 1977,
+    "lat": 11.4013,
+    "lng": 119.5067,
+    "country": "Republic of the Philippines"
+  },
+  {
+    "n": 91,
+    "zone": "south-asia",
+    "year": 2006,
+    "lat": 31.3914,
+    "lng": 79.1193,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 92,
+    "zone": "central-north-asia",
+    "year": 1998,
+    "lat": 54.8851,
+    "lng": 67.3494,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 93,
+    "zone": "west-asia",
+    "year": 1993,
+    "lat": 32.7181,
+    "lng": 46.8139,
+    "country": "Islamic Republic of Iran"
+  },
+  {
+    "n": 94,
+    "zone": "europe",
+    "year": 2004,
+    "lat": 47.6598,
+    "lng": 9.0321,
+    "country": "Federated Republic of Germany"
+  },
+  {
+    "n": 95,
+    "zone": "africa",
+    "year": 2014,
+    "lat": -25.6778,
+    "lng": 24.1222,
+    "country": "Republic of Botswana"
+  },
+  {
+    "n": 96,
+    "zone": "north-america-caribbean",
+    "year": 1997,
+    "lat": 58.6598,
+    "lng": -153.4864,
+    "country": "United States of America"
+  },
+  {
+    "n": 97,
+    "zone": "south-america",
+    "year": 1946,
+    "lat": -2.318,
+    "lng": -71.5497,
+    "country": "Republic of Colombia"
+  },
+  {
+    "n": 98,
+    "zone": "oceania-pacific",
+    "year": 1953,
+    "lat": 20.922,
+    "lng": -156.0353,
+    "country": "United States of America"
+  },
+  {
+    "n": 99,
+    "zone": "polar-remote",
+    "year": 1981,
+    "lat": 78.7305,
+    "lng": 26.9877,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 100,
+    "zone": "east-asia",
+    "year": 1961,
+    "lat": 42.045,
+    "lng": 128.8186,
+    "country": "Democratic People's Republic of Korea"
+  },
+  {
+    "n": 101,
+    "zone": "southeast-asia",
+    "year": 2009,
+    "lat": 8.5466,
+    "lng": 123.097,
+    "country": "Republic of the Philippines"
+  },
+  {
+    "n": 102,
+    "zone": "south-asia",
+    "year": 1956,
+    "lat": 35.9986,
+    "lng": 63.7174,
+    "country": "Kingdom of Afghanistan"
+  },
+  {
+    "n": 103,
+    "zone": "central-north-asia",
+    "year": 1993,
+    "lat": 54.6812,
+    "lng": 109.6268,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 104,
+    "zone": "west-asia",
+    "year": 1988,
+    "lat": 37.3193,
+    "lng": 43.0878,
+    "country": "Iraqi Republic"
+  },
+  {
+    "n": 105,
+    "zone": "europe",
+    "year": 1951,
+    "lat": 65.0155,
+    "lng": -13.5753,
+    "country": "Republic of Iceland"
+  },
+  {
+    "n": 106,
+    "zone": "africa",
+    "year": 1996,
+    "lat": 6.3287,
+    "lng": 2.7725,
+    "country": "Federal Republic of Nigeria"
+  },
+  {
+    "n": 107,
+    "zone": "north-america-caribbean",
+    "year": 2018,
+    "lat": 32.236,
+    "lng": -80.6548,
+    "country": "United States of America"
+  },
+  {
+    "n": 108,
+    "zone": "south-america",
+    "year": 1970,
+    "lat": -7.3449,
+    "lng": -73.8106,
+    "country": "Republic of Peru"
+  },
+  {
+    "n": 109,
+    "zone": "oceania-pacific",
+    "year": 1989,
+    "lat": -14.2755,
+    "lng": 129.2245,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 110,
+    "zone": "polar-remote",
+    "year": 2009,
+    "lat": 70.1787,
+    "lng": -145.7512,
+    "country": "United States of America"
+  },
+  {
+    "n": 111,
+    "zone": "east-asia",
+    "year": 2010,
+    "lat": 45.7265,
+    "lng": 133.4452,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 112,
+    "zone": "southeast-asia",
+    "year": 1990,
+    "lat": 12.1146,
+    "lng": 106.9256,
+    "country": "People's Republic of Kampuchea"
+  },
+  {
+    "n": 113,
+    "zone": "south-asia",
+    "year": 2016,
+    "lat": 7.4296,
+    "lng": 81.8989,
+    "country": "Sri Lanka"
+  },
+  {
+    "n": 114,
+    "zone": "central-north-asia",
+    "year": 2008,
+    "lat": 50.8455,
+    "lng": 82.5688,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 115,
+    "zone": "west-asia",
+    "year": 2013,
+    "lat": 36.7671,
+    "lng": 27.1192,
+    "country": "Third Hellenic Republic"
+  },
+  {
+    "n": 116,
+    "zone": "europe",
+    "year": 1957,
+    "lat": 58.0286,
+    "lng": 6.8072,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 117,
+    "zone": "africa",
+    "year": 1964,
+    "lat": 4.3019,
+    "lng": 42.8189,
+    "country": "Ethiopia"
+  },
+  {
+    "n": 118,
+    "zone": "north-america-caribbean",
+    "year": 1979,
+    "lat": 37.7053,
+    "lng": -75.4717,
+    "country": "United States of America"
+  },
+  {
+    "n": 119,
+    "zone": "south-america",
+    "year": 1956,
+    "lat": -32.6289,
+    "lng": -70.2722,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 120,
+    "zone": "oceania-pacific",
+    "year": 1987,
+    "lat": -3.0822,
+    "lng": 142.3661,
+    "country": "Papua New Guinea"
+  },
+  {
+    "n": 121,
+    "zone": "polar-remote",
+    "year": 2009,
+    "lat": 76.3331,
+    "lng": -79.1189,
+    "country": "Canada"
+  },
+  {
+    "n": 122,
+    "zone": "east-asia",
+    "year": 2004,
+    "lat": 42.2687,
+    "lng": 139.7752,
+    "country": "Japan"
+  },
+  {
+    "n": 123,
+    "zone": "southeast-asia",
+    "year": 1980,
+    "lat": 4.2715,
+    "lng": 114.2535,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 124,
+    "zone": "south-asia",
+    "year": 2021,
+    "lat": 27.3061,
+    "lng": 98.7417,
+    "country": "Union of Myanmar"
+  },
+  {
+    "n": 125,
+    "zone": "central-north-asia",
+    "year": 1956,
+    "lat": 53.7661,
+    "lng": 155.8171,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 126,
+    "zone": "west-asia",
+    "year": 2014,
+    "lat": 35.3549,
+    "lng": 46.1038,
+    "country": "Islamic Republic of Iran"
+  },
+  {
+    "n": 127,
+    "zone": "europe",
+    "year": 1956,
+    "lat": 67.8949,
+    "lng": 16.8897,
+    "country": "Kingdom of Sweden"
+  },
+  {
+    "n": 128,
+    "zone": "africa",
+    "year": 2015,
+    "lat": 32.8788,
+    "lng": -16.9408,
+    "country": "Portugal"
+  },
+  {
+    "n": 129,
+    "zone": "north-america-caribbean",
+    "year": 1996,
+    "lat": 50.2507,
+    "lng": -62.6532,
+    "country": "Canada"
+  },
+  {
+    "n": 130,
+    "zone": "south-america",
+    "year": 1989,
+    "lat": -42.9588,
+    "lng": -64.1636,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 131,
+    "zone": "oceania-pacific",
+    "year": 1999,
+    "lat": -7.6579,
+    "lng": 144.5595,
+    "country": "Papua New Guinea"
+  },
+  {
+    "n": 132,
+    "zone": "polar-remote",
+    "year": 2006,
+    "lat": 70.358,
+    "lng": -113.6019,
+    "country": "Canada"
+  },
+  {
+    "n": 133,
+    "zone": "east-asia",
+    "year": 2017,
+    "lat": 53.4958,
+    "lng": 142.4158,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 134,
+    "zone": "southeast-asia",
+    "year": 1961,
+    "lat": 15.6516,
+    "lng": 105.6545,
+    "country": "Kingdom of Thailand"
+  },
+  {
+    "n": 135,
+    "zone": "south-asia",
+    "year": 2017,
+    "lat": 27.4152,
+    "lng": 83.7547,
+    "country": "Republic of India"
+  },
+  {
+    "n": 136,
+    "zone": "central-north-asia",
+    "year": 1973,
+    "lat": 51.8951,
+    "lng": 98.7498,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 137,
+    "zone": "west-asia",
+    "year": 2005,
+    "lat": 36.5783,
+    "lng": 41.7013,
+    "country": "Syrian Arab Republic"
+  },
+  {
+    "n": 138,
+    "zone": "europe",
+    "year": 2005,
+    "lat": 44.1574,
+    "lng": 28.6735,
+    "country": "Romania"
+  },
+  {
+    "n": 139,
+    "zone": "africa",
+    "year": 2010,
+    "lat": 3.6807,
+    "lng": 37.9173,
+    "country": "Republic of Kenya"
+  },
+  {
+    "n": 140,
+    "zone": "north-america-caribbean",
+    "year": 2008,
+    "lat": 59.4345,
+    "lng": -162.0727,
+    "country": "United States of America"
+  },
+  {
+    "n": 141,
+    "zone": "south-america",
+    "year": 1976,
+    "lat": 2.0112,
+    "lng": -50.337,
+    "country": "Federated Republic of Brazil"
+  },
+  {
+    "n": 142,
+    "zone": "oceania-pacific",
+    "year": 1993,
+    "lat": -20.9614,
+    "lng": 115.9302,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 143,
+    "zone": "polar-remote",
+    "year": 2017,
+    "lat": 77.6132,
+    "lng": -85.1364,
+    "country": "Canada"
+  },
+  {
+    "n": 144,
+    "zone": "east-asia",
+    "year": 1986,
+    "lat": 42.6078,
+    "lng": 130.5433,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 145,
+    "zone": "southeast-asia",
+    "year": 2000,
+    "lat": 7.2378,
+    "lng": 116.9437,
+    "country": "Malaysia"
+  },
+  {
+    "n": 146,
+    "zone": "south-asia",
+    "year": 1987,
+    "lat": 7.1644,
+    "lng": 79.7506,
+    "country": "Sri Lanka"
+  },
+  {
+    "n": 147,
+    "zone": "central-north-asia",
+    "year": 1970,
+    "lat": 37.7385,
+    "lng": 70.2139,
+    "country": "Kingdom of Afghanistan"
+  },
+  {
+    "n": 148,
+    "zone": "west-asia",
+    "year": 1970,
+    "lat": 36.7285,
+    "lng": 35.6555,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 149,
+    "zone": "europe",
+    "year": 1976,
+    "lat": 48.2131,
+    "lng": -4.5849,
+    "country": "French Fifth Republic"
+  },
+  {
+    "n": 150,
+    "zone": "africa",
+    "year": 2011,
+    "lat": 19.0255,
+    "lng": -5.7918,
+    "country": "Republic of Mali"
+  },
+  {
+    "n": 151,
+    "zone": "north-america-caribbean",
+    "year": 1988,
+    "lat": 25.0339,
+    "lng": -76.1506,
+    "country": "Commonwealth of The Bahamas"
+  },
+  {
+    "n": 152,
+    "zone": "south-america",
+    "year": 1964,
+    "lat": 2.5894,
+    "lng": -54.3957,
+    "country": "Netherlands Antilles"
+  },
+  {
+    "n": 153,
+    "zone": "oceania-pacific",
+    "year": 2021,
+    "lat": 23.2041,
+    "lng": -162.2057,
+    "country": "United States of America"
+  },
+  {
+    "n": 154,
+    "zone": "polar-remote",
+    "year": 2016,
+    "lat": 71.412,
+    "lng": -98.1651,
+    "country": "Canada"
+  },
+  {
+    "n": 155,
+    "zone": "east-asia",
+    "year": 1996,
+    "lat": 44.1898,
+    "lng": 145.7354,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 156,
+    "zone": "southeast-asia",
+    "year": 2014,
+    "lat": 2.6383,
+    "lng": 128.5779,
+    "country": "Republic of Indonesia"
+  },
+  {
+    "n": 157,
+    "zone": "south-asia",
+    "year": 1965,
+    "lat": 26.9652,
+    "lng": 63.3048,
+    "country": "Islamic Republic of Pakistan"
+  },
+  {
+    "n": 158,
+    "zone": "central-north-asia",
+    "year": 2009,
+    "lat": 52.3512,
+    "lng": 156.2473,
+    "country": "Russian Federation"
+  },
+  {
+    "n": 159,
+    "zone": "west-asia",
+    "year": 1980,
+    "lat": 34.1004,
+    "lng": 40.3126,
+    "country": "Iraqi Republic"
+  },
+  {
+    "n": 160,
+    "zone": "europe",
+    "year": 1953,
+    "lat": 43.2168,
+    "lng": 22.8894,
+    "country": "People's Republic of Bulgaria"
+  },
+  {
+    "n": 161,
+    "zone": "africa",
+    "year": 1986,
+    "lat": 8.7073,
+    "lng": -7.8027,
+    "country": "Republic of Côte d'Ivoire"
+  },
+  {
+    "n": 162,
+    "zone": "north-america-caribbean",
+    "year": 2020,
+    "lat": 60.1004,
+    "lng": -147.7392,
+    "country": "United States of America"
+  },
+  {
+    "n": 163,
+    "zone": "south-america",
+    "year": 1959,
+    "lat": -28.3609,
+    "lng": -55.9135,
+    "country": "Brazilian Republic"
+  },
+  {
+    "n": 164,
+    "zone": "oceania-pacific",
+    "year": 1992,
+    "lat": -34.0049,
+    "lng": 122.5868,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 165,
+    "zone": "polar-remote",
+    "year": 1956,
+    "lat": 81.2201,
+    "lng": 56.2826,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 166,
+    "zone": "east-asia",
+    "year": 2005,
+    "lat": 35.6583,
+    "lng": 135.8332,
+    "country": "Japan"
+  },
+  {
+    "n": 167,
+    "zone": "southeast-asia",
+    "year": 1949,
+    "lat": 11.6924,
+    "lng": 120.0329,
+    "country": "Republic of the Philippines"
+  },
+  {
+    "n": 168,
+    "zone": "south-asia",
+    "year": 1975,
+    "lat": 27.4152,
+    "lng": 83.7547,
+    "country": "Kingdom of Nepal"
+  },
+  {
+    "n": 169,
+    "zone": "central-north-asia",
+    "year": 1954,
+    "lat": 40.72,
+    "lng": 54.0123,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 170,
+    "zone": "west-asia",
+    "year": 2000,
+    "lat": 40.5049,
+    "lng": 26.58,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 171,
+    "zone": "europe",
+    "year": 1975,
+    "lat": 44.1565,
+    "lng": 9.5911,
+    "country": "Republic of Italy"
+  },
+  {
+    "n": 172,
+    "zone": "africa",
+    "year": 1964,
+    "lat": -24.3043,
+    "lng": 19.8716,
+    "country": "East Africa Protectorate"
+  },
+  {
+    "n": 173,
+    "zone": "north-america-caribbean",
+    "year": 2001,
+    "lat": 49.093,
+    "lng": -125.8667,
+    "country": "Canada"
+  },
+  {
+    "n": 174,
+    "zone": "south-america",
+    "year": 1979,
+    "lat": -25.7509,
+    "lng": -57.8327,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 175,
+    "zone": "oceania-pacific",
+    "year": 1997,
+    "lat": -38.3768,
+    "lng": 144.4773,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 176,
+    "zone": "polar-remote",
+    "year": 1980,
+    "lat": 73.32,
+    "lng": -101.2838,
+    "country": "Canada"
+  },
+  {
+    "n": 177,
+    "zone": "east-asia",
+    "year": 2024,
+    "lat": 42.4312,
+    "lng": 108.5732,
+    "country": "Mongolia"
+  },
+  {
+    "n": 178,
+    "zone": "southeast-asia",
+    "year": 1982,
+    "lat": 17.6433,
+    "lng": 105.9074,
+    "country": "Socialist Republic of Vietnam"
+  },
+  {
+    "n": 179,
+    "zone": "south-asia",
+    "year": 1972,
+    "lat": 27.7965,
+    "lng": 92.1231,
+    "country": "Republic of India"
+  },
+  {
+    "n": 180,
+    "zone": "central-north-asia",
+    "year": 1963,
+    "lat": 59.9766,
+    "lng": 164.3177,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 181,
+    "zone": "west-asia",
+    "year": 1994,
+    "lat": 36.2562,
+    "lng": 28.1947,
+    "country": "Third Hellenic Republic"
+  },
+  {
+    "n": 182,
+    "zone": "europe",
+    "year": 1981,
+    "lat": 63.5379,
+    "lng": 9.2365,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 183,
+    "zone": "africa",
+    "year": 1987,
+    "lat": -1.643,
+    "lng": 35.1043,
+    "country": "Tanzania"
+  },
+  {
+    "n": 184,
+    "zone": "north-america-caribbean",
+    "year": 1957,
+    "lat": 62.862,
+    "lng": -67.1315,
+    "country": "Canada"
+  },
+  {
+    "n": 185,
+    "zone": "south-america",
+    "year": 1946,
+    "lat": 7.5344,
+    "lng": -81.0681,
+    "country": "Republic of Panama"
+  },
+  {
+    "n": 186,
+    "zone": "oceania-pacific",
+    "year": 2024,
+    "lat": -8.6825,
+    "lng": 160.5229,
+    "country": "Solomon Islands"
+  },
+  {
+    "n": 187,
+    "zone": "polar-remote",
+    "year": 2011,
+    "lat": 70.5069,
+    "lng": -116.389,
+    "country": "Canada"
+  },
+  {
+    "n": 188,
+    "zone": "east-asia",
+    "year": 2012,
+    "lat": 42.5533,
+    "lng": 109.7773,
+    "country": "Mongolia"
+  },
+  {
+    "n": 189,
+    "zone": "southeast-asia",
+    "year": 1991,
+    "lat": 7.4316,
+    "lng": 93.6783,
+    "country": "Republic of India"
+  },
+  {
+    "n": 190,
+    "zone": "south-asia",
+    "year": 2018,
+    "lat": 26.0972,
+    "lng": 95.1344,
+    "country": "Republic of India"
+  },
+  {
+    "n": 191,
+    "zone": "central-north-asia",
+    "year": 1964,
+    "lat": 36.9971,
+    "lng": 68.0319,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 192,
+    "zone": "west-asia",
+    "year": 1951,
+    "lat": 39.8493,
+    "lng": 44.6075,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 193,
+    "zone": "europe",
+    "year": 1977,
+    "lat": 45.0209,
+    "lng": 14.4647,
+    "country": "Socialist Federal Republic of Yugoslavia"
+  },
+  {
+    "n": 194,
+    "zone": "africa",
+    "year": 1954,
+    "lat": -4.6323,
+    "lng": 11.5998,
+    "country": "French Africa"
+  },
+  {
+    "n": 195,
+    "zone": "north-america-caribbean",
+    "year": 1952,
+    "lat": 60.0654,
+    "lng": -164.4656,
+    "country": "United States of America"
+  },
+  {
+    "n": 196,
+    "zone": "south-america",
+    "year": 1949,
+    "lat": -22.215,
+    "lng": -68.0763,
+    "country": "Republic of Chile"
+  },
+  {
+    "n": 197,
+    "zone": "oceania-pacific",
+    "year": 2000,
+    "lat": 22.272,
+    "lng": -159.4481,
+    "country": "United States of America"
+  },
+  {
+    "n": 198,
+    "zone": "polar-remote",
+    "year": 2017,
+    "lat": 70.1699,
+    "lng": 18.9508,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 199,
+    "zone": "east-asia",
+    "year": 1968,
+    "lat": 36.9177,
+    "lng": 121.9677,
+    "country": "People's Republic of China"
+  },
+  {
+    "n": 200,
+    "zone": "southeast-asia",
+    "year": 1949,
+    "lat": -0.8302,
+    "lng": 121.4711,
+    "country": "Dutch East Indies"
+  }
+]

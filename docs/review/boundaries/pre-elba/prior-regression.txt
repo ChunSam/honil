@@ -1,0 +1,190 @@
+import pinned from "../../data-src/roman-islands.json" with { type: "json" };
+const outside: number[][] = [];
+// Project each main island into the square 50-degree camera. Allow ten
+// pixels around the bounds for stroke width and JPEG block neighbours.
+function compare(a: Buffer, b: Buffer, v: number, [y, x, h]: number[]) {
+  if (hash(a) === hash(b)) return 0;
+  const old = jpeg.decode(a),
+    next = jpeg.decode(b);
+  for (const image of [old, next])
+    assert(image.width === 384 && image.height === 384);
+  const c = Math.PI / 180;
+  const boxes = pinned.rules
+    .filter((r) => v >= 70 || r.index !== 3913)
+    .map((r) => {
+      const pixels = r.ring.map(([lon, lat]) => {
+        const t = (lon - x) * c,
+          u = lat * c,
+          w = y * c;
+        const scale =
+          192 /
+          Math.tan(25 * c) /
+          (1 +
+            h -
+            Math.sin(u) * Math.sin(w) -
+            Math.cos(u) * Math.cos(w) * Math.cos(t));
+        return [
+          192 + scale * Math.cos(u) * Math.sin(t),
+          192 -
+            scale *
+              (Math.cos(w) * Math.sin(u) -
+                Math.sin(w) * Math.cos(u) * Math.cos(t)),
+        ];
+      });
+      return [0, 1].map((i) => {
+        const values = pixels.map((p) => p[i]);
+        return [
+          Math.floor(Math.min(...values)) - 10,
+          Math.ceil(Math.max(...values)) + 10,
+        ];
+      });
+    });
+  let delta = 0;
+  for (let i = 0; i < old.data.length; i += 4) {
+    if (
+      Math.max(
+        ...[0, 1, 2].map((k) => Math.abs(old.data[i + k] - next.data[i + k])),
+      ) <= 40
+    )
+      continue;
+    const px = (i / 4) % 384,
+      py = Math.floor(i / 1536);
+    if (
+      !boxes.some(([[l, r], [t, b]]) => px >= l && px < r && py >= t && py < b)
+    )
+      outside.push([v, x, y, h, px, py]);
+    delta++;
+  }
+  return delta;
+}
+import { strict as assert } from "node:assert";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import jpeg from "jpeg-js";
+import { get, hash, docs, root } from "./regional-views.ts";
+import { difference } from "./verify-views.ts";
+const out = root + "roman-regression/screens/";
+mkdirSync(out, { recursive: true });
+const plans = get(root + "0-west-asia/screens/index.json").map(
+  ({
+    v,
+    start,
+    end,
+    choices,
+    file,
+  }: {
+    v: number;
+    start: number;
+    end: number;
+    choices: string[];
+    file: string;
+  }) => ({
+    v,
+    start,
+    end,
+    choices,
+    file,
+    changed: true,
+    roman: true,
+    frames: [] as number[][],
+  }),
+);
+const check = process.argv.includes("--check");
+const results = [];
+const index = check ? hash(readFileSync(out + "index.json")) : "";
+for (const region of [
+  "",
+  "0-southeast-asia",
+  "0-south-asia",
+  "0-central-north-asia",
+  "0-west-asia",
+]) {
+  const base = root + (region ? region + "/" : "") + "screens/";
+  const report = get(docs + (region ? region + "-" : "") + "views.json");
+  const ledger = get(base + "ledger.json", report.ledger);
+  const rows = [];
+  for (const { v, frames } of get(base + "index.json", report.index)) {
+    if (v < 64) continue;
+    for (const [i, f] of frames.entries()) {
+      const [y, x, h] = f,
+        c = Math.PI / 180;
+      if (
+        ![
+          [40, 9],
+          [42, 9],
+          [37.5, 14],
+        ].some(([lat, lon]) => {
+          const d = Math.max(
+            0,
+            Math.acos(
+              Math.sin(y * c) * Math.sin(lat * c) +
+                Math.cos(y * c) * Math.cos(lat * c) * Math.cos((x - lon) * c),
+            ) -
+              3 * c,
+          );
+          return (
+            d < Math.acos(1 / (1 + h)) + 0.02 &&
+            Math.sin(d) < (1 + h - Math.cos(d)) * 0.69 + 0.005
+          );
+        })
+      )
+        continue;
+      if (h >= 0.55 && h <= 0.65)
+        plans[v].frames.push(
+          frames
+            .slice(0, i)
+            .reverse()
+            .find((f: number[]) => f[2] < 0.55 || f[2] > 0.65),
+        );
+      const j = plans[v].frames.push(f) - 1;
+      if (!check) {
+        rows.push([v, i, j]);
+        continue;
+      }
+      const source = readFileSync(
+        base +
+          (region ? report.index : "stable") +
+          "/" +
+          v +
+          "-new-" +
+          i +
+          ".jpg",
+      );
+      assert.equal(
+        hash(source),
+        ledger.find(([s, k]: number[]) => s === v && k === i)[region ? 2 : 3],
+      );
+      const prior = readFileSync(out + index + "/" + v + "-old-" + j + ".jpg");
+      const updated = readFileSync(
+        out + index + "/" + v + "-new-" + j + ".jpg",
+      );
+      const delta = compare(prior, updated, v, f);
+      if (hash(prior) !== hash(source))
+        assert.equal(
+          difference(jpeg.decode(source).data, jpeg.decode(prior).data),
+          0,
+        );
+      rows.push([v, i, j, delta, hash(updated), hash(prior)]);
+    }
+  }
+  results.push({ region, rows });
+  console.log(region, rows.length, rows.filter((a) => a[3]).length);
+}
+const data = JSON.stringify(
+  plans.filter((p: { frames: number[][] }) => p.frames.length),
+);
+if (check) {
+  assert.equal(hash(data), index);
+  assert.deepEqual(
+    results.map((r) => r.rows.length),
+    [0, 0, 84, 42, 1883],
+  );
+  writeFileSync(
+    out + "report.json",
+    JSON.stringify({ index, results, outside }),
+  );
+  assert.equal(
+    outside.length,
+    0,
+    "Out-of-bounds pixels require separate review",
+  );
+} else writeFileSync(out + "index.json", data);

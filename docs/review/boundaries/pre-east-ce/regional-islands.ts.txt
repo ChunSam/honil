@@ -1,0 +1,257 @@
+import { batchArgs } from "./batch-args.ts";
+import clip from "polygon-clipping";
+import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { format } from "prettier";
+import type { Polygon } from "polygon-clipping";
+import { area, bounds, overlaps, intersect } from "../remaining/measure.ts";
+import { assertTheory, overlapArea } from "./islands.ts";
+import { toPolities } from "../../src/data/loader.ts";
+import { mergeYear, runtimeOverlays } from "../../src/data/merge.ts";
+import { displayBorders } from "../../src/globe/border-display.ts";
+import { isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+import { region } from "./batches.ts";
+import type { MultiPolygon } from "polygon-clipping";
+export function physicalIslands(windows: [string, number[]][]) {
+  return new Set(
+    windows.filter(([key]) => !key.includes(",")).map(([key]) => Number(key)),
+  );
+}
+export function remoteOwner(parts: MultiPolygon) {
+  const owners = new Set(parts.flat(2).map((p) => region(p, p)));
+  assert.deepEqual([...owners], [2]);
+  return 2;
+}
+export function classify(
+  p: number,
+  dates: number[],
+  filled: number,
+  land: number,
+  ids: string[],
+) {
+  assert(land > 0 && filled >= 0 && filled <= land + 0.001);
+  if (!filled) {
+    assert.equal(ids.length, 0);
+    return "empty";
+  }
+  assert(ids.length);
+  if (p === 3891) {
+    assert.deepEqual(ids, ["Q7209"]);
+    assert(dates[1] < -46 || dates[0] >= -46);
+    return dates[0] < -46 ? "H1" : "H2";
+  }
+  return filled < land - 1e-6 ? "partial" : "full-unverified";
+}
+const read = (s: string) => readFileSync(s, "utf8"),
+  hash = (s: string) => createHash("sha256").update(s).digest("hex");
+const { name } = batchArgs(process.argv),
+  root = "coverage/boundaries/",
+  dir = root + name + "/",
+  docs = "docs/review/boundaries/";
+if (import.meta.main) {
+  const forward = JSON.parse(read(docs + name + ".json")),
+    previous = JSON.parse(read(docs + name + "-frontiers.json"));
+  const get = (file: string, digest: string) => {
+    const input = read(dir + file + ".json");
+    assert.equal(hash(input), digest);
+    return JSON.parse(input);
+  };
+  const catalog = get("catalog", forward.catalog);
+  const states = get("states", previous.input);
+  const inventory = read(root + "inventory.jsonl");
+  assert.equal(
+    hash(inventory),
+    JSON.parse(read(docs + "inventory.json")).inventory,
+  );
+  const raw = read("data-raw/cliopatria/cliopatria.geojson");
+  assert.equal(hash(raw), JSON.parse(read(docs + "inventory.json")).source);
+  const source = JSON.parse(raw).features;
+  const transfers = [];
+  const inv = inventory
+    .trim()
+    .split("\n")
+    .map((s) => JSON.parse(s));
+  const atlas = JSON.parse(read("public/data/base/coast.json"));
+  const overlays = runtimeOverlays(
+    JSON.parse(read("public/data/overlay/east-asia.geojson")).features,
+    false,
+  );
+  const physical = physicalIslands(catalog.windows);
+  assert.deepEqual(
+    physical,
+    new Set(
+      catalog.edges
+        .map(([p]: number[]) => p)
+        .filter(
+          (p: number) =>
+            p !==
+            (forward.expected.zone === "north-america-caribbean" ||
+            forward.expected.zone === "south-america"
+              ? 1
+              : 4),
+        ),
+    ),
+  );
+  const records = [],
+    parts = [],
+    conflicts = [],
+    switches = [],
+    suppressed = [];
+  let pairs = 0;
+  const status: Record<string, number> = {};
+  const touched = new Set<number>();
+  const observations = forward.observations.map(
+    ({ digest }: { digest: string }, i: number) => get(String(i), digest),
+  );
+  for (const { v, rows, dates, observation } of states) {
+    const state = inv[v];
+    const data = observations[observation];
+    const seen = new Set<number>();
+    for (const [index, [key]] of catalog.windows.entries()) {
+      if (key.includes(",")) continue;
+      const p = +key;
+      assert(physical.has(p) && !seen.has(p));
+      seen.add(p);
+      const { filled, land, ids } = data.results[index];
+      const code = classify(p, dates, filled, land, ids);
+      if (filled) touched.add(p);
+      status[code] = (status[code] ?? 0) + 1;
+      records.push([v, p, code, ids, filled, land]);
+    }
+    assert.deepEqual(seen, physical);
+    for (const [row, id, refs, targets, members] of state.inputs)
+      if (forward.byId[id] && !refs.length) {
+        assert(targets.length || members.length);
+        suppressed.push([v, row, id, targets, members]);
+      }
+    if (!rows.length) continue;
+    const base = toPolities(JSON.parse(read("public/data/base/" + state.file)));
+    const render = (choices: string[]) =>
+      shoreFit(
+        displayBorders(mergeYear(base, overlays, dates[0], new Set(choices))),
+        (x, y) => isLand(atlas, x, y),
+      );
+    const fills = render(state.choices);
+    const ids = fills.map((f) => f.properties.id);
+    assert.deepEqual(
+      ids,
+      state.output.map((r: string[]) => r[0]),
+    );
+    assertTheory(state.choices, ids);
+    const active = new Set<number>(rows.map(([i]: number[]) => i));
+    const all = fills.flatMap(({ geometry: g }, i) =>
+      (
+        (g.type === "Polygon" ? [g.coordinates] : g.coordinates) as Polygon[]
+      ).map((poly, j) => ({ i, j, poly, b: bounds(poly) })),
+    );
+    for (const i of active) {
+      const siblings = all.filter((p) => p.i === i);
+      assert(siblings.length);
+      for (const { j, b, poly } of siblings) {
+        const km = area([poly]);
+        assert(km > 0);
+        parts.push([v, i, j, ids[i], b, km, poly.length - 1]);
+      }
+    }
+    for (const [i, a] of all.entries())
+      for (const b of all.slice(i + 1))
+        if ((active.has(a.i) || active.has(b.i)) && overlaps(a.b, b.b)) {
+          pairs++;
+          const common = overlapArea(a.poly, b.poly);
+          if (common > 0) {
+            const overlap = intersect([a.poly], [b.poly]);
+            const [r, t] = [a.i, b.i]
+              .map((i) => state.output[i][2][0])
+              .sort((x, y) => x - y);
+            const maurya = r === 509 ? r : t;
+            const neighbour = maurya === r ? t : r;
+            if (
+              v < 50 ||
+              v > 63 ||
+              maurya !== (v < 60 ? 509 : 599) ||
+              ![515, 520].includes(neighbour)
+            ) {
+              conflicts.push([v, a.i, a.j, b.i, b.j, common]);
+              continue;
+            }
+            const owner = remoteOwner(overlap);
+            const original = area(
+              clip.intersection(
+                source[r].geometry.coordinates,
+                source[t].geometry.coordinates,
+              ),
+            );
+            assert(
+              Math.abs(original - (neighbour === 515 ? 50.15909015264038 : 0)) <
+                1e-10,
+            );
+            assert(
+              Math.abs(
+                common -
+                  (neighbour === 515
+                    ? 50.158345494610344
+                    : 0.00032134038608996234),
+              ) < 1e-10,
+            );
+            transfers.push({
+              v,
+              maurya,
+              neighbour,
+              owner,
+              original,
+              common,
+              box: bounds(overlap),
+              parts: overlap.length,
+            });
+          }
+        }
+    if (state.choices.length) {
+      const other = [
+        state.choices.includes("nangnang-peninsula")
+          ? "nangnang-liaodong"
+          : "nangnang-peninsula",
+      ];
+      const off = render(other);
+      assertTheory(
+        other,
+        off.map((f) => f.properties.id),
+      );
+      const local = (xs: typeof fills) =>
+        xs.filter((f) => forward.byId[f.properties.id]);
+      assert.deepEqual(local(off), local(fills));
+      assert.deepEqual(render(state.choices), fills);
+      switches.push(v);
+    }
+  }
+  function save(file: string, data: unknown) {
+    const s = JSON.stringify(data);
+    writeFileSync(dir + file + ".json", s);
+    return hash(s);
+  }
+  const summary = {
+    records: save("islands", records),
+    components: save("components", parts),
+    size: parts.length,
+    physical: physical.size,
+    status,
+    touched: [...touched],
+    pairs,
+    conflicts,
+    transfers,
+    switches,
+    suppressed,
+    smallest: parts.sort((a, b) => Number(a[5]) - Number(b[5]))[0],
+  };
+  console.log(summary);
+  writeFileSync(
+    docs + name + "-islands.json",
+    await format(JSON.stringify(summary), { parser: "json" }),
+  );
+  assert.deepEqual(conflicts, []);
+  assert.deepEqual(
+    transfers,
+    [],
+    "Approved BCE display cuts must resolve all remote transfers",
+  );
+}

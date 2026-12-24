@@ -1,0 +1,57 @@
+[
+  {
+    "v": 224,
+    "start": 676,
+    "end": 681,
+    "choices": ["silla-north-daedong"],
+    "ids": ["Q9683", "Q28456"],
+    "flags": 1128,
+    "areaKm2": 0,
+    "extent": null,
+    "maxWindowKm2": 4.547473508864641e-13
+  },
+  {
+    "v": 225,
+    "start": 676,
+    "end": 681,
+    "choices": ["silla-north-yeseong"],
+    "ids": ["Q9683", "Q28456"],
+    "flags": 870,
+    "areaKm2": 0,
+    "extent": null,
+    "maxWindowKm2": 0
+  },
+  {
+    "v": 289,
+    "start": 983,
+    "end": 989,
+    "choices": [],
+    "ids": ["Q4958", "Q28208"],
+    "flags": 72,
+    "areaKm2": 0,
+    "extent": null,
+    "maxWindowKm2": 4.547473508864641e-13
+  },
+  {
+    "v": 290,
+    "start": 990,
+    "end": 993,
+    "choices": [],
+    "ids": ["Q4958", "Q28208"],
+    "flags": 72,
+    "areaKm2": 0,
+    "extent": null,
+    "maxWindowKm2": 4.547473508864641e-13
+  },
+  {
+    "v": 292,
+    "start": 996,
+    "end": 999,
+    "choices": [],
+    "ids": ["Q4958", "Q28208"],
+    "flags": 150,
+    "areaKm2": 0,
+    "extent": null,
+    "maxWindowKm2": 4.547473508864641e-13
+  }
+]

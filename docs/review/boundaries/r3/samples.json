@@ -1,0 +1,1602 @@
+[
+  {
+    "n": 1,
+    "zone": "east-asia",
+    "year": 1914,
+    "lat": 34.6261,
+    "lng": 138.9603,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 2,
+    "zone": "southeast-asia",
+    "year": 1916,
+    "lat": -8.0341,
+    "lng": 131.2305,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 3,
+    "zone": "south-asia",
+    "year": 1916,
+    "lat": 18.3524,
+    "lng": 72.921,
+    "country": "British Raj"
+  },
+  {
+    "n": 4,
+    "zone": "central-north-asia",
+    "year": 1922,
+    "lat": 68.6933,
+    "lng": 68.7551,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 5,
+    "zone": "west-asia",
+    "year": 1914,
+    "lat": 22.69,
+    "lng": 53.888,
+    "country": "Trucial States"
+  },
+  {
+    "n": 6,
+    "zone": "europe",
+    "year": 1919,
+    "lat": 66.3653,
+    "lng": -16.6638,
+    "country": "Kingdom of Iceland"
+  },
+  {
+    "n": 7,
+    "zone": "africa",
+    "year": 1935,
+    "lat": 19.1633,
+    "lng": -16.3719,
+    "country": "French Africa"
+  },
+  {
+    "n": 8,
+    "zone": "north-america-caribbean",
+    "year": 1919,
+    "lat": 41.507,
+    "lng": -71.1275,
+    "country": "United States of America"
+  },
+  {
+    "n": 9,
+    "zone": "south-america",
+    "year": 1923,
+    "lat": -2.3823,
+    "lng": -72.1335,
+    "country": "Republic of Peru"
+  },
+  {
+    "n": 10,
+    "zone": "oceania-pacific",
+    "year": 1925,
+    "lat": 20.922,
+    "lng": -156.0353,
+    "country": "United States of America"
+  },
+  {
+    "n": 11,
+    "zone": "polar-remote",
+    "year": 1927,
+    "lat": 80.9405,
+    "lng": 97.5743,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 12,
+    "zone": "east-asia",
+    "year": 1934,
+    "lat": 34.4541,
+    "lng": 120.0371,
+    "country": "Republic of China"
+  },
+  {
+    "n": 13,
+    "zone": "southeast-asia",
+    "year": 1944,
+    "lat": -2.9702,
+    "lng": 116.1529,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 14,
+    "zone": "south-asia",
+    "year": 1915,
+    "lat": 28.5923,
+    "lng": 84.7787,
+    "country": "Kingdom of Nepal"
+  },
+  {
+    "n": 15,
+    "zone": "central-north-asia",
+    "year": 1919,
+    "lat": 59.8141,
+    "lng": 163.4595,
+    "country": "Russian State"
+  },
+  {
+    "n": 16,
+    "zone": "west-asia",
+    "year": 1943,
+    "lat": 36.6749,
+    "lng": 39.2173,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 17,
+    "zone": "europe",
+    "year": 1939,
+    "lat": 64.0942,
+    "lng": 13.4303,
+    "country": "Kingdom of Sweden"
+  },
+  {
+    "n": 18,
+    "zone": "africa",
+    "year": 1944,
+    "lat": 15.6504,
+    "lng": 23.2013,
+    "country": "British Empire"
+  },
+  {
+    "n": 19,
+    "zone": "north-america-caribbean",
+    "year": 1928,
+    "lat": 69.0297,
+    "lng": -164.8002,
+    "country": "United States of America"
+  },
+  {
+    "n": 20,
+    "zone": "south-america",
+    "year": 1940,
+    "lat": 7.8716,
+    "lng": -60.2819,
+    "country": "Venezuela"
+  },
+  {
+    "n": 21,
+    "zone": "oceania-pacific",
+    "year": 1926,
+    "lat": -6.7986,
+    "lng": 155.9316,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 22,
+    "zone": "polar-remote",
+    "year": 1914,
+    "lat": 76.0837,
+    "lng": -109.7974,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 23,
+    "zone": "east-asia",
+    "year": 1937,
+    "lat": 39.3709,
+    "lng": 110.8622,
+    "country": "Communist Party of China"
+  },
+  {
+    "n": 24,
+    "zone": "southeast-asia",
+    "year": 1929,
+    "lat": -8.7789,
+    "lng": 140.886,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 25,
+    "zone": "south-asia",
+    "year": 1917,
+    "lat": 29.8259,
+    "lng": 66.1207,
+    "country": "Emirate of Afghanistan"
+  },
+  {
+    "n": 26,
+    "zone": "central-north-asia",
+    "year": 1928,
+    "lat": 45.1696,
+    "lng": 82.2269,
+    "country": "Kuomintang"
+  },
+  {
+    "n": 27,
+    "zone": "west-asia",
+    "year": 1942,
+    "lat": 23.9676,
+    "lng": 51.6798,
+    "country": "Kingdom of Saudi Arabia"
+  },
+  {
+    "n": 28,
+    "zone": "europe",
+    "year": 1928,
+    "lat": 42.0413,
+    "lng": 26.8195,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 29,
+    "zone": "africa",
+    "year": 1914,
+    "lat": 10.4637,
+    "lng": 51.2146,
+    "country": "Italian Africa"
+  },
+  {
+    "n": 30,
+    "zone": "north-america-caribbean",
+    "year": 1933,
+    "lat": 49.4157,
+    "lng": -124.426,
+    "country": "Canada"
+  },
+  {
+    "n": 31,
+    "zone": "south-america",
+    "year": 1945,
+    "lat": 2.8572,
+    "lng": -60.0322,
+    "country": "Unitary State of Brazil"
+  },
+  {
+    "n": 32,
+    "zone": "oceania-pacific",
+    "year": 1944,
+    "lat": -7.0753,
+    "lng": 145.0752,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 33,
+    "zone": "polar-remote",
+    "year": 1928,
+    "lat": 72.6372,
+    "lng": -93.5967,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 34,
+    "zone": "east-asia",
+    "year": 1939,
+    "lat": 42.4312,
+    "lng": 141.2129,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 35,
+    "zone": "southeast-asia",
+    "year": 1944,
+    "lat": 11.5455,
+    "lng": 98.1965,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 36,
+    "zone": "south-asia",
+    "year": 1919,
+    "lat": 32.0432,
+    "lng": 78.6319,
+    "country": "Tibet"
+  },
+  {
+    "n": 37,
+    "zone": "central-north-asia",
+    "year": 1924,
+    "lat": 56.1136,
+    "lng": 162.5715,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 38,
+    "zone": "west-asia",
+    "year": 1930,
+    "lat": 37.687,
+    "lng": 27.141,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 39,
+    "zone": "europe",
+    "year": 1930,
+    "lat": 62.8324,
+    "lng": 31.8873,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 40,
+    "zone": "africa",
+    "year": 1933,
+    "lat": 35.4494,
+    "lng": -1.2923,
+    "country": "French Africa"
+  },
+  {
+    "n": 41,
+    "zone": "north-america-caribbean",
+    "year": 1915,
+    "lat": 46.0209,
+    "lng": -81.2617,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 42,
+    "zone": "south-america",
+    "year": 1944,
+    "lat": -53.9124,
+    "lng": -68.6812,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 43,
+    "zone": "oceania-pacific",
+    "year": 1942,
+    "lat": -41.4644,
+    "lng": 171.8152,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 44,
+    "zone": "polar-remote",
+    "year": 1933,
+    "lat": 70.358,
+    "lng": -113.6019,
+    "country": "Canada"
+  },
+  {
+    "n": 45,
+    "zone": "east-asia",
+    "year": 1930,
+    "lat": 34.554,
+    "lng": 136.8366,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 46,
+    "zone": "southeast-asia",
+    "year": 1916,
+    "lat": 7.788,
+    "lng": 126.5332,
+    "country": "United States of America"
+  },
+  {
+    "n": 47,
+    "zone": "south-asia",
+    "year": 1914,
+    "lat": 27.9834,
+    "lng": 91.6406,
+    "country": "Tibet"
+  },
+  {
+    "n": 48,
+    "zone": "central-north-asia",
+    "year": 1920,
+    "lat": 49.4692,
+    "lng": 154.8843,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 49,
+    "zone": "west-asia",
+    "year": 1923,
+    "lat": 24.292,
+    "lng": 51.746,
+    "country": "Trucial States"
+  },
+  {
+    "n": 50,
+    "zone": "europe",
+    "year": 1935,
+    "lat": 55.5702,
+    "lng": 21.022,
+    "country": "Republic of Lithuania"
+  },
+  {
+    "n": 51,
+    "zone": "africa",
+    "year": 1919,
+    "lat": 4.6894,
+    "lng": 23.0503,
+    "country": "Belgian Congo"
+  },
+  {
+    "n": 52,
+    "zone": "north-america-caribbean",
+    "year": 1918,
+    "lat": 62.8,
+    "lng": -67.0921,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 53,
+    "zone": "south-america",
+    "year": 1936,
+    "lat": -31.3756,
+    "lng": -55.0673,
+    "country": "Oriental Republic of Uruguay"
+  },
+  {
+    "n": 54,
+    "zone": "oceania-pacific",
+    "year": 1932,
+    "lat": -2.8539,
+    "lng": 151.2264,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 55,
+    "zone": "polar-remote",
+    "year": 1928,
+    "lat": 78.1531,
+    "lng": -71.3314,
+    "country": "Greenland"
+  },
+  {
+    "n": 56,
+    "zone": "east-asia",
+    "year": 1930,
+    "lat": 48.5303,
+    "lng": 142.7962,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 57,
+    "zone": "southeast-asia",
+    "year": 1919,
+    "lat": 11.8253,
+    "lng": 120.0766,
+    "country": "United States of America"
+  },
+  {
+    "n": 58,
+    "zone": "south-asia",
+    "year": 1916,
+    "lat": 26.8366,
+    "lng": 91.9459,
+    "country": "Kingdom of Bhutan"
+  },
+  {
+    "n": 59,
+    "zone": "central-north-asia",
+    "year": 1934,
+    "lat": 45.1369,
+    "lng": 80.6696,
+    "country": "Republic of China"
+  },
+  {
+    "n": 60,
+    "zone": "west-asia",
+    "year": 1932,
+    "lat": 29.2795,
+    "lng": 50.6358,
+    "country": "Pahlavi Dynasty"
+  },
+  {
+    "n": 61,
+    "zone": "europe",
+    "year": 1921,
+    "lat": 54.0706,
+    "lng": 11.3982,
+    "country": "Weimar Republic"
+  },
+  {
+    "n": 62,
+    "zone": "africa",
+    "year": 1930,
+    "lat": 10.9895,
+    "lng": -1.816,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 63,
+    "zone": "north-america-caribbean",
+    "year": 1932,
+    "lat": 16.6469,
+    "lng": -89.1089,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 64,
+    "zone": "south-america",
+    "year": 1935,
+    "lat": -42.9263,
+    "lng": -63.8694,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 65,
+    "zone": "oceania-pacific",
+    "year": 1935,
+    "lat": -50.525,
+    "lng": 166.0937,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 66,
+    "zone": "polar-remote",
+    "year": 1931,
+    "lat": 73.7701,
+    "lng": 140.7381,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 67,
+    "zone": "east-asia",
+    "year": 1934,
+    "lat": 33.3288,
+    "lng": 114.0014,
+    "country": "Communist Party of China"
+  },
+  {
+    "n": 68,
+    "zone": "southeast-asia",
+    "year": 1922,
+    "lat": -8.9396,
+    "lng": 124.648,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 69,
+    "zone": "south-asia",
+    "year": 1926,
+    "lat": 26.483,
+    "lng": 86.8828,
+    "country": "Kingdom of Nepal"
+  },
+  {
+    "n": 70,
+    "zone": "central-north-asia",
+    "year": 1915,
+    "lat": 50.246,
+    "lng": 155.1239,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 71,
+    "zone": "west-asia",
+    "year": 1929,
+    "lat": 29.5687,
+    "lng": 37.1599,
+    "country": "British Africa"
+  },
+  {
+    "n": 72,
+    "zone": "europe",
+    "year": 1945,
+    "lat": 61.4063,
+    "lng": 36.1522,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 73,
+    "zone": "africa",
+    "year": 1931,
+    "lat": 8.2895,
+    "lng": 2.7485,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 74,
+    "zone": "north-america-caribbean",
+    "year": 1945,
+    "lat": 62.2957,
+    "lng": -141.1226,
+    "country": "United States of America"
+  },
+  {
+    "n": 75,
+    "zone": "south-america",
+    "year": 1914,
+    "lat": 2.1179,
+    "lng": -67.2369,
+    "country": "Venezuela"
+  },
+  {
+    "n": 76,
+    "zone": "oceania-pacific",
+    "year": 1944,
+    "lat": -29.9874,
+    "lng": 153.2909,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 77,
+    "zone": "polar-remote",
+    "year": 1924,
+    "lat": 71.8139,
+    "lng": 81.9484,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 78,
+    "zone": "east-asia",
+    "year": 1926,
+    "lat": 23.3642,
+    "lng": 120.0581,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 79,
+    "zone": "southeast-asia",
+    "year": 1935,
+    "lat": -3.3866,
+    "lng": 129.6629,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 80,
+    "zone": "south-asia",
+    "year": 1932,
+    "lat": 30.7578,
+    "lng": 80.118,
+    "country": "Tibet"
+  },
+  {
+    "n": 81,
+    "zone": "central-north-asia",
+    "year": 1945,
+    "lat": 69.7356,
+    "lng": 169.9402,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 82,
+    "zone": "west-asia",
+    "year": 1925,
+    "lat": 15.8754,
+    "lng": 46.4273,
+    "country": "Kingdom of Yemen"
+  },
+  {
+    "n": 83,
+    "zone": "europe",
+    "year": 1940,
+    "lat": 38.0376,
+    "lng": 22.9518,
+    "country": "Kingdom of Greece"
+  },
+  {
+    "n": 84,
+    "zone": "africa",
+    "year": 1929,
+    "lat": -11.4325,
+    "lng": 43.4146,
+    "country": "French Africa"
+  },
+  {
+    "n": 85,
+    "zone": "north-america-caribbean",
+    "year": 1921,
+    "lat": 14.0111,
+    "lng": -89.8196,
+    "country": "Republic of El Salvador"
+  },
+  {
+    "n": 86,
+    "zone": "south-america",
+    "year": 1935,
+    "lat": -3.1726,
+    "lng": -39.3408,
+    "country": "Unitary State of Brazil"
+  },
+  {
+    "n": 87,
+    "zone": "oceania-pacific",
+    "year": 1942,
+    "lat": -18.3256,
+    "lng": 121.8917,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 88,
+    "zone": "polar-remote",
+    "year": 1925,
+    "lat": 76.9778,
+    "lng": -114.3579,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 89,
+    "zone": "east-asia",
+    "year": 1939,
+    "lat": 34.3416,
+    "lng": 129.3456,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 90,
+    "zone": "southeast-asia",
+    "year": 1940,
+    "lat": 16.2933,
+    "lng": 120.06,
+    "country": "United States of America"
+  },
+  {
+    "n": 91,
+    "zone": "south-asia",
+    "year": 1933,
+    "lat": 30.6614,
+    "lng": 92.4406,
+    "country": "Tibet"
+  },
+  {
+    "n": 92,
+    "zone": "central-north-asia",
+    "year": 1926,
+    "lat": -49.7218,
+    "lng": 69.7917,
+    "country": "French Indochina"
+  },
+  {
+    "n": 93,
+    "zone": "west-asia",
+    "year": 1930,
+    "lat": 18.5434,
+    "lng": 38.0175,
+    "country": "British Africa"
+  },
+  {
+    "n": 94,
+    "zone": "europe",
+    "year": 1934,
+    "lat": 63.7477,
+    "lng": -20.6878,
+    "country": "Kingdom of Iceland"
+  },
+  {
+    "n": 95,
+    "zone": "africa",
+    "year": 1937,
+    "lat": 35.2046,
+    "lng": -1.7636,
+    "country": "French Africa"
+  },
+  {
+    "n": 96,
+    "zone": "north-america-caribbean",
+    "year": 1933,
+    "lat": 67.3138,
+    "lng": -63.9104,
+    "country": "Canada"
+  },
+  {
+    "n": 97,
+    "zone": "south-america",
+    "year": 1943,
+    "lat": -1.8358,
+    "lng": -69.577,
+    "country": "Unitary State of Brazil"
+  },
+  {
+    "n": 98,
+    "zone": "oceania-pacific",
+    "year": 1942,
+    "lat": -35.4759,
+    "lng": 174.5326,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 99,
+    "zone": "polar-remote",
+    "year": 1942,
+    "lat": 70.1072,
+    "lng": 18.6621,
+    "country": "Nazi Germany"
+  },
+  {
+    "n": 100,
+    "zone": "east-asia",
+    "year": 1931,
+    "lat": 44.621,
+    "lng": 111.5655,
+    "country": "Republic of China"
+  },
+  {
+    "n": 101,
+    "zone": "southeast-asia",
+    "year": 1924,
+    "lat": 2.8926,
+    "lng": 104.1998,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 102,
+    "zone": "south-asia",
+    "year": 1939,
+    "lat": 26.3865,
+    "lng": 87.6151,
+    "country": "British Raj"
+  },
+  {
+    "n": 103,
+    "zone": "central-north-asia",
+    "year": 1937,
+    "lat": 59.9176,
+    "lng": 170.2466,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 104,
+    "zone": "west-asia",
+    "year": 1945,
+    "lat": 16.5328,
+    "lng": 42.6999,
+    "country": "Kingdom of Saudi Arabia"
+  },
+  {
+    "n": 105,
+    "zone": "europe",
+    "year": 1944,
+    "lat": 45.8489,
+    "lng": 37.8491,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 106,
+    "zone": "africa",
+    "year": 1928,
+    "lat": 8.2252,
+    "lng": 12.2397,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 107,
+    "zone": "north-america-caribbean",
+    "year": 1926,
+    "lat": 23.0756,
+    "lng": -109.4555,
+    "country": "Mexico"
+  },
+  {
+    "n": 108,
+    "zone": "south-america",
+    "year": 1926,
+    "lat": -4.2766,
+    "lng": -80.5231,
+    "country": "Republic of Ecuador"
+  },
+  {
+    "n": 109,
+    "zone": "oceania-pacific",
+    "year": 1942,
+    "lat": -41.2838,
+    "lng": 175.9603,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 110,
+    "zone": "polar-remote",
+    "year": 1917,
+    "lat": 70.6813,
+    "lng": 22.2846,
+    "country": "Kingdom of Norway"
+  },
+  {
+    "n": 111,
+    "zone": "east-asia",
+    "year": 1939,
+    "lat": 41.7816,
+    "lng": 105.312,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 112,
+    "zone": "southeast-asia",
+    "year": 1936,
+    "lat": 1.7762,
+    "lng": 110.9694,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 113,
+    "zone": "south-asia",
+    "year": 1939,
+    "lat": 24.0399,
+    "lng": 98.2612,
+    "country": "British Raj"
+  },
+  {
+    "n": 114,
+    "zone": "central-north-asia",
+    "year": 1920,
+    "lat": 41.2019,
+    "lng": 46.2463,
+    "country": "Georgia"
+  },
+  {
+    "n": 115,
+    "zone": "west-asia",
+    "year": 1938,
+    "lat": 30.019,
+    "lng": 47.6565,
+    "country": "Emirate of Kuwait"
+  },
+  {
+    "n": 116,
+    "zone": "europe",
+    "year": 1945,
+    "lat": 68.5929,
+    "lng": 20.0744,
+    "country": "Kingdom of Sweden"
+  },
+  {
+    "n": 117,
+    "zone": "africa",
+    "year": 1938,
+    "lat": 2.4902,
+    "lng": 46.106,
+    "country": "Italian Africa"
+  },
+  {
+    "n": 118,
+    "zone": "north-america-caribbean",
+    "year": 1931,
+    "lat": 68.9625,
+    "lng": -136.7897,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 119,
+    "zone": "south-america",
+    "year": 1914,
+    "lat": 1.2362,
+    "lng": -78.7235,
+    "country": "Republic of Colombia"
+  },
+  {
+    "n": 120,
+    "zone": "oceania-pacific",
+    "year": 1927,
+    "lat": -11.1897,
+    "lng": 141.9932,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 121,
+    "zone": "polar-remote",
+    "year": 1919,
+    "lat": 70.5653,
+    "lng": 56.4727,
+    "country": "Russian State"
+  },
+  {
+    "n": 122,
+    "zone": "east-asia",
+    "year": 1931,
+    "lat": 49.2086,
+    "lng": 143.2546,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 123,
+    "zone": "southeast-asia",
+    "year": 1926,
+    "lat": -7.7697,
+    "lng": 109.0503,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 124,
+    "zone": "south-asia",
+    "year": 1922,
+    "lat": 29.5045,
+    "lng": 64.3247,
+    "country": "Emirate of Afghanistan"
+  },
+  {
+    "n": 125,
+    "zone": "central-north-asia",
+    "year": 1939,
+    "lat": 58.4305,
+    "lng": 141.0566,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 126,
+    "zone": "west-asia",
+    "year": 1943,
+    "lat": 40.4996,
+    "lng": 26.7903,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 127,
+    "zone": "europe",
+    "year": 1938,
+    "lat": 53.4621,
+    "lng": 21.5476,
+    "country": "Second Polish Republic"
+  },
+  {
+    "n": 128,
+    "zone": "africa",
+    "year": 1916,
+    "lat": -11.8647,
+    "lng": 26.8074,
+    "country": "Belgian Congo"
+  },
+  {
+    "n": 129,
+    "zone": "north-america-caribbean",
+    "year": 1941,
+    "lat": 46.6875,
+    "lng": -70.0928,
+    "country": "Canada"
+  },
+  {
+    "n": 130,
+    "zone": "south-america",
+    "year": 1942,
+    "lat": -38.1462,
+    "lng": -57.5285,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 131,
+    "zone": "oceania-pacific",
+    "year": 1937,
+    "lat": -11.399,
+    "lng": 131.5644,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 132,
+    "zone": "polar-remote",
+    "year": 1922,
+    "lat": 71.031,
+    "lng": 66.5833,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 133,
+    "zone": "east-asia",
+    "year": 1923,
+    "lat": 42.9724,
+    "lng": 110.5694,
+    "country": "Kuomintang"
+  },
+  {
+    "n": 134,
+    "zone": "southeast-asia",
+    "year": 1933,
+    "lat": -1.7715,
+    "lng": 127.6643,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 135,
+    "zone": "south-asia",
+    "year": 1938,
+    "lat": 25.165,
+    "lng": 62.5187,
+    "country": "British Raj"
+  },
+  {
+    "n": 136,
+    "zone": "central-north-asia",
+    "year": 1922,
+    "lat": 37.4161,
+    "lng": 66.1105,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 137,
+    "zone": "west-asia",
+    "year": 1935,
+    "lat": 19.5398,
+    "lng": 47.5055,
+    "country": "Kingdom of Hejaz and Nejd"
+  },
+  {
+    "n": 138,
+    "zone": "europe",
+    "year": 1924,
+    "lat": 66.4022,
+    "lng": -15.2158,
+    "country": "Kingdom of Iceland"
+  },
+  {
+    "n": 139,
+    "zone": "africa",
+    "year": 1932,
+    "lat": -16.5898,
+    "lng": 35.0849,
+    "country": "Estado Novo"
+  },
+  {
+    "n": 140,
+    "zone": "north-america-caribbean",
+    "year": 1943,
+    "lat": 46.3817,
+    "lng": -84.0454,
+    "country": "Canada"
+  },
+  {
+    "n": 141,
+    "zone": "south-america",
+    "year": 1934,
+    "lat": -23.6936,
+    "lng": -70.5764,
+    "country": "Republic of Chile"
+  },
+  {
+    "n": 142,
+    "zone": "oceania-pacific",
+    "year": 1915,
+    "lat": -33.253,
+    "lng": 151.6538,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 143,
+    "zone": "polar-remote",
+    "year": 1915,
+    "lat": 78.9546,
+    "lng": -94.2587,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 144,
+    "zone": "east-asia",
+    "year": 1937,
+    "lat": 51.6807,
+    "lng": 126.6446,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 145,
+    "zone": "southeast-asia",
+    "year": 1928,
+    "lat": -6.7217,
+    "lng": 133.9236,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 146,
+    "zone": "south-asia",
+    "year": 1943,
+    "lat": 27.6724,
+    "lng": 92.4254,
+    "country": "Tibet"
+  },
+  {
+    "n": 147,
+    "zone": "central-north-asia",
+    "year": 1930,
+    "lat": 64.2393,
+    "lng": 178.5103,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 148,
+    "zone": "west-asia",
+    "year": 1945,
+    "lat": 42.7756,
+    "lng": 41.2617,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 149,
+    "zone": "europe",
+    "year": 1933,
+    "lat": 38.1901,
+    "lng": 22.1999,
+    "country": "Second Hellenic Republic"
+  },
+  {
+    "n": 150,
+    "zone": "africa",
+    "year": 1918,
+    "lat": -14.7255,
+    "lng": 31.0503,
+    "country": "Portuguese Republic"
+  },
+  {
+    "n": 151,
+    "zone": "north-america-caribbean",
+    "year": 1926,
+    "lat": 68.7868,
+    "lng": -74.9196,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 152,
+    "zone": "south-america",
+    "year": 1944,
+    "lat": -9.8118,
+    "lng": -66.1602,
+    "country": "Bolivia"
+  },
+  {
+    "n": 153,
+    "zone": "oceania-pacific",
+    "year": 1938,
+    "lat": -34.8953,
+    "lng": 136.0314,
+    "country": "Commonwealth of Australia"
+  },
+  {
+    "n": 154,
+    "zone": "polar-remote",
+    "year": 1941,
+    "lat": 71.5782,
+    "lng": 76.1594,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 155,
+    "zone": "east-asia",
+    "year": 1944,
+    "lat": 48.41,
+    "lng": 142.7236,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 156,
+    "zone": "southeast-asia",
+    "year": 1925,
+    "lat": -0.7759,
+    "lng": 128.3039,
+    "country": "Dutch East Indies"
+  },
+  {
+    "n": 157,
+    "zone": "south-asia",
+    "year": 1942,
+    "lat": 24.5008,
+    "lng": 67.2039,
+    "country": "British Raj"
+  },
+  {
+    "n": 158,
+    "zone": "central-north-asia",
+    "year": 1915,
+    "lat": 55.0893,
+    "lng": 137.3526,
+    "country": "Russian Empire"
+  },
+  {
+    "n": 159,
+    "zone": "west-asia",
+    "year": 1917,
+    "lat": 19.0577,
+    "lng": 44.4044,
+    "country": "Emirate of Asir"
+  },
+  {
+    "n": 160,
+    "zone": "europe",
+    "year": 1935,
+    "lat": 51.3463,
+    "lng": 27.6728,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 161,
+    "zone": "africa",
+    "year": 1926,
+    "lat": 6.843,
+    "lng": 34.4343,
+    "country": "British Africa"
+  },
+  {
+    "n": 162,
+    "zone": "north-america-caribbean",
+    "year": 1914,
+    "lat": 27.7152,
+    "lng": -80.3182,
+    "country": "United States of America"
+  },
+  {
+    "n": 163,
+    "zone": "south-america",
+    "year": 1924,
+    "lat": 0.2765,
+    "lng": -49.5584,
+    "country": "Brazilian Republic"
+  },
+  {
+    "n": 164,
+    "zone": "oceania-pacific",
+    "year": 1925,
+    "lat": -18.0017,
+    "lng": 178.735,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 165,
+    "zone": "polar-remote",
+    "year": 1923,
+    "lat": 76.3358,
+    "lng": -113.9813,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 166,
+    "zone": "east-asia",
+    "year": 1926,
+    "lat": 42.4312,
+    "lng": 108.5732,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 167,
+    "zone": "southeast-asia",
+    "year": 1931,
+    "lat": 20.247,
+    "lng": 99.6224,
+    "country": "Rattanakosin Kingdom"
+  },
+  {
+    "n": 168,
+    "zone": "south-asia",
+    "year": 1933,
+    "lat": 26.7401,
+    "lng": 85.5048,
+    "country": "Kingdom of Nepal"
+  },
+  {
+    "n": 169,
+    "zone": "central-north-asia",
+    "year": 1939,
+    "lat": 36.7715,
+    "lng": 75.5973,
+    "country": "Communist Party of China"
+  },
+  {
+    "n": 170,
+    "zone": "west-asia",
+    "year": 1926,
+    "lat": 18.4791,
+    "lng": 52.3143,
+    "country": "Sultanate of Muscat and Oman"
+  },
+  {
+    "n": 171,
+    "zone": "europe",
+    "year": 1942,
+    "lat": 56.1821,
+    "lng": -5.8258,
+    "country": "United Kingdom"
+  },
+  {
+    "n": 172,
+    "zone": "africa",
+    "year": 1921,
+    "lat": 11.3431,
+    "lng": 43.1629,
+    "country": "French Africa"
+  },
+  {
+    "n": 173,
+    "zone": "north-america-caribbean",
+    "year": 1934,
+    "lat": 53.0203,
+    "lng": -55.9486,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 174,
+    "zone": "south-america",
+    "year": 1940,
+    "lat": 6.5216,
+    "lng": -57.6495,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 175,
+    "zone": "oceania-pacific",
+    "year": 1944,
+    "lat": -19.0387,
+    "lng": 178.2808,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 176,
+    "zone": "polar-remote",
+    "year": 1942,
+    "lat": 75.9153,
+    "lng": -19.6812,
+    "country": "United States of America"
+  },
+  {
+    "n": 177,
+    "zone": "east-asia",
+    "year": 1926,
+    "lat": 50.0465,
+    "lng": 115.2046,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 178,
+    "zone": "southeast-asia",
+    "year": 1922,
+    "lat": 15.329,
+    "lng": 105.5973,
+    "country": "French Indochina"
+  },
+  {
+    "n": 179,
+    "zone": "south-asia",
+    "year": 1916,
+    "lat": 17.4082,
+    "lng": 73.1118,
+    "country": "British Raj"
+  },
+  {
+    "n": 180,
+    "zone": "central-north-asia",
+    "year": 1940,
+    "lat": 44.9407,
+    "lng": 51.0398,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 181,
+    "zone": "west-asia",
+    "year": 1934,
+    "lat": 38.9967,
+    "lng": 44.1862,
+    "country": "Republic of Turkey"
+  },
+  {
+    "n": 182,
+    "zone": "europe",
+    "year": 1916,
+    "lat": 46.1522,
+    "lng": 10.492,
+    "country": "Kingdom of Italy"
+  },
+  {
+    "n": 183,
+    "zone": "africa",
+    "year": 1934,
+    "lat": -13.6326,
+    "lng": 34.8377,
+    "country": "British Africa"
+  },
+  {
+    "n": 184,
+    "zone": "north-america-caribbean",
+    "year": 1917,
+    "lat": 64.8254,
+    "lng": -82.726,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 185,
+    "zone": "south-america",
+    "year": 1934,
+    "lat": 4.7215,
+    "lng": -57.9032,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 186,
+    "zone": "oceania-pacific",
+    "year": 1923,
+    "lat": -8.4784,
+    "lng": 159.4868,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 187,
+    "zone": "polar-remote",
+    "year": 1939,
+    "lat": 71.9244,
+    "lng": -125.8585,
+    "country": "Canada"
+  },
+  {
+    "n": 188,
+    "zone": "east-asia",
+    "year": 1938,
+    "lat": 50.246,
+    "lng": 103.257,
+    "country": "Mongolian People's Republic"
+  },
+  {
+    "n": 189,
+    "zone": "southeast-asia",
+    "year": 1928,
+    "lat": 7.4537,
+    "lng": 99.2494,
+    "country": "Rattanakosin Kingdom"
+  },
+  {
+    "n": 190,
+    "zone": "south-asia",
+    "year": 1917,
+    "lat": 20.1505,
+    "lng": 73.1871,
+    "country": "Portuguese Republic"
+  },
+  {
+    "n": 191,
+    "zone": "central-north-asia",
+    "year": 1926,
+    "lat": 45.4,
+    "lng": 52.9415,
+    "country": "Union of Soviet Socialist Republics"
+  },
+  {
+    "n": 192,
+    "zone": "west-asia",
+    "year": 1933,
+    "lat": 34.8802,
+    "lng": 35.8271,
+    "country": "French Mandate for Syria and Lebanon"
+  },
+  {
+    "n": 193,
+    "zone": "europe",
+    "year": 1915,
+    "lat": 44.8854,
+    "lng": 29.6662,
+    "country": "Kingdom of Romania"
+  },
+  {
+    "n": 194,
+    "zone": "africa",
+    "year": 1921,
+    "lat": 10.9574,
+    "lng": 0.0133,
+    "country": "British Gold Coast"
+  },
+  {
+    "n": 195,
+    "zone": "north-america-caribbean",
+    "year": 1923,
+    "lat": 66.4938,
+    "lng": -61.5641,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 196,
+    "zone": "south-america",
+    "year": 1926,
+    "lat": -55.0288,
+    "lng": -67.0657,
+    "country": "Argentine Republic"
+  },
+  {
+    "n": 197,
+    "zone": "oceania-pacific",
+    "year": 1915,
+    "lat": -45.2884,
+    "lng": 170.9819,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 198,
+    "zone": "polar-remote",
+    "year": 1931,
+    "lat": 73.8104,
+    "lng": -80.2745,
+    "country": "British Colonial Empire"
+  },
+  {
+    "n": 199,
+    "zone": "east-asia",
+    "year": 1944,
+    "lat": 40.5533,
+    "lng": 125.235,
+    "country": "Empire of Japan"
+  },
+  {
+    "n": 200,
+    "zone": "southeast-asia",
+    "year": 1937,
+    "lat": 23.4613,
+    "lng": 98.9068,
+    "country": "Republic of China"
+  }
+]

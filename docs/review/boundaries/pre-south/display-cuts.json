@@ -1,0 +1,41 @@
+[
+  {
+    "id": "maurya-chera-bce",
+    "trim": "Q62943",
+    "rows": [509, 599],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -226,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "pandya-chera-bce",
+    "trim": "Q3532152",
+    "rows": [518],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -1,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "chola-chera-bce",
+    "trim": "Q3532146",
+    "rows": [520, 663],
+    "retain": "Q877155",
+    "retainRow": 515,
+    "start": -291,
+    "end": -1,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "원자료에서 두 영역이 겹쳐 작은 쪽인 체라의 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  }
+]

@@ -1,3 +1,5 @@
+import { shoreFit, isLand } from "../src/globe/shore-fit";
+import { displayBorders } from "../src/globe/border-display";
 import { capGeometry } from "../src/globe/surface";
 import { expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -110,6 +112,48 @@ it.skipIf(!existsSync("public/data/base/536.topojson"))(
     const { default: ConicPolygonGeometry } = await import(moduleName).finally(
       () => vi.unstubAllGlobals(),
     );
+    function meshEdges(poly: number[][][]) {
+      const mesh = new ConicPolygonGeometry(
+        poly,
+        0,
+        100,
+        false,
+        true,
+        false,
+        1,
+      );
+      const indices = mesh.index!.array;
+      const edges = new Set<string>();
+      const key = (a: number, b: number) => [a, b].sort().join();
+      for (let i = 0; i < indices.length; i++) {
+        const edge = key(indices[i], indices[i % 3 === 2 ? i - 2 : i + 1]);
+        if (!edges.delete(edge)) edges.add(edge);
+      }
+      mesh.dispose();
+      // The vertex buffer starts with the contour, including any samples
+      // added by the renderer. Match edges in geographic coordinates.
+      const pos = mesh.getAttribute("position");
+      const coords = poly.flat();
+      const point = (i: number) => {
+        const raw = [
+          Math.atan2(pos.getX(i), pos.getZ(i)),
+          Math.asin(pos.getY(i) / 100),
+        ].map((v) => (v * 180) / Math.PI);
+        // Match Float32 positions before decimal rounding at a half-step.
+        const match = coords.find(
+          ([x, y]) =>
+            Math.abs(x - raw[0]) < 1e-5 && Math.abs(y - raw[1]) < 1e-5,
+        );
+        return (match ?? raw).map((v) => v.toFixed(4)).join();
+      };
+      const perimeter = new Set(
+        [...edges].map((edge) => {
+          const [a, b] = edge.split(",").map(Number);
+          return [point(a), point(b)].sort().join("|");
+        }),
+      );
+      return perimeter;
+    }
     for (const file of [347, 395, 536, 555]) {
       const features = toPolities(read("base/" + file + ".topojson"));
       for (const name of [
@@ -131,36 +175,7 @@ it.skipIf(!existsSync("public/data/base/536.topojson"))(
                       Math.abs(x - 127.93) < 0.05 && Math.abs(y - 35.9) < 0.05,
                   ),
                 )!;
-        const mesh = new ConicPolygonGeometry(
-          [ring],
-          0,
-          100,
-          false,
-          true,
-          false,
-          1,
-        );
-        const indices = mesh.index!.array;
-        const edges = new Set<string>();
-        const key = (a: number, b: number) => [a, b].sort().join();
-        for (let i = 0; i < indices.length; i++) {
-          const edge = key(indices[i], indices[i % 3 === 2 ? i - 2 : i + 1]);
-          if (!edges.delete(edge)) edges.add(edge);
-        }
-        mesh.dispose();
-        // The vertex buffer starts with the contour, including any samples
-        // added by the renderer. Match edges in geographic coordinates.
-        const pos = mesh.getAttribute("position");
-        const point = (i: number) =>
-          [Math.atan2(pos.getX(i), pos.getZ(i)), Math.asin(pos.getY(i) / 100)]
-            .map((v) => ((v * 180) / Math.PI).toFixed(4))
-            .join();
-        const perimeter = new Set(
-          [...edges].map((edge) => {
-            const [a, b] = edge.split(",").map(Number);
-            return [point(a), point(b)].sort().join("|");
-          }),
-        );
+        const perimeter = meshEdges([ring]);
         const expected = ring.slice(1).flatMap((p, i) => {
           if (
             Math.abs(p[0] - 128.25) > 0.41 ||
@@ -184,6 +199,74 @@ it.skipIf(!existsSync("public/data/base/536.topojson"))(
           )
           .toEqual([]);
       }
+    }
+    for (const [file, name, lon, lat] of [
+      [1815, "Tokugawa Shogunate", 133.63, 34.53],
+      [1815, "German Confederation", 9.6, 51.8],
+      [1748, "Holy Roman Empire Minor States", 9.8, 48.5],
+    ] as const) {
+      const data = toPolities(read("base/" + file + ".topojson"));
+      const atlas = read("base/coast.json");
+      const rows = shoreFit(
+        displayBorders(mergeYear(data, [], file, new Set())),
+        (x, y) => isLand(atlas, x, y),
+      );
+      const shape = capGeometry(
+        rows.find((f) => f.properties.name === name)!.geometry,
+      );
+      const poly = (
+        shape.type === "Polygon" ? [shape.coordinates] : shape.coordinates
+      ).find(
+        (poly) =>
+          (name === "Tokugawa Shogunate" || poly.length > 1) &&
+          poly
+            .flat()
+            .some(
+              ([x, y]) => Math.abs(x - lon) < 0.4 && Math.abs(y - lat) < 0.4,
+            ),
+      )!;
+      const perimeter = meshEdges(poly);
+      if (name === "Tokugawa Shogunate") {
+        // Negative control for the pre-refinement gap in the Seto Inland Sea.
+        const raw = data.find((f) => f.properties.name === name)!.geometry;
+        const source = (
+          raw.type === "Polygon" ? [raw.coordinates] : raw.coordinates
+        ).find((part) =>
+          part
+            .flat()
+            .some(
+              ([x, y]) =>
+                Math.abs(x - 133.6312) < 0.001 && Math.abs(y - 34.2933) < 0.001,
+            ),
+        )!;
+        const bridge = "133.6312,34.2933|133.8558,34.5200";
+        expect(meshEdges(source).has(bridge)).toBe(true);
+        expect(perimeter.has(bridge)).toBe(false);
+      }
+      const expected = poly.flatMap((r) =>
+        r.slice(1).flatMap((p, i) => {
+          const ends = [p, r[i]];
+          if (
+            ends.some(
+              ([x, y]) => Math.abs(x - lon) > 0.45 || Math.abs(y - lat) > 0.4,
+            )
+          )
+            return [];
+          return [
+            ends
+              .map((q) => q.map((v) => v.toFixed(4)).join())
+              .sort()
+              .join("|"),
+          ];
+        }),
+      );
+      expect(expected.length).toBeGreaterThan(0);
+      expect
+        .soft(
+          expected.filter((edge) => !perimeter.has(edge)),
+          name,
+        )
+        .toEqual([]);
     }
   },
 );

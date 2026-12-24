@@ -1,0 +1,10 @@
+# B08 · Pityusic Islands and duplicate fills
+
+[Island preview](europe-500-pityusic.png) · [Island ledger](europe-500-pityusic.csv) · [Intersection preview](europe-500-idrisid.png) · [Intersection ledger](europe-500-idrisid.json)
+
+- Ibiza 903. More than 95% of the main island lies within the same raw owner part in each proposal. Follow the [Balearic assessment](europe-500-isles.md) in 500–533, 536–704, 911–925 and 936–999. [University of the Balearic Islands](https://blocs.uib.cat/cdsib/files/2019/07/Guia-Salam-al-catal%C3%A0-versi%C3%B3-Illes-Balears.pdf#page=5) dates Islamic conquest to 902–903. Keep transition gaps.
+- Formentera 899 is missing across all 105 original states. [Island history](https://www.onomastica.cat/wp-content/uploads/Formentera.pdf#page=16) describes the Islamic period locally. Add a distinct detached part only for 911–925 and 936–999. No adjacent rock or maritime connection. Earlier periods lack comparable evidence for a new part.
+- The same Rustamid and Idrisid intersection appears in 25 joint states, rows 2770 and 2838, 793–910. The [regional history](https://islamicart.museumwnf.org/dynasty.php?id=48) places both powers near Tlemcen but does not locate a surveyed boundary. Retain the continuous earlier Rustamid outline only as a display decision. Subtract 15.30031 km² of duplicated shading on the Idrisid side. Preserve the entire union, all previous vertices and every other component. All seven proposals have confidence 1.
+- The other 86 findings disappear by restoring shared collinear junctions at 399 distinct row/coordinate tuples, without assigning territory. See [raw comparison](europe-500-contacts.json). 61 Gotland same-row cases, 24 Rustamid–Aghlabid cases, one Viking–West Frankish contact. This includes cross-region checks because the regional ledger tests all components of each active owner.
+
+Reproduce with europe-500-contacts.mjs, europe-500-idrisid.mjs and pityusic-check.mjs --preview. In development use southPreview for the display cut and easternPreview for islands.

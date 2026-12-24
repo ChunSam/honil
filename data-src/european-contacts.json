@@ -1,0 +1,422 @@
+{
+  "raw": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+  "rules": [
+    {
+      "id": "contact-denia-1015",
+      "start": 1015,
+      "end": 1017,
+      "row": 4025,
+      "trim": "Q252323",
+      "part": 4,
+      "keep": [
+        { "row": 4011, "id": "Q2297073", "part": 0 },
+        { "row": 4013, "id": "Q1761381", "part": 0 },
+        { "row": 4020, "id": "Q2723760", "part": 0 },
+        { "row": 4020, "id": "Q2723760", "part": 1 },
+        { "row": 4038, "id": "Q1241847", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://www.treccani.it/enciclopedia/mugiahid-al-amiri/",
+      "note_ko": "1015년 사르데냐 원정과 현지 세력의 범위가 겹치는 곳은 현지 세력을 우선 표시합니다. 당시의 점령 범위와 기간은 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1294",
+      "start": 1294,
+      "end": 1304,
+      "row": 5721,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5729, "id": "Q47261", "part": 1 },
+        { "row": 5759, "id": "Q65968", "part": 0 },
+        { "row": 5759, "id": "Q65968", "part": 2 },
+        { "row": 5763, "id": "Q159856", "part": 0 },
+        { "row": 5766, "id": "Q435583", "part": 0 },
+        { "row": 5786, "id": "Q122293", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1305",
+      "start": 1305,
+      "end": 1313,
+      "row": 5825,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5766, "id": "Q435583", "part": 0 },
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5800, "id": "Q65968", "part": 0 },
+        { "row": 5800, "id": "Q65968", "part": 2 },
+        { "row": 5823, "id": "Q47261", "part": 1 },
+        { "row": 5858, "id": "Q159856", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1314",
+      "start": 1314,
+      "end": 1325,
+      "row": 5895,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5766, "id": "Q435583", "part": 0 },
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5823, "id": "Q47261", "part": 1 },
+        { "row": 5858, "id": "Q159856", "part": 0 },
+        { "row": 5919, "id": "Q65968", "part": 0 },
+        { "row": 5919, "id": "Q65968", "part": 2 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1326",
+      "start": 1326,
+      "end": 1332,
+      "row": 5991,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5858, "id": "Q159856", "part": 0 },
+        { "row": 5919, "id": "Q65968", "part": 0 },
+        { "row": 5919, "id": "Q65968", "part": 2 },
+        { "row": 5940, "id": "Q148499", "part": 1 },
+        { "row": 5952, "id": "Q435583", "part": 0 },
+        { "row": 5984, "id": "Q939200", "part": 2 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1333",
+      "start": 1333,
+      "end": 1343,
+      "row": 6046,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5858, "id": "Q159856", "part": 0 },
+        { "row": 6003, "id": "Q435583", "part": 0 },
+        { "row": 6039, "id": "Q939200", "part": 2 },
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6049, "id": "Q65968", "part": 0 },
+        { "row": 6049, "id": "Q65968", "part": 1 },
+        { "row": 6049, "id": "Q65968", "part": 4 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1344",
+      "start": 1344,
+      "end": 1351,
+      "row": 6121,
+      "trim": "Q12548",
+      "part": 1,
+      "keep": [
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5858, "id": "Q159856", "part": 0 },
+        { "row": 6003, "id": "Q435583", "part": 0 },
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6134, "id": "Q65968", "part": 0 },
+        { "row": 6134, "id": "Q65968", "part": 2 },
+        { "row": 6134, "id": "Q65968", "part": 4 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1352",
+      "start": 1352,
+      "end": 1362,
+      "row": 6153,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 5786, "id": "Q122293", "part": 0 },
+        { "row": 5858, "id": "Q159856", "part": 0 },
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6167, "id": "Q65968", "part": 0 },
+        { "row": 6167, "id": "Q65968", "part": 3 },
+        { "row": 6191, "id": "Q435583", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1363",
+      "start": 1363,
+      "end": 1374,
+      "row": 6255,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6216, "id": "Q159856", "part": 0 },
+        { "row": 6219, "id": "Q435583", "part": 0 },
+        { "row": 6241, "id": "Q122293", "part": 0 },
+        { "row": 6289, "id": "Q65968", "part": 2 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1375",
+      "start": 1375,
+      "end": 1384,
+      "row": 6297,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6216, "id": "Q159856", "part": 0 },
+        { "row": 6219, "id": "Q435583", "part": 0 },
+        { "row": 6241, "id": "Q122293", "part": 0 },
+        { "row": 6306, "id": "Q2460755", "part": 0 },
+        { "row": 6337, "id": "Q65968", "part": 2 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1385",
+      "start": 1385,
+      "end": 1391,
+      "row": 6407,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6216, "id": "Q159856", "part": 0 },
+        { "row": 6219, "id": "Q435583", "part": 0 },
+        { "row": 6241, "id": "Q122293", "part": 0 },
+        { "row": 6306, "id": "Q2460755", "part": 0 },
+        { "row": 6391, "id": "Q65968", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1392",
+      "start": 1392,
+      "end": 1394,
+      "row": 6407,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6216, "id": "Q159856", "part": 0 },
+        { "row": 6219, "id": "Q435583", "part": 0 },
+        { "row": 6241, "id": "Q122293", "part": 0 },
+        { "row": 6306, "id": "Q2460755", "part": 0 },
+        { "row": 6391, "id": "Q65968", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1395",
+      "start": 1395,
+      "end": 1401,
+      "row": 6510,
+      "trim": "Q12548",
+      "part": 2,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6216, "id": "Q159856", "part": 0 },
+        { "row": 6460, "id": "Q122293", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1402",
+      "start": 1402,
+      "end": 1406,
+      "row": 6577,
+      "trim": "Q12548",
+      "part": 11,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6460, "id": "Q122293", "part": 0 },
+        { "row": 6545, "id": "Q159856", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1407",
+      "start": 1407,
+      "end": 1408,
+      "row": 6583,
+      "trim": "Q12548",
+      "part": 12,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6460, "id": "Q122293", "part": 0 },
+        { "row": 6545, "id": "Q159856", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1409",
+      "start": 1409,
+      "end": 1414,
+      "row": 6583,
+      "trim": "Q12548",
+      "part": 12,
+      "keep": [
+        { "row": 6042, "id": "Q1794352", "part": 0 },
+        { "row": 6460, "id": "Q122293", "part": 0 },
+        { "row": 6545, "id": "Q159856", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1415",
+      "start": 1415,
+      "end": 1421,
+      "row": 6639,
+      "trim": "Q12548",
+      "part": 12,
+      "keep": [{ "row": 6042, "id": "Q1794352", "part": 0 }],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1422",
+      "start": 1422,
+      "end": 1428,
+      "row": 6734,
+      "trim": "Q12548",
+      "part": 14,
+      "keep": [
+        { "row": 6707, "id": "Q159856", "part": 0 },
+        { "row": 6731, "id": "Q1794352", "part": 0 },
+        { "row": 6740, "id": "Q47261", "part": 1 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-empire-1429",
+      "start": 1429,
+      "end": 1430,
+      "row": 6779,
+      "trim": "Q12548",
+      "part": 14,
+      "keep": [{ "row": 6731, "id": "Q1794352", "part": 0 }],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://sourcebooks.web.fordham.edu/source/goldenbull.asp",
+      "note_ko": "신성 로마 제국의 외곽과 다른 세력의 범위가 겹치는 곳은 개별 세력을 우선 표시합니다. 제국 내 지위와 실제 관할 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-provence-1482",
+      "start": 1482,
+      "end": 1486,
+      "row": 7236,
+      "trim": "Q70972",
+      "part": 2,
+      "keep": [
+        { "row": 7048, "id": "Q2281221", "part": 0 },
+        { "row": 7225, "id": "Q1122980", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://archives.vaucluse.fr/fileadmin/Minisites/Archives/00_AD_PDF_DOCX_XLS_PPT/A_accueil/a_lire/miscellanees_histoire.pdf#page=4",
+      "note_ko": "프랑스 왕국과 오랑주·콩타 브네생의 원자료가 겹치는 곳은 두 지역을 우선 표시합니다. 세부 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-provence-1487",
+      "start": 1487,
+      "end": 1491,
+      "row": 7240,
+      "trim": "Q70972",
+      "part": 2,
+      "keep": [
+        { "row": 7048, "id": "Q2281221", "part": 0 },
+        { "row": 7225, "id": "Q1122980", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://archives.vaucluse.fr/fileadmin/Minisites/Archives/00_AD_PDF_DOCX_XLS_PPT/A_accueil/a_lire/miscellanees_histoire.pdf#page=4",
+      "note_ko": "프랑스 왕국과 오랑주·콩타 브네생의 원자료가 겹치는 곳은 두 지역을 우선 표시합니다. 세부 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-provence-1492",
+      "start": 1492,
+      "end": 1496,
+      "row": 7286,
+      "trim": "Q70972",
+      "part": 2,
+      "keep": [
+        { "row": 7048, "id": "Q2281221", "part": 0 },
+        { "row": 7225, "id": "Q1122980", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://archives.vaucluse.fr/fileadmin/Minisites/Archives/00_AD_PDF_DOCX_XLS_PPT/A_accueil/a_lire/miscellanees_histoire.pdf#page=4",
+      "note_ko": "프랑스 왕국과 오랑주·콩타 브네생의 원자료가 겹치는 곳은 두 지역을 우선 표시합니다. 세부 경계는 불확실합니다."
+    },
+    {
+      "id": "contact-provence-1497",
+      "start": 1497,
+      "end": 1499,
+      "row": 7343,
+      "trim": "Q70972",
+      "part": 2,
+      "keep": [
+        { "row": 7048, "id": "Q2281221", "part": 0 },
+        { "row": 7225, "id": "Q1122980", "part": 0 }
+      ],
+      "reviewed": true,
+      "confidence": 1,
+      "source": "https://archives.vaucluse.fr/fileadmin/Minisites/Archives/00_AD_PDF_DOCX_XLS_PPT/A_accueil/a_lire/miscellanees_histoire.pdf#page=4",
+      "note_ko": "프랑스 왕국과 오랑주·콩타 브네생의 원자료가 겹치는 곳은 두 지역을 우선 표시합니다. 세부 경계는 불확실합니다."
+    }
+  ]
+}

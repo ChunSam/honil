@@ -1,3 +1,4 @@
+import { findHistories } from "../data/history";
 import {
   emptyGeography,
   type Geography,
@@ -30,6 +31,7 @@ export function setupPicker(
   onEvent: (event: HistoryEvent) => void,
   currentYear: () => number,
   onLocate: (location: Location, year?: number) => void,
+  onHistory?: (id: string, trigger: HTMLElement) => void,
 ) {
   const trigger = document.querySelector<HTMLButtonElement>(".find-country")!;
   const dialog = document.querySelector<HTMLDialogElement>(".country-picker")!;
@@ -114,6 +116,21 @@ export function setupPicker(
       filter === "geo" || filter === "event"
         ? []
         : filterCountries(countries ?? [], search.value);
+    const profiles =
+      onHistory && filter !== "geo" && filter !== "event"
+        ? findHistories(search.value)
+        : [];
+    if (onHistory) {
+      const section = results.querySelector<HTMLElement>(".history-hits")!;
+      section.hidden = !profiles.length;
+      section
+        .querySelector("ul")!
+        .replaceChildren(
+          ...profiles.map((p) =>
+            item(p.name_ko, "", "나라 역사", () => onHistory(p.id, trigger)),
+          ),
+        );
+    }
     const eventHits =
       filter === "geo" || filter === "country"
         ? []
@@ -160,11 +177,16 @@ export function setupPicker(
             : "사건을 불러오는 중이에요.",
       );
     if (showGeo) notes.push("지명·교역로 " + hits.length + "건");
+    if (profiles.length) notes.push("나라 역사 " + profiles.length + "건");
     const loaded =
       filter === "geo" ||
       ((filter === "event" || countries) && (filter === "country" || events));
     status.textContent =
-      loaded && !hits.length && !countryHits.length && !eventHits.length
+      loaded &&
+      !profiles.length &&
+      !hits.length &&
+      !countryHits.length &&
+      !eventHits.length
         ? filter === "all" && geography !== emptyGeography
           ? "찾는 나라나 사건, 지명, 교역로가 없어요."
           : emptyText[filter]

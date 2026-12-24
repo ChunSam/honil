@@ -367,3 +367,28 @@ it("moves a crowded review label to the left without moving its marker", async (
     /text-anchor="end"[^>]*>가성</,
   );
 });
+
+it("verifies the exact named island contour and rejects shifted or missing inputs", () => {
+  const ring: Point[] = [
+    [1, 1],
+    [1, 2],
+    [2, 1],
+    [1, 1],
+  ];
+  const anchors: Anchor[] = [
+    {
+      kind: "island",
+      name_ko: "섬",
+      source: "https://example.org",
+      index: 0,
+      sha256:
+        "6637c69229534bc30d876540256c5f00b866bbc67c75f570a5240689ed989f2f",
+    },
+    { kind: "coast" },
+  ];
+  const get = (coasts: Point[][]) =>
+    assemble(anchors, {}, { coasts, rivers: [] });
+  expect(get([ring]).ring).toEqual(ring);
+  expect(() => get([])).toThrow();
+  expect(() => get([ring.slice().reverse()])).toThrow();
+});

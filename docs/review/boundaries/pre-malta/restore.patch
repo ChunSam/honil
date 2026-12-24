@@ -1,0 +1,438 @@
+--- a/src/data/roman-islands.ts
++++ b/src/data/roman-islands.ts
+@@ -1,4 +1,3 @@
+-import malta from "../../data-src/malta-islands.json" with { type: "json" };
+ import eastern from "../../data-src/eastern-islands.json" with { type: "json" };
+ import clip, { type Polygon } from "polygon-clipping";
+ import pinned from "../../data-src/roman-islands.json" with { type: "json" };
+@@ -34,8 +33,7 @@
+   result[i] = { ...f, properties };
+   return result;
+ }
+-const mediterranean = [...eastern.rules, ...malta.rules];
+-const east = new WeakMap<Props, typeof mediterranean>();
++const east = new WeakMap<Props, (typeof eastern.rules)[number][]>();
+ export const easternNotes = (p: Props) => east.get(p) ?? [];
+ export function markEasternIslands(
+   rows: PolityFeature[],
+@@ -43,7 +41,7 @@
+   preview = false,
+ ) {
+   if (year < -291 || year >= 0) return rows;
+-  const active = mediterranean.filter(
++  const active = eastern.rules.filter(
+     (r) => (preview || r.reviewed) && year >= r.start && year <= r.end,
+   );
+   if (!active.length) return rows;
+@@ -60,25 +58,10 @@
+     return { ...f, properties };
+   });
+ }
+-export function beforeMalta(rows: PolityFeature[]) {
+-  return stripEastern(rows, true);
+-}
+ export function beforeEastern(rows: PolityFeature[]) {
+-  return stripEastern(rows, false);
+-}
+-function stripEastern(rows: PolityFeature[], maltaOnly: boolean) {
+   return rows.map((f) => {
+-    if (
+-      !east.has(f.properties) ||
+-      (maltaOnly && !easternNotes(f.properties).some((r) => r.index === 880))
+-    )
+-      return f;
++    if (!east.has(f.properties)) return f;
+     const properties = { ...f.properties };
+-    if (maltaOnly)
+-      east.set(
+-        properties,
+-        easternNotes(f.properties).filter((r) => r.index !== 880),
+-      );
+     if (marks.has(f.properties))
+       marks.set(properties, romanNotes(f.properties));
+     return { ...f, properties };
+--- a/tests/eastern-islands.test.ts
++++ b/tests/eastern-islands.test.ts
+@@ -1,7 +1,6 @@
+ import { it, expect } from "vitest";
+ import type { PolityFeature } from "../src/data/loader";
+ import {
+-  beforeMalta,
+   beforeEastern,
+   markEasternIslands,
+   easternNotes,
+@@ -28,16 +27,14 @@
+       [{ properties: { id, row, source: "cliopatria" } } as PolityFeature],
+       year,
+     );
+-    const b = beforeMalta(markEasternIslands(a, year));
++    const b = markEasternIslands(a, year);
+     const previous = beforeEastern(b);
+     expect(easternNotes(previous[0].properties)).toEqual([]);
+     expect(romanNotes(previous[0].properties)).toEqual(
+       romanNotes(a[0].properties),
+     );
+     expect(
+-      easternNotes(
+-        beforeMalta(markEasternIslands(a, year, true))[0].properties,
+-      ),
++      easternNotes(markEasternIslands(a, year, true)[0].properties),
+     ).toEqual(easternNotes(b[0].properties));
+     expect(easternNotes(b[0].properties)).toHaveLength(n);
+     expect(romanNotes(b[0].properties)).toEqual(romanNotes(a[0].properties));
+--- a/docs/licenses.md
++++ b/docs/licenses.md
+@@ -86,5 +86,3 @@
+ The [Roman island rules](../data-src/roman-islands.json) use public-domain [Natural Earth 1:10m Land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson) polygons 3913–3915. The additional [Mallorca and Menorca](https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/abs/buildings-of-faith-early-christianity-in-the-countryside-of-the-balearic-islands/62F20B34CB7F13D1A09B80AC241FC089) and [Elba](https://refubium.fu-berlin.de/bitstream/handle/fub188/29757/becker_fabian_diss_iron_environment_elba.pdf?isAllowed=y&save=y&sequence=4#page=131) recipes reference polygons 3698, 3699 and 910 respectively. The display merges the pinned main islands with the listed [Cliopatria][commit] components under the base attribution. The [Sicilian provincial chronology](https://www.aegeussociety.org/wp-content/uploads/2021/12/Burgersdijk-et-al-2015-Sicily.pdf#page=92) and [Sardinia and Corsica](https://www.treccani.it/enciclopedia/sardinia-et-corsica_%28Enciclopedia-dell%27-Arte-Antica%29/) are references only. Modern coasts approximate ancient topography.
+ 
+ The [eastern Mediterranean rules](../data-src/eastern-islands.json) use the same public-domain coast polygons 3911 and 3912. [Research references and date limits](review/boundaries/africa-coast.md) concern the political interpretation only. The modified Cliopatria components retain the attribution above.
+-
+-The [Malta display proposals](../data-src/malta-islands.json) use Natural Earth public-domain land component 880. The linked historical studies inform dates and attribution. The underlying Cliopatria attribution remains unchanged.
+--- a/scripts/boundaries/eastern-check.ts
++++ b/scripts/boundaries/eastern-check.ts
+@@ -14,13 +14,7 @@
+   easternNotes,
+   beforeEastern,
+ } from "../../src/data/roman-islands.ts";
+-import malta from "../../data-src/malta-islands.json" with { type: "json" };
+-import eastern from "../../data-src/eastern-islands.json" with { type: "json" };
+-const pinned = {
+-  coast: eastern.coast,
+-  rules: [...eastern.rules, ...malta.rules],
+-};
+-assert.equal(malta.coast, eastern.coast);
++import pinned from "../../data-src/eastern-islands.json" with { type: "json" };
+ const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
+   g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+ ) as MultiPolygon;
+@@ -113,13 +107,5 @@
+     }
+   }
+ }
+-assert.equal(
+-  total,
+-  59 +
+-    malta.rules.reduce(
+-      (n, r) =>
+-        n + (preview || r.reviewed ? (r.owner === "Q17167" ? 32 : 6) : 0),
+-      0,
+-    ),
+-);
++assert.equal(total, 59);
+ console.log(total);
+--- a/scripts/boundaries/atlas-client.ts
++++ b/scripts/boundaries/atlas-client.ts
+@@ -1,8 +1,4 @@
+-import {
+-  beforeMalta,
+-  beforeEastern,
+-  romanNotes,
+-} from "../../src/data/roman-islands";
++import { beforeEastern, romanNotes } from "../../src/data/roman-islands";
+ import { preWestFills } from "./west-camera";
+ import { beforeCentral } from "./central-camera";
+ import { assertCameraAxis } from "./axis";
+@@ -20,7 +16,6 @@
+   south?: boolean;
+   central?: boolean;
+   lossless?: boolean;
+-  malta?: boolean;
+   eastern?: boolean;
+   roman?: boolean;
+   west?: boolean;
+@@ -74,43 +69,37 @@
+       const base = toPolities(await json("/data/base/" + b.file));
+       const before = mode === "old";
+       const fills =
+-        before && b.malta
+-          ? beforeMalta(mergeYear(base, all, b.start, new Set(b.choices)))
+-          : before && b.eastern
+-            ? beforeEastern(mergeYear(base, all, b.start, new Set(b.choices)))
+-            : before && b.roman
+-              ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
+-                  romanNotes(f.properties).length
+-                    ? { ...f, properties: { ...f.properties } }
+-                    : f,
+-                )
+-              : before && b.west
+-                ? preWestFills(
++        before && b.eastern
++          ? beforeEastern(mergeYear(base, all, b.start, new Set(b.choices)))
++          : before && b.roman
++            ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
++                romanNotes(f.properties).length
++                  ? { ...f, properties: { ...f.properties } }
++                  : f,
++              )
++            : before && b.west
++              ? preWestFills(mergeYear(base, all, b.start, new Set(b.choices)))
++              : before && b.central
++                ? beforeCentral(
+                     mergeYear(base, all, b.start, new Set(b.choices)),
+                   )
+-                : before && b.central
+-                  ? beforeCentral(
++                : before && b.south
++                  ? beforeSouth(
+                       mergeYear(base, all, b.start, new Set(b.choices)),
+                     )
+-                  : before && b.south
+-                    ? beforeSouth(
+-                        mergeYear(base, all, b.start, new Set(b.choices)),
+-                      )
+-                    : mergeYear(
+-                        base,
+-                        before
+-                          ? all.filter(
+-                              (f) =>
+-                                !/(lantau|zhoushan)$/.test(f.properties.id),
+-                            )
+-                          : all,
+-                        b.start,
+-                        new Set(b.choices),
+-                      );
++                  : mergeYear(
++                      base,
++                      before
++                        ? all.filter(
++                            (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
++                          )
++                        : all,
++                      b.start,
++                      new Set(b.choices),
++                    );
+       api.setPolities(
+         fills.map((f) =>
+           before &&
+-          !b.malta &&
+           !b.eastern &&
+           !b.roman &&
+           !b.west &&
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -11,18 +11,15 @@
+   get,
+ } from "./regional-views.ts";
+ const lossless = process.argv.includes("--lossless");
+-const malta = process.argv.includes("--malta-regression");
+ const eastern = process.argv.includes("--eastern-regression");
+ const roman = process.argv.includes("--rome-regression");
+ const out = lossless
+   ? root + "lossless/screens/"
+-  : malta
+-    ? root + "malta-regression/screens/"
+-    : eastern
+-      ? root + "eastern-regression/screens/"
+-      : roman
+-        ? root + "roman-regression/screens/"
+-        : normalOut;
++  : eastern
++    ? root + "eastern-regression/screens/"
++    : roman
++      ? root + "roman-regression/screens/"
++      : normalOut;
+ const index = out + "index.json",
+   views = get(index);
+ const extension = lossless ? ".png" : ".jpg";
+@@ -38,21 +35,19 @@
+     ? europe
+       ? 4234
+       : 4232
+-    : malta
+-      ? 4237
+-      : eastern
+-        ? 4235
+-        : roman
+-          ? 4231
+-          : europe
+-            ? 4233
+-            : west
+-              ? 4227
+-              : central
+-                ? 4226
+-                : south
+-                  ? 4225
+-                  : 4224,
++    : eastern
++      ? 4235
++      : roman
++        ? 4231
++        : europe
++          ? 4233
++          : west
++            ? 4227
++            : central
++              ? 4226
++              : south
++                ? 4225
++                : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -77,21 +72,19 @@
+             "동아시아",
+             lossless
+               ? "무손실"
+-              : malta
+-                ? "몰타"
+-                : eastern
+-                  ? "동지중해"
+-                  : roman
+-                    ? "로마 본섬"
+-                    : europe
+-                      ? "유럽"
+-                      : west
+-                        ? "서아시아"
+-                        : central
+-                          ? "중앙·북아시아"
+-                          : south
+-                            ? "남아시아"
+-                            : "동남아시아",
++              : eastern
++                ? "동지중해"
++                : roman
++                  ? "로마 본섬"
++                  : europe
++                    ? "유럽"
++                    : west
++                      ? "서아시아"
++                      : central
++                        ? "중앙·북아시아"
++                        : south
++                          ? "남아시아"
++                          : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/roman-regression.ts
++++ b/scripts/boundaries/roman-regression.ts
+@@ -6,24 +6,11 @@
+ import jpeg from "jpeg-js";
+ import { get, hash, docs, root } from "./regional-views.ts";
+ import { difference } from "./verify-views.ts";
+-import maltese from "../../data-src/malta-islands.json" with { type: "json" };
+ import rules from "../../data-src/eastern-islands.json" with { type: "json" };
+-const malta = process.argv.includes("--malta-regression");
+-const eastern = malta || process.argv.includes("--eastern-regression");
++const eastern = process.argv.includes("--eastern-regression");
+ const roman = root + "roman-regression/screens/";
+ const previous = eastern ? get(roman + "report.json") : null;
+-const eastPath = root + "eastern-regression/screens/";
+-const priorEast = malta
+-  ? get(
+-      eastPath + "report.json",
+-      "572ddde5e077e2f8b75a2f6a7664e690602e04f43b9a7162a9ed22df40101d33",
+-    )
+-  : null;
+-const out = malta
+-  ? root + "malta-regression/screens/"
+-  : eastern
+-    ? root + "eastern-regression/screens/"
+-    : roman;
++const out = eastern ? root + "eastern-regression/screens/" : roman;
+ mkdirSync(out, { recursive: true });
+ const plans = get(root + "0-west-asia/screens/index.json").map(
+   ({
+@@ -45,11 +32,7 @@
+     choices,
+     file,
+     changed: true,
+-    ...(malta
+-      ? { malta: true }
+-      : eastern
+-        ? { eastern: true }
+-        : { roman: true }),
++    ...(eastern ? { eastern: true } : { roman: true }),
+     frames: [] as number[][],
+   }),
+ );
+@@ -72,14 +55,9 @@
+       .find((r: { region: string }) => r.region === region)
+       ?.rows.map((a: number[]) => [a[0] + ":" + a[1], a]),
+   );
+-  const eastMap = new Map<string, number[]>(
+-    priorEast?.results
+-      .find((r: { region: string }) => r.region === region)
+-      ?.rows.map((a: number[]) => [a[0] + ":" + a[1], a]),
+-  );
+   const rows = [];
+   for (const { v, frames } of get(base + "index.json", report.index)) {
+-    const active = (malta ? maltese : rules).rules.filter(
++    const active = rules.rules.filter(
+       (r) => r.reviewed && r.start <= plans[v].start && r.end >= plans[v].start,
+     );
+     if (eastern ? !active.length : v < 62) continue;
+@@ -88,21 +66,19 @@
+         c = Math.PI / 180;
+       if (
+         !(
+-          malta
+-            ? [[35.9, 14.45]]
+-            : eastern
+-              ? [
+-                  [35.2, 25],
+-                  [35, 33.4],
+-                ]
+-              : [
+-                  [40, 9],
+-                  [42, 9],
+-                  [37.5, 14],
+-                  [42.8, 10.3],
+-                  [39.6, 2.9],
+-                  [40, 4.1],
+-                ]
++          eastern
++            ? [
++                [35.2, 25],
++                [35, 33.4],
++              ]
++            : [
++                [40, 9],
++                [42, 9],
++                [37.5, 14],
++                [42.8, 10.3],
++                [39.6, 2.9],
++                [40, 4.1],
++              ]
+         ).some(([lat, lon]) => {
+           const d = Math.max(
+             0,
+@@ -150,13 +126,6 @@
+           roman + previous.index + "/" + v + "-new-" + last[2] + ".jpg",
+         );
+         assert.equal(hash(source), last[4]);
+-      }
+-      const lastEast = eastMap.get(v + ":" + i);
+-      if (lastEast) {
+-        source = readFileSync(
+-          eastPath + priorEast.index + "/" + v + "-new-" + lastEast[2] + ".jpg",
+-        );
+-        assert.equal(hash(source), lastEast[4]);
+       }
+       const prior = readFileSync(out + index + "/" + v + "-old-" + j + ".jpg");
+       const updated = readFileSync(
+@@ -215,11 +184,7 @@
+   assert.equal(hash(data), index);
+   assert.deepEqual(
+     results.map((r) => r.rows.length),
+-    malta
+-      ? [0, 0, 64, 33, 1124, 2614]
+-      : eastern
+-        ? [3, 3, 768, 618, 7622, 5704]
+-        : [0, 0, 88, 46, 2208],
++    eastern ? [3, 3, 768, 618, 7622, 5704] : [0, 0, 88, 46, 2208],
+   );
+   writeFileSync(
+     out + "report.json",
+@@ -227,10 +192,7 @@
+   );
+   // Prior-session differences must match the exact archived coordinates and
+   // amplitudes. The current before and after RGB values must also be identical.
+-  assert.deepEqual(
+-    drift,
+-    malta ? [] : eastern ? get(docs + "pre-africa/drift.json") : [],
+-  );
++  assert.deepEqual(drift, eastern ? get(docs + "pre-africa/drift.json") : []);
+   assert.equal(
+     outside.length,
+     0,

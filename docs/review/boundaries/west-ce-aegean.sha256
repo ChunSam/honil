@@ -1,0 +1,14 @@
+21871a723eff2022c88c8ca403641abc099ad3021776e4d3457a29daac07abf6  docs/review/boundaries/west-ce-frontiers.sha256
+f71a0ebc57aa2f5ec3e4d7ce173b7c5582409463a4624f688424a1ad102dee51  docs/review/boundaries/pre-aegean/1-west-asia-census.csv
+952bcf94e852ec28f68b86ea9891b4571bccb33cb87f3115387999f3ef22c9ca  docs/review/boundaries/pre-aegean/1-west-asia-coast.csv
+e4c32eba07990ed0172726617dbe13b206b72d7a8b108b40504155d8af637f36  docs/review/boundaries/pre-aegean/1-west-asia-islands.json
+6d9155ffa0a8ea05334a01b268f9911b8d0f8eb1e82105cfedfa08404ffd20f3  docs/review/boundaries/pre-aegean/1-west-asia.json
+74c00834bcdc4d493b0ff67ea3437380426e9e0af64f216b2718eb2c2a714152  docs/review/boundaries/pre-aegean/draft.json
+fe0d3b862d101492093f00021c7f790b92643b34b5d0def62cf7b8628e5643ca  docs/review/boundaries/west-ce-aegean.png
+340d738780e3ee29e9f24c8f281de993e899b79ea7020ca12246121cddfba48e  docs/review/boundaries/west-ce-aegean.csv
+2233b009bea4a532a888abc15edcd30d66122d2cd8258e6f2a2fddfd0a61c2a2  docs/review/boundaries/west-ce-aegean.md
+544c794447406fcaa895df5d0fc2e24687f2daaf200a0cf8980f829e939c772a  scripts/boundaries/mediterranean-check.mjs
+38957ca41910a925d34502d8df0a92db8c8c380e2ab47eb7aaae0c952839c5f5  src/data/roman-islands.ts
+8a879140123d21564242d66dcdb2ad0c334b0d80edd919823d19d8bc86aa4b5a  tests/west-ce-islands.test.ts
+867c3ecf637bf9502c72c3a186dfcc00b3bad94a391e2b6eb4a7b6eaf0816a15  tests/east-ce.test.ts
+5a208d22524db1484de54845f1eb7d31e1926ba47cfb6043f38d433fc3cc5865  tests/east-ce-camera.test.ts

@@ -47,7 +47,7 @@ test("About credits each source and retains the change notice", () => {
       1,
   ).toBeGreaterThanOrEqual(2);
   expect(copy).toContain(
-    "세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 Cliopatria v0.2.2(Seshat Global History Databank, CC BY 4.0)를 사용했습니다. 혼일은 경계선을 단순화하고 시기별로 나누어 TopoJSON으로 변환했습니다. 자료 인용 정보 · 연구 논문",
+    "세계 역사 경계 자료는 Ed Chalstrey와 James Bennett의 Cliopatria v0.2.2(Seshat Global History Databank, CC BY 4.0)를 사용했습니다. 혼일은 원본 경계의 굴곡을 유지하고 시기별로 나누어 TopoJSON으로 변환했습니다. 자료 인용 정보 · 연구 논문",
   );
   expect(copy).toContain(
     "자연 지형은 Natural Earth(퍼블릭 도메인), 한국어 명칭과 장소 좌표는 Wikidata(CC0)를 사용했습니다.",

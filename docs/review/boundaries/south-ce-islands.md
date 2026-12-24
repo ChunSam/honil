@@ -1,0 +1,11 @@
+# B08 South Asia 1–499 CE
+
+[Previous](south-ce-frontiers.sha256) · [Census](1-south-asia-census.csv) · [Original census](pre-lanka/1-south-asia-census.csv) · [Component and switch checks](1-south-asia-islands.json) · [Nominal display](south-ce-lanka.md)
+
+Run regional-islands.ts and regional-census.ts with --batch=1,2. All 173 modern land components across 82 states yield 14,186 observations. Of these 13,137 are empty, 619 partial and 430 fully painted. Full coverage does not establish historical jurisdiction. Only 3890 changed, from 82 partial to 82 full with zero residual gap. All 151 never painted components retain an evidence gap. No proximity assignment.
+
+- 3890. All three approved Q5724 display rules passed east-ce-check.ts --lanka. No extension to adjacent islands. For 3360, 3363, 4600 and the unpainted east coast component 334, [Vallipuram inscription](https://www.archaeology.lk/important-inscriptions-of-sri-lanka-part-01/) and [Mantai evidence](south-ce-coast.md) do not supply an island-by-island jurisdiction sequence. Keep the separate channel and partial source claims.
+- 2335. Five successive source IDs touch the Indus component. [Coastline change](https://www.mangrovesforthefuture.org/assets/Repository/Documents/Pakistan-Coastal-Erosion-Manangent-Plan-Final-Rreport.pdf#page=21) describes recent movement. It cannot locate a dated ancient island or transfer of control. Keep the [Indus holds](south-ce-coast.md).
+- 144. The Krishna delta studies and Vakataka records in B06 cannot resolve the two successive claims. The other 16 touched components in the Bengal region remain on hold under the Bengal delta evidence in B06. No concurrent owners. First and last observations do not imply continuity.
+
+All 2,444 candidate pairs across 1,191 political components passed with no outstanding transfers or suppressed rows. Smallest component 3.814878 km² including water, Q6737189 state 181 output 35 part 1. Q25979 Eastern and Western source rows survive separately as outputs 28 and 33 in state 131 and 28 and 31 in 132. Preserve these indices in camera review. Switching theories in both directions at states 182–187 leaves all local fills unchanged. Retain six unsupportedShare warnings. The Goguryeo warning concerns the wider scene. The other five concern Joseon or modern occupations outside this period.

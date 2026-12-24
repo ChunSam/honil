@@ -1,0 +1,13 @@
+{
+  "id": "bagan-chandra-1046",
+  "trim": "Q888574",
+  "rows": [4265],
+  "retain": "Q5032034",
+  "retainRow": 3936,
+  "start": 1046,
+  "end": 1055,
+  "confidence": 1,
+  "reviewed": false,
+  "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+  "note_ko": "찬드라 왕조와 버간 왕조의 원자료가 겹치는 부분은 찬드라 쪽 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+}

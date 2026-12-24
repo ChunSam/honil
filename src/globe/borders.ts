@@ -1,24 +1,82 @@
-import { splitEdges } from "../data/merge";
+import { easternNotes } from "../data/roman-islands";
+import { beforeDetours } from "../data/coast-detours";
+import { covers, fittedBaseSegments, splitEdges } from "../data/merge";
 import { geoLength } from "d3-geo";
 import type { PolityFeature } from "../data/loader";
 import type { Position } from "geojson";
 
 export type BorderPath = { points: Position[]; dashed: boolean };
 
-export function borderPaths({
+export function borderPaths(f: PolityFeature): BorderPath[] {
+  const paths = evidencePaths(f);
+  const before = beforeDetours(f.geometry);
+  if (!paths.length || !before) return paths;
+  // The lines were made along the outline before the coast moved. Take away
+  // the stretches that it left and draw the new coast.
+  const rings = (g: PolityFeature["geometry"]) =>
+    g.type === "Polygon" ? g.coordinates : g.coordinates.flat();
+  const old = rings(before),
+    now = rings(f.geometry);
+  const gone = without(old, now),
+    fresh = without(now, old);
+  return [
+    ...paths.flatMap(({ points, dashed }) =>
+      without([points], gone, true).map((points) => ({ points, dashed })),
+    ),
+    ...without(
+      fresh,
+      paths.map(({ points }) => points),
+    ).map((points) => ({ points, dashed: false })),
+  ];
+}
+// The stretches of these lines that are not edges of the others.
+function without(lines: Position[][], others: Position[][], along = false) {
+  const key = (a: Position, b: Position) =>
+    [a.join(), b.join()].sort().join("|");
+  const edges = new Set(
+    others.flatMap((r) => r.slice(1).map((b, i) => key(r[i], b))),
+  );
+  const found: Position[][] = [];
+  for (const line of lines) {
+    let run: Position[] | undefined;
+    for (let i = 1; i < line.length; i++) {
+      const a = line[i - 1],
+        b = line[i];
+      if (
+        edges.has(key(a, b)) ||
+        (along && covers(others, a as [number, number], b as [number, number]))
+      ) {
+        run = undefined;
+        continue;
+      }
+      if (!run) found.push((run = [a]));
+      run.push(b);
+    }
+  }
+  return found;
+}
+
+function evidencePaths({
   geometry,
   properties: p,
 }: PolityFeature): BorderPath[] {
-  if (p.baseSegments)
-    return p.baseSegments.map((points) => ({ points, dashed: false }));
+  if (p.baseSegments) {
+    const masks = easternNotes(p)
+      .filter((r) => r.id.startsWith("later-") || r.id.startsWith("maritime-"))
+      .map((r) => r.ring);
+    const lines = masks.length
+      ? fittedBaseSegments(geometry, p.baseSegments, masks)
+      : p.baseSegments;
+    return lines.map((points) => ({ points, dashed: false }));
+  }
   if (p.source !== "overlay") return [];
-  if (
-    p.confidence === 1 &&
-    !p.clipOnly &&
-    !p.relabel &&
-    geometry.type === "Polygon"
-  )
-    return [{ points: geometry.coordinates[0], dashed: true }];
+  if (p.confidence === 1 && !p.clipOnly && !p.relabel) {
+    if (geometry.type === "Polygon")
+      return [{ points: geometry.coordinates[0], dashed: true }];
+    // An island supplement must not change the mainland evidence style.
+    if (easternNotes(p).length)
+      return geometry.coordinates.map(([points]) => ({ points, dashed: true }));
+  }
   if (!p.unsupportedSegments) return [];
   return [
     ...(p.supportedSegments ?? []).map((points) => ({ points, dashed: false })),

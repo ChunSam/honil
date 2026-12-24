@@ -230,13 +230,14 @@ export function setupGeography(
       if (button.hidden) button.classList.remove("located");
     }
   }
-  let pending = false;
+  let pending = false,
+    disposed = false;
   function update() {
-    if (pending) return;
+    if (pending || disposed) return;
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      render();
+      if (!disposed) render();
     });
   }
   const changes = new MutationObserver(update);
@@ -270,6 +271,10 @@ export function setupGeography(
   });
   return {
     update,
+    dispose() {
+      disposed = true;
+      changes.disconnect();
+    },
     clear,
     visit(route: Route, restore: () => void, point?: Stop) {
       const actual = trade.routes.find((r) => r.id === route.id)!;

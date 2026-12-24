@@ -1,0 +1,13 @@
+[
+  { "year": 475, "epoch": 469, "event": "fall-of-hanseong", "theory": false },
+  {
+    "year": 476,
+    "epoch": 476,
+    "event": "fall-of-western-rome",
+    "theory": false
+  },
+  { "year": 660, "epoch": 656, "event": "fall-of-baekje", "theory": false },
+  { "year": 668, "epoch": 666, "event": "fall-of-goguryeo", "theory": false },
+  { "year": 675, "epoch": 674, "event": null, "theory": false },
+  { "year": 676, "epoch": 674, "event": "gibolpo", "theory": true }
+]

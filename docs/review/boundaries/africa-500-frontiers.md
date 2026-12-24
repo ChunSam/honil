@@ -1,0 +1,11 @@
+# Africa 500–999 · B07
+
+[Evidence and owner holds](africa-500-coast.md) · [Pair and diagnostic indices](2-africa-evidence.csv) · [Totals](2-africa-frontiers.json)
+
+Run regional-frontiers.ts and frontier-evidence.ts with --batch=2,6 then africa-500-frontiers.mjs. 15 tests in five suites. Of 41,808 references, 3,075 offshore and 38,733 on precision hold. All 2,218 pairs (4,436 uses, 32 combinations) link distinct owners through identical canonical endpoints and opposite signed references. No three-owner junction detected on the assigned nodes. These checks do not rule out gaps between separate paths.
+
+Apply the following decisions through the ledger indices and B06 ID notes. All 86 long diagnostics (3,306 occurrences) and 125 step diagnostics (3,047 occurrences) remain unresolved source generalizations. No measured historic trace, treaty straight or watershed alignment verified. Leave tolerance, maximum and residual null. No changes to geometry.
+
+- Nile and Upper Egypt. [Nubian evidence](https://smarthistory.org/medieval-nubia-intro/) and [Syene papyri](https://scholars.luc.edu/files/40110487/Evidence%20for%20the%20Byzantine%20Army%20in%20the%20Syene%20Papyri.pdf#page=3) support regional comparison. Military presence does not trace the 138.17 km shared line in 500 between Nobadia and Byzantium from 32.04° E, 23.69° N to 33.39° E, 23.81° N. Retain uncertain desert margins for later Egyptian authorities. Do not substitute the current river.
+- Maghrib and Ifriqiya. The longest segment is 488.15 km on Rustamid row 2770 from 7.82° E, 31.11° N to 12.77° E, 30.08° N. [Routes via Tahert](https://books.openedition.org/pup/pdf/13842#page=13) and [dynastic chronology](https://artistproject.metmuseum.org/toah/ht/06/afw.html) leave the desert limit and the 77.76 km Abbasid contact unresolved. Hold also the noncoincident Idrisid flank near Oran from B06.
+- Rif and Atlantic. [Port networks](https://books.openedition.org/pup/pdf/13842#page=4) and [Barghawata](https://journals.openedition.org/encyclopedieberbere/pdf/1294#page=2) cannot refine the Nekor and Q7903 contacts with the Idrisids, Fatimids or Cordoba. Preserve the Q7903 identity hold. Dry-only Sahel and highland references inherit the B06 chronology holds.

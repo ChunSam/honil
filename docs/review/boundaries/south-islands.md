@@ -1,0 +1,12 @@
+# B08 · South Asia BCE
+
+After [B07](south-frontiers.md), run `npm run audit:south-islands`, `npm run audit:south-check` and the islands and south-conflicts tests. [Results](0-south-asia-islands.json) bind islands.json and components.json under coverage/boundaries/0-south-asia to the B06 ledger. Island rows give view, physical polygon, disposition, owners, occupied and total km². Component rows give view, output, part, ID, extent, area and hole count.
+
+All 173 physical islands in 106 states were checked. 17,557 empty, 499 partial and 282 full but unverified. 22 distinct touched components. Keep empty components unassigned pending an independently dated polity association. No nearest-owner inference or new geometry. 1,164 positive-area components with remote siblings, 2,682 candidate pairs, zero positive intersections. Smallest is Q488880, view 80 output 26 part 2, 46.15 km². Inspect in B09. Both theory switches at 84 and 85 returned to the same geometry. All 34 suppressed source cases link to members, including three outside the active states (26–28, Macedonian row 187 linked to 190). Southeast Asian B08 report unchanged after including empty states.
+
+- 2335 at the [Indus delta](https://psa.pastic.gov.pk/SearchArticleView.aspx?S_id=23706&articledetailId=17827) requires paleoshore evidence for each of five displayed authorities before identifying it with any settlement.
+- 48, 338, 340, 1955, 1956, 1958, 1959, 1962, 1966, 1967, 1969, 1970, 3376 in the [Bengal delta](https://www.sciencedirect.com/science/article/abs/pii/S0037073802001859) require dated channels given documented migration. The eastern 1040, 1043 and 3375 depend on the unresolved [Maurya reach](sea-coast.md).
+- 144 at the [Krishna delta](https://www.sciencedirect.com/science/article/pii/S0025322720301171) requires dated delta lobe placement as well as evidence for each of Maurya, Satavahana and Mahameghavahana.
+- 3360, 3363, 3890, 4600 retain L from [B06](south-coast.md). Excavated trade goods at [Mantai](https://www.cambridge.org/core/journals/antiquity/article/spice-and-rice-pepper-cloves-and-everyday-cereal-foods-at-the-ancient-port-of-mantai-sri-lanka/57A710C9438E73D78C21494A9E99A1E7) cannot identify every adjacent island's governor or establish continuous island-wide jurisdiction.
+
+Carry all inherited precision and chronology holds, six CE evidence warnings and CE crossing candidates. Zero historical completion credit.

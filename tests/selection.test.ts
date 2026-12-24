@@ -56,3 +56,35 @@ test("only links absolute web sources", () => {
   for (const url of ["https://example.invalid/", "http://example.invalid/"])
     expect(sourceUrl(url)).toBe(url);
 });
+test("matches the reviewed Silla alias only after exact IDs", () => {
+  const early = { ...row, id: "Q28456" },
+    late = { ...next, id: "Q715257" };
+  expect(selectionInEpoch(early, [late])).toEqual({ row: late, present: true });
+  expect(selectionInEpoch(late, [early, late])?.row).toBe(late);
+  expect(selectionInEpoch(early, [{ ...early, id: "Q28428" }])?.present).toBe(
+    false,
+  );
+});
+import { historyFeature } from "../src/data/history";
+import { comparisonFeatures } from "../src/data/changes";
+test.each([1392, 1449])(
+  "prefers the general account for Joseon in %i and preserves a selected fragment",
+  (year) => {
+    const base = { ...row, id: "Q28179", name: "Joseon" };
+    const main = {
+      ...base,
+      from: year,
+      name: "조선",
+      overlayId: "joseon-" + year,
+    };
+    const jeju = { ...main, overlayId: "joseon-" + year + "-jeju" };
+    const rows = [jeju, main];
+    const features = rows.map((properties) => ({ properties }));
+    expect(historyFeature(base.id, features)?.properties).toBe(main);
+    expect(selectionInEpoch(base, rows)?.row).toBe(main);
+    expect(selectionInEpoch(main, rows)?.row).toBe(main);
+    expect(selectionInEpoch(jeju, rows)?.row).toBe(jeju);
+    expect(comparisonFeatures([base.id], features)).toEqual(features);
+    expect(comparisonFeatures([base.id, "missing"], features)).toBeUndefined();
+  },
+);

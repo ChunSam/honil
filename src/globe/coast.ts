@@ -104,5 +104,15 @@ export function setupCoast(
     trim();
     pump();
   }
-  return update;
+  return Object.assign(update, {
+    dispose() {
+      detailed = false;
+      for (const request of pending.values()) request.abort();
+      for (const group of [...base.values(), ...fine.values()]) {
+        group.removeFromParent();
+        for (const child of group.children)
+          if (child instanceof Mesh) child.geometry.dispose();
+      }
+    },
+  });
 }

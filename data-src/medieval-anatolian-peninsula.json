@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "id": "anatolia-1000",
+      "owner": "Q12544",
+      "start": 1000,
+      "end": 1065,
+      "source": "https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/910/1530/97526#page=12",
+      "confidence": 1,
+      "reviewed": true,
+      "north": 40.15,
+      "east": 32,
+      "parts": {
+        "3941": 20,
+        "3946": 23,
+        "3979": 21,
+        "4031": 21,
+        "4073": 21,
+        "4096": 21,
+        "4198": 21,
+        "4241": 22,
+        "4344": 25
+      },
+      "sha256": "c71332e79bc64b1b1d83671630e25650fc9b8fae6ddc6d04515f4526173de77c"
+    },
+    {
+      "id": "anatolia-1475",
+      "owner": "Q12560",
+      "start": 1475,
+      "end": 1491,
+      "source": "https://islamansiklopedisi.org.tr/aydin",
+      "confidence": 1,
+      "reviewed": true,
+      "north": 40.15,
+      "east": 32,
+      "parts": { "7151": 5, "7216": 8, "7258": 7 },
+      "sha256": "c71332e79bc64b1b1d83671630e25650fc9b8fae6ddc6d04515f4526173de77c",
+      "holdSource": "https://whc.unesco.org/en/tentativelists/6121",
+      "hold": [
+        [
+          [27.39, 37],
+          [27.47, 37],
+          [27.47, 37.06],
+          [27.39, 37.06],
+          [27.39, 37]
+        ]
+      ]
+    }
+  ]
+}

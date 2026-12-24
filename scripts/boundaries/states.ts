@@ -1,0 +1,84 @@
+import { readFileSync } from "node:fs";
+import detours from "../../src/data/coast-detours.json" with { type: "json" };
+import {
+  setCoastDetours,
+  type CoastDetours,
+} from "../../src/data/coast-detours.ts";
+import built from "../../src/data/island-groups.json" with { type: "json" };
+import {
+  setIslandGroups,
+  type IslandGroups,
+} from "../../src/data/island-groups.ts";
+import { toPolities } from "../../src/data/loader.ts";
+import { setFragments } from "../../src/data/source-fragments.ts";
+import {
+  displayVersions,
+  mergeDisplayYear,
+  runtimeOverlays,
+} from "../../src/data/merge.ts";
+import { displayBorders } from "../../src/globe/border-display.ts";
+import { fitsWholeCoast, isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+import { epochs } from "../remaining/fingerprint.ts";
+
+const read = (file: string) =>
+  JSON.parse(readFileSync("public/data/" + file, "utf8"));
+const atlas = read("base/coast.json");
+// Coasts are built with the draft recipes, so approval needs no rebuild.
+setFragments(undefined, true);
+const overlays = runtimeOverlays(
+  read("overlay/east-asia.geojson").features,
+  false,
+);
+const coast = (x: number, y: number) => isLand(atlas, x, y);
+type State = { start: number; end: number; file: string };
+
+// Split each source epoch wherever an overlay, a local rule, an island group
+// or a coast detour starts or ends, so that an audit sees every shown state.
+export function displayStates(
+  from: number,
+  to: number,
+  groups: { start: number; end: number }[] = [],
+) {
+  const cuts = new Set(groups.flatMap((g) => [g.start, g.end + 1]));
+  const states: State[] = [];
+  for (const e of epochs()) {
+    let last = "";
+    for (let y = Math.max(e.start, from); y <= Math.min(e.end, to); y++) {
+      if (!y) continue;
+      const key = e.file + displayVersions(overlays, y, new Set()).join();
+      if (key !== last || cuts.has(y))
+        states.push({ start: y, end: y, file: e.file });
+      else states.at(-1)!.end = y;
+      last = key;
+    }
+  }
+  return states;
+}
+
+// Draw a state as the preview does, or only up to an earlier step.
+export type Step = "before" | "fit" | "islands" | "detours";
+export function useStep(step: Step) {
+  const islands = step === "islands" || step === "detours";
+  setIslandGroups(islands ? (built as IslandGroups) : undefined, true);
+  setCoastDetours(
+    step === "detours" ? (detours as unknown as CoastDetours) : undefined,
+  );
+}
+export function draw(state: State, step: Step, held = true) {
+  useStep(step);
+  return shoreFit(
+    displayBorders(
+      mergeDisplayYear(
+        toPolities(read("base/" + state.file)),
+        overlays,
+        state.start,
+        new Set(),
+      ),
+    ),
+    coast,
+    step !== "before" && fitsWholeCoast(state.start),
+    "current",
+    // The old display had no held islands.
+    held && step !== "before" ? state.start : undefined,
+  );
+}

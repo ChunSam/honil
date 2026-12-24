@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
+import { isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+import { displayBorders } from "../../src/globe/border-display.ts";
 import { frames } from "./export.ts";
 import { restoreBorders } from "../../src/data/merge.ts";
 import { intersect, area, bounds, overlaps } from "./measure.ts";
 import type { MultiPolygon } from "polygon-clipping";
 
+const atlas = JSON.parse(readFileSync("public/data/base/coast.json", "utf8"));
 const region: MultiPolygon = [
   [
     [
@@ -15,11 +19,23 @@ const region: MultiPolygon = [
   ],
 ];
 const box = bounds(region);
+let changed = 0,
+  maxMs = 0,
+  elapsed = 0;
 let count = 0,
   failures = 0;
 for (const { rows, start, end, view } of frames(true)) {
   count++;
-  const local = restoreBorders(rows).flatMap(({ geometry, properties }) => {
+  const source = restoreBorders(rows);
+  const t = performance.now();
+  const rendered = shoreFit(displayBorders(source), (x, y) =>
+    isLand(atlas, x, y),
+  );
+  const dt = performance.now() - t;
+  maxMs = Math.max(maxMs, dt);
+  elapsed += dt;
+  changed += rendered.filter((f, i) => f !== source[i]).length;
+  const local = rendered.flatMap(({ geometry, properties }) => {
     const parts = (
       geometry.type === "Polygon"
         ? [geometry.coordinates]
@@ -40,5 +56,5 @@ for (const { rows, start, end, view } of frames(true)) {
       }
     }
 }
-console.log({ count, failures });
+console.log({ count, failures, changed, maxMs, meanMs: elapsed / count });
 if (failures) process.exitCode = 1;

@@ -1,0 +1,7 @@
+# Funan–Champa 555–616 · display proposal
+
+[Draft](pre-funan/display-cuts.json) · [Details](funan-preview.png) · [Before](sea-500-pre-nodes.json) · [After](funan-preview-2-southeast-asia-islands.json) · [Source and display areas](funan-measures.json)
+
+funan-champa-555 at confidence 1 uses [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip) rows 1959 and 1976. [Frontier research](sea-500-frontiers.md) cannot establish ownership of these slivers. Keeping the smaller polity's outline intact limits proportional loss. Omit only the duplicate paint on the larger Funan polygon. No transfer of historical sovereignty. Blue is Champa, orange Funan and red the overlap. Each row zooms to a different fragment, left before and right proposed. Nine states share this case. Each has 2.27707 km² of raw overlap and about 2.278 km² in the original display.
+
+Run sea-500-nodes.mjs for 60 verified original junctions, regional-islands.ts --batch=2,1 --funan-preview and funan-check.mjs. Source areas under 1e-8 km² in the other 32 cases. All 41 old conflicts reproduced, all 41 absent in preview. Original rows retained. Combined display union for the cut changes by less than 1e-7 km² after alignment. The proposed display includes no cut at 546 or 617. The previous 800–805 Water Chenla–Khmer report has zero remaining area. The initial production build excludes the draft.

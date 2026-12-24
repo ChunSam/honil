@@ -1,0 +1,14 @@
+# B09 South Asia 1–499 CE
+
+[Input](south-ce-islands.sha256) · [Frame ledger](1-south-asia-views.json) · [JPEG comparison](south-ce-pixels.json) · [Lossless replay](south-ce-loss.json) · [Edge distances](south-ce-distances.json)
+
+Run regional-views.ts --batch=1,2 then atlas-server.ts --build-only and regional-atlas.ts --batch=1,2. Start the browser on 4245. Capture resumed at 16,369 images and after rebuilding dist during the 417 load. The final regional-verify.ts --batch=1,2 matched every file. The baseline omits only the three Lanka rules, four local cuts and 52 local junctions. It retains the earlier Southeast Asia changes. [Prior source patch](south-ce-prior.patch) reconstructs the B06 version of display-cuts.ts for hash verification. Use a temporary copy for the patch.
+
+82 states, 520 year and theory entries, 795 polity views, 1,191 parts and 514,172 boundary samples. There are 14,853 camera pairs (29,706 images). The 12,049 strip flags and 6,617 exposed state-windows remain diagnostics under B06 holds. Comparisons found 3,057 byte differences, 2,698 above 40 RGB levels and 2,623 interior flags. Run south-ce-pixels.ts against the 13 individual gaps and affected edges. 1,440 of 1,452 target pairs exceed the threshold.
+
+Run south-ce-loss.mjs then regional-atlas.ts --batch=1,2 --lossless on 4246. Run south-ce-loss.py and south-ce-lines.mjs, copy south-results.json and distances.json from south-ce-lossless/screens to the linked reports, and format JSON. 724 PNGs cover 362 pairs. All 245 outlying pixels in 175 pairs have lossless deltas of 39 or 40 and lie within 0.881 pixel of affected outlines. Neighbourhood peaks reach 41. Carry stroke intensity to B11.
+
+- [Lanka before](south-ce-106-old-140.jpg) and [after](south-ce-106-new-140.jpg). The main island follows the land mask. Preserve offshore holds.
+- [Chera before](south-ce-106-old-155.jpg) and [after](south-ce-106-new-155.jpg). The southwest gap remains under the B07 hold.
+- 490 [Gupta before](south-ce-186-old-214.jpg) and [after](south-ce-186-new-214.jpg), [Maitraka before](south-ce-186-old-217.jpg) and [after](south-ce-186-new-217.jpg). The 12 below-threshold pairs cover these contacts in both theories. PNG peaks are 39 and 0 respectively. The geometry check measures the removed overlaps even where occlusion hides the difference.
+- [Eastern](south-ce-131-new-35.jpg) and [Western](south-ce-131-new-48.jpg) Kushan components use overview frames 35 and 48 in both states. The unselected map retains the shared ID colour. Browser clicks in 238 and 247 initially highlighted both. The rebuilt production globe now highlights the clicked source row alone and shows its English source name. Test both directions around 32.77 N, 71.31 E at altitude 0.38. The static captures use the earlier unselected materials. The interactive recheck used the new materials.

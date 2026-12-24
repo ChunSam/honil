@@ -1,0 +1,9 @@
+# Africa B06 · Malta and Gozo, 1000–1499
+
+[Draft](africa-1000-draft.json) · [Preview](africa-1000-maltese.png) · [Applications](africa-1000-maltese.csv)
+
+The [University of Malta history of Gozo](https://www.um.edu.mt/library/oar/bitstream/123456789/127840/1/Gozo_the%20identity%20of%20an%20island%20region.pdf#page=3) places both islands under successive rulers after 1127. Choose the source kingdom from 1139 through 1278. Exclude 1126–1138 and the state spanning the [1283 fighting](https://www.um.edu.mt/library/oar/bitstream/123456789/21156/1/Spanish%20influence%20%28no.%2070%29.pdf#page=1). Leave the 1285–1304 succession and 1385–1414 changes in source grouping open. Retain the [Sicilian grouping](https://www.um.edu.mt/library/oar/handle/123456789/39804) for 1305–1384 and the [Aragonese crown](https://www.um.edu.mt/library/oar/bitstream/123456789/39303/1/JFA%2C_3%281%29_-_A1.pdf#page=5) from 1415 through 1499. Confidence 1 for nominal coverage. Preserve uncertainty over feudal grants, local government and occupation dates.
+
+Each selected row has Malta as part zero. Add the missing 0.00137 km² there and append the distinct unoccupied Gozo component of 64.395 km². Exclude neighbouring rocks. Run africa-1000-draft.mjs against the prior European scan, africa-1000-check.mjs --preview and africa-1000-preview.ts. Verify both endpoints per state and all neighbours. Replay both regions since mask 880 belongs to Africa and 3281 to Europe.
+
+Do not extend the same grouping to [Djerba](https://www.storiamediterranea.it/wp-content/uploads/2023/04/Mediterranea_40_web.pdf#page=231). Near-continuous occupation fails to identify an uninterrupted authority. [Kerkennah and Djerba campaigns](https://iris.unive.it/retrieve/9414ec08-8bbd-4ac3-a15b-83f606d1c4bd/Muntaner_Military%20expeditions.pdf#page=17) do not settle local boundaries or all transition years.

@@ -1,0 +1,9 @@
+# B08 Europe · 443–450 Burgundian display proposal
+
+[Baseline conflicts](europe-ce-pre-burgundy.json) · [Preview census](burgundy-preview-1-europe-islands.json) · [Comparison](europe-ce-burgundy.png)
+
+The [Cliopatria source](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip) entirely encloses row 1676 in row 1675. Area is 79,732.471144 km² in the source and 79,732.476210 km² on display in each of states 172 and 173. These are two observations of one conflict. The [Historical Dictionary of Switzerland](https://hls-dhs-dss.ch/de/articles/008028/2006-10-09/) discusses settlement in Sapaudia from 443. [The boundary discussion](https://kar.kent.ac.uk/56637/1/190Kasstan_PhD_Revised_June2016.pdf#page=33) illustrates uncertainty about its extent. Neither validates the angular outline or exclusive sovereignty.
+
+burgundy-sapaudia-443, confidence 1. Preserve the smaller polity for selection. Copy its original ring in reverse as a hole in Western Rome part 3. Preserve every exterior and the combined extent. The diagnostic image marks the overlap in gold on the left, then Burgundian pink inside Western Roman blue on the right. The globe uses teal and pink and may already show the smaller polity depending on draw order.
+
+Run `node scripts/boundaries/burgundy-preview.mjs` for all eight years and `node scripts/boundaries/regional-islands.ts --batch=1,5 --burgundy-preview` for an isolated preview audit. Across 5,477 candidate pairs the two conflicts become zero. All 89,954 physical island observations retain their digest. Four new tests failed before the change and passed afterward. Local browser checks at 0.08 included selecting Burgundy in 443 and Western Rome in 450 with rotation and both uncertainty notes. The release build excluded the draft.

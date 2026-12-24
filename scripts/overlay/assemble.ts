@@ -1,8 +1,15 @@
+import { createHash } from "node:crypto";
 import { geoArea, geoContains, geoDistance, geoInterpolate } from "d3-geo";
 
 export type Point = [number, number];
 type Evidence = { name_ko: string; source: string };
 export type Anchor =
+  | ({
+      kind: "island";
+      layer?: "land";
+      index: number;
+      sha256: string;
+    } & Evidence)
   | ({ kind: "place"; wikidata: string } & Evidence)
   | ({ kind: "river"; name_en: string; ne_id?: string | number } & Evidence)
   | ({ kind: "coast" } & Partial<Evidence>)
@@ -10,6 +17,7 @@ export type Anchor =
 export type Layers = {
   rivers: { name_en: string; ne_id: number | string; lines: Point[][] }[];
   coasts: Point[][];
+  land?: Point[][][];
 };
 type Segment = {
   anchor: number;
@@ -105,6 +113,30 @@ export function assemble(
   layers: Layers,
 ) {
   const n = anchors.length;
+  if (n === 2 && anchors[0].kind === "island" && anchors[1].kind === "coast") {
+    const { index, sha256 } = anchors[0];
+    const polygon = layers.land?.[index];
+    const ring =
+      anchors[0].layer === "land"
+        ? polygon?.length === 1
+          ? polygon[0]
+          : undefined
+        : layers.coasts[index];
+    if (
+      !ring ||
+      ring.length < 4 ||
+      !same(ring[0], ring[ring.length - 1]) ||
+      createHash("sha256").update(JSON.stringify(ring)).digest("hex") !== sha256
+    )
+      throw new Error("Missing or changed island contour");
+    return {
+      ring,
+      segments: [
+        { anchor: 1, start: 0, end: ring.length - 1, unsupported: false },
+      ],
+      unsupportedShare: 0,
+    };
+  }
   // A lone place locates an island. It is not a boundary vertex.
   if (n === 2 && anchors[0].kind === "place" && anchors[1].kind === "coast") {
     const location = point(0);

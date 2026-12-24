@@ -10,6 +10,15 @@ import { activeGroups, type Theory } from "../../src/data/theories.ts";
 
 const read = (file: string) =>
   JSON.parse(readFileSync("public/data/" + file, "utf8"));
+// A change after 1 BCE can create an artificial zero-only interval.
+export function historicalSlices(cuts: number[], end: number) {
+  return cuts.flatMap((start, i) => {
+    const last = (cuts[i + 1] ?? end + 1) - 1;
+    const lo = start === 0 ? 1 : start,
+      hi = last === 0 ? -1 : last;
+    return lo <= hi ? [[lo, hi]] : [];
+  });
+}
 export function* frames(includeOverlays = false) {
   const overlays = production(),
     theories = choices();
@@ -29,7 +38,7 @@ export function* frames(includeOverlays = false) {
           .filter((y) => y > start && y <= end),
       ]),
     ].sort((a, b) => a - b);
-    for (const [i, y] of cuts.entries()) {
+    for (const [y, last] of historicalSlices(cuts, end)) {
       let sets: Theory[][] = [[]];
       for (const group of activeGroups(theories, y, overlays))
         sets = sets.flatMap((s) => group.map((t) => [...s, t]));
@@ -43,9 +52,12 @@ export function* frames(includeOverlays = false) {
           (f) => includeOverlays || f.properties.source === "cliopatria",
         );
         yield {
+          base,
+          file,
+          choices: s.map((t) => t.id),
           rows,
           start: y,
-          end: (cuts[i + 1] ?? end + 1) - 1,
+          end: last,
           view:
             s
               .filter((t) => !t.default)

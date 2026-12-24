@@ -328,6 +328,9 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
 - ✅ 946 shows the eight member states with no double fill; no new blank land; slider timings stay
   within the Phase 1 targets
 
+- [x] **8-4 coastal follow-up** Check rendered cap edges and coastal fills across all merged views, including the 1818 Seto Inland Sea. [Audit scope and limits](review/full-borders.md#coast-and-mesh-follow-up).
+- [x] **8-4 follow-up** Retain the full Cliopatria contours for all countries. [Verify all epoch edges, overlaps, junctions and zoomed views](review/full-borders.md).
+
 ### Phase 9 — Usability (proposed 2026-12-16)
 Survey: docs/ux/README.md (expert walkthrough, not a student test).
 - [x] **9-1** Keep the disputed border visible on mobile: the theory sheet opens as a compact
@@ -601,6 +604,274 @@ Scope for the first expansion. Require tests and independent review between step
 - [x] **13-6 · Error review.** Check event locations, chronology, shared boundaries and historical versus dataset periods. Do not alter disputed polygons without review.
 - [x] **13-7 · Cross-check.** Reconcile source titles, dates and pins. Supply a human review sheet.
 - [x] **13-8 · Regression.** Check search, event pins, profiles, mobile and desktop layouts, data validators and production build. Record review status separately from software verification.
+
+### Phases 14–16 — Road to 1.0
+
+Target a 1.0 release candidate after Phase 16. Ship each phase independently.
+Use the existing single globe as the default throughout. Keep Phases 17–19 subject
+to student and teacher feedback. Measure reliability and performance in every phase.
+
+#### Required workflow for every numbered step
+
+1. Start only the next unchecked step, in order from 14-1 through 16-8. For the
+   first step of a new phase, confirm the preceding phase's final approval.
+   Write failing Vitest cases before changing transforms or lookups.
+2. Run the **Test** checks on that step and the relevant existing suites on Node 26.
+   For planning or research steps, run the specified baseline or evidence checks.
+   Rebuild data after data changes. For UI or geometry changes, inspect affected
+   years in a browser and capture before and after views, including zoom and rotation
+   when the map changes. Record failures, warnings and any untested views.
+3. Open a **separate review session** for that step. Give the independent reviewer
+   the step ID, acceptance criteria, exact diff or revision, commands, results,
+   screenshots and sources. Ask them to inspect the changes and independently
+   reproduce the critical checks. Record the verdict and evidence in the phase log.
+4. **Stop until the reviewer explicitly approves that step.** Fix findings, rerun
+   affected checks and send the revised work back for review. Silence, a passing
+   suite or approval of another step cannot close a step. Reopen affected steps if
+   later changes invalidate their evidence. Check the box only after approval,
+   then proceed. This also applies to each phase's final step.
+5. Keep human editorial approval separate. Request human review for events and
+   manual translations. New or materially changed overlay recipes start with
+   `reviewed: false` and confidence ≤2. Only explicit user approval of the exact
+   previewed recipes permits promotion. Keep drafts out of release builds.
+   Technical approval does not authorize merging, deployment or a version tag.
+
+Use one log per phase under `docs/review/` named `comparison.md`, `playback.md`
+and `country-histories.md`. For each step record the tested revision, expected
+and observed results, reviewer session, findings, fixes and final verdict.
+Link evidence to the step, including source URLs for new historical claims.
+Use the following table in each log. Keep the verdict pending until the step's
+deliverable works as described and all its required checks pass.
+
+| Step and revision | Expected and observed behavior | Commands and evidence | Reviewer session | Findings and retest | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Step ID and commit or diff | Acceptance criteria and results | Test output, screenshots, sources | Independent session ID | Fixes and new results | Pending, changes requested or approved |
+
+#### Shared exit checks for 14-8, 15-8 and 16-8
+
+- **Build and data.** On Node 26 run `npm run build:data`, `npm run typecheck`,
+  `npm run lint`, `npm run format:check`, `npm test`, the `validate:overlay`,
+  `validate:events`, `validate:geography`, `validate:trade` and `validate:reviews`
+  npm scripts, any new validators, `BASE_PATH=/honil/ npm run build` and
+  `git diff --check`. Exercise the production preview under `/honil/`.
+  Investigate new warnings and distinguish existing ones in the log.
+- **Interaction.** Repeat the Phase 11 matrix at 360×740, 390×844, 844×390,
+  1024×768 and 1366×800. Cover keyboard, touch, focus return, screen reader
+  labels, reduced motion and cues independent of color. Separate emulation
+  from physical devices. Test search, year input, event pins, sidebar and
+  mobile sheet, theory choice, terrain, trade, rivers and coastlines.
+- **Performance.** Compare the previous approved build and the candidate on
+  the same device, cameras, years and cache state. Retain the Phase 1 targets
+  of ≤200 ms per epoch switch and ≤300 KB average epoch file. Report cold load,
+  compressed bytes, frame times and available memory measurements separately.
+  Exercise 20 enter/exit cycles, delayed and failed downloads and recovery.
+  Investigate accumulating listeners, timers, renderers or retained data.
+- **Decision.** Require passing checks, reproducible evidence, resolved blocking
+  findings and independent approval. Report coverage gaps explicitly. Do not
+  count skipped or unavailable checks as passed. Update Korean help and About,
+  attribution and licensing when behavior or sources change.
+
+### Phase 14 — Compare two years
+
+**Goal.** Compare two dates from the same viewpoint, inspect the evidence for
+a change and return to the original map. Support two linked views on wide screens
+and an A/B switch on narrow screens or constrained hardware. Keep comparison
+of years distinct from the existing comparison of historical theories.
+
+- [x] **14-1 · Baseline and design.** Trace year selection, camera updates,
+  URL writes, loading and panel ownership from `src/main.ts`. Sketch desktop,
+  mobile and fallback layouts. Record baseline costs and pick the layout
+  breakpoint from measurements. **Test** capture the same camera at 475/476,
+  538/660 and 675/676. Run camera, epoch, theory and layer tests.
+- [x] **14-2 · Comparison state.** Model years A and B, active side, shared
+  camera and the original view. Start A at the current year and B at the next
+  selectable year, using the previous year at the upper bound. Allow equal
+  years and swapping. Preserve existing links and add an optional second year.
+  On a direct comparison link, use A as the return view.
+  **Test** round-trip links, invalid dates, slider limits, 1 BCE → 1 CE, equal
+  years, double swap and cancel restoring the original view.
+- [x] **14-3 · Independent loading.** Give each side its own request revision
+  and selection state. Share immutable assets and deduplicate in-flight loads.
+  Resolve overlays and theories for each date. Mark stale views and prevent
+  interaction with outdated features. **Test** force out-of-order responses,
+  same-epoch updates, one failed side, retry, exit during load and 675/676
+  with both available interpretations on the applicable side.
+- [x] **14-4 · Linked rendering.** Synchronize rotation and zoom from either
+  side without camera feedback loops. Keep year labels visible and share layer
+  preferences. Dispose of the second renderer on exit. **Test** drag and zoom
+  from both sides, cross the date line, resize, change layers and compare
+  stable landmarks at world, regional and local scales. Check for drift,
+  floating rivers, coastline seams and duplicate callbacks.
+- [x] **14-5 · Selection and evidence.** Route the slider, search, event pin and
+  country details to the active side. Identify the side in the panel. Match
+  entities by stable ID and reviewed mappings only. **Test** select Baekje
+  before and after its coverage ends, Goryeo in 1259/1260 and Silla in
+  681/682. Verify missing coverage never implies extinction and an inactive
+  selection cannot overwrite the active panel.
+- [x] **14-6 · Documented changes.** Pilot sourced highlights for the 475/476
+  and 1391/1392 transitions. Link each explanation to the supporting event
+  or historical source, date range, participating IDs and interpretation.
+  Use outlines and text. Limit area fills to supported geometry. Suppress
+  territorial claims for gaps, incompatible theories or uncertain matches.
+  **Test** compare identical years, reverse A/B, change theory and remove
+  evidence. Check that a mesh difference alone cannot create a historical
+  claim. Review each proposed highlight against its source.
+- [x] **14-7 · Mobile and recovery.** Use one renderer for the A/B switch.
+  Preserve zoom and orientation across switches. Offer this mode if a second
+  context fails. Provide accessible side labels, swap and exit controls.
+  **Test** force context failure, switch while loading, rotate the device,
+  fold the sidebar and navigate by keyboard and touch. Verify both dates and
+  evidence remain reachable without covering the controls.
+- [x] **14-8 · Regression and approval.** Run the shared exit checks. **Test**
+  enter from a shared single-year URL, compare, select, swap, reload a
+  two-year URL, return to single view and confirm the original link still
+  works. Record separate costs for one and two renderers. Require independent
+  approval of the comparison log before beginning Phase 15.
+
+### Phase 15 — Timeline playback
+
+**Goal.** Play a chosen interval forward at adjustable speed and stop at
+selected events. Start paused. Keep playback on the single globe for this
+release. Entering comparison pauses playback and preserves the current year.
+
+- [x] **15-1 · Playback contract.** Document the slider, `stepYear`, epoch
+  switcher, overlay changes, event filtering and URL synchronization.
+  Define stopped, playing, waiting, paused, completed and error states.
+  **Test** replay 475–476 and 660–676 manually. Run year, epoch and event
+  tests. Record expected dates, events and visible boundaries as fixtures.
+- [x] **15-2 · Range and clock.** Build a clock independent of rendering.
+  Count selectable years with no year zero. Offer 1, 5 and 10 years per
+  second initially. Include both endpoints, reject reversed ranges and
+  finish a single-year range immediately. **Test** use fake timers for
+  2 BCE → 2 CE, slider limits, rate changes, pause/resume, restart, long
+  frames and exact completion without overshooting.
+- [x] **15-3 · Map readiness.** Coordinate playback with actual year rendering.
+  Wait for required data, discard obsolete responses and limit speculative
+  loads. Update dates and event state even when the boundary mesh is reused.
+  **Test** delay an epoch, fail and retry, seek during a pending request and
+  cross a theory or overlay change inside one epoch. Confirm the displayed
+  date, selectable boundaries and event panel agree.
+- [x] **15-4 · Event stops.** Allow a chosen event list and an option to pause
+  at every event. Source any curated major-event list explicitly. Stop at
+  exact event years, group simultaneous events and let the user resume once.
+  **Test** traverse 660, 668 and 676 at maximum speed. Cover events at
+  either endpoint, two events in one year, empty ranges, the existing nearby
+  event window and a frame that crosses multiple stops.
+- [x] **15-5 · Controls and navigation.** Add Korean range inputs, play,
+  pause, restart, rate and stop controls. Manual year changes, search,
+  opening a detail and comparison pause the clock. Keep the current year
+  shareable without writing every frame. **Test** combine slider, shortcuts,
+  search, pin selection, comparison entry/exit, reload and browser navigation.
+  Verify no unexpected restart or duplicate history entries.
+- [x] **15-6 · Accessibility and interruptions.** Pause on hidden tabs,
+  lost rendering context or failed data. Require intentional resume. Support
+  reduced motion and announce stops without reading every frame. **Test**
+  background the page, return after a long delay, retry offline, use keyboard
+  only, inspect announcements and rotate a phone during an event stop.
+- [x] **15-7 · Endurance.** Bound caching and clean up work on cancellation.
+  **Test** run 475–676 twice at maximum speed with stops off, then repeat
+  with stops on. Compare cold and warm runs, actual speed, wait time, frame
+  times and memory. Repeat start/stop 20 times and verify one active clock,
+  no missed stops and no work after exit.
+- [x] **15-8 · Regression and approval.** Run the shared exit checks. **Test**
+  play to a stop, inspect its source, resume, change speed, finish, compare
+  two dates and return to manual control. Confirm playback stays off on
+  first load and after a reload. Require independent approval of the playback
+  log before beginning Phase 16.
+
+### Phase 16 — Country histories and 1.0 candidate
+
+**Goal.** From a country, follow its dated capitals, events, boundary changes
+and documented relationships. Start with the six Phase 13 profiles. Preserve
+the existing panel for countries without a history. Do not infer succession
+from similar names, geographic overlap or adjacent dates.
+
+- [x] **16-1 · Coverage and identity.** Inventory Goguryeo, Baekje, Silla,
+  Balhae, Goryeo and Joseon against profile IDs, aliases, events, capital
+  markers, overlays and base epochs. **Test** run profile and selection tests,
+  reconcile all six records, check Unified Silla and the Goryeo coverage gap,
+  and list missing citations or ambiguous links before editing.
+- [x] **16-2 · Data contract.** Define stable IDs, date precision, inclusive
+  intervals, capital references, linked event IDs, sources, confidence and
+  review status. Separate historical dates from map availability. Add a
+  validator to the data build and CI. **Test** reject duplicates, year zero,
+  reversed intervals, missing references, unsafe URLs and unsupported exact
+  coordinates. Preserve traditional dates and explicit uncertainty.
+- [x] **16-3 · Sourced chronologies.** Extend the six accounts in
+  `data-src/`. Reuse approved events by ID. Record capital moves and
+  historically supported starts and endings with a URL for every new fact.
+  **Test** reconcile each chronology with its sources, including 475/538
+  Baekje, the approximate Balhae move, Goryeo's return to Gaegyeong and
+  1897/1910 Joseon. Check adjacent years and unknown dates. Prepare human
+  review sheets for new events or manual translations.
+- [x] **16-4 · Country timeline.** Add an accessible chronological list to
+  the country panel with distinct labels for traditional dates, historical
+  accounts and map coverage. Retain original names, confidence and evidence.
+  **Test** inspect every profile, switch to Gaya, change years through a gap
+  and open sources on the mobile sheet. Verify no stale account or hidden
+  warning, and no precise pin for an unlocated capital.
+- [x] **16-5 · Map and event links.** Link a dated entry to its year, available
+  marker, event detail and source. Preserve the previous view for return.
+  Offer history search even if the country is absent at the current date.
+  **Test** find Goryeo in 1300, inspect the gap and jump to a supported year.
+  Follow Baekje's Sabi entry to 538 and back. Check a record with no map
+  geometry or event and verify the text remains accessible.
+- [x] **16-6 · Territory and succession.** Reuse approved Phase 14 comparisons.
+  Store each relationship with its type, direction, date precision, evidence
+  and competing interpretations. Keep shared identity, state succession and
+  contested claims distinct. **Test** check Silla's alias, the Goryeo–Joseon
+  transition, multiple interpretations and an unsupported relationship.
+  Verify missing evidence suppresses the claim and no link creates a border.
+- [x] **16-7 · Integrated learning flow.** Let the reader compare supported
+  milestones or open a playback range from a history, initially paused.
+  **Test** follow a profile → event → comparison → playback stop → source →
+  original profile. Check focus, selected year, camera, theory and scroll
+  restoration. Repeat with missing data, rejected drafts and a non-pilot
+  country. Capture desktop and mobile evidence.
+- [x] **16-8 · 1.0 readiness review.** Run the shared exit checks and repeat
+  the Phase 14 and 15 end-to-end flows. **Test** validate the full six-country
+  source matrix, production exclusions, attribution and older shared links.
+  Record unresolved risks, tested platforms, rollback steps and a release
+  recommendation. Require independent final approval and all applicable human
+  reviews before recommending 1.0. Keep release and deployment decisions separate.
+
+### Before 1.0 — Worldwide boundary rebuild
+
+Follow the [detailed plan and approval checklist](review/boundary-rebuild.md).
+The previous geometry audits are baselines. Keep this work open until every
+country, period, interpretation and component has a recorded disposition.
+Since 2026-12-20 the remaining work runs one whole period at a time (R1–R4),
+fixes defects visible at maximum zoom and replaces exhaustive screenshots with
+changed views, fixed cases and a sample. Obtain explicit approval from a separate
+review session for each period and for the final audit before advancing.
+Publish unsupported frontiers as known limitations; they alone do not block 1.0.
+Keep historical recipe approval and release authorization separate.
+
+- [x] **B01–B03** Inventory all views and source rows, reproduce failures and qualify dated sources.
+- [x] **B04–B05** Build shared geometry and independent coverage tests, then prove them on regression cases.
+- [x] **B06–B09** Rebuild coasts, inland frontiers, islands and disputed or composite territories.
+  Approved with holds. Coasts of 1500–2024 were rebuilt; inland borders follow the source. Periods since 2026-12-20:
+  - [x] **R1** 1800–1913, starting with the reported 1818 Mediterranean and Seto views
+  - [x] **R2** 1946–2024
+  - [x] **R3** 1914–1945
+  - [x] **R4** 1500–1799
+- [x] **B10–B12** Reconcile all batches, verify production rendering and obtain independent final approval.
+  Technically approved at b3a0570 ([report](review/boundaries/final.md)). The 200 ms goal for year changes is missed.
+  The user approved `nazi-germany-raster-1936` and the release on 2026-12-24.
+
+### Phases 17–20 — Ideas for later releases
+
+Tentative sequence. Revisit after the Phase 16 readiness review.
+
+| Phase | Direction | Possible scope |
+| --- | --- | --- |
+| 17 | Student learning | Explore guided lessons, quizzes and review activities |
+| 18 | Personal navigation | Save favorite views, revisit recent searches and share map settings |
+| 19 | Classroom tools | Explore presentation mode and teacher-created timelines |
+| 20 | Reliability and performance | Review compatibility, loading, error recovery and performance on lower-end devices |
+
+Use student and teacher feedback before committing to Phases 17–19. Keep data
+quality, accessibility and performance checks part of every phase.
 
 ## 7. Risks and mitigations
 

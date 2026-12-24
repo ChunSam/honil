@@ -1,0 +1,580 @@
+--- a/src/data/roman-islands.ts
++++ b/src/data/roman-islands.ts
+@@ -1,4 +1,3 @@
+-import eastern from "../../data-src/eastern-islands.json" with { type: "json" };
+ import clip, { type Polygon } from "polygon-clipping";
+ import pinned from "../../data-src/roman-islands.json" with { type: "json" };
+ import type { PolityFeature } from "./loader";
+@@ -33,43 +32,9 @@
+   result[i] = { ...f, properties };
+   return result;
+ }
+-const east = new WeakMap<Props, (typeof eastern.rules)[number][]>();
+-export const easternNotes = (p: Props) => east.get(p) ?? [];
+-export function markEasternIslands(
+-  rows: PolityFeature[],
+-  year: number,
+-  preview = false,
+-) {
+-  if (year < -291 || year >= 0) return rows;
+-  const active = eastern.rules.filter(
+-    (r) => (preview || r.reviewed) && year >= r.start && year <= r.end,
+-  );
+-  if (!active.length) return rows;
+-  return rows.map((f) => {
+-    const p = f.properties;
+-    if (p.source !== "cliopatria") return f;
+-    const selected = active.filter(
+-      (r) => r.owner === p.id && Object.hasOwn(r.parts, p.row ?? -1),
+-    );
+-    if (!selected.length) return f;
+-    const properties = { ...p };
+-    east.set(properties, selected);
+-    if (marks.has(p)) marks.set(properties, romanNotes(p));
+-    return { ...f, properties };
+-  });
+-}
+-export function beforeEastern(rows: PolityFeature[]) {
+-  return rows.map((f) => {
+-    if (!east.has(f.properties)) return f;
+-    const properties = { ...f.properties };
+-    if (marks.has(f.properties))
+-      marks.set(properties, romanNotes(f.properties));
+-    return { ...f, properties };
+-  });
+-}
+ export function fitRomanIslands(rows: PolityFeature[]) {
+   return rows.map((f) => {
+-    const rules = [...romanNotes(f.properties), ...easternNotes(f.properties)];
++    const rules = romanNotes(f.properties);
+     if (!rules.length || f.geometry.type !== "MultiPolygon") return f;
+     const coordinates = f.geometry.coordinates.slice();
+     for (const rule of rules) {
+--- a/src/data/merge.ts
++++ b/src/data/merge.ts
+@@ -1,4 +1,4 @@
+-import { markRomanIslands, markEasternIslands } from "./roman-islands.ts";
++import { markRomanIslands } from "./roman-islands.ts";
+ import { markDisplayCuts } from "./display-cuts.ts";
+ import slivers from "./slivers.json" with { type: "json" };
+ import { visibleGroups } from "./groups.ts";
+@@ -529,21 +529,16 @@
+ }
+ 
+ export function mergeYear(...args: Parameters<typeof mergeFills>) {
+-  return markEasternIslands(
+-    markRomanIslands(
+-      markDisplayCuts(
+-        restoreBorders(mergeFills(...args)),
+-        args[2],
+-        import.meta.env?.DEV &&
+-          new URLSearchParams(globalThis.location?.search).has("southPreview"),
+-      ),
++  return markRomanIslands(
++    markDisplayCuts(
++      restoreBorders(mergeFills(...args)),
+       args[2],
+       import.meta.env?.DEV &&
+-        new URLSearchParams(globalThis.location?.search).has("romanPreview"),
++        new URLSearchParams(globalThis.location?.search).has("southPreview"),
+     ),
+     args[2],
+     import.meta.env?.DEV &&
+-      new URLSearchParams(globalThis.location?.search).has("easternPreview"),
++      new URLSearchParams(globalThis.location?.search).has("romanPreview"),
+   );
+ }
+ 
+--- a/src/panel/panel.ts
++++ b/src/panel/panel.ts
+@@ -1,8 +1,4 @@
+-import {
+-  easternNotes,
+-  romanNotes,
+-  romanCoastSource,
+-} from "../data/roman-islands";
++import { romanNotes, romanCoastSource } from "../data/roman-islands";
+ import { displayCutNote } from "../data/display-cuts";
+ import { historyFeature } from "../data/history";
+ import { chronology, type Visit } from "./chronology";
+@@ -50,10 +46,10 @@
+   for (const note of notes) paragraph(note);
+   const cut = displayCutNote(row);
+   if (cut) paragraph(cut);
+-  const islands = [...romanNotes(row), ...easternNotes(row)];
++  const islands = romanNotes(row);
+   if (islands.length) {
+     const line = paragraph(
+-      "아래 섬들은 현대 해안선을 따라 표시해 당시 지형과 다를 수 있습니다. 각 지역의 실제 지배 범위는 불확실합니다. ",
++      "아래 섬들은 현대 해안선을 따라 표시해 당시 지형과 다를 수 있습니다. 로마가 각 지역을 실제로 지배한 범위는 불확실합니다. ",
+     );
+     for (const rule of islands)
+       line.append(sourceLink(rule.name_ko, rule.source), " ");
+--- a/docs/licenses.md
++++ b/docs/licenses.md
+@@ -84,5 +84,3 @@
+ The approved [Crimean display rules](../data-src/display-cuts.json) clip [Cliopatria][commit] row 406 against the 25 paired Greek city or colony rows named in those rules from 350 through 224 BCE. The Greek perimeter takes display priority in the overlap. Historical ownership remains uncertain. The same CC BY 4.0 attribution applies.
+ 
+ The [Roman island rules](../data-src/roman-islands.json) use public-domain [Natural Earth 1:10m Land](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson) polygons 3913–3915. The additional [Mallorca and Menorca](https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/abs/buildings-of-faith-early-christianity-in-the-countryside-of-the-balearic-islands/62F20B34CB7F13D1A09B80AC241FC089) and [Elba](https://refubium.fu-berlin.de/bitstream/handle/fub188/29757/becker_fabian_diss_iron_environment_elba.pdf?isAllowed=y&save=y&sequence=4#page=131) recipes reference polygons 3698, 3699 and 910 respectively. The display merges the pinned main islands with the listed [Cliopatria][commit] components under the base attribution. The [Sicilian provincial chronology](https://www.aegeussociety.org/wp-content/uploads/2021/12/Burgersdijk-et-al-2015-Sicily.pdf#page=92) and [Sardinia and Corsica](https://www.treccani.it/enciclopedia/sardinia-et-corsica_%28Enciclopedia-dell%27-Arte-Antica%29/) are references only. Modern coasts approximate ancient topography.
+-
+-The [eastern Mediterranean rules](../data-src/eastern-islands.json) use the same public-domain coast polygons 3911 and 3912. [Research references and date limits](review/boundaries/africa-coast.md) concern the political interpretation only. The modified Cliopatria components retain the attribution above.
+--- a/scripts/boundaries/roman-check.ts
++++ b/scripts/boundaries/roman-check.ts
+@@ -9,11 +9,7 @@
+ import { firstCrossing } from "../../src/globe/ring-check.ts";
+ import { toPolities, type PolityFeature } from "../../src/data/loader.ts";
+ import { mergeYear, runtimeOverlays } from "../../src/data/merge.ts";
+-import {
+-  beforeEastern,
+-  markRomanIslands,
+-  romanNotes,
+-} from "../../src/data/roman-islands.ts";
++import { markRomanIslands, romanNotes } from "../../src/data/roman-islands.ts";
+ import pinned from "../../data-src/roman-islands.json" with { type: "json" };
+ const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
+   g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+@@ -45,9 +41,7 @@
+ for (let v = 62; v <= 105; v++) {
+   const { file, start, end, choices } = inv[v];
+   const base = toPolities(get("public/data/base/" + file));
+-  const merged = beforeEastern(
+-    mergeYear(base, overlays, start, new Set(choices)),
+-  );
++  const merged = mergeYear(base, overlays, start, new Set(choices));
+   const rows = preview ? markRomanIslands(merged, start, true) : merged;
+   const i = rows.findIndex((f) => romanNotes(f.properties).length);
+   assert(i >= 0);
+@@ -57,7 +51,7 @@
+   previous[i] = { ...merged[i], properties: { ...merged[i].properties } };
+   const before = show(previous),
+     after = show(rows);
+-  const last = beforeEastern(mergeYear(base, overlays, end, new Set(choices)));
++  const last = mergeYear(base, overlays, end, new Set(choices));
+   assert.deepEqual(
+     after,
+     show(preview ? markRomanIslands(last, end, true) : last),
+--- a/scripts/boundaries/atlas-client.ts
++++ b/scripts/boundaries/atlas-client.ts
+@@ -1,4 +1,4 @@
+-import { beforeEastern, romanNotes } from "../../src/data/roman-islands";
++import { romanNotes } from "../../src/data/roman-islands";
+ import { preWestFills } from "./west-camera";
+ import { beforeCentral } from "./central-camera";
+ import { assertCameraAxis } from "./axis";
+@@ -16,7 +16,6 @@
+   south?: boolean;
+   central?: boolean;
+   lossless?: boolean;
+-  eastern?: boolean;
+   roman?: boolean;
+   west?: boolean;
+   frames: number[][];
+@@ -69,38 +68,31 @@
+       const base = toPolities(await json("/data/base/" + b.file));
+       const before = mode === "old";
+       const fills =
+-        before && b.eastern
+-          ? beforeEastern(mergeYear(base, all, b.start, new Set(b.choices)))
+-          : before && b.roman
+-            ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
+-                romanNotes(f.properties).length
+-                  ? { ...f, properties: { ...f.properties } }
+-                  : f,
+-              )
+-            : before && b.west
+-              ? preWestFills(mergeYear(base, all, b.start, new Set(b.choices)))
+-              : before && b.central
+-                ? beforeCentral(
+-                    mergeYear(base, all, b.start, new Set(b.choices)),
+-                  )
+-                : before && b.south
+-                  ? beforeSouth(
+-                      mergeYear(base, all, b.start, new Set(b.choices)),
+-                    )
+-                  : mergeYear(
+-                      base,
+-                      before
+-                        ? all.filter(
+-                            (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
+-                          )
+-                        : all,
+-                      b.start,
+-                      new Set(b.choices),
+-                    );
++        before && b.roman
++          ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
++              romanNotes(f.properties).length
++                ? { ...f, properties: { ...f.properties } }
++                : f,
++            )
++          : before && b.west
++            ? preWestFills(mergeYear(base, all, b.start, new Set(b.choices)))
++            : before && b.central
++              ? beforeCentral(mergeYear(base, all, b.start, new Set(b.choices)))
++              : before && b.south
++                ? beforeSouth(mergeYear(base, all, b.start, new Set(b.choices)))
++                : mergeYear(
++                    base,
++                    before
++                      ? all.filter(
++                          (f) => !/(lantau|zhoushan)$/.test(f.properties.id),
++                        )
++                      : all,
++                    b.start,
++                    new Set(b.choices),
++                  );
+       api.setPolities(
+         fills.map((f) =>
+           before &&
+-          !b.eastern &&
+           !b.roman &&
+           !b.west &&
+           !b.south &&
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -11,15 +11,12 @@
+   get,
+ } from "./regional-views.ts";
+ const lossless = process.argv.includes("--lossless");
+-const eastern = process.argv.includes("--eastern-regression");
+ const roman = process.argv.includes("--rome-regression");
+ const out = lossless
+   ? root + "lossless/screens/"
+-  : eastern
+-    ? root + "eastern-regression/screens/"
+-    : roman
+-      ? root + "roman-regression/screens/"
+-      : normalOut;
++  : roman
++    ? root + "roman-regression/screens/"
++    : normalOut;
+ const index = out + "index.json",
+   views = get(index);
+ const extension = lossless ? ".png" : ".jpg";
+@@ -35,19 +32,17 @@
+     ? europe
+       ? 4234
+       : 4232
+-    : eastern
+-      ? 4235
+-      : roman
+-        ? 4231
+-        : europe
+-          ? 4233
+-          : west
+-            ? 4227
+-            : central
+-              ? 4226
+-              : south
+-                ? 4225
+-                : 4224,
++    : roman
++      ? 4231
++      : europe
++        ? 4233
++        : west
++          ? 4227
++          : central
++            ? 4226
++            : south
++              ? 4225
++              : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -72,19 +67,17 @@
+             "동아시아",
+             lossless
+               ? "무손실"
+-              : eastern
+-                ? "동지중해"
+-                : roman
+-                  ? "로마 본섬"
+-                  : europe
+-                    ? "유럽"
+-                    : west
+-                      ? "서아시아"
+-                      : central
+-                        ? "중앙·북아시아"
+-                        : south
+-                          ? "남아시아"
+-                          : "동남아시아",
++              : roman
++                ? "로마 본섬"
++                : europe
++                  ? "유럽"
++                  : west
++                    ? "서아시아"
++                    : central
++                      ? "중앙·북아시아"
++                      : south
++                        ? "남아시아"
++                        : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/roman-regression.ts
++++ b/scripts/boundaries/roman-regression.ts
+@@ -1,16 +1,11 @@
+ import { islandPixels } from "./island-pixels.ts";
+-const drift: (number | number[] | boolean)[][] = [];
+ const outside: number[][] = [];
+ import { strict as assert } from "node:assert";
+ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import jpeg from "jpeg-js";
+ import { get, hash, docs, root } from "./regional-views.ts";
+ import { difference } from "./verify-views.ts";
+-import rules from "../../data-src/eastern-islands.json" with { type: "json" };
+-const eastern = process.argv.includes("--eastern-regression");
+-const roman = root + "roman-regression/screens/";
+-const previous = eastern ? get(roman + "report.json") : null;
+-const out = eastern ? root + "eastern-regression/screens/" : roman;
++const out = root + "roman-regression/screens/";
+ mkdirSync(out, { recursive: true });
+ const plans = get(root + "0-west-asia/screens/index.json").map(
+   ({
+@@ -32,7 +27,7 @@
+     choices,
+     file,
+     changed: true,
+-    ...(eastern ? { eastern: true } : { roman: true }),
++    roman: true,
+     frames: [] as number[][],
+   }),
+ );
+@@ -45,41 +40,25 @@
+   "0-south-asia",
+   "0-central-north-asia",
+   "0-west-asia",
+-  ...(eastern ? ["0-europe"] : []),
+ ]) {
+   const base = root + (region ? region + "/" : "") + "screens/";
+   const report = get(docs + (region ? region + "-" : "") + "views.json");
+   const ledger = get(base + "ledger.json", report.ledger);
+-  const latest = new Map<string, number[]>(
+-    previous?.results
+-      .find((r: { region: string }) => r.region === region)
+-      ?.rows.map((a: number[]) => [a[0] + ":" + a[1], a]),
+-  );
+   const rows = [];
+   for (const { v, frames } of get(base + "index.json", report.index)) {
+-    const active = rules.rules.filter(
+-      (r) => r.reviewed && r.start <= plans[v].start && r.end >= plans[v].start,
+-    );
+-    if (eastern ? !active.length : v < 62) continue;
++    if (v < 62) continue;
+     for (const [i, f] of frames.entries()) {
+       const [y, x, h] = f,
+         c = Math.PI / 180;
+       if (
+-        !(
+-          eastern
+-            ? [
+-                [35.2, 25],
+-                [35, 33.4],
+-              ]
+-            : [
+-                [40, 9],
+-                [42, 9],
+-                [37.5, 14],
+-                [42.8, 10.3],
+-                [39.6, 2.9],
+-                [40, 4.1],
+-              ]
+-        ).some(([lat, lon]) => {
++        ![
++          [40, 9],
++          [42, 9],
++          [37.5, 14],
++          [42.8, 10.3],
++          [39.6, 2.9],
++          [40, 4.1],
++        ].some(([lat, lon]) => {
+           const d = Math.max(
+             0,
+             Math.acos(
+@@ -107,7 +86,7 @@
+         rows.push([v, i, j]);
+         continue;
+       }
+-      let source = readFileSync(
++      const source = readFileSync(
+         base +
+           (region ? report.index : "stable") +
+           "/" +
+@@ -120,57 +99,16 @@
+         hash(source),
+         ledger.find(([s, k]: number[]) => s === v && k === i)[region ? 2 : 3],
+       );
+-      const last = latest.get(v + ":" + i);
+-      if (last) {
+-        source = readFileSync(
+-          roman + previous.index + "/" + v + "-new-" + last[2] + ".jpg",
+-        );
+-        assert.equal(hash(source), last[4]);
+-      }
+       const prior = readFileSync(out + index + "/" + v + "-old-" + j + ".jpg");
+       const updated = readFileSync(
+         out + index + "/" + v + "-new-" + j + ".jpg",
+       );
+-      const delta = islandPixels(
+-        prior,
+-        updated,
+-        v,
+-        f,
+-        outside,
+-        eastern ? active : undefined,
+-      );
+-      if (hash(prior) !== hash(source)) {
+-        const delta = difference(
+-          jpeg.decode(source).data,
+-          jpeg.decode(prior).data,
++      const delta = islandPixels(prior, updated, v, f, outside);
++      if (hash(prior) !== hash(source))
++        assert.equal(
++          difference(jpeg.decode(source).data, jpeg.decode(prior).data),
++          0,
+         );
+-        if (delta) {
+-          assert.equal(delta, 1);
+-          const [a, b, c] = [source, prior, updated].map(
+-            (img) => jpeg.decode(img).data,
+-          );
+-          for (let l = 0; l < a.length; l += 4) {
+-            const d = Math.max(
+-              ...[0, 1, 2].map((channel) =>
+-                Math.abs(a[l + channel] - b[l + channel]),
+-              ),
+-            );
+-            if (d <= 40) continue;
+-            assert.deepEqual(b.subarray(l, l + 3), c.subarray(l, l + 3));
+-            drift.push([
+-              results.length,
+-              v,
+-              i,
+-              j,
+-              f,
+-              (l / 4) % 384,
+-              Math.floor(l / 1536),
+-              d,
+-              true,
+-            ]);
+-          }
+-        }
+-      }
+       rows.push([v, i, j, delta, hash(updated), hash(prior)]);
+     }
+   }
+@@ -184,15 +122,12 @@
+   assert.equal(hash(data), index);
+   assert.deepEqual(
+     results.map((r) => r.rows.length),
+-    eastern ? [3, 3, 768, 618, 7622, 5704] : [0, 0, 88, 46, 2208],
++    [0, 0, 88, 46, 2208],
+   );
+   writeFileSync(
+     out + "report.json",
+-    JSON.stringify({ index, results, outside, ...(eastern ? { drift } : {}) }),
++    JSON.stringify({ index, results, outside }),
+   );
+-  // Prior-session differences must match the exact archived coordinates and
+-  // amplitudes. The current before and after RGB values must also be identical.
+-  assert.deepEqual(drift, eastern ? get(docs + "pre-africa/drift.json") : []);
+   assert.equal(
+     outside.length,
+     0,
+--- a/scripts/boundaries/island-pixels.ts
++++ b/scripts/boundaries/island-pixels.ts
+@@ -10,7 +10,6 @@
+   v: number,
+   [y, x, h]: number[],
+   outside: number[][],
+-  active?: { ring: number[][] }[],
+ ) {
+   if (a.equals(b)) return 0;
+   const old = jpeg.decode(a),
+@@ -18,9 +17,8 @@
+   for (const image of [old, next])
+     assert(image.width === 384 && image.height === 384);
+   const c = Math.PI / 180;
+-  const boxes = (
+-    active ??
+-    pinned.rules.filter(
++  const boxes = pinned.rules
++    .filter(
+       (r) =>
+         v >=
+         (r.index === 910
+@@ -31,34 +29,34 @@
+               ? 83
+               : 64),
+     )
+-  ).map((r) => {
+-    const pixels = r.ring.map(([lon, lat]) => {
+-      const t = (lon - x) * c,
+-        u = lat * c,
+-        w = y * c;
+-      const scale =
+-        192 /
+-        Math.tan(25 * c) /
+-        (1 +
+-          h -
+-          Math.sin(u) * Math.sin(w) -
+-          Math.cos(u) * Math.cos(w) * Math.cos(t));
+-      return [
+-        192 + scale * Math.cos(u) * Math.sin(t),
+-        192 -
+-          scale *
+-            (Math.cos(w) * Math.sin(u) -
+-              Math.sin(w) * Math.cos(u) * Math.cos(t)),
+-      ];
++    .map((r) => {
++      const pixels = r.ring.map(([lon, lat]) => {
++        const t = (lon - x) * c,
++          u = lat * c,
++          w = y * c;
++        const scale =
++          192 /
++          Math.tan(25 * c) /
++          (1 +
++            h -
++            Math.sin(u) * Math.sin(w) -
++            Math.cos(u) * Math.cos(w) * Math.cos(t));
++        return [
++          192 + scale * Math.cos(u) * Math.sin(t),
++          192 -
++            scale *
++              (Math.cos(w) * Math.sin(u) -
++                Math.sin(w) * Math.cos(u) * Math.cos(t)),
++        ];
++      });
++      return [0, 1].map((i) => {
++        const values = pixels.map((p) => p[i]);
++        return [
++          Math.floor(Math.min(...values)) - 10,
++          Math.ceil(Math.max(...values)) + 10,
++        ];
++      });
+     });
+-    return [0, 1].map((i) => {
+-      const values = pixels.map((p) => p[i]);
+-      return [
+-        Math.floor(Math.min(...values)) - 10,
+-        Math.ceil(Math.max(...values)) + 10,
+-      ];
+-    });
+-  });
+   let delta = 0;
+   for (let i = 0; i < old.data.length; i += 4) {
+     if (
+--- a/scripts/boundaries/regional.ts
++++ b/scripts/boundaries/regional.ts
+@@ -137,7 +137,7 @@
+     windows = coastWindows(edges, land);
+   const mainland = clip.intersection(land[4], rect(extent));
+   const crop =
+-    z === 5 || z === 6
++    z === 5
+       ? windowClip(mainland)
+       : (box: Box) => intersect(mainland, [rect(box)]);
+   const patches = [...windows].map(([key, edgeIds]) => {

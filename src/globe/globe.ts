@@ -1,4 +1,6 @@
 import { createRelief, shade } from "./relief";
+import { fitsWholeCoast, isLand, shoreFit } from "./shore-fit";
+import { displayBorders } from "./border-display";
 import { surface, capGeometry } from "./surface";
 import { setupGeography } from "./geography";
 import type { Location } from "../data/geography";
@@ -9,7 +11,13 @@ import {
   exteriorBorders,
 } from "./borders";
 import type { HistoryEvent } from "../data/events";
-import { eventCamera, featureCenter, viewportZoom } from "./camera";
+import {
+  formatCamera,
+  parseCamera,
+  eventCamera,
+  featureCenter,
+  viewportZoom,
+} from "./camera";
 import { setupCoast } from "./coast";
 import type { CoastAtlas } from "./world-coast";
 import Globe from "globe.gl";
@@ -30,7 +38,9 @@ import { setupZoom } from "./zoom";
 import { createPolityReuse, materialKey } from "./reuse";
 
 const fillColor = (key: string) =>
-  key.startsWith("group:") ? "#9aabb3" : polityColor(key);
+  key.startsWith("group:")
+    ? "#9aabb3"
+    : polityColor(key.startsWith("kushan:") ? "Q25979" : key);
 const landColor = "#b4b8a3";
 
 function borderColor(p: PolityFeature["properties"]) {
@@ -70,6 +80,8 @@ export function createGlobe(
   onOpen: (item: Location) => void,
 ) {
   const reuse = createPolityReuse();
+  let displayed = new Map<PolityFeature["geometry"], PolityFeature>();
+  let originals = new Map<PolityFeature, PolityFeature>();
   const landCap = new MeshBasicMaterial({ color: landColor, side: DoubleSide });
   const caps = new Map<string, MeshBasicMaterial>();
   const white = new Color("white");
@@ -88,8 +100,14 @@ export function createGlobe(
   let paths: ReturnType<typeof contextPaths> = [];
   let context: PolityFeature[] = [];
   let rivers: typeof paths = [];
+  let outlines: typeof paths = [];
   function drawPaths() {
-    globe.pathsData([...rivers, ...paths, ...contextPaths(context)]);
+    globe.pathsData([
+      ...rivers,
+      ...paths,
+      ...contextPaths(context),
+      ...outlines,
+    ]);
   }
   function highlight(row?: PolityFeature["properties"], pathsChanged = false) {
     const previous = selected;
@@ -223,7 +241,7 @@ export function createGlobe(
         __data?: { data: PolityFeature };
       };
       if (group.__globeObjType === "polygon" && group.__data) {
-        select(group.__data.data);
+        select(originals.get(group.__data.data) ?? group.__data.data);
         return;
       }
       if (
@@ -274,7 +292,8 @@ export function createGlobe(
     }
   }
   resize();
-  new ResizeObserver(resize).observe(container);
+  const observer = new ResizeObserver(resize);
+  observer.observe(container);
   setupZoom(
     globe,
     new URLSearchParams(location.search).get("camera"),
@@ -284,15 +303,33 @@ export function createGlobe(
     },
   );
 
-  function flyTo(location: { lat: number; lng: number }) {
+  function flyTo(location: { lat: number; lng: number }, instant = false) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     globe.pointOfView(
       eventCamera(location, globe.pointOfView().altitude),
-      reduced.matches ? 0 : 650,
+      instant || reduced.matches ? 0 : 650,
     );
   }
 
   return {
+    camera: () => formatCamera(globe.pointOfView()),
+    move(raw: string | null) {
+      const target = parseCamera(raw);
+      if (target && formatCamera(globe.pointOfView()) !== raw)
+        globe.pointOfView(target, 0);
+    },
+    dispose() {
+      observer.disconnect();
+      geography.dispose();
+      updateCoast.dispose();
+      void terrain.set(false);
+      const renderer = globe.renderer();
+      globe.controls().dispose();
+      globe._destructor();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      container.replaceChildren();
+    },
     geography,
     terrain,
     setSeas(seas: SeaLabel[]) {
@@ -301,24 +338,51 @@ export function createGlobe(
       labels = [...seas, ...places];
       globe.htmlElementsData(pin ? [...labels, pin] : labels);
     },
-    pinEvent(event: HistoryEvent | null) {
+    pinEvent(event: HistoryEvent | null, fly = true, instant = false) {
       pin = event;
       globe.htmlElementsData(event ? [...labels, event] : labels);
       geography.update();
-      if (!event) return;
+      if (!event || !fly) return;
       geography.clear();
-      flyTo(event);
+      flyTo(event, instant);
     },
     clearSelection: () => select(null),
     selectPolity(feature: PolityFeature) {
       flyTo(featureCenter(feature.geometry));
       select(feature);
     },
+    outline(rows: PolityFeature[]) {
+      outlines = rows.flatMap((raw) => {
+        const f = displayed.get(raw.geometry) ?? raw;
+        const styled = borderPaths(f);
+        if (!styled.length) return contextPaths([f]);
+        return styled.map(({ points, dashed }) => ({
+          points,
+          color: "#fff4bd",
+          stroke: 2,
+          dash: dashed ? 0.6 / dashCount(points) : 1,
+          gap: dashed ? 0.4 / dashCount(points) : 0,
+        }));
+      });
+      drawPaths();
+    },
     setPolities(
       polities: PolityFeature[],
+      year: number,
       selection?: PolityFeature["properties"],
+      peninsula: "current" | "baseline" | "preEurope500" = "current",
     ) {
-      const features = reuse(polities);
+      const features = reuse(
+        shoreFit(
+          displayBorders(polities),
+          (x, y) => isLand(land, x, y),
+          fitsWholeCoast(year) || import.meta.env.VITE_BOUNDARY_PILOT === "1",
+          peninsula,
+          year,
+        ),
+      );
+      displayed = new Map(polities.map((f, i) => [f.geometry, features[i]]));
+      originals = new Map(features.map((f, i) => [f, polities[i]]));
       const ids = new Set(features.map((f) => materialKey(f.properties)));
       for (const [id, material] of caps) {
         if (!ids.has(id)) {

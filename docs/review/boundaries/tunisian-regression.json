@@ -1,0 +1,19 @@
+{
+  "index": "90a93daa177b31cefffae7fc9658eae38daaa42b3b55910f234536c63af1e11d",
+  "ledger": "29b2c171fae181851ecb146d2e0e841af06617858f2ac6ff9ae6467d485e96e0",
+  "tested": {
+    "detail": 810,
+    "europe": 2170,
+    "setup": 29,
+    "west-asia": 998,
+    "central-north-asia": 65,
+    "south-asia": 3
+  },
+  "changed": {
+    "detail": 810,
+    "europe": 540,
+    "west-asia": 355,
+    "central-north-asia": 18
+  },
+  "residual": []
+}

@@ -1,0 +1,5 @@
+1e61b45cc64753ce3d68d8e202047bc5a3d4cbfa1109c33cd8ed683385d7c402  docs/review/boundaries/america-ce-views.sha256
+8d1c682a3780cd2f436346c29724fda6915b277ccd4768ff77184fdbc6deb729  docs/review/boundaries/1-south-america-06.md
+6b56cc3c8b7acabee0087f88709c530bab15fccb21b3615cd769e2a0b355fc01  docs/review/boundaries/1-south-america-06.json
+bc90bb968993d40d33e59a48621054fc0fa1b5261bce026e37d9358a6a7c5b3a  scripts/boundaries/empty-batch.ts
+2d01f97c594474283e61d9e54e95bbecb59672d87ae5d739c9f95ad2ec6a4464  tests/empty-batch.test.ts

@@ -1,0 +1,5 @@
+c1ce20b748519c8fdc100a5f6c27c59e0148791ef293a439aa3b190678f6659b  docs/review/boundaries/sea-coast.sha256
+fbd0b012093e2099a6a012e19af3220c1544247f08b3cd2a7f4f4e1e1d7598f9  docs/review/boundaries/sea-frontiers.md
+075b130140cb4016f199226256424bb0303bc9d733c2e3a477d6d10577b09c0d  docs/review/boundaries/0-southeast-asia-frontiers.json
+f05552da155e55f8fa89b8773da27d609c62b7d5eb86fd9b199408c3419bcf09  scripts/boundaries/regional-frontiers.ts
+fd21f70003a1044b486d6eb9fb922142b669c5109d4c9799136b661c3ba251b3  tests/boundary-regional-frontiers.test.ts

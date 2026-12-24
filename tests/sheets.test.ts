@@ -278,3 +278,35 @@ test("desktop and mobile remember their own collapsed state", () => {
   media.change();
   expect(body.hidden).toBe(false);
 });
+test("a gap clears the previous border and its sources until the country returns", () => {
+  const doc = stubDocument();
+  const panel = setupPanel(new FakeElement() as unknown as HTMLElement, {}, []);
+  const box = doc.querySelector(".polity");
+  const feature = {
+    type: "Feature",
+    geometry: { type: "Polygon", coordinates: [] },
+    properties: {
+      id: "Q28179",
+      name: "Joseon",
+      source: "cliopatria",
+      from: 1640,
+      to: 1859,
+      polityFrom: 1395,
+      polityTo: 1897,
+    },
+  } as unknown as PolityFeature;
+  panel.select(feature);
+  const border = box.querySelector(".border"),
+    evidence = box.querySelector(".evidence");
+  expect(border.textContent).toContain("1640년");
+  expect(evidence.textContent).toContain("Cliopatria");
+  panel.update([]);
+  expect(box.querySelector("[role=status]").textContent).toContain("표시되지");
+  expect(box.querySelector(".polity-profile").textContent).toContain("조선");
+  expect(border.textContent).toBe("");
+  expect(evidence.textContent).toBe("");
+  panel.update([feature]);
+  expect(border.textContent).toContain("1640년");
+  expect(evidence.textContent).toContain("Cliopatria");
+  expect(box.querySelector("[role=status]").textContent).toBe("");
+});

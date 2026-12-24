@@ -1,0 +1,13 @@
+# B07 Southeast Asia 1–499 CE
+
+[Source roster and timeline conflicts](sea-ce-coast.md) · [Every pair and diagnostic](1-southeast-asia-evidence.csv) · [Results](1-southeast-asia-frontiers.json)
+
+Run regional-frontiers.ts and frontier-evidence.ts with --batch=1,1. For all 20,564 references, 15,275 dry or mixed uses remain provisional and 5,289 offshore uses stay with B06. The inventory yields 660 reversed pairs, six ID combinations and no three-way source junction. A first run omitted the paired research keys because a compatibility branch included every Southeast Asian era. Restrict it to the original BCE archive, whose digest remains unchanged. Both directions are now explicit. The CSV indexes frontiers.json in the regional evidence directory.
+
+- Q216786 against Q7209, Q274488, Q7352, Q49697 and Q62456. Compare [Li Tana on Linyi and Jiaozhi](https://www.iseas.edu.sg/wp-content/uploads/pdfs/nscwps030.pdf#page=6) with [the Champa chronology](https://ari.nus.edu.sg/publications/wps-37-champa-revised/). A changing contact through successive campaigns conflicts with the repeated steps around 17° N. The two long diagonals originating at 105.14 E and the single recurring step at 19.44 N also involve Q504769 and Q1207428 before these pairs form. Preserve the chronology conflict. A campaign destination does not define both ends of a dated border.
+- Q216786 and Q867782. Compare the same coastal evidence with [the reassessment of Funan](https://academic.oup.com/edited-volume/42054/chapter-abstract/355847642) and the [delta sites](sea-ce-coast.md). No common survey line supports the inherited pair or three long northern reaches including 252.84 km between 103.21 E and 105.54 E. Keep them provisional.
+- Q1627675. The two reaches near 95 E and 97 E need a dated outer limit of the city network beyond the [three sites](https://whc.unesco.org/en/list/1444). Q2247225 has a constant-latitude southern line. The inscription evidence in B06 does not define that limit. Q11774 has no pair or diagnostic here. Keep the Bengal cross-queue question open.
+
+Eight unique long lines recur 486 times. One step recurs 82 times. None of these diagnostics grants a historical correction. No source geometry change.
+
+Rechecked after B06 4824fc73. Both the frontier JSON and evidence CSV match the archived 415c38a2 inputs byte for byte. The [seven original gaps](pre-sea-ce/gupta.md) remain open. Neither the 132 display junctions nor the two user-approved Gupta cuts change the source graph. The browser check at maximum zoom covered 347 and 476 with rotation, plus 480 after the file switch. Visible coastal strips around Kutch and Andhra belong to the South Asia review.

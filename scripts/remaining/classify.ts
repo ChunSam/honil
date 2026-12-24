@@ -65,3 +65,21 @@ register(
   "Confederation of the Rhine",
   "German Confederation",
 );
+
+// Present in the pinned source and newly above threshold at full detail.
+// Record these pairs for review without inferring sovereignty or cutting land.
+register(
+  "v",
+  "French India",
+  "British East India Company",
+  "Mughal Empire",
+  "Nawabs of Bengal",
+);
+register("v", "Nawabs of Bengal", "Danish India");
+register(
+  "v",
+  "Electorate of Hesse",
+  "Confederation of the Rhine",
+  "German Confederation",
+);
+register("v", "British Empire", "German Democratic Republic");

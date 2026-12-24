@@ -1,0 +1,5 @@
+b97412b0daddd2ddb0271f51e4525cb373043ae89272fd2cbaa3d07d0164d809  docs/review/boundaries/2-oceania-pacific-07.sha256
+c2b31ea9334e7ba3be19615f2d239e1407b9a0c2b34949d98b02d71722d7f431  docs/review/boundaries/2-oceania-pacific-08.md
+6133028cc6faed99ac48fc55cc23871622aba52a69a7b753a66ae715b5dff98b  docs/review/boundaries/2-oceania-pacific-08.json
+db4bb2590c4bad6743f3bdff0083af5159770c5ee1db95827088907a4894f7fb  scripts/boundaries/empty-islands.ts
+3940d45ea78579ffe301f7573c4d869b37f606dca309f0c625e4594e9034d518  tests/empty-batch.test.ts

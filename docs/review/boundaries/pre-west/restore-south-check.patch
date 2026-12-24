@@ -1,0 +1,41 @@
+--- a/scripts/boundaries/south-check.ts
++++ b/scripts/boundaries/south-check.ts
+@@ -1,8 +1,12 @@
+-import { beforeSouth } from "./before-south.ts";
+ import { strict as assert } from "node:assert";
+ import fs from "node:fs";
+ import { format } from "prettier";
+-import { mergeYear, runtimeOverlays } from "../../src/data/merge.ts";
++import {
++  mergeFills,
++  mergeYear,
++  restoreBorders,
++  runtimeOverlays,
++} from "../../src/data/merge.ts";
+ import { toPolities, type PolityFeature } from "../../src/data/loader.ts";
+ import { displayBorders } from "../../src/globe/border-display.ts";
+ import { shoreFit, isLand } from "../../src/globe/shore-fit.ts";
+@@ -27,9 +31,20 @@
+ for (const [v, { file, start, choices }] of inv.entries()) {
+   if (start > 1) break;
+   const base = toPolities(read(d + "base/" + file));
+-  const current = mergeYear(base, all, start, new Set(choices));
+-  const before = render(beforeSouth(current));
+-  const after = render(current);
++  const previous =
++    v < 50
++      ? mergeYear(base, all, start, new Set(choices))
++      : restoreBorders(mergeFills(base, all, start, new Set(choices)));
++  const before = render(
++    previous.map((f) =>
++      [509, 599].includes(f.properties.row ?? -1)
++        ? { ...f, properties: { ...f.properties, row: -1 } }
++        : f,
++    ),
++  );
++  const current = mergeYear(base, all, start, new Set(choices)),
++    after = render(current);
++  assert.deepEqual(current, previous);
+   if (start === 1) {
+     assert.deepEqual(before, after);
+     continue;

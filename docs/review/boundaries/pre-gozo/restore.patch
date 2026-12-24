@@ -1,0 +1,438 @@
+--- a/src/data/roman-islands.ts
++++ b/src/data/roman-islands.ts
+@@ -1,4 +1,3 @@
+-import gozo from "../../data-src/gozo-islands.json" with { type: "json" };
+ import malta from "../../data-src/malta-islands.json" with { type: "json" };
+ import eastern from "../../data-src/eastern-islands.json" with { type: "json" };
+ import clip, { type Polygon } from "polygon-clipping";
+@@ -35,7 +34,7 @@
+   result[i] = { ...f, properties };
+   return result;
+ }
+-const mediterranean = [...eastern.rules, ...malta.rules, ...gozo.rules];
++const mediterranean = [...eastern.rules, ...malta.rules];
+ const east = new WeakMap<Props, typeof mediterranean>();
+ export const easternNotes = (p: Props) => east.get(p) ?? [];
+ export function markEasternIslands(
+@@ -62,27 +61,23 @@
+   });
+ }
+ export function beforeMalta(rows: PolityFeature[]) {
+-  return stripEastern(rows, [880, 3281]);
++  return stripEastern(rows, true);
+ }
+ export function beforeEastern(rows: PolityFeature[]) {
+-  return stripEastern(rows);
++  return stripEastern(rows, false);
+ }
+-export function beforeGozo(rows: PolityFeature[]) {
+-  return stripEastern(rows, [3281]);
+-}
+-function stripEastern(rows: PolityFeature[], remove?: number[]) {
++function stripEastern(rows: PolityFeature[], maltaOnly: boolean) {
+   return rows.map((f) => {
+     if (
+       !east.has(f.properties) ||
+-      (remove &&
+-        !easternNotes(f.properties).some((r) => remove.includes(r.index)))
++      (maltaOnly && !easternNotes(f.properties).some((r) => r.index === 880))
+     )
+       return f;
+     const properties = { ...f.properties };
+-    if (remove)
++    if (maltaOnly)
+       east.set(
+         properties,
+-        easternNotes(f.properties).filter((r) => !remove.includes(r.index)),
++        easternNotes(f.properties).filter((r) => r.index !== 880),
+       );
+     if (marks.has(f.properties))
+       marks.set(properties, romanNotes(f.properties));
+@@ -98,15 +93,6 @@
+       const j = (rule.parts as Record<number, number>)[f.properties.row!];
+       const original = coordinates[j] as Polygon;
+       const land = [rule.ring] as Polygon;
+-      if (rule.index === 3281 && j === -1) {
+-        if (
+-          coordinates.some((p) => clip.intersection(p as Polygon, land).length)
+-        )
+-          throw Error(rule.id + " overlaps an existing component");
+-        // Natural Earth exterior rings already wind clockwise for d3-geo.
+-        coordinates.push([rule.ring.slice()]);
+-        continue;
+-      }
+       if (!original || !clip.intersection(original, land).length)
+         throw Error(rule.id + " lost its source component");
+       const result = clip.union(original, land);
+--- a/tests/malta-islands.test.ts
++++ b/tests/malta-islands.test.ts
+@@ -23,9 +23,7 @@
+       apply,
+     );
+     expect(easternNotes(b[0].properties)).toEqual(
+-      easternNotes(a[0].properties).filter(
+-        (r) => r.index !== 880 && r.index !== 3281,
+-      ),
++      easternNotes(a[0].properties).filter((r) => r.index !== 880),
+     );
+     expect(easternNotes(f.properties)).toEqual([]);
+   }
+--- a/docs/licenses.md
++++ b/docs/licenses.md
+@@ -88,5 +88,3 @@
+ The [eastern Mediterranean rules](../data-src/eastern-islands.json) use the same public-domain coast polygons 3911 and 3912. [Research references and date limits](review/boundaries/africa-coast.md) concern the political interpretation only. The modified Cliopatria components retain the attribution above.
+ 
+ The [Malta display proposals](../data-src/malta-islands.json) use Natural Earth public-domain land component 880. The linked historical studies inform dates and attribution. The underlying Cliopatria attribution remains unchanged.
+-
+-The [Gozo rules](../data-src/gozo-islands.json) add Natural Earth public-domain component 3281 separately from Malta. See [Roman attribution and dates](review/boundaries/gozo.md).
+--- a/scripts/boundaries/eastern-check.ts
++++ b/scripts/boundaries/eastern-check.ts
+@@ -1,4 +1,3 @@
+-import gozo from "../../data-src/gozo-islands.json" with { type: "json" };
+ import { strict as assert } from "node:assert";
+ import { createHash } from "node:crypto";
+ import { readFileSync } from "node:fs";
+@@ -19,9 +18,8 @@
+ import eastern from "../../data-src/eastern-islands.json" with { type: "json" };
+ const pinned = {
+   coast: eastern.coast,
+-  rules: [...eastern.rules, ...malta.rules, ...gozo.rules],
++  rules: [...eastern.rules, ...malta.rules],
+ };
+-assert.equal(gozo.coast, eastern.coast);
+ assert.equal(malta.coast, eastern.coast);
+ const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
+   g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+@@ -81,10 +79,7 @@
+     if (!rules.length) continue;
+     const old = multi(before[i]),
+       current = multi(after[i]);
+-    assert.equal(
+-      old.length + rules.filter((r) => r.index === 3281).length,
+-      current.length,
+-    );
++    assert.equal(old.length, current.length);
+     const parts = after.flatMap((f, k) =>
+       multi(f).map((p, j) => ({ p, k, j, b: bounds([p]) })),
+     );
+@@ -92,7 +87,7 @@
+       const map: Partial<Record<number, number>> = rule.parts;
+       const j = map[rows[i].properties.row!];
+       assert(j !== undefined);
+-      return rule.index === 3281 ? old.length : j;
++      return j;
+     });
+     for (const [j, p] of current.entries())
+       if (!changes.includes(j)) assert.deepEqual(p, old[j]);
+@@ -100,14 +95,9 @@
+       const j = changes[n],
+         p = current[j],
+         island = land[rule.index];
+-      const added = rule.index === 3281;
+-      const missing = added
+-        ? area([island])
+-        : area(clip.difference(island, old[j]));
+-      const gain = added ? area([p]) : area(clip.difference(p, old[j]));
+-      const delta = area(
+-        clip.xor(added ? island : clip.union(old[j], island), p),
+-      );
++      const missing = area(clip.difference(island, old[j]));
++      const gain = area(clip.difference(p, old[j]));
++      const delta = area(clip.xor(clip.union(old[j], island), p));
+       assert(missing > 0 && delta < 1e-7);
+       assert.equal(area(clip.difference(island, p)), 0);
+       for (const r of p) assert(!firstCrossing(r));
+@@ -126,7 +116,7 @@
+ assert.equal(
+   total,
+   59 +
+-    [...malta.rules, ...gozo.rules].reduce(
++    malta.rules.reduce(
+       (n, r) =>
+         n + (preview || r.reviewed ? (r.owner === "Q17167" ? 32 : 6) : 0),
+       0,
+--- a/scripts/boundaries/atlas-client.ts
++++ b/scripts/boundaries/atlas-client.ts
+@@ -1,5 +1,4 @@
+ import {
+-  beforeGozo,
+   beforeMalta,
+   beforeEastern,
+   romanNotes,
+@@ -21,7 +20,6 @@
+   south?: boolean;
+   central?: boolean;
+   lossless?: boolean;
+-  gozo?: boolean;
+   malta?: boolean;
+   eastern?: boolean;
+   roman?: boolean;
+@@ -76,45 +74,42 @@
+       const base = toPolities(await json("/data/base/" + b.file));
+       const before = mode === "old";
+       const fills =
+-        before && b.gozo
+-          ? beforeGozo(mergeYear(base, all, b.start, new Set(b.choices)))
+-          : before && b.malta
+-            ? beforeMalta(mergeYear(base, all, b.start, new Set(b.choices)))
+-            : before && b.eastern
+-              ? beforeEastern(mergeYear(base, all, b.start, new Set(b.choices)))
+-              : before && b.roman
+-                ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
+-                    romanNotes(f.properties).length
+-                      ? { ...f, properties: { ...f.properties } }
+-                      : f,
++        before && b.malta
++          ? beforeMalta(mergeYear(base, all, b.start, new Set(b.choices)))
++          : before && b.eastern
++            ? beforeEastern(mergeYear(base, all, b.start, new Set(b.choices)))
++            : before && b.roman
++              ? mergeYear(base, all, b.start, new Set(b.choices)).map((f) =>
++                  romanNotes(f.properties).length
++                    ? { ...f, properties: { ...f.properties } }
++                    : f,
++                )
++              : before && b.west
++                ? preWestFills(
++                    mergeYear(base, all, b.start, new Set(b.choices)),
+                   )
+-                : before && b.west
+-                  ? preWestFills(
++                : before && b.central
++                  ? beforeCentral(
+                       mergeYear(base, all, b.start, new Set(b.choices)),
+                     )
+-                  : before && b.central
+-                    ? beforeCentral(
++                  : before && b.south
++                    ? beforeSouth(
+                         mergeYear(base, all, b.start, new Set(b.choices)),
+                       )
+-                    : before && b.south
+-                      ? beforeSouth(
+-                          mergeYear(base, all, b.start, new Set(b.choices)),
+-                        )
+-                      : mergeYear(
+-                          base,
+-                          before
+-                            ? all.filter(
+-                                (f) =>
+-                                  !/(lantau|zhoushan)$/.test(f.properties.id),
+-                              )
+-                            : all,
+-                          b.start,
+-                          new Set(b.choices),
+-                        );
++                    : mergeYear(
++                        base,
++                        before
++                          ? all.filter(
++                              (f) =>
++                                !/(lantau|zhoushan)$/.test(f.properties.id),
++                            )
++                          : all,
++                        b.start,
++                        new Set(b.choices),
++                      );
+       api.setPolities(
+         fills.map((f) =>
+           before &&
+-          !b.gozo &&
+           !b.malta &&
+           !b.eastern &&
+           !b.roman &&
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -11,22 +11,18 @@
+   get,
+ } from "./regional-views.ts";
+ const lossless = process.argv.includes("--lossless");
+-const detail = process.argv.includes("--gozo-detail");
+-const gozo = detail || process.argv.includes("--gozo-regression");
+ const malta = process.argv.includes("--malta-regression");
+ const eastern = process.argv.includes("--eastern-regression");
+ const roman = process.argv.includes("--rome-regression");
+ const out = lossless
+   ? root + "lossless/screens/"
+-  : gozo
+-    ? root + (detail ? "gozo-detail/screens/" : "gozo-regression/screens/")
+-    : malta
+-      ? root + "malta-regression/screens/"
+-      : eastern
+-        ? root + "eastern-regression/screens/"
+-        : roman
+-          ? root + "roman-regression/screens/"
+-          : normalOut;
++  : malta
++    ? root + "malta-regression/screens/"
++    : eastern
++      ? root + "eastern-regression/screens/"
++      : roman
++        ? root + "roman-regression/screens/"
++        : normalOut;
+ const index = out + "index.json",
+   views = get(index);
+ const extension = lossless ? ".png" : ".jpg";
+@@ -42,25 +38,21 @@
+     ? europe
+       ? 4234
+       : 4232
+-    : gozo
+-      ? detail
+-        ? 4239
+-        : 4238
+-      : malta
+-        ? 4237
+-        : eastern
+-          ? 4235
+-          : roman
+-            ? 4231
+-            : europe
+-              ? 4233
+-              : west
+-                ? 4227
+-                : central
+-                  ? 4226
+-                  : south
+-                    ? 4225
+-                    : 4224,
++    : malta
++      ? 4237
++      : eastern
++        ? 4235
++        : roman
++          ? 4231
++          : europe
++            ? 4233
++            : west
++              ? 4227
++              : central
++                ? 4226
++                : south
++                  ? 4225
++                  : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -85,23 +77,21 @@
+             "동아시아",
+             lossless
+               ? "무손실"
+-              : gozo
+-                ? "고조섬"
+-                : malta
+-                  ? "몰타"
+-                  : eastern
+-                    ? "동지중해"
+-                    : roman
+-                      ? "로마 본섬"
+-                      : europe
+-                        ? "유럽"
+-                        : west
+-                          ? "서아시아"
+-                          : central
+-                            ? "중앙·북아시아"
+-                            : south
+-                              ? "남아시아"
+-                              : "동남아시아",
++              : malta
++                ? "몰타"
++                : eastern
++                  ? "동지중해"
++                  : roman
++                    ? "로마 본섬"
++                    : europe
++                      ? "유럽"
++                      : west
++                        ? "서아시아"
++                        : central
++                          ? "중앙·북아시아"
++                          : south
++                            ? "남아시아"
++                            : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/roman-regression.ts
++++ b/scripts/boundaries/roman-regression.ts
+@@ -8,16 +8,7 @@
+ import { difference } from "./verify-views.ts";
+ import maltese from "../../data-src/malta-islands.json" with { type: "json" };
+ import rules from "../../data-src/eastern-islands.json" with { type: "json" };
+-import gozoRules from "../../data-src/gozo-islands.json" with { type: "json" };
+-const gozo = process.argv.includes("--gozo-regression");
+-const mtPath = root + "malta-regression/screens/";
+-const mt = gozo
+-  ? get(
+-      mtPath + "report.json",
+-      "ef0ec23c5629da2819b0f4f7b607f7ed4656f27fc7f26174bf8384ad38d0a1db",
+-    )
+-  : null;
+-const malta = gozo || process.argv.includes("--malta-regression");
++const malta = process.argv.includes("--malta-regression");
+ const eastern = malta || process.argv.includes("--eastern-regression");
+ const roman = root + "roman-regression/screens/";
+ const previous = eastern ? get(roman + "report.json") : null;
+@@ -28,13 +19,11 @@
+       "572ddde5e077e2f8b75a2f6a7664e690602e04f43b9a7162a9ed22df40101d33",
+     )
+   : null;
+-const out = gozo
+-  ? root + "gozo-regression/screens/"
+-  : malta
+-    ? root + "malta-regression/screens/"
+-    : eastern
+-      ? root + "eastern-regression/screens/"
+-      : roman;
++const out = malta
++  ? root + "malta-regression/screens/"
++  : eastern
++    ? root + "eastern-regression/screens/"
++    : roman;
+ mkdirSync(out, { recursive: true });
+ const plans = get(root + "0-west-asia/screens/index.json").map(
+   ({
+@@ -56,13 +45,11 @@
+     choices,
+     file,
+     changed: true,
+-    ...(gozo
+-      ? { gozo: true }
+-      : malta
+-        ? { malta: true }
+-        : eastern
+-          ? { eastern: true }
+-          : { roman: true }),
++    ...(malta
++      ? { malta: true }
++      : eastern
++        ? { eastern: true }
++        : { roman: true }),
+     frames: [] as number[][],
+   }),
+ );
+@@ -92,7 +79,7 @@
+   );
+   const rows = [];
+   for (const { v, frames } of get(base + "index.json", report.index)) {
+-    const active = (gozo ? gozoRules : malta ? maltese : rules).rules.filter(
++    const active = (malta ? maltese : rules).rules.filter(
+       (r) => r.reviewed && r.start <= plans[v].start && r.end >= plans[v].start,
+     );
+     if (eastern ? !active.length : v < 62) continue;
+@@ -171,15 +158,6 @@
+         );
+         assert.equal(hash(source), lastEast[4]);
+       }
+-      if (gozo) {
+-        const lastMalta: [number, number, number, number, string, string] =
+-          mt.results[results.length].rows[rows.length];
+-        assert.deepEqual(lastMalta.slice(0, 3), [v, i, j]);
+-        source = readFileSync(
+-          mtPath + mt.index + "/" + v + "-new-" + j + ".jpg",
+-        );
+-        assert.equal(hash(source), lastMalta[4]);
+-      }
+       const prior = readFileSync(out + index + "/" + v + "-old-" + j + ".jpg");
+       const updated = readFileSync(
+         out + index + "/" + v + "-new-" + j + ".jpg",

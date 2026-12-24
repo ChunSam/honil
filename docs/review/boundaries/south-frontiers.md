@@ -1,0 +1,12 @@
+# B07 · South Asia BCE
+
+After [B06](south-coast.md), run `npm run audit:south-frontiers` and `npm test -- tests/boundary-frontiers.test.ts tests/boundary-regional-frontiers.test.ts`. See [results](0-south-asia-frontiers.json). The original graph remains intact. The separate [display audit](south-cuts.json) tests the approved intersections after fitting.
+
+The regional frontiers.json ledger addresses each of 30,403 directed references by state and position in B06. Both endpoint coordinates, WGS84 distance, source rows, midpoint study keys for all sides, long and step flags stay together. 3,417 shared arcs have exactly reversed endpoints. 50 junction observations contain at least three IDs at one node. These tests concern exact graph matches only. Unequal source segmentation, adjacent gaps and historical precision remain open. No geometry changed at B07.
+
+27,011 land or mixed uses remain unverified. 3,392 offshore uses stay with B06. No dated control geometry meets the B03 requirements. Tolerance, maximum and residual stay null. The 2,133 directed long occurrences and 335 short axis turns retain their individual [B06 reasons](south-research.tsv). None is accepted as a treaty line or a measured bend.
+
+- The longest Nanda line is 623.625 km in state 42, source 439. A claim in the lower Ganges does not constrain a line from 74.98 to 81.01 E. For the 721 shared Indo-Scythian and Parthian occurrences, compare F and N. Coin finds or a pass do not locate the 103 shared long occurrences and 72 directed steps. Require dated markers on both sides.
+- Compare A and D for 476 Maurya and Satavahana shared occurrences and A for 254 Maurya and Kalinga occurrences. Inscriptions, a political core and a dynasty label do not establish a shared ridge. Compare S with D for the later Shunga and Kanva edges. Keep the historical uncertainty through succession.
+- [Anga and Magadha](https://ignca.gov.in/Asi_data/1633.pdf#page=149) require separate evidence before and after conquest. [Kuru geography](https://ignca.gov.in/Asi_data/73689.pdf#page=176) discusses changing reach across the Yamuna. Require dated channels for these river candidates and independently established terminal points before tracing them.
+- [The Palghat route](https://www.iima.ac.in/sites/default/files/2024-08/IGPC%20Temple%20Gold%20Report%20Final%20%281%29.pdf#page=83) connects trading areas. No dated demarcation at the pass follows from this route. Preserve the Chera display decisions and leave the gaps open for T. Retain the row 457 conflict, six CE warnings and legacy crossings.

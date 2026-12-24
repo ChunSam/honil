@@ -1,0 +1,7 @@
+d9a51ff0b62c067984b60f2432eb2b5d989b9e65902fd7fc084f39a5c8d9b06f  docs/review/boundaries/pre-west-500/samos.json
+15eece874212eb8c5c0f6bb6397c4a4fd2d61efff1b16ae89745606cac0ec4e3  src/data/roman-islands.ts
+565bd65735202703ac8373b9afc26b03728d9de4184c77e654cc67779853b96e  scripts/boundaries/samos-check.mjs
+79af234ce38c77ce6a3ccfa94c9697c868b8632f47ba24561633e8ac9838a1a4  tests/samos.test.ts
+62f056329faaf23322d773d4ee84da4db7cb11903905b919c0a1d460a7ae60f3  docs/review/boundaries/west-500-samos.md
+4eba673f6d8ab6311d63e07cf7d85fc051f22851a9cc56aa0bf97e2faf72924f  docs/review/boundaries/west-500-samos.png
+d3485115c27b1da0a3c3d7347b34a5f5873cc0a902167be4774bbbe5a85a937b  docs/review/boundaries/west-500-samos.csv

@@ -1,0 +1,16 @@
+{
+  "inventory": "d0e81c836d6e1476b744aa5e3470b77cd7eecc8fcca55faa728f49693fa31a43",
+  "digest": "a7badb9856f839dc53b9f60c7a9565a776f39aa3491a71b7feb8257bfdba9b34",
+  "views": 106,
+  "edges": 27100,
+  "polygons": 685,
+  "empty": 2392504,
+  "full": 452731,
+  "split": 27365,
+  "overlap": 0,
+  "shared": 2210,
+  "zhoushan": 2210,
+  "lantau": 2244,
+  "peninsula": 122,
+  "reached": 133
+}

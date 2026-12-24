@@ -1,0 +1,9 @@
+# Africa 1–499 CE · B08
+
+The user approved all three exact [preview recipes](africa-ce-islands-draft.md) after the independent preview review. Only reviewed flags changed. Retain confidence 1, 1–394 only. Carry all draft holds, including 140 never-filled islands and succession after 394. Keep the mainland gaps opposite Djerba visible in the B06 queue and revisit at B10.
+
+After build:data and build, maltese-check.mjs with --tunisia and without options reproduced both approved PNG/CSV pairs. The Maltese check isolates its earlier append order. Run tunisian-audit.mjs against pre-tunisian. All 82 states retain the same non-target windows, other edge assignments and prior components. Only 162 Q2277 observations changed from empty to single coverage in 54 states. 7,809 flagged coastal observations remain. Frontier evidence CSV unchanged. Of 12,136 observations on 148 islands, 11,564 remain empty, 544 full-unverified (geometric coverage only), 28 partial. 3,149 components and 4,529 pairs, no conflicts. Earlier European, western and central Asian inventories gained 162, 162 and 9 sibling components respectively, with no physical island changes.
+
+Run maltese-regression.mjs --tunisia, atlas-server.ts --build-only and regional-atlas.ts --tunisian-ce --lossless. After browser capture run maltese-pixels.py --tunisia. [4,075 pairs](tunisian-regression.json) include all 810 positive detail checks plus conservative nearby replays and transition setup. No RGB differences outside projected island rectangles with two pixels of padding. In production, selecting Djerba at year 1 showed Rome and three links. Checked the channel at 394 at longitudes 11.12 and 11.82 and exclusion in 395 at zoom 0.08. Full Africa atlas pending B09.
+
+815 tests passed including updated West Asian isolation expectations. Typecheck, lint, format, overlay, event and review checks passed. Existing size and source coverage warnings remain.

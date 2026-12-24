@@ -1,0 +1,28 @@
+{
+  "picks": [
+    [
+      "http://localhost:4173/honil/?year=-1600&camera=34.407699%2C115.203681%2C0.080000",
+      355,
+      460,
+      "하나라"
+    ],
+    [
+      "http://localhost:4173/honil/?year=-1600&camera=34.407699%2C115.203681%2C0.080000",
+      392,
+      478,
+      "상나라"
+    ],
+    [
+      "http://localhost:4173/honil/?year=-1600&camera=34.407699%2C115.203681%2C0.080000",
+      369,
+      505,
+      null
+    ]
+  ],
+  "rotation": [
+    "http://localhost:4173/honil/?year=-1600&camera=34.333399%2C114.492527%2C0.080000",
+    "http://localhost:4173/honil/?year=-1600&camera=34.503207%2C115.914669%2C0.080000",
+    "http://localhost:4173/honil/?year=-1600&camera=34.497574%2C115.907976%2C0.181777",
+    "http://localhost:4173/honil/?year=-1600&camera=34.503760%2C115.915483%2C0.080000"
+  ]
+}

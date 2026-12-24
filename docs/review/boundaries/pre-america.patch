@@ -1,0 +1,185 @@
+--- a/scripts/boundaries/patches.ts
++++ b/scripts/boundaries/patches.ts
+@@ -214,11 +214,15 @@
+   return ids;
+ }
+ 
+-export function coastWindows(edges: number[][], land: MultiPolygon) {
++export function coastWindows(
++  edges: number[][],
++  land: MultiPolygon,
++  mainland = 4,
++) {
+   const selected = new Map<string, number[]>();
+   for (const [e, [p, r, i]] of edges.entries()) {
+     const line = land[p][r];
+-    for (const key of p === 4
++    for (const key of p === mainland
+       ? windows(line[i], line[i + 1]).map((w) => [p, ...w].join())
+       : [String(p)]) {
+       const list = selected.get(key) ?? [];
+--- a/scripts/boundaries/regional-atlas.ts
++++ b/scripts/boundaries/regional-atlas.ts
+@@ -1,6 +1,7 @@
+ import { createServer } from "node:http";
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+ import {
++  name,
+   africa,
+   europe,
+   west,
+@@ -39,31 +40,34 @@
+     for (let i = 0; i < frames.length; i++)
+       expected.add(v + "-" + mode + "-" + i + extension);
+ const host = "127.0.0.1",
+-  port = lossless
+-    ? europe
+-      ? 4234
+-      : 4232
+-    : gozo
+-      ? detail
+-        ? 4239
+-        : 4238
+-      : malta
+-        ? 4237
+-        : eastern
+-          ? 4235
+-          : roman
+-            ? 4231
+-            : africa
+-              ? 4236
+-              : europe
+-                ? 4233
+-                : west
+-                  ? 4227
+-                  : central
+-                    ? 4226
+-                    : south
+-                      ? 4225
+-                      : 4224,
++  port =
++    name === "0-north-america-caribbean"
++      ? 4240
++      : lossless
++        ? europe
++          ? 4234
++          : 4232
++        : gozo
++          ? detail
++            ? 4239
++            : 4238
++          : malta
++            ? 4237
++            : eastern
++              ? 4235
++              : roman
++                ? 4231
++                : africa
++                  ? 4236
++                  : europe
++                    ? 4233
++                    : west
++                      ? 4227
++                      : central
++                        ? 4226
++                        : south
++                          ? 4225
++                          : 4224,
+   origin = "http://" + host + ":" + port;
+ const app = root + "screens/app";
+ createServer(async (req, res) => {
+@@ -96,17 +100,19 @@
+                     ? "동지중해"
+                     : roman
+                       ? "로마 본섬"
+-                      : africa
+-                        ? "아프리카"
+-                        : europe
+-                          ? "유럽"
+-                          : west
+-                            ? "서아시아"
+-                            : central
+-                              ? "중앙·북아시아"
+-                              : south
+-                                ? "남아시아"
+-                                : "동남아시아",
++                      : name === "0-north-america-caribbean"
++                        ? "북미·카리브"
++                        : africa
++                          ? "아프리카"
++                          : europe
++                            ? "유럽"
++                            : west
++                              ? "서아시아"
++                              : central
++                                ? "중앙·북아시아"
++                                : south
++                                  ? "남아시아"
++                                  : "동남아시아",
+           ),
+         );
+       }
+--- a/scripts/boundaries/regional-islands.ts
++++ b/scripts/boundaries/regional-islands.ts
+@@ -13,6 +13,11 @@
+ import { isLand, shoreFit } from "../../src/globe/shore-fit.ts";
+ import { region } from "./batches.ts";
+ import type { MultiPolygon } from "polygon-clipping";
++export function physicalIslands(windows: [string, number[]][]) {
++  return new Set(
++    windows.filter(([key]) => !key.includes(",")).map(([key]) => Number(key)),
++  );
++}
+ export function remoteOwner(parts: MultiPolygon) {
+   const owners = new Set(parts.flat(2).map((p) => region(p, p)));
+   assert.deepEqual([...owners], [2]);
+@@ -72,8 +77,22 @@
+     JSON.parse(read("public/data/overlay/east-asia.geojson")).features,
+     false,
+   );
+-  const physical = new Set<number>(catalog.edges.map(([p]: number[]) => p));
+-  physical.delete(4);
++  const physical = physicalIslands(catalog.windows);
++  assert.deepEqual(
++    physical,
++    new Set(
++      catalog.edges
++        .map(([p]: number[]) => p)
++        .filter(
++          (p: number) =>
++            p !==
++            (forward.expected.zone === "north-america-caribbean" ||
++            forward.expected.zone === "south-america"
++              ? 1
++              : 4),
++        ),
++    ),
++  );
+   const records = [],
+     parts = [],
+     conflicts = [],
+--- a/scripts/boundaries/regional.ts
++++ b/scripts/boundaries/regional.ts
+@@ -133,17 +133,18 @@
+   const closures = rawEdges.filter(([p, r, i]) =>
+     isMapSeam(land[p][r][i], land[p][r][i + 1]),
+   );
++  const continent = z === 7 || z === 8 ? 1 : 4;
+   const edges = rawEdges.filter((edge) => !closures.includes(edge)),
+-    windows = coastWindows(edges, land);
+-  const mainland = clip.intersection(land[4], rect(extent));
++    windows = coastWindows(edges, land, continent);
++  const mainland = clip.intersection(land[continent], rect(extent));
+   const crop =
+-    z === 5 || z === 6
++    z === 5 || z === 6 || continent === 1
+       ? windowClip(mainland)
+       : (box: Box) => intersect(mainland, [rect(box)]);
+   const patches = [...windows].map(([key, edgeIds]) => {
+     const [p, x, y] = key.split(",").map(Number);
+     const box: Box | undefined =
+-      p === 4 ? [x / 2, y / 2, (x + 1) / 2, (y + 1) / 2] : undefined;
++      p === continent ? [x / 2, y / 2, (x + 1) / 2, (y + 1) / 2] : undefined;
+     const mask = box ? crop(box) : [land[p]];
+     assert(mask.length, key);
+     return { p, box, mask, edgeIds, b: bounds(mask) };

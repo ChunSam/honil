@@ -1,3 +1,10 @@
+vi.mock("../src/panel/player", () => ({
+  setupPlayer: () => ({ manual() {}, pause() {} }),
+}));
+vi.mock("../src/panel/comparison", () => ({
+  setupComparison: () => ({ start() {}, change() {} }),
+}));
+import { createEpochSwitcher } from "../src/timeline/switcher";
 import { afterEach, expect, test, vi } from "vitest";
 
 const mock = vi.hoisted(() => ({
@@ -35,7 +42,7 @@ vi.mock("../src/panel/geography", () => ({ setupGeographyDetail: vi.fn() }));
 vi.mock("../src/panel/help", () => ({ setupHelp() {} }));
 vi.mock("../src/panel/tip", () => ({ setupTip: () => mock.dismissTip }));
 vi.mock("../src/panel/panel", () => ({
-  setupPanel: () => ({ bindClose() {}, update() {} }),
+  setupPanel: () => ({ setHistories() {}, bindClose() {}, update() {} }),
 }));
 vi.mock("../src/panel/sheets", () => ({
   setupSheets: () => ({ setTheoryAvailability() {} }),
@@ -56,6 +63,7 @@ vi.mock("../src/globe/globe", () => ({
   }),
 }));
 vi.mock("../src/data/loader", () => ({
+  loadHistories: async () => [],
   loadNames: async () => ({}),
   loadLand: async () => [],
   loadEpochs: async () => [
@@ -72,7 +80,7 @@ afterEach(() => {
 });
 
 test("shows the URL year before the globe and applies late layers once at the latest year", async () => {
-  const container = { dataset: {}, remove() {} };
+  const container = { addEventListener: vi.fn(), dataset: {}, remove() {} };
   const history = { replaceState: vi.fn() };
   vi.stubGlobal("history", history);
   vi.stubGlobal("location", {
@@ -80,6 +88,7 @@ test("shows the URL year before the globe and applies late layers once at the la
   });
   vi.stubGlobal("document", {
     querySelector: () => container,
+    querySelectorAll: () => [container],
     createElement: () => ({ setAttribute() {}, remove() {} }),
   });
   vi.stubGlobal("window", { addEventListener() {}, setTimeout: vi.fn() });
@@ -140,8 +149,18 @@ test("shows the URL year before the globe and applies late layers once at the la
   actions.onSelect(event);
   expect(mock.dismissTip).toHaveBeenCalledOnce();
   expect(mock.showEvents).toHaveBeenLastCalledWith(-108, event);
-  expect(mock.pinEvent).toHaveBeenLastCalledWith(event);
+  expect(mock.pinEvent).toHaveBeenLastCalledWith(event, true, false);
   actions.onClear();
   expect(mock.pinEvent).toHaveBeenLastCalledWith(null);
   expect(mock.showEvents).toHaveBeenLastCalledWith(-108, null);
+});
+test("cancels stale work and reloads after a comparison", async () => {
+  const show = vi.fn();
+  const run = createEpochSwitcher([{ start: 1, end: 2 }], async () => 1, show);
+  const pending = run(1);
+  run.reset();
+  await pending;
+  expect(show).not.toHaveBeenCalled();
+  await run(2);
+  expect(show).toHaveBeenCalledWith(1, 2);
 });

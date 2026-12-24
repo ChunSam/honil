@@ -1,0 +1,12 @@
+# Additional early modern island checks
+
+The first [Ryukyu split](ryukyu-preview.md) passed local checks but failed regional replay. The original Amami component also covered 15.183466 km² of mask 3379 in states 381 and 382. A comparison outside the four main island masks detected nine lost edges. [Setouchi chronology](https://www.town.setouchi.lg.jp/joho/documents/20170324_setouchitown_yourannsiryouhenn.pdf#page=14) and [the kingdom's extent](https://www.mofa.go.jp/mofaj/gaiko/summit/ko_2000/outline/jp/okinawa/oki0301.html) support retaining Kakeroma in the Amami group until the 1609 transition. Use a fifth polygon across open water. Keep the earlier intersection on the original Ryukyu row and extend only to the physical coast.
+
+[Draft](outer-1500-draft.json) and [279 applications](outer-1500-applications.csv). Confidence 1. Years are inclusive map states, with no extrapolation across an unsupported transition.
+
+- Miyako 1500–1520 and 1572–1599, Iriomote, Amami Oshima and Kakeroma 1572–1599, Kakeroma 1600–1608. See above and [location check](https://kyushu.env.go.jp/okinawa/amami-okinawa/plans/area/pdf/b-5-j.pdf#page=5). Defer the later relationship and islands without corresponding source components.
+- [Nagashima](https://www.town.nagashima.lg.jp/town/to0009/) after the 1565 conflict from 1572–1599 and 1600–1799. [Omishima](https://www.i-manabi.jp/system/regionals/regionals/ecode%3A2/33/view/4760) from 1602–1799. Keep the broad Japanese labels without deciding local lordship.
+- [Geogeum](https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=2333602060000&ctptUid=13898859736908806029) 1500–1799. The earlier Joseon pasture provides evidence independent of shoreline proximity.
+- [Yuhuan](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3202/site/attach/0/659c8aa947464f5a9cf228707255e97b.pdf#page=137) from the first full state after the 1728 administrative change, 1734–1799. [Haitan](https://mzt.fj.gov.cn/gk/wpldq/202608/t20260817_7200242.htm) 1687–1799 after the military transition. Earlier contested periods and partial states remain on hold.
+
+Run outer-1500-check.mjs --preview, outer-1500-preview.ts, then outer-1500-check.mjs without the flag after promotion. Compare applications, added and removed areas, all other components, cross-owner intersections and ring crossings. Repeat regional coast replay including all 313 applications and the independent frontier and island checks.

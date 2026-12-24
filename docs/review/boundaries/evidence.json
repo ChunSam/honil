@@ -1,0 +1,513 @@
+{
+  "inventory": "d0e81c836d6e1476b744aa5e3470b77cd7eecc8fcca55faa728f49693fa31a43",
+  "ledger": "b01eb5d82dc23291c62f2b11e57f4cd2a9c8b8704a76faef1073d0eeb47bd584",
+  "views": 537,
+  "parts": 158487,
+  "edges": 5806570,
+  "recipes": [
+    {
+      "id": "austria-1815-brac",
+      "file": "data-src/overlay/austria-1815-brac.json",
+      "revision": "93b8e304e09f17b5f48837b34e0946044c7bdfac31ec2cf921a6c14a97f841cd",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/brac-otok",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "austria-1815-hvar",
+      "file": "data-src/overlay/austria-1815-hvar.json",
+      "revision": "86c46bdc36e479041cdf2bb6afa8560fe85a87ae989ddbd5474d15f6ff3b0334",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/hvar-otok",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "austria-1815-korcula",
+      "file": "data-src/overlay/austria-1815-korcula.json",
+      "revision": "fd3689e9ceb6f7b485d6528c4a6f7373e5ea0ff42d5e4cca52700e00d5c53a51",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/korcula-otok",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "austria-1815-lastovo",
+      "file": "data-src/overlay/austria-1815-lastovo.json",
+      "revision": "a282d7c0ff3174f5484ffe841a9747a60eeb7d58f2c452325044fdff3ec6375c",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/lastovo-otok",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "austria-1815-solta",
+      "file": "data-src/overlay/austria-1815-solta.json",
+      "revision": "41990740657c70f809ae297448fb9808a6c15f4fef751bc11b8f68172b3c69eb",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/solta",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "austria-1815-vis",
+      "file": "data-src/overlay/austria-1815-vis.json",
+      "revision": "961ffb0494a8061cb63c7c2699b7e37bcf491f59d862010e6e4bf86c53869885",
+      "from": 1815,
+      "to": 1819,
+      "confidence": 2,
+      "sources": [
+        "https://www.enciklopedija.hr/clanak/vis-otok",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "gaya-400",
+      "file": "data-src/overlay/gaya-400.json",
+      "revision": "90a36f33e1c9b2513acbfdfb4fb201a643aa673d3bc69e0079d83435e8555314",
+      "from": 400,
+      "to": 449,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0000257",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0070_0040_0020",
+        "https://encykorea.aks.ac.kr/Article/E0007597",
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m71_0030_0010_0040_0010",
+        "https://encykorea.aks.ac.kr/Article/E0026017",
+        "https://encykorea.aks.ac.kr/Article/E0026022",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0080_0010_0030"
+      ]
+    },
+    {
+      "id": "gaya-476",
+      "file": "data-src/overlay/gaya-476.json",
+      "revision": "5137abe7cdfe6504e3829f66b6314fb74676f2b909695814414b8a16253b7ee6",
+      "from": 450,
+      "to": 512,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0000257",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0080_0010_0030",
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m71_0030_0010_0040_0010",
+        "https://encykorea.aks.ac.kr/Article/E0060569",
+        "https://encykorea.aks.ac.kr/Article/E0008424",
+        "https://encykorea.aks.ac.kr/Article/E0057069",
+        "https://encykorea.aks.ac.kr/Article/E0018486"
+      ]
+    },
+    {
+      "id": "goguryeo-south-han",
+      "file": "data-src/overlay/goguryeo-south-han.json",
+      "revision": "b86ee7fd4501d9d24eb6f85f289c120eed309e88dcfd41c0dcf599962285ebb8",
+      "from": 479,
+      "to": 500,
+      "confidence": 1,
+      "sources": [
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001504295",
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001988070",
+        "https://encykorea.aks.ac.kr/Article/E0055139",
+        "https://encykorea.aks.ac.kr/Article/E0054941",
+        "https://encykorea.aks.ac.kr/Article/E0065901",
+        "https://encykorea.aks.ac.kr/Article/E0060950",
+        "https://encykorea.aks.ac.kr/Article/E0005749",
+        "https://encykorea.aks.ac.kr/Article/E0012254",
+        "https://encykorea.aks.ac.kr/Article/E0034339",
+        "https://encykorea.aks.ac.kr/Article/E0048183",
+        "https://encykorea.aks.ac.kr/Article/E0005300",
+        "https://encykorea.aks.ac.kr/Article/E0018833",
+        "https://encykorea.aks.ac.kr/Article/E0038883",
+        "https://encykorea.aks.ac.kr/Article/E0005306",
+        "https://encykorea.aks.ac.kr/Article/E0014169",
+        "https://encykorea.aks.ac.kr/Article/E0048483",
+        "https://encykorea.aks.ac.kr/Article/E0010898",
+        "https://encykorea.aks.ac.kr/Article/E0067006",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    },
+    {
+      "id": "goryeo-983",
+      "file": "data-src/overlay/goryeo-983.json",
+      "revision": "cbdd44b79114b4adaf9eb6800747c36ffca0e6df68142310751ed7269bacea5c",
+      "from": 983,
+      "to": 993,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0001049",
+        "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_n202300",
+        "https://encykorea.aks.ac.kr/Article/E0024632",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0066133",
+        "https://encykorea.aks.ac.kr/Article/E0051078",
+        "https://encykorea.aks.ac.kr/Article/E0003424"
+      ]
+    },
+    {
+      "id": "goryeo-996",
+      "file": "data-src/overlay/goryeo-996.json",
+      "revision": "2b4f84808a1120605e6d6ac0cf874420c2c5d35aafd88ed109f543024e91c9bd",
+      "from": 996,
+      "to": 1009,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0001049",
+        "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_n202300",
+        "https://encykorea.aks.ac.kr/Article/E0024632",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0066133",
+        "https://encykorea.aks.ac.kr/Article/E0051078",
+        "https://encykorea.aks.ac.kr/Article/E0003424",
+        "https://encykorea.aks.ac.kr/Article/E0066073"
+      ]
+    },
+    {
+      "id": "han-110-bce-lantau",
+      "file": "data-src/overlay/han-110-bce-lantau.json",
+      "revision": "c12f195828ff263de81c8246b4e4e78baa9a2546d295363fc895e2e76811330f",
+      "from": -110,
+      "to": -1,
+      "confidence": 2,
+      "sources": [
+        "https://www.chunghwabook.com.hk/upload/files/2022/11_04/f463b8a4f47c6200ba4cce4e371aa0f7.pdf#page=10",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson"
+      ]
+    },
+    {
+      "id": "han-202-bce-zhoushan",
+      "file": "data-src/overlay/han-202-bce-zhoushan.json",
+      "revision": "92ba3bf2044f884bdab9d48431ba04cfef4d09a3fbec0e015c0a8fb067b98fab",
+      "from": -202,
+      "to": -1,
+      "confidence": 2,
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/4nj-1-2/%E8%88%9F%E5%B1%B1%E5%B9%B4%E9%89%B4%EF%BC%882022%EF%BC%89.pdf#page=68",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "japanese-rule-1910",
+      "file": "data-src/overlay/japanese-rule-1910.json",
+      "revision": "a7496e3912a525f5c4dc3d6b6c7b5fd4b57a9d57328a17596d706b82ae00ad18",
+      "from": 1911,
+      "to": 1945,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0047318",
+        "https://contents.history.go.kr/front/ta/view.do?levelId=ta_h62_0040_0020_0010",
+        "https://encykorea.aks.ac.kr/Article/E0005138",
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0016995",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    },
+    {
+      "id": "joseon-1392-jeju",
+      "file": "data-src/overlay/joseon-1392-jeju.json",
+      "revision": "5074c306fa9f6f504659bbc72cfede038e1318b8b9de11e0c89582ece05d886c",
+      "from": 1392,
+      "to": 1408,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0051904",
+        "https://encykorea.aks.ac.kr/Article/E0051447",
+        "https://www.wikidata.org/wiki/Q29151",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "joseon-1392",
+      "file": "data-src/overlay/joseon-1392.json",
+      "revision": "23ee7af1ec8de9ac0b69d55e2e9603dc58c17eb674d30f75577b4b520d3acab9",
+      "from": 1392,
+      "to": 1408,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0051904",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0025393",
+        "https://encykorea.aks.ac.kr/Article/E0042168",
+        "https://contents.history.go.kr/front/nh/view.do?levelId=nh_022_0020_0040_0020_0010",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_022_0020_0040_0030_0020",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0033278",
+        "https://encykorea.aks.ac.kr/Article/E0026170",
+        "https://encykorea.aks.ac.kr/Article/E0022823",
+        "https://encykorea.aks.ac.kr/Article/E0003029",
+        "https://encykorea.aks.ac.kr/Article/E0024141"
+      ]
+    },
+    {
+      "id": "joseon-1449-jeju",
+      "file": "data-src/overlay/joseon-1449-jeju.json",
+      "revision": "895c0bc5e71c47206ccff6f82c55cc82f5b526729c59c0c94b421a60da20d150",
+      "from": 1449,
+      "to": 1454,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0051904",
+        "https://encykorea.aks.ac.kr/Article/E0051447",
+        "https://www.wikidata.org/wiki/Q29151",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "joseon-1449",
+      "file": "data-src/overlay/joseon-1449.json",
+      "revision": "cf5b8580196514ca5ac98449a8c9425314ece6cff1a858b48f64ffb1d76fe3e6",
+      "from": 1449,
+      "to": 1454,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0051904",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0025393",
+        "https://encykorea.aks.ac.kr/Article/E0042168",
+        "https://contents.history.go.kr/front/nh/view.do?levelId=nh_022_0020_0040_0020_0010",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_022_0020_0040_0030_0020",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0033278",
+        "https://encykorea.aks.ac.kr/Article/E0026170",
+        "https://encykorea.aks.ac.kr/Article/E0022823",
+        "https://encykorea.aks.ac.kr/Article/E0003029",
+        "https://encykorea.aks.ac.kr/Article/E0024141",
+        "https://encykorea.aks.ac.kr/Article/E0063598",
+        "https://encykorea.aks.ac.kr/Article/E0016995",
+        "https://encykorea.aks.ac.kr/Article/E0019068"
+      ]
+    },
+    {
+      "id": "joseon-1595",
+      "file": "data-src/overlay/joseon-1595.json",
+      "revision": "728f0d134756c09bf02825cd3e7d8da27fbb23e2e27c5e711bbf939bd09052a4",
+      "from": 1595,
+      "to": 1599,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0047674",
+        "https://encykorea.aks.ac.kr/Article/E0050692",
+        "https://encykorea.aks.ac.kr/Article/E0027861",
+        "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_n305200",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0016995",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    },
+    {
+      "id": "joseon-1636",
+      "file": "data-src/overlay/joseon-1636.json",
+      "revision": "5da3840ccb6c3932be32ec9e80b899c909af11843ee898a5eab10482b1a4c3cd",
+      "from": 1636,
+      "to": 1639,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0023151",
+        "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_i302800",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0016995",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    },
+    {
+      "id": "nangnang-liaodong-100",
+      "file": "data-src/overlay/nangnang-liaodong-100.json",
+      "revision": "27df1a27d4a75eb6e5ef076e722955ec485b69e275f32f4aff5ccfa4694b03de",
+      "from": -107,
+      "to": -92,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0011576",
+        "https://encykorea.aks.ac.kr/Article/E0061664",
+        "https://encykorea.aks.ac.kr/Article/E0003937",
+        "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020"
+      ]
+    },
+    {
+      "id": "nangnang-peninsula-100",
+      "file": "data-src/overlay/nangnang-peninsula-100.json",
+      "revision": "adbbeec20210a3e7ad23fd7835e6909402a0383f995bb416b1eb1b94bbe58315",
+      "from": -107,
+      "to": -92,
+      "confidence": 1,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0011576",
+        "https://encykorea.aks.ac.kr/Article/E0061664",
+        "https://encykorea.aks.ac.kr/Article/E0003937",
+        "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_004_0030_0020_0040_0020",
+        "https://db.history.go.kr/item/compareViewer.do?levelId=sg_020_0020_0270",
+        "https://encykorea.aks.ac.kr/Article/E0054024",
+        "https://encykorea.aks.ac.kr/Article/E0039357",
+        "https://encykorea.aks.ac.kr/Article/E0049854",
+        "https://encykorea.aks.ac.kr/Article/E0005091",
+        "https://db.history.go.kr/common/compareViewer.do?levelId=sg_001r_0020_0140&type=ancient",
+        "https://encykorea.aks.ac.kr/Article/E0011577"
+      ]
+    },
+    {
+      "id": "nanyue-204-bce-lantau",
+      "file": "data-src/overlay/nanyue-204-bce-lantau.json",
+      "revision": "cd3c0be77c0d4104190dda00e7a10bb9c73139eb34bf526ca9f5cdb38f7c1f6a",
+      "from": -204,
+      "to": -112,
+      "confidence": 2,
+      "sources": [
+        "https://www.chunghwabook.com.hk/upload/files/2022/11_04/f463b8a4f47c6200ba4cce4e371aa0f7.pdf#page=10",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson"
+      ]
+    },
+    {
+      "id": "qin-210-bce-lantau",
+      "file": "data-src/overlay/qin-210-bce-lantau.json",
+      "revision": "2c4c7f58617add7802ae6086e2d316b4459e4ffd2c2262e26a9908ab87eecb6e",
+      "from": -210,
+      "to": -207,
+      "confidence": 2,
+      "sources": [
+        "https://www.chunghwabook.com.hk/upload/files/2022/11_04/f463b8a4f47c6200ba4cce4e371aa0f7.pdf#page=10",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson"
+      ]
+    },
+    {
+      "id": "qin-212-bce-zhoushan",
+      "file": "data-src/overlay/qin-212-bce-zhoushan.json",
+      "revision": "39eb5f68e526c75ac8ac1d6a5b211ada6d9fda824e03a00f86f81f3f1f685e60",
+      "from": -212,
+      "to": -207,
+      "confidence": 2,
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/4nj-1-2/%E8%88%9F%E5%B1%B1%E5%B9%B4%E9%89%B4%EF%BC%882022%EF%BC%89.pdf#page=68",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      ]
+    },
+    {
+      "id": "soviet-1946",
+      "file": "data-src/overlay/soviet-1946.json",
+      "revision": "d12402f7ce1607c7c3ffcf10fae87aac7bcc212c6fc0c26136c018295a47b9dc",
+      "from": 1946,
+      "to": 1947,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0019962",
+        "https://encykorea.aks.ac.kr/Article/E0070131",
+        "https://encykorea.aks.ac.kr/Article/E0035176",
+        "https://encykorea.aks.ac.kr/Article/E0016995",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    },
+    {
+      "id": "unified-silla-676-yeseong",
+      "file": "data-src/overlay/unified-silla-676-yeseong.json",
+      "revision": "86933383031f34f326fd3a00697d54b0812c07996c87c77c4a730b2b78d599b9",
+      "from": 676,
+      "to": 681,
+      "confidence": 1,
+      "sources": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART000939779",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002202415",
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "https://encykorea.aks.ac.kr/Article/E0037956",
+        "https://encykorea.aks.ac.kr/Article/E0037959",
+        "https://encykorea.aks.ac.kr/Article/E0034740"
+      ]
+    },
+    {
+      "id": "unified-silla-676",
+      "file": "data-src/overlay/unified-silla-676.json",
+      "revision": "060fa1585706c86ff7b497d99e229a1f622cac7cb271c8c6449a144522b5b437",
+      "from": 676,
+      "to": 681,
+      "confidence": 1,
+      "sources": [
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0059791",
+        "https://encykorea.aks.ac.kr/Article/E0043400",
+        "https://encykorea.aks.ac.kr/Article/E0028276",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "https://encykorea.aks.ac.kr/Article/E0032950"
+      ]
+    },
+    {
+      "id": "unified-silla-682-yeseong",
+      "file": "data-src/overlay/unified-silla-682-yeseong.json",
+      "revision": "02aef3847a52c10b41521418a66e6bd4e7730f00170bce6fea672fe253d4bdad",
+      "from": 682,
+      "to": 734,
+      "confidence": 1,
+      "sources": [
+        "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART000939779",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002202415",
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "https://encykorea.aks.ac.kr/Article/E0037956",
+        "https://encykorea.aks.ac.kr/Article/E0037959",
+        "https://encykorea.aks.ac.kr/Article/E0034740"
+      ]
+    },
+    {
+      "id": "unified-silla-682",
+      "file": "data-src/overlay/unified-silla-682.json",
+      "revision": "1feac7a5c2c834c82b3a0544ac0c43993d10b3c7485242da1ad2d413f47c8e03",
+      "from": 682,
+      "to": 734,
+      "confidence": 1,
+      "sources": [
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0059791",
+        "https://encykorea.aks.ac.kr/Article/E0043400",
+        "https://encykorea.aks.ac.kr/Article/E0028276",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "https://encykorea.aks.ac.kr/Article/E0032950"
+      ]
+    },
+    {
+      "id": "unified-silla-682-from-735",
+      "file": "data-src/overlay/unified-silla-682.json",
+      "revision": "1feac7a5c2c834c82b3a0544ac0c43993d10b3c7485242da1ad2d413f47c8e03",
+      "from": 735,
+      "to": 747,
+      "confidence": 1,
+      "sources": [
+        "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m61_0050_0010",
+        "https://encykorea.aks.ac.kr/Article/E0001279",
+        "https://encykorea.aks.ac.kr/Article/E0059791",
+        "https://encykorea.aks.ac.kr/Article/E0043400",
+        "https://encykorea.aks.ac.kr/Article/E0028276",
+        "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_009_0030_0040_0030",
+        "https://encykorea.aks.ac.kr/Article/E0032950"
+      ]
+    },
+    {
+      "id": "usamgik-1946",
+      "file": "data-src/overlay/usamgik-1946.json",
+      "revision": "ddf1d828cef09ab65fdc1371442f6421ddd4df7f33d5615e714dbb0193c7ae48",
+      "from": 1946,
+      "to": 1947,
+      "confidence": 2,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0019891",
+        "https://encykorea.aks.ac.kr/Article/E0019962",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria/commit/04b4e06bb4cce4f4834a057efbd23d4453619256"
+      ]
+    }
+  ]
+}

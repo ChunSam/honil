@@ -1,0 +1,11 @@
+# B08 · East Asia 1000–1499
+
+[State summary](3-east-asia-islands.json) · [component ledger](3-east-asia-census.csv) · [coast evidence](east-1000-coast.md) · [inland holds](east-1000-frontiers.md).
+
+Run regional-islands.ts and regional-census.ts with --batch=3,0. 684 physical components across 69 states yield 34,438 empty, 5,712 partial and 7,046 full geographic observations. 206 components touch a fill. Multiple owners occur on Honshu (16 states) and Okinawa (14). Respect separate northern Honshu, Muromachi and Sanzan partitions. Full coverage cannot certify jurisdiction. Keep the 127 date-limited display rules, including the holds for earlier Fukue, pre-unification Okinawa, satellite islands, Tamna, Mongol dependencies, changing delta channels and Hokkaido. Do not infer assignment from proximity. Owner and date ranges are indexes and may be discontinuous. Unverified empty, partial and full observations remain open. No suppression, transfer or alternative switches in the regional scan. The smallest selected part measures 2.714153 km².
+
+## Cross-region junctions
+
+The [original scan](east-1000-pre-nodes.json) detected nine positive intersections from coordinate quantization. Run south-nodes.mjs --east-1000 and east-1000-junctions.mjs. Five source records restore 17 shared vertices for rows 4303 with 4280 or 4458 in v302–309, and 5264 with 5271 in v321. Each vertex lies inside an actual segment of the original neighbor with perpendicular discrepancy below 1e-14 degrees. The original pair areas are below 1e-8 km². No historical assignment changes. Maximum display symmetric difference per part is 0.001360 km² rounded up. No new crossing, part loss or intersection. The B06 regional signatures are unchanged. Rechecked 1,838 parts and 3,761 comparisons with zero remaining selected intersections. Revisit the [eight existing contacts](east-1000-remote.json) outside this scan in South Asia and verify the 1220 junction again in Central and North Asia.
+
+Run east-1000-spot.ts after building. The production browser check targets both sides of each drag at altitude 0.08 for all 17 junction occurrences. Straight segments remain approximate. Regional screen coverage follows separately in B09.

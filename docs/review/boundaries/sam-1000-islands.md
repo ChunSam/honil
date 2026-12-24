@@ -1,0 +1,9 @@
+# South America B08 · 1000–1499
+
+[Frontiers](sam-1000-frontiers.md) · [Audit](3-south-america-islands.json) · [Census](3-south-america-census.csv)
+
+Run regional-islands.ts and regional-census.ts --batch=3,8. Ten tests passed. 143 components and 47 pairs, no conflicts, transfers, suppressions or switches. 350 physical islands in 69 states yield 24,150 observations including 24,142 empty, seven full-unverified and one partial. No display change.
+
+- Puná 3623, 1497–1499. Source row 7318 cuts through the island as part of a mainland ring. Unlike Cozumel it has no separate island part. [Late Integration account](https://www.patrimoniocultural.gob.ec/wp-content/uploads/2023/03/26_Estudiosmultidisciplinarios.pdf#page=201) and [conquest tradition](https://www.scielo.cl/scielo.php?pid=S0718-68942025000200052&script=sci_arttext) suggest Inca authority, while the [discussion of independence](https://site.inpc.gob.ec/pdfs/Publicaciones/espaciosmultidisciplinarios.pdf#page=215) complicates jurisdiction. Neither the date nor an internal division follows from this material. Retain the visible 209.685 km² gap as unresolved. Check at B09 and across 1500 at B10. Keep adjacent 589 unverified.
+- Preserve 2755 in 1475–1499 and 2753 in 1497–1499. [Callao archaeology](https://repositorio.pucp.edu.pe/server/api/core/bitstreams/daba70a9-4211-41de-8be7-6a33cf226359/content#page=12) and [prior island research](sam-500-islands.md) do not fix jurisdiction or establish dates for surrounding islands.
+- Keep detached five-point source rings for Chimor near 79.28°W, 7.43°S (18 states) and 79.76°W, 3.25°S (19), and Inca near 75.34°W, 10.77°S (5) and 79.60°W, 2.74°S (4). No shared vertex with their larger exterior. [Valley and Gulf evidence](sam-1000-coast.md) does not justify deletion or joining. Include all four at B09. No inferred assignments for the other 346 islands.

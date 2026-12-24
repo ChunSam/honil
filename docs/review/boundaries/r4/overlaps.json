@@ -1,0 +1,1162 @@
+[
+  {
+    "year": 1500,
+    "a": "Principality of Orange",
+    "b": "Kingdom of France",
+    "km2": 158.8084609665927,
+    "wide": 5.751467009340957,
+    "box": [4.797, 44.124, 5.038, 44.255]
+  },
+  {
+    "year": 1500,
+    "a": "Samtskhe-Saatabago",
+    "b": "Ottoman Empire",
+    "km2": 0.0000306720042056165,
+    "wide": 0.0000013733223302934566,
+    "box": [40.46, 40.803, 40.49, 41.003]
+  },
+  {
+    "year": 1500,
+    "a": "Comtat Venaissin",
+    "b": "Kingdom of France",
+    "km2": 2278.5426244187865,
+    "wide": 15.516422885504328,
+    "box": [4.629, 43.733, 5.288, 44.516]
+  },
+  {
+    "year": 1507,
+    "a": "Jaffna kingdom",
+    "b": "Portuguese Ceylon",
+    "km2": 0.00012641415641015112,
+    "wide": 0.000013171628855670011,
+    "box": [79.891, 8.881, 79.934, 8.957]
+  },
+  {
+    "year": 1507,
+    "a": "Jaffna kingdom",
+    "b": "Portuguese Ceylon",
+    "km2": 0.00015442030283718822,
+    "wide": 0.00001402266815421351,
+    "box": [81.168, 8.493, 81.253, 8.547]
+  },
+  {
+    "year": 1519,
+    "a": "Habsburg Monarchy",
+    "b": "Holy Roman Empire Minor States",
+    "km2": 90.10617955093808,
+    "wide": 4.594998977388822,
+    "box": [7.787, 48.522, 7.955, 48.588]
+  },
+  {
+    "year": 1521,
+    "a": "Kingdom of Spain",
+    "b": "Kingdom of France",
+    "km2": 0.010516285309716822,
+    "wide": 0.00048383814419245246,
+    "box": [-1.853, 43.212, -1.839, 43.407]
+  },
+  {
+    "year": 1529,
+    "a": "Nayaks of Madurai",
+    "b": "Vijayanagara Empire",
+    "km2": 0.8583739682922196,
+    "wide": 0.28397629085938453,
+    "box": [79.09, 9.8, 79.107, 9.82]
+  },
+  {
+    "year": 1529,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Habsburg Monarchy",
+    "km2": 90.10617955093808,
+    "wide": 4.594998977388822,
+    "box": [7.787, 48.522, 7.955, 48.588]
+  },
+  {
+    "year": 1529,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Kingdom of Spain",
+    "km2": 43.840025848832035,
+    "wide": 3.2879196963682684,
+    "box": [6.036, 51.38, 6.123, 51.447]
+  },
+  {
+    "year": 1534,
+    "a": "Nayaks of Thanjavur",
+    "b": "Nayaks of Madurai",
+    "km2": 0.7277733406214508,
+    "wide": 0.25319813453029233,
+    "box": [78.532, 10.893, 78.542, 10.915]
+  },
+  {
+    "year": 1534,
+    "a": "Nayaks of Thanjavur",
+    "b": "Nayaks of Madurai",
+    "km2": 19.664234150023262,
+    "wide": 0.593976456932246,
+    "box": [78.791, 10.03, 78.982, 10.262]
+  },
+  {
+    "year": 1534,
+    "a": "Nayaks of Thanjavur",
+    "b": "Nayaks of Madurai",
+    "km2": 0.00015587777841297168,
+    "wide": 0.000010534748251023932,
+    "box": [79.048, 9.863, 79.137, 9.964]
+  },
+  {
+    "year": 1534,
+    "a": "Nayaks of Madurai",
+    "b": "Vijayanagara Empire",
+    "km2": 0.0003136010725128813,
+    "wide": 0.000017148670088414307,
+    "box": [78.542, 10.915, 78.611, 11.066]
+  },
+  {
+    "year": 1540,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Habsburg Monarchy",
+    "km2": 0.0006611316566232888,
+    "wide": 0.00008799252635386543,
+    "box": [6.917, 53.395, 6.919, 53.462]
+  },
+  {
+    "year": 1540,
+    "a": "House of Bourbon",
+    "b": "Kingdom of France",
+    "km2": 43494.13558539962,
+    "wide": 70.56410252291973,
+    "box": [0.896, 44.516, 5.07, 46.809]
+  },
+  {
+    "year": 1540,
+    "a": "House of Bourbon",
+    "b": "Kingdom of Spain",
+    "km2": 34.464337779063754,
+    "wide": 2.296464454820919,
+    "box": [3.987, 46.152, 4.073, 46.25]
+  },
+  {
+    "year": 1540,
+    "a": "Kingdom of France",
+    "b": "Kingdom of Spain",
+    "km2": 967.2368875499703,
+    "wide": 12.837033902455955,
+    "box": [3.986, 45.955, 4.405, 46.349]
+  },
+  {
+    "year": 1540,
+    "a": "Kingdom of France",
+    "b": "County of Foix",
+    "km2": 18571.93549183501,
+    "wide": 62.101487013303824,
+    "box": [-0.178, 44.451, 2.403, 45.824]
+  },
+  {
+    "year": 1547,
+    "a": "County of Foix",
+    "b": "Kingdom of France",
+    "km2": 18571.93549183501,
+    "wide": 62.101487013303824,
+    "box": [-0.178, 44.451, 2.403, 45.824]
+  },
+  {
+    "year": 1552,
+    "a": "Kingdom of Spain",
+    "b": "Kingdom of France",
+    "km2": 967.2368875499703,
+    "wide": 12.837033902455955,
+    "box": [3.986, 45.955, 4.405, 46.349]
+  },
+  {
+    "year": 1552,
+    "a": "Kingdom of Spain",
+    "b": "Holy Roman Empire Minor States",
+    "km2": 43.840025848832035,
+    "wide": 3.2879196963682684,
+    "box": [6.036, 51.38, 6.123, 51.447]
+  },
+  {
+    "year": 1556,
+    "a": "Nayaks of Madurai",
+    "b": "Nayaks of Thanjavur",
+    "km2": 0.7277733406214508,
+    "wide": 0.25319813453029233,
+    "box": [78.532, 10.893, 78.542, 10.915]
+  },
+  {
+    "year": 1556,
+    "a": "Nayaks of Madurai",
+    "b": "Nayaks of Thanjavur",
+    "km2": 19.664234150023262,
+    "wide": 0.593976456932246,
+    "box": [78.791, 10.03, 78.982, 10.262]
+  },
+  {
+    "year": 1556,
+    "a": "Nayaks of Madurai",
+    "b": "Nayaks of Thanjavur",
+    "km2": 0.00015587777841297168,
+    "wide": 0.000010534748251023932,
+    "box": [79.048, 9.863, 79.137, 9.964]
+  },
+  {
+    "year": 1556,
+    "a": "Kingdom of Spain",
+    "b": "Kingdom of France",
+    "km2": 990.4095699683365,
+    "wide": 14.156025402346678,
+    "box": [3.986, 45.955, 4.403, 46.349]
+  },
+  {
+    "year": 1556,
+    "a": "House of Bourbon",
+    "b": "Kingdom of France",
+    "km2": 62066.542027746626,
+    "wide": 87.4303872278564,
+    "box": [-0.178, 44.451, 5.07, 46.809]
+  },
+  {
+    "year": 1572,
+    "a": "Nayaks of Madurai",
+    "b": "Nayaks of Thanjavur",
+    "km2": 0.7463672608101162,
+    "wide": 0.25494909362236196,
+    "box": [78.532, 10.893, 78.543, 10.916]
+  },
+  {
+    "year": 1572,
+    "a": "Kingdom of France",
+    "b": "Comtat Venaissin",
+    "km2": 2507.2891802074514,
+    "wide": 17.813172286659142,
+    "box": [4.629, 43.733, 5.288, 44.516]
+  },
+  {
+    "year": 1579,
+    "a": "Kingdom of France",
+    "b": "Union of Utrecht",
+    "km2": 158.8084609665927,
+    "wide": 5.751467009340957,
+    "box": [4.797, 44.124, 5.038, 44.255]
+  },
+  {
+    "year": 1582,
+    "a": "Kingdom of France",
+    "b": "Dutch Republic",
+    "km2": 163.9863863184638,
+    "wide": 5.810253183017622,
+    "box": [4.797, 44.124, 5.038, 44.255]
+  },
+  {
+    "year": 1595,
+    "a": "Dutch Republic",
+    "b": "Kingdom of France",
+    "km2": 163.9863863184638,
+    "wide": 5.810253183017622,
+    "box": [4.797, 44.124, 5.038, 44.255]
+  },
+  {
+    "year": 1642,
+    "a": "English Colonial Empire",
+    "b": "New Netherland",
+    "km2": 2.277629680330181,
+    "wide": 0.3755147368615463,
+    "box": [-73.317, 40.631, -73.249, 40.642]
+  },
+  {
+    "year": 1642,
+    "a": "Haudenosaunee",
+    "b": "New France",
+    "km2": 0.004468572316035258,
+    "wide": 0.009922082501590308,
+    "box": [-73.919, 45.366, -73.913, 45.366]
+  },
+  {
+    "year": 1653,
+    "a": "Bijapur Sultanate",
+    "b": "Kingdom of Mysore",
+    "km2": 0.0002962073882180061,
+    "wide": 0.000013232898048971582,
+    "box": [76.04, 12.436, 76.069, 12.636]
+  },
+  {
+    "year": 1653,
+    "a": "Bijapur Sultanate",
+    "b": "Kingdom of Mysore",
+    "km2": 0.0007490685149957876,
+    "wide": 0.000018068309921523653,
+    "box": [77.551, 12.115, 77.577, 12.488]
+  },
+  {
+    "year": 1653,
+    "a": "New Netherland",
+    "b": "English Colonial Empire",
+    "km2": 2.277629680330181,
+    "wide": 0.3755147368615463,
+    "box": [-73.317, 40.631, -73.249, 40.642]
+  },
+  {
+    "year": 1653,
+    "a": "New France",
+    "b": "Haudenosaunee",
+    "km2": 0.004468572316035258,
+    "wide": 0.009922082501590308,
+    "box": [-73.919, 45.366, -73.913, 45.366]
+  },
+  {
+    "year": 1659,
+    "a": "Kingdom of Mysore",
+    "b": "Bijapur Sultanate",
+    "km2": 0.0002962073882180061,
+    "wide": 0.000013232898048971582,
+    "box": [76.04, 12.436, 76.069, 12.636]
+  },
+  {
+    "year": 1659,
+    "a": "Kingdom of Mysore",
+    "b": "Bijapur Sultanate",
+    "km2": 0.0007490685149957876,
+    "wide": 0.000018068309921523653,
+    "box": [77.551, 12.115, 77.577, 12.488]
+  },
+  {
+    "year": 1659,
+    "a": "Swedish Empire",
+    "b": "Denmark-Norway",
+    "km2": 0.006563718167864646,
+    "wide": 0.024232019524256087,
+    "box": [12.281, 65.223, 12.287, 65.224]
+  },
+  {
+    "year": 1673,
+    "a": "Nayaks of Madurai",
+    "b": "Kingdom of Mysore",
+    "km2": 136.1607347418704,
+    "wide": 2.8586660126019985,
+    "box": [77.476, 10.778, 77.665, 11.152]
+  },
+  {
+    "year": 1673,
+    "a": "Dutch East India Company",
+    "b": "Mughal Empire",
+    "km2": 272.05063602129434,
+    "wide": 7.294877369481675,
+    "box": [88.37, 22.786, 88.612, 22.915]
+  },
+  {
+    "year": 1673,
+    "a": "Mughal Empire",
+    "b": "French India",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1677,
+    "a": "Nayaks of Madurai",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 0.7463672608101162,
+    "wide": 0.25494909362236196,
+    "box": [78.532, 10.893, 78.543, 10.916]
+  },
+  {
+    "year": 1677,
+    "a": "Mughal Empire",
+    "b": "Dutch East India Company",
+    "km2": 272.05063602129434,
+    "wide": 7.294877369481675,
+    "box": [88.37, 22.786, 88.612, 22.915]
+  },
+  {
+    "year": 1677,
+    "a": "Maratha Empire",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 0.00004492241635506433,
+    "wide": 0.000014383143443934845,
+    "box": [79.856, 10.608, 79.858, 10.636]
+  },
+  {
+    "year": 1677,
+    "a": "Maratha Empire",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 0.00006830002186664075,
+    "wide": 0.000010398189228174153,
+    "box": [79.881, 10.291, 79.905, 10.345]
+  },
+  {
+    "year": 1687,
+    "a": "French India",
+    "b": "Mughal Empire",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1687,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Maratha Empire",
+    "km2": 0.00004492241635506433,
+    "wide": 0.000014383143443934845,
+    "box": [79.856, 10.608, 79.858, 10.636]
+  },
+  {
+    "year": 1687,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Maratha Empire",
+    "km2": 0.00006830002186664075,
+    "wide": 0.000010398189228174153,
+    "box": [79.881, 10.291, 79.905, 10.345]
+  },
+  {
+    "year": 1700,
+    "a": "Nayaks of Madurai",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 6.613365020274065,
+    "wide": 0.8046626086802096,
+    "box": [78.532, 10.893, 78.559, 10.957]
+  },
+  {
+    "year": 1700,
+    "a": "Duchy of Lorraine",
+    "b": "Kingdom of France",
+    "km2": 9390.670818463594,
+    "wide": 30.98375577809894,
+    "box": [5.382, 47.862, 7.129, 48.919]
+  },
+  {
+    "year": 1700,
+    "a": "Duchy of Lorraine",
+    "b": "Kingdom of France",
+    "km2": 4037.063634076806,
+    "wide": 17.396612862499165,
+    "box": [4.865, 48.588, 6.033, 49.582]
+  },
+  {
+    "year": 1700,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Mughal Empire",
+    "km2": 0.000042308800405344016,
+    "wide": 0.000009218648219184927,
+    "box": [79.813, 11.385, 79.838, 11.419]
+  },
+  {
+    "year": 1706,
+    "a": "Ottoman Empire",
+    "b": "Beylik of Tunis",
+    "km2": 0.0029511660068662834,
+    "wide": 0.020129150974342737,
+    "box": [10.717, 33.71, 10.719, 33.711]
+  },
+  {
+    "year": 1709,
+    "a": "Kingdom of Prussia",
+    "b": "Holy Roman Empire Minor States",
+    "km2": 481.6445678923318,
+    "wide": 11.145682169542338,
+    "box": [10.442, 51.447, 10.782, 51.647]
+  },
+  {
+    "year": 1709,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Electorate of Hanover",
+    "km2": 3107.074309740981,
+    "wide": 20.535888060819193,
+    "box": [9.338, 51.179, 10.528, 51.915]
+  },
+  {
+    "year": 1713,
+    "a": "Beylik of Tunis",
+    "b": "Karamanli Dynasty",
+    "km2": 0.0029511660068707256,
+    "wide": 0.02012915097435104,
+    "box": [10.717, 33.71, 10.719, 33.711]
+  },
+  {
+    "year": 1713,
+    "a": "Kingdom of Mysore",
+    "b": "Nayaks of Madurai",
+    "km2": 93.81462855076273,
+    "wide": 1.5972992574948828,
+    "box": [77.458, 10.743, 77.696, 11.212]
+  },
+  {
+    "year": 1713,
+    "a": "British Colonial Empire",
+    "b": "New France",
+    "km2": 0.004943975682975052,
+    "wide": 0.02873951186567515,
+    "box": [-61.248, 45.517, -61.247, 45.518]
+  },
+  {
+    "year": 1713,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Nayaks of Madurai",
+    "km2": 8.177757861084515,
+    "wide": 0.8889716771046939,
+    "box": [78.53, 10.888, 78.562, 10.958]
+  },
+  {
+    "year": 1713,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Nayaks of Madurai",
+    "km2": 0.00015587777841297168,
+    "wide": 0.000010534748251023932,
+    "box": [79.048, 9.863, 79.137, 9.964]
+  },
+  {
+    "year": 1713,
+    "a": "Kingdom of France",
+    "b": "Duchy of Lorraine",
+    "km2": 9390.670818463594,
+    "wide": 30.98375577809894,
+    "box": [5.382, 47.862, 7.129, 48.919]
+  },
+  {
+    "year": 1713,
+    "a": "Kingdom of France",
+    "b": "Duchy of Lorraine",
+    "km2": 4037.063634076806,
+    "wide": 17.396612862499165,
+    "box": [4.865, 48.588, 6.033, 49.582]
+  },
+  {
+    "year": 1713,
+    "a": "Nayaks of Madurai",
+    "b": "Carnatic Sultanate",
+    "km2": 0.000014024880943427903,
+    "wide": 0.000008209093086004039,
+    "box": [77.732, 11.225, 77.747, 11.23]
+  },
+  {
+    "year": 1713,
+    "a": "Nayaks of Madurai",
+    "b": "Carnatic Sultanate",
+    "km2": 0.0001144807161885808,
+    "wide": 0.000008722360983406304,
+    "box": [78.562, 10.958, 78.611, 11.066]
+  },
+  {
+    "year": 1713,
+    "a": "Electorate of Hanover",
+    "b": "Holy Roman Empire Minor States",
+    "km2": 3107.074309740981,
+    "wide": 20.535888060819193,
+    "box": [9.338, 51.179, 10.528, 51.915]
+  },
+  {
+    "year": 1713,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Kingdom of Prussia",
+    "km2": 481.6445678923318,
+    "wide": 11.145682169542338,
+    "box": [10.442, 51.447, 10.782, 51.647]
+  },
+  {
+    "year": 1713,
+    "a": "Carnatic Sultanate",
+    "b": "Mughal Empire",
+    "km2": 0.0021983607963944607,
+    "wide": 0.000016918584468321187,
+    "box": [78.55, 13.015, 79.08, 14.069]
+  },
+  {
+    "year": 1713,
+    "a": "Carnatic Sultanate",
+    "b": "Mughal Empire",
+    "km2": 0.0005553676184202327,
+    "wide": 0.000008976802887675349,
+    "box": [79.08, 14.069, 79.163, 14.622]
+  },
+  {
+    "year": 1713,
+    "a": "Carnatic Sultanate",
+    "b": "Mughal Empire",
+    "km2": 0.00044207558288444915,
+    "wide": 0.000022724119452808066,
+    "box": [79.886, 16.486, 79.98, 16.637]
+  },
+  {
+    "year": 1713,
+    "a": "Carnatic Sultanate",
+    "b": "Mughal Empire",
+    "km2": 13.88196452445017,
+    "wide": 0.7471237592183375,
+    "box": [80.273, 16.581, 80.441, 16.611]
+  },
+  {
+    "year": 1718,
+    "a": "French India",
+    "b": "Nawabs of Bengal",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1718,
+    "a": "Dutch East India Company",
+    "b": "Nawabs of Bengal",
+    "km2": 272.05063602129434,
+    "wide": 7.294877369481675,
+    "box": [88.37, 22.786, 88.612, 22.915]
+  },
+  {
+    "year": 1718,
+    "a": "Nayaks of Madurai",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 8.177757861084515,
+    "wide": 0.8889716771046939,
+    "box": [78.53, 10.888, 78.562, 10.958]
+  },
+  {
+    "year": 1718,
+    "a": "Nayaks of Madurai",
+    "b": "Thanjavur Maratha Kingdom",
+    "km2": 0.00015587777841297168,
+    "wide": 0.000010534748251023932,
+    "box": [79.048, 9.863, 79.137, 9.964]
+  },
+  {
+    "year": 1721,
+    "a": "Nawabs of Bengal",
+    "b": "French India",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1721,
+    "a": "New France",
+    "b": "British Colonial Empire",
+    "km2": 0.004943975682975052,
+    "wide": 0.02873951186567515,
+    "box": [-61.248, 45.517, -61.247, 45.518]
+  },
+  {
+    "year": 1727,
+    "a": "Carnatic Sultanate",
+    "b": "Hyderabad State",
+    "km2": 0.0021983607963944607,
+    "wide": 0.000016918584468321187,
+    "box": [78.55, 13.015, 79.08, 14.069]
+  },
+  {
+    "year": 1727,
+    "a": "Carnatic Sultanate",
+    "b": "Hyderabad State",
+    "km2": 0.0005553676184202327,
+    "wide": 0.000008976802887675349,
+    "box": [79.08, 14.069, 79.163, 14.622]
+  },
+  {
+    "year": 1727,
+    "a": "Carnatic Sultanate",
+    "b": "Hyderabad State",
+    "km2": 0.00044207558288444915,
+    "wide": 0.000022724119452808066,
+    "box": [79.886, 16.486, 79.98, 16.637]
+  },
+  {
+    "year": 1727,
+    "a": "Carnatic Sultanate",
+    "b": "Hyderabad State",
+    "km2": 13.88196452445017,
+    "wide": 0.7471237592183375,
+    "box": [80.273, 16.581, 80.441, 16.611]
+  },
+  {
+    "year": 1734,
+    "a": "Sultanate of Sulu",
+    "b": "Kingdom of Bulungan",
+    "km2": 0.000004529322268079081,
+    "wide": 0.00032917051309718745,
+    "box": [117.701, 4.271, 117.701, 4.271]
+  },
+  {
+    "year": 1738,
+    "a": "Kingdom of Mysore",
+    "b": "Carnatic Sultanate",
+    "km2": 7.392819390434131,
+    "wide": 0.5239839991352324,
+    "box": [77.573, 10.971, 77.631, 11.084]
+  },
+  {
+    "year": 1738,
+    "a": "Hyderabad State",
+    "b": "Carnatic Sultanate",
+    "km2": 0.0021983607963944607,
+    "wide": 0.000016918584468321187,
+    "box": [78.55, 13.015, 79.08, 14.069]
+  },
+  {
+    "year": 1738,
+    "a": "Hyderabad State",
+    "b": "Carnatic Sultanate",
+    "km2": 0.0005553676184202327,
+    "wide": 0.000008976802887675349,
+    "box": [79.08, 14.069, 79.163, 14.622]
+  },
+  {
+    "year": 1738,
+    "a": "Hyderabad State",
+    "b": "Carnatic Sultanate",
+    "km2": 0.00044207558288444915,
+    "wide": 0.000022724119452808066,
+    "box": [79.886, 16.486, 79.98, 16.637]
+  },
+  {
+    "year": 1738,
+    "a": "Hyderabad State",
+    "b": "Carnatic Sultanate",
+    "km2": 13.88196452445017,
+    "wide": 0.7471237592183375,
+    "box": [80.273, 16.581, 80.441, 16.611]
+  },
+  {
+    "year": 1738,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Carnatic Sultanate",
+    "km2": 0.00047949741962760584,
+    "wide": 0.000030537801696548186,
+    "box": [79.048, 9.857, 79.143, 9.964]
+  },
+  {
+    "year": 1741,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "French India",
+    "km2": 39.44822005915265,
+    "wide": 2.3308219169588695,
+    "box": [79.85, 10.893, 79.884, 11.022]
+  },
+  {
+    "year": 1741,
+    "a": "Holy Roman Empire Minor States",
+    "b": "Kingdom of France",
+    "km2": 0.000006674377135874231,
+    "wide": 0.0009304315830469051,
+    "box": [9.203, 48.258, 9.203, 48.258]
+  },
+  {
+    "year": 1744,
+    "a": "Mughal Empire",
+    "b": "Afsharid Iran",
+    "km2": 0.00000160278350930243,
+    "wide": 0.000002250457006409707,
+    "box": [75.167, 32.236, 75.172, 32.24]
+  },
+  {
+    "year": 1744,
+    "a": "Mughal Empire",
+    "b": "Afsharid Iran",
+    "km2": 0.000003704181056872433,
+    "wide": 0.0000073600654935198785,
+    "box": [75.23, 32.185, 75.234, 32.188]
+  },
+  {
+    "year": 1744,
+    "a": "Mughal Empire",
+    "b": "Afsharid Iran",
+    "km2": 58.883000008361044,
+    "wide": 3.176405999152109,
+    "box": [76.118, 31.4, 76.26, 31.479]
+  },
+  {
+    "year": 1744,
+    "a": "Mughal Empire",
+    "b": "Afsharid Iran",
+    "km2": 0.0014762887204957664,
+    "wide": 0.000014044103180506546,
+    "box": [76.869, 30.455, 77.755, 31.015]
+  },
+  {
+    "year": 1748,
+    "a": "Gorkha Kingdom",
+    "b": "Kathmandu",
+    "km2": 687.5657955983409,
+    "wide": 12.571043161635544,
+    "box": [85.235, 27.608, 85.563, 27.93]
+  },
+  {
+    "year": 1752,
+    "a": "Afsharid Iran",
+    "b": "Mughal Empire",
+    "km2": 0.00000160278350930243,
+    "wide": 0.000002250457006409707,
+    "box": [75.167, 32.236, 75.172, 32.24]
+  },
+  {
+    "year": 1752,
+    "a": "Afsharid Iran",
+    "b": "Mughal Empire",
+    "km2": 0.000003704181056872433,
+    "wide": 0.0000073600654935198785,
+    "box": [75.23, 32.185, 75.234, 32.188]
+  },
+  {
+    "year": 1752,
+    "a": "Afsharid Iran",
+    "b": "Mughal Empire",
+    "km2": 58.883000008361044,
+    "wide": 3.176405999152109,
+    "box": [76.118, 31.4, 76.26, 31.479]
+  },
+  {
+    "year": 1752,
+    "a": "Afsharid Iran",
+    "b": "Mughal Empire",
+    "km2": 0.0014762887204957664,
+    "wide": 0.000014044103180506546,
+    "box": [76.869, 30.455, 77.755, 31.015]
+  },
+  {
+    "year": 1757,
+    "a": "Nawabs of Bengal",
+    "b": "Danish India",
+    "km2": 218.01515048719054,
+    "wide": 7.347028200280937,
+    "box": [88.324, 22.465, 88.491, 22.593]
+  },
+  {
+    "year": 1757,
+    "a": "Nawabs of Bengal",
+    "b": "British East India Company",
+    "km2": 709.7422503569567,
+    "wide": 10.866748930303363,
+    "box": [88.13, 22.079, 88.473, 22.465]
+  },
+  {
+    "year": 1757,
+    "a": "Nawabs of Bengal",
+    "b": "British East India Company",
+    "km2": 2881.538984300548,
+    "wide": 15.905004838260334,
+    "box": [88.176, 22.593, 88.705, 23.686]
+  },
+  {
+    "year": 1757,
+    "a": "Durrani Empire",
+    "b": "Mughal Empire",
+    "km2": 0.00035731650794367295,
+    "wide": 0.000010900760347157363,
+    "box": [72.825, 33.011, 73.175, 33.03]
+  },
+  {
+    "year": 1757,
+    "a": "Durrani Empire",
+    "b": "Mughal Empire",
+    "km2": 0.0008590939391739483,
+    "wide": 0.007087720104163716,
+    "box": [73.891, 32.682, 73.892, 32.683]
+  },
+  {
+    "year": 1762,
+    "a": "Durrani Empire",
+    "b": "Mughal Empire",
+    "km2": 0.00042805386207778184,
+    "wide": 0.0000037850467369865764,
+    "box": [72.445, 24.779, 73.538, 24.998]
+  },
+  {
+    "year": 1763,
+    "a": "Danish India",
+    "b": "British East India Company",
+    "km2": 218.01515048719054,
+    "wide": 7.347028200280937,
+    "box": [88.324, 22.465, 88.491, 22.593]
+  },
+  {
+    "year": 1763,
+    "a": "Mughal Empire",
+    "b": "Durrani Empire",
+    "km2": 0.00042805386207778184,
+    "wide": 0.0000037850467369865764,
+    "box": [72.445, 24.779, 73.538, 24.998]
+  },
+  {
+    "year": 1763,
+    "a": "Dutch East India Company",
+    "b": "British East India Company",
+    "km2": 272.05063602129434,
+    "wide": 7.294877369481675,
+    "box": [88.37, 22.786, 88.612, 22.915]
+  },
+  {
+    "year": 1763,
+    "a": "British East India Company",
+    "b": "French India",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1769,
+    "a": "Carnatic Sultanate",
+    "b": "Kingdom of Mysore",
+    "km2": 7.392819390434131,
+    "wide": 0.5239839991352324,
+    "box": [77.573, 10.971, 77.631, 11.084]
+  },
+  {
+    "year": 1769,
+    "a": "Carnatic Sultanate",
+    "b": "British East India Company",
+    "km2": 0.00010722056007139713,
+    "wide": 0.000014562738944947434,
+    "box": [80.424, 16.55, 80.472, 16.598]
+  },
+  {
+    "year": 1769,
+    "a": "French India",
+    "b": "British East India Company",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1769,
+    "a": "Maratha Empire",
+    "b": "Kingdom of Mysore",
+    "km2": 0.00025964755341888635,
+    "wide": 0.000012102104381219663,
+    "box": [77.399, 14.601, 77.596, 14.634]
+  },
+  {
+    "year": 1772,
+    "a": "Kingdom of Mysore",
+    "b": "Maratha Empire",
+    "km2": 0.00025964755341888635,
+    "wide": 0.000012102104381219663,
+    "box": [77.399, 14.601, 77.596, 14.634]
+  },
+  {
+    "year": 1772,
+    "a": "British East India Company",
+    "b": "Dutch East India Company",
+    "km2": 272.05063602129434,
+    "wide": 7.294877369481675,
+    "box": [88.37, 22.786, 88.612, 22.915]
+  },
+  {
+    "year": 1772,
+    "a": "Durrani Empire",
+    "b": "Mughal Empire",
+    "km2": 0.000010460226987807353,
+    "wide": 0.000005920337226569344,
+    "box": [70.695, 25.599, 70.697, 25.615]
+  },
+  {
+    "year": 1772,
+    "a": "Mughal Empire",
+    "b": "Sikh Confederacy",
+    "km2": 0.000020195487207885776,
+    "wide": 0.000004647194489628028,
+    "box": [76.394, 31.272, 76.402, 31.31]
+  },
+  {
+    "year": 1778,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "English Colonial Empire",
+    "km2": 1.0143787092376286,
+    "wide": 0.24600599268768564,
+    "box": [79.854, 10.858, 79.858, 10.893]
+  },
+  {
+    "year": 1778,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "English Colonial Empire",
+    "km2": 2.509907693553766,
+    "wide": 0.2552821760126445,
+    "box": [79.857, 10.684, 79.863, 10.772]
+  },
+  {
+    "year": 1780,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "British East India Company",
+    "km2": 40.46333731520509,
+    "wide": 1.9717815314732037,
+    "box": [79.85, 10.858, 79.884, 11.022]
+  },
+  {
+    "year": 1780,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "British East India Company",
+    "km2": 2.5100527670106882,
+    "wide": 0.25528983098212044,
+    "box": [79.857, 10.684, 79.863, 10.772]
+  },
+  {
+    "year": 1781,
+    "a": "Carnatic Sultanate",
+    "b": "British East India Company",
+    "km2": 0.000006331340603793478,
+    "wide": 0.0000015137931419520972,
+    "box": [80.093, 12.307, 80.116, 12.338]
+  },
+  {
+    "year": 1783,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "British East India Company",
+    "km2": 1.0143787092376286,
+    "wide": 0.24600599268768564,
+    "box": [79.854, 10.858, 79.858, 10.893]
+  },
+  {
+    "year": 1783,
+    "a": "Sikh Confederacy",
+    "b": "Mughal Empire",
+    "km2": 0.000020195487207885776,
+    "wide": 0.000004647194489628028,
+    "box": [76.394, 31.272, 76.402, 31.31]
+  },
+  {
+    "year": 1783,
+    "a": "Mughal Empire",
+    "b": "Maratha Empire",
+    "km2": 0.00014580461736146688,
+    "wide": 0.000029347049573422118,
+    "box": [78.123, 27.049, 78.131, 27.094]
+  },
+  {
+    "year": 1788,
+    "a": "Maratha Empire",
+    "b": "Mughal Empire",
+    "km2": 0.00014580461736146688,
+    "wide": 0.000029347049573422118,
+    "box": [78.123, 27.049, 78.131, 27.094]
+  },
+  {
+    "year": 1791,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "Kingdom of France",
+    "km2": 39.44822005915265,
+    "wide": 2.3308219169588695,
+    "box": [79.85, 10.893, 79.884, 11.022]
+  },
+  {
+    "year": 1791,
+    "a": "British East India Company",
+    "b": "Kingdom of France",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1792,
+    "a": "Kingdom of Mysore",
+    "b": "British East India Company",
+    "km2": 21.06780928244076,
+    "wide": 1.116252844094441,
+    "box": [75.67, 12.606, 75.837, 12.629]
+  },
+  {
+    "year": 1792,
+    "a": "Kingdom of Mysore",
+    "b": "British East India Company",
+    "km2": 0.1819163210261419,
+    "wide": 0.13589374619355452,
+    "box": [76.783, 10.695, 76.789, 10.705]
+  },
+  {
+    "year": 1792,
+    "a": "Kingdom of Mysore",
+    "b": "British East India Company",
+    "km2": 30.057043709170546,
+    "wide": 2.2985787160103217,
+    "box": [77.619, 12.025, 77.675, 12.115]
+  },
+  {
+    "year": 1792,
+    "a": "Carnatic Sultanate",
+    "b": "British East India Company",
+    "km2": 0.000940608112896868,
+    "wide": 0.00001195822338529977,
+    "box": [78.026, 11.623, 78.456, 12.194]
+  },
+  {
+    "year": 1792,
+    "a": "Carnatic Sultanate",
+    "b": "British East India Company",
+    "km2": 0.00043083121414078107,
+    "wide": 0.000016939217774189817,
+    "box": [78.446, 12.808, 78.55, 13.015]
+  },
+  {
+    "year": 1792,
+    "a": "British East India Company",
+    "b": "French First Republic",
+    "km2": 326.75506188843605,
+    "wide": 8.86840275759908,
+    "box": [88.342, 22.593, 88.519, 22.786]
+  },
+  {
+    "year": 1794,
+    "a": "Mughal Empire",
+    "b": "Durrani Empire",
+    "km2": 0.000010460226987807353,
+    "wide": 0.000005920337226569344,
+    "box": [70.695, 25.599, 70.697, 25.615]
+  },
+  {
+    "year": 1796,
+    "a": "French Directory",
+    "b": "Duchy of Bavaria",
+    "km2": 626.1269249385556,
+    "wide": 10.69920830693493,
+    "box": [8.273, 49.25, 8.775, 49.449]
+  },
+  {
+    "year": 1796,
+    "a": "French Directory",
+    "b": "Holy Roman Empire Minor States",
+    "km2": 2152.153630167807,
+    "wide": 21.025954509329992,
+    "box": [8.112, 48.853, 8.945, 49.316]
+  },
+  {
+    "year": 1799,
+    "a": "Thanjavur Maratha Kingdom",
+    "b": "British East India Company",
+    "km2": 0.00006830002186664075,
+    "wide": 0.000010398189228174153,
+    "box": [79.881, 10.291, 79.905, 10.345]
+  },
+  {
+    "year": 1799,
+    "a": "Cisalpine Republic",
+    "b": "Ligurian Republic",
+    "km2": 0.000008293302666585733,
+    "wide": 0.0000011438514262404546,
+    "box": [9.969, 44.124, 9.97, 44.19]
+  },
+  {
+    "year": 1799,
+    "a": "British East India Company",
+    "b": "Carnatic Sultanate",
+    "km2": 0.0026406500383338027,
+    "wide": 0.000016995709925913163,
+    "box": [78.446, 12.808, 79.08, 14.069]
+  },
+  {
+    "year": 1799,
+    "a": "British East India Company",
+    "b": "Carnatic Sultanate",
+    "km2": 0.0005553676184202327,
+    "wide": 0.000008976802887675349,
+    "box": [79.08, 14.069, 79.163, 14.622]
+  },
+  {
+    "year": 1799,
+    "a": "British East India Company",
+    "b": "Carnatic Sultanate",
+    "km2": 0.00044207558288444915,
+    "wide": 0.000022724119452808066,
+    "box": [79.886, 16.486, 79.98, 16.637]
+  },
+  {
+    "year": 1799,
+    "a": "British East India Company",
+    "b": "Carnatic Sultanate",
+    "km2": 0.000006331340603793478,
+    "wide": 0.0000015137931419520972,
+    "box": [80.093, 12.307, 80.116, 12.338]
+  }
+]

@@ -1,9 +1,8 @@
-import { restoreSharedBorders } from "./shared-borders.ts";
 import { prepareGroups, type Links } from "./groups.ts";
 import { feature } from "topojson-client";
 import type { PolityFeature } from "../src/data/loader.ts";
 import { polityId } from "./polity-id.ts";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Feature, Polygon, MultiPolygon } from "geojson";
 import mapshaper from "mapshaper";
@@ -26,6 +25,88 @@ type SourceFeature = Feature<
     Wikipedia: string;
   }
 >;
+
+// Cliopatria (commit 04b4e06) swaps the labels of these two outlines in
+// 1895-1897: "Qajar Dynasty" holds the archipelago and "Dutch East Indies"
+// holds Iran. Each outline matches the other name in the rows before and after.
+// The parent "(Netherlands)", elsewhere the sum of its two members, holds Iran
+// as well. https://github.com/Seshat-Global-History-Databank/cliopatria
+type Labelled = {
+  geometry: Polygon | MultiPolygon;
+  properties: { Name: string; FromYear: number; ToYear: number };
+};
+export function restoreSwappedNames<T extends Labelled>(features: T[]): T[] {
+  const row = (name: string) =>
+    features.findIndex(
+      ({ properties: p }) =>
+        p.Name === name && p.FromYear <= 1895 && p.ToYear >= 1897,
+    );
+  const parts = ({ geometry: g }: T) =>
+    g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const a = row("Qajar Dynasty"),
+    b = row("Dutch East Indies");
+  if (a < 0 || b < 0) return features;
+  // Only a mislabelled "Qajar" outline reaches east of India.
+  if (!parts(features[a]).some((p) => p[0].some(([x]) => x > 90)))
+    return features;
+  const out = [...features];
+  out[a] = { ...features[a], properties: features[b].properties };
+  out[b] = { ...features[b], properties: features[a].properties };
+  const parent = row("(Netherlands)"),
+    home = row("Netherlands");
+  if (parent >= 0 && home >= 0)
+    out[parent] = {
+      ...features[parent],
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: [...parts(features[home]), ...parts(features[a])],
+      },
+    };
+  return out;
+}
+
+// The tips of spikes where an outline of the same source release runs out and
+// straight back, which draws a line across a neighbour. The Mughal one is
+// 200 km long. Without its tip the outline follows the Afsharid border.
+const spikes = [
+  { name: "Mughal Empire", from: 1744, to: 1756, tip: [77.7545, 30.4548] },
+  ...["(Holy Roman Empire)", "Holy Roman Empire Minor States"].map((name) => ({
+    name,
+    from: 1741,
+    to: 1743,
+    tip: [9.20343, 48.19175],
+  })),
+];
+export function dropSpikes<T extends Labelled>(features: T[]): T[] {
+  return features.map((f) => {
+    const { Name, FromYear, ToYear } = f.properties;
+    const spike = spikes.find(
+      (s) => s.name === Name && FromYear <= s.to && ToYear >= s.from,
+    );
+    if (!spike) return f;
+    const [x, y] = spike.tip;
+    const clean = (rings: number[][][]) =>
+      rings.map((ring) => {
+        const kept = ring.filter(
+          (p) => Math.abs(p[0] - x) > 1e-4 || Math.abs(p[1] - y) > 1e-4,
+        );
+        if (kept.length === ring.length) return ring;
+        const [first] = kept,
+          last = kept[kept.length - 1];
+        return first[0] === last[0] && first[1] === last[1]
+          ? kept
+          : [...kept, first];
+      });
+    const g = f.geometry;
+    const geometry =
+      g.type === "Polygon"
+        ? { ...g, coordinates: clean(g.coordinates) }
+        : { ...g, coordinates: g.coordinates.map(clean) };
+    return { ...f, geometry };
+  });
+}
+export const correctSource = <T extends Labelled>(features: T[]) =>
+  dropSpikes(restoreSwappedNames(features));
 
 export function selectPolities(features: SourceFeature[]) {
   const rows = features.flatMap(({ geometry, properties: p }, row) => {
@@ -111,22 +192,29 @@ export function epochTopology(
   };
 }
 
-async function simplify() {
+// Keep every usable contour vertex. The same global grid applies to both
+// sides of a frontier, without snapping unrelated states across centuries.
+export async function polityTopology(
+  features: ReturnType<typeof selectPolities>,
+): Promise<Topo.Topology> {
+  const output = await mapshaper.applyCommands(
+    "-i polities.geojson no-topology -o format=topojson quantization=360000001",
+    { "polities.geojson": { type: "FeatureCollection", features } },
+  );
+  return JSON.parse(output["polities.json"]);
+}
+
+async function loadPolities() {
   const path = join(
     import.meta.dirname,
     "../data-raw/cliopatria/cliopatria.geojson",
   );
-  const raw: SourceFeature[] = JSON.parse(
-    await readFile(path, "utf8"),
-  ).features;
+  const raw = correctSource<SourceFeature>(
+    JSON.parse(await readFile(path, "utf8")).features,
+  );
   const features = selectPolities(raw);
   const links = raw.map((f) => f.properties);
-  // Overlapping borders from different centuries must simplify independently.
-  const output = await mapshaper.applyCommands(
-    "-i polities.geojson no-topology -simplify 65% keep-shapes no-repair -o format=topojson quantization=100000",
-    { "polities.geojson": { type: "FeatureCollection", features } },
-  );
-  const topology: Topo.Topology = JSON.parse(output["polities.json"]);
+  const topology = await polityTopology(features);
   const layer = topology.objects.polities;
   if (
     layer.type !== "GeometryCollection" ||
@@ -135,16 +223,22 @@ async function simplify() {
       (g) => g.type !== "Polygon" && g.type !== "MultiPolygon",
     )
   ) {
-    throw new Error("Simplification lost polity geometry");
+    throw new Error("Conversion lost polity geometry");
   }
-  restoreSharedBorders(topology, layer.geometries as Shape[], raw);
   return { topology, links, shapes: layer.geometries as Shape[] };
 }
 
+// Other generators own land, coast tiles and seas under the same directory.
+export function obsoleteEpochs(files: string[], epochs: { file: string }[]) {
+  const active = new Set(epochs.map((epoch) => epoch.file));
+  return files.filter(
+    (file) => /^-?\d+\.topojson$/.test(file) && !active.has(file),
+  );
+}
+
 async function main() {
-  const { topology, shapes, links } = await simplify();
+  const { topology, shapes, links } = await loadPolities();
   const output = join(import.meta.dirname, "../public/data/base");
-  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   const epochs = [];
   const sizes = [];
@@ -176,6 +270,8 @@ async function main() {
     sizes.push(Buffer.byteLength(json));
   }
   await writeFile(join(output, "epochs.json"), JSON.stringify(epochs));
+  for (const file of obsoleteEpochs(await readdir(output), epochs))
+    await unlink(join(output, file));
   sizes.sort((a, b) => a - b);
   const total = sizes.reduce((sum, size) => sum + size, 0);
   const n = sizes.length;

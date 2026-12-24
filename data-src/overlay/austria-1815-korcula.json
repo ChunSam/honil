@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "id": "austria-1815-korcula",
+    "wikidata": "Q131964",
+    "name_ko": "오스트리아 제국",
+    "name_en": "Austrian Empire",
+    "from": 1815,
+    "to": 1819,
+    "replaces": [],
+    "theory": null,
+    "confidence": 2,
+    "reviewed": true,
+    "note_ko": "코르출라섬은 1815년부터 1819년까지 오스트리아 제국의 통치를 받았어요. 섬 모양은 현대 해안선을 기준으로 표시했어요.",
+    "sources": [
+      {
+        "title": "Hrvatska enciklopedija · Korčula",
+        "url": "https://www.enciklopedija.hr/clanak/korcula-otok",
+        "license": "서지 정보와 링크만 제공 (원문 권리는 출처 참조)"
+      },
+      {
+        "title": "Natural Earth · 1:10m Coastline",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson",
+        "license": "Public domain"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "island",
+        "name_ko": "코르출라섬",
+        "source": "https://www.enciklopedija.hr/clanak/korcula-otok",
+        "index": 1210,
+        "sha256": "947afb6813446dadc6b7b5bdbcdd06ed944cbae3785ad50a52e002481aab792e"
+      },
+      {
+        "kind": "coast",
+        "name_ko": "코르출라섬 해안",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson"
+      }
+    ]
+  }
+}

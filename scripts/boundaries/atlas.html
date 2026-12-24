@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="UTF-8" />
+  <title>혼일 경계선 검증</title>
+  <style>
+    body {
+      background: #0a1929;
+      color: white;
+      font: 18px sans-serif;
+    }
+    main {
+      width: 384px;
+      height: 384px;
+      position: relative;
+    }
+  </style>
+  <p>기원전 동아시아 경계 검사</p>
+  <button>검사 시작</button>
+  <output>준비 중</output>
+  <div class="app">
+    <main></main>
+    <span role="status" class="terrain-status"></span>
+    <div class="theory-context"></div>
+  </div>
+  <script type="module" src="./atlas-client.ts"></script>
+</html>

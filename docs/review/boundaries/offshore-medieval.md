@@ -1,0 +1,13 @@
+# B06 East Asia 500–999 · six further offshore components
+
+[11 exact drafts](offshore-medieval-draft.json) · [Preview](offshore-medieval.png) · [Prior evidence](pre-archipelago/offshore-research.md). Gold is unfilled land, green is proposed and gray is context. Row scales vary. New display assignments at confidence 1, following modern Natural Earth shapes only. Source-era labels and dates are inherited. Dates are conservative display bounds, not claims of annual effective control. Earlier slices are held for lack of adequate evidence. Keep satellite islands separate.
+
+1. shodoshima · 1316 · nara-710 and heian-793. [Local history](https://www.town.shodoshima.lg.jp/material/files/group/26/02_gaiyou.pdf#page=6) describes Bizen jurisdiction and Nara use.
+2. yakushima · 1051 · nara-710 and heian-793. [Gomu district](https://kotobank.jp/word/%E9%A6%AD%E8%AC%A8%E9%83%A1-3106457) and [Tane](https://kotobank.jp/word/%E5%A4%9A%E7%A6%B0%E5%B3%B6-1362413) support broad regional attribution after the 702 reorganization. Retain the same external colour across changes to subdivisions.
+3. tanegashima · 1052 · nara-710 and heian-793. [Nishinoomote](https://www.city.nishinoomote.lg.jp/material/files/group/15/kuroshioart2.pdf#page=13) covers the 824 merger into Osumi.
+4. shimoshima (west, 1054) and kamishima (east, 1053) · each nara-748 and heian-793. [Amakusa district](https://kotobank.jp/word/%E5%A4%A9%E8%8D%89%E9%83%A1-1264063) identifies both islands and cites Higo district evidence in 744. This supports a low-confidence regional approximation only. Exclude the 741–747 slice and all earlier states.
+5. hirado · 1057 · heian-806 only. [Hira](https://kotobank.jp/word/%E5%BA%87%E8%89%AF%E5%B3%B6-3100491) identifies Hirado in the 805 account and later administrative records. Exclude through 805. The [Chika reference](https://kotobank.jp/word/%E9%81%A0%E5%80%A4%E5%98%89%E5%B3%B6-3100558) is less specific for individual Goto islands. Hold 1055 and 1056 for separate research.
+
+Nara ends at 792 and Heian ends here at 999. Run offshore-scan.mjs then format the draft, archipelago-check.mjs --offshore with and without --preview and archipelago-preview.mjs --offshore. 322 applications passed across 105 states with unchanged old parts, exact independent masks and no overlap. Prior 366 applications rechecked. 833 tests, typecheck, lint, formatting and validations passed with six prior warnings. Build excludes all 11 proposals.
+
+Dev browser at 0.08 compared every target before and after at its first year and checked selection and links. Exclusions sampled in 709, 747 and 805. Rotated Shodoshima and the southern pair at 793 and Hirado at 999. Remaining direct views await release.

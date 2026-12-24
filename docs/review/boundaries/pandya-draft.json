@@ -1,0 +1,28 @@
+[
+  {
+    "id": "chola-pandya-1236",
+    "trim": "Q6806806",
+    "rows": [5375],
+    "retain": "Q844910",
+    "retainRow": 5350,
+    "start": 1236,
+    "end": 1240,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "촐라와 판디아의 원자료가 겹치는 곳은 판디아 쪽 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  },
+  {
+    "id": "pandya-hoysala-1241",
+    "trim": "Q844910",
+    "rows": [5426],
+    "retain": "Q466581",
+    "retainRow": 5416,
+    "start": 1241,
+    "end": 1249,
+    "confidence": 1,
+    "reviewed": false,
+    "source": "https://github.com/Seshat-Global-History-Databank/cliopatria/blob/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip",
+    "note_ko": "판디아와 호이살라의 원자료가 겹치는 곳은 호이살라 쪽 외곽을 우선 표시합니다. 실제 귀속은 불확실합니다."
+  }
+]
