@@ -6,6 +6,8 @@ import clip, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { detailedLand } from "./build-land.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, overlaps } from "./remaining/measure.ts";
+import { FIRST_FIT_YEAR } from "../src/data/fit-periods.ts";
+import { pickGroups } from "./reviewed-islands.ts";
 import { pieceKey } from "../src/data/island-groups.ts";
 import { inRing, type Group, type Span } from "./island-groups.ts";
 
@@ -113,8 +115,10 @@ function replaceable(
 }
 const spans = new Map<string, Span[]>(groups.map((g) => [g.id, []]));
 // Overlays and agreements can start inside an epoch.
-for (const e of displayStates(1800, 1913, groups)) {
+const years = groups.flatMap((g) => [g.start, g.end]);
+for (const e of displayStates(Math.min(...years), Math.max(...years), groups)) {
   const year = e.start;
+  if (!groups.some((g) => g.start <= e.end && g.end >= year)) continue;
   const shown = draw(e, "fit");
   const fills = shown.flatMap(({ geometry: g, properties: p }) =>
     (
@@ -129,13 +133,13 @@ for (const e of displayStates(1800, 1913, groups)) {
   );
   for (const g of groups) {
     const from = Math.max(year, g.start),
-      to = Math.min(e.end, g.end, 1913);
+      to = Math.min(e.end, g.end);
     if (from > to) continue;
     const owner = fills.find(
       ({ poly: [shell, ...holes] }) =>
         inRing(g.follow, shell) && !holes.some((h) => inRing(g.follow, h)),
     );
-    if (!owner) {
+    if (!owner || (g.owners && !g.owners.includes(owner.id))) {
       console.log("no owner", g.id, from, to);
       continue;
     }
@@ -199,19 +203,26 @@ for (const e of displayStates(1800, 1913, groups)) {
       console.log(g.id, from, owner.name, islands.length);
   }
 }
-writeFileSync(
-  "src/data/island-groups.json",
-  JSON.stringify({
-    coast,
-    groups: groups.map(({ id, name_ko, sources, confidence, reviewed }) => ({
+const result = {
+  coast,
+  groups: groups.map(
+    ({ id, name_ko, sources, confidence, reviewed, note_ko }) => ({
       id,
       name_ko,
       sources,
       confidence,
       reviewed,
+      note_ko,
       spans: spans.get(id)!,
-    })),
-    rings: outlines,
-  }) + "\n",
+    }),
+  ),
+  rings: outlines,
+};
+writeFileSync("src/data/island-groups.json", JSON.stringify(result) + "\n");
+// Years before the fitted periods load only the few groups that they need.
+const early = groups.filter((g) => g.start < FIRST_FIT_YEAR).map((g) => g.id);
+writeFileSync(
+  "src/data/early-island-groups.json",
+  JSON.stringify(pickGroups(result, (g) => early.includes(g.id))) + "\n",
 );
 console.log(rings.size + " outlines", Math.round(total) + " km²");

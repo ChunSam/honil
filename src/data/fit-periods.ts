@@ -8,6 +8,8 @@ export const FIT_PERIODS: readonly (readonly [number, number])[] = [
   [1500, 1799],
 ];
 
+export const FIRST_FIT_YEAR = Math.min(...FIT_PERIODS.map(([a]) => a));
+
 export const inFitPeriod = (year: number) =>
   FIT_PERIODS.some(([a, b]) => year >= a && year <= b);
 

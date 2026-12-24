@@ -1,0 +1,105 @@
+{
+  "coast": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+  "groups": [
+    {
+      "id": "ulleung-dokdo-silla",
+      "name_ko": "울릉도·독도",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0039942",
+        "https://encykorea.aks.ac.kr/Article/E0015953"
+      ],
+      "confidence": 1,
+      "reviewed": false,
+      "note_ko": "512년 신라 장군 이사부가 지금의 울릉도에 있던 우산국의 항복을 받았어요. 우산국은 해마다 신라에 토산물을 바치기로 했어요. 신라가 섬을 얼마나 직접 다스렸는지는 분명하지 않아요.",
+      "spans": [
+        {
+          "from": 512,
+          "to": 681,
+          "owner": "Q28456",
+          "islands": ["3387", "6716"],
+          "replaces": []
+        },
+        {
+          "from": 682,
+          "to": 891,
+          "owner": "Q715257",
+          "islands": ["3387", "6716"],
+          "replaces": []
+        }
+      ]
+    },
+    {
+      "id": "ulleung-dokdo-goryeo",
+      "name_ko": "울릉도·독도",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0015953"
+      ],
+      "confidence": 1,
+      "reviewed": false,
+      "note_ko": "930년 울릉도에서 고려에 사람을 보내 토산물을 바쳤고, 태조 왕건은 이들에게 벼슬을 주었어요. 그 뒤 울릉도는 울진현에 속했어요. 11세기에는 여진의 침입으로, 고려 말에는 왜구 때문에 섬이 거의 비었어요.",
+      "spans": [
+        {
+          "from": 930,
+          "to": 1259,
+          "owner": "Q28208",
+          "islands": ["3387", "6716"],
+          "replaces": []
+        },
+        {
+          "from": 1363,
+          "to": 1391,
+          "owner": "Q28208",
+          "islands": ["3387", "6716"],
+          "replaces": []
+        }
+      ]
+    },
+    {
+      "id": "ulleung-dokdo-joseon",
+      "name_ko": "울릉도·독도",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0040438",
+        "https://encykorea.aks.ac.kr/Article/E0015953",
+        "https://dokdo.mofa.go.kr/kor/dokdo/faq02.jsp"
+      ],
+      "confidence": 1,
+      "reviewed": false,
+      "note_ko": "조선은 왜구의 피해를 막으려고 울릉도 주민을 육지로 옮기는 쇄환 정책을 폈지만, 관리를 보내 섬을 계속 살폈어요. 『세종실록』 「지리지」는 우산(독도)과 무릉(울릉도) 두 섬이 울진현 동쪽 바다에 있다고 적었어요.",
+      "spans": [
+        {
+          "from": 1392,
+          "to": 1897,
+          "owner": "Q28179",
+          "islands": ["3387", "6716"],
+          "replaces": []
+        }
+      ]
+    }
+  ],
+  "rings": {
+    "3387": [
+      [130.9036, 37.5458],
+      [130.9207, 37.5356],
+      [130.9194, 37.5102],
+      [130.9084, 37.4819],
+      [130.8967, 37.4631],
+      [130.8777, 37.4555],
+      [130.8522, 37.4595],
+      [130.8275, 37.4713],
+      [130.811, 37.487],
+      [130.8058, 37.5074],
+      [130.8143, 37.5226],
+      [130.8323, 37.5321],
+      [130.8678, 37.5369],
+      [130.9036, 37.5458]
+    ],
+    "6716": [
+      [131.861, 37.244],
+      [131.8625, 37.2431],
+      [131.8617, 37.2416],
+      [131.8601, 37.2424],
+      [131.861, 37.244]
+    ]
+  }
+}

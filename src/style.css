@@ -981,16 +981,33 @@ dialog header button {
   font-size: 13px;
 }
 
+/* A 44px target around a 6px dot that marks the island itself. */
 .place-label {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 18px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.place-label:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.place-label::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 19px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: white;
   box-shadow: 0 0 0 1px #102b47;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 2.7;
-  text-indent: -0.7em;
 }
 
 .event-pin {

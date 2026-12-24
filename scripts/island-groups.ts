@@ -4,6 +4,9 @@ export type Group = {
   start: number;
   end: number;
   follow: [number, number];
+  // When given, nobody else gets the islands, even at the reference point.
+  owners?: string[];
+  note_ko?: string;
   confidence: number;
   reviewed: boolean;
   sources: string[];

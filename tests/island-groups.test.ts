@@ -1,8 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
+import type { Group } from "../scripts/island-groups";
 import source from "../data-src/island-groups.json";
 import built from "../src/data/island-groups.json";
-import { inRing } from "../scripts/island-groups";
+import early from "../src/data/early-island-groups.json";
+import places from "../data-src/places-ko.json";
+import { FIRST_FIT_YEAR } from "../src/data/fit-periods";
+import { ownerAt } from "../src/globe/places";
 import { epochs } from "../scripts/remaining/fingerprint";
 import {
   fillIslandGroups,
@@ -13,7 +17,7 @@ import {
   type IslandGroups,
 } from "../src/data/island-groups";
 import { toPolities, type PolityFeature } from "../src/data/loader";
-import { mergeDisplayYear } from "../src/data/merge";
+import { mergeDisplayYear, runtimeOverlays } from "../src/data/merge";
 
 const ring = [
   [5, 6],
@@ -135,14 +139,17 @@ describe("island groups", () => {
 
 it("keeps the built groups in step with their sources", () => {
   expect(built.groups.map((g) => ({ ...g, spans: undefined }))).toEqual(
-    source.groups.map(({ id, name_ko, sources, confidence, reviewed }) => ({
-      id,
-      name_ko,
-      sources,
-      confidence,
-      reviewed,
-      spans: undefined,
-    })),
+    (source.groups as Group[]).map(
+      ({ id, name_ko, sources, confidence, reviewed, note_ko }) => ({
+        id,
+        name_ko,
+        sources,
+        confidence,
+        reviewed,
+        note_ko,
+        spans: undefined,
+      }),
+    ),
   );
   for (const g of source.groups) {
     expect(g.sources.length, g.id).toBeGreaterThan(0);
@@ -151,7 +158,7 @@ it("keeps the built groups in step with their sources", () => {
     const { spans } = built.groups.find((b) => b.id === g.id)!;
     for (const s of spans) {
       expect(s.from, g.id).toBeGreaterThanOrEqual(g.start);
-      expect(s.to, g.id).toBeLessThanOrEqual(Math.min(g.end, 1913));
+      expect(s.to, g.id).toBeLessThanOrEqual(g.end);
       for (const id of s.islands) {
         expect(built.rings).toHaveProperty(id);
         expect(g.members, id).toContain(parseInt(id));
@@ -160,40 +167,86 @@ it("keeps the built groups in step with their sources", () => {
   }
 });
 
+const KOREA: [number, number, string][] = [
+  [512, 681, "Q28456"],
+  [682, 891, "Q715257"],
+  [930, 1259, "Q28208"],
+  [1363, 1391, "Q28208"],
+  [1392, 1897, "Q28179"],
+  [1898, 1910, "Q28233"],
+  [1911, 1945, "Q503585"],
+  [1946, 1947, "Q484104"],
+  [1948, 2024, "Q884"],
+];
+const EAST = built.groups.filter((g) => g.id.startsWith("ulleung-dokdo-"));
+it("names a Korean owner of Ulleungdo and Dokdo in every dated year", () => {
+  const spans = EAST.flatMap((g) => g.spans);
+  for (let year = 500; year <= 2024; year++) {
+    const owner = KOREA.find(([a, b]) => a <= year && year <= b)?.[2];
+    const found = spans.filter((s) => s.from <= year && year <= s.to);
+    expect(
+      found.map((s) => s.owner),
+      String(year),
+    ).toEqual(owner ? [owner] : []);
+    // The approved overlay of 1910-1945 draws Ulleungdo itself.
+    if (owner)
+      expect(found[0].islands, String(year)).toEqual(
+        owner === "Q503585" ? ["6716"] : ["3387", "6716"],
+      );
+  }
+});
+it("explains Ulleungdo and Dokdo in words of their own period", () => {
+  expect(EAST).toHaveLength(6);
+  for (const g of EAST) expect(g.note_ko, g.id).toMatch(/요\.$/);
+});
+it("keeps a small copy of the groups before the fitted periods", () => {
+  const groups = built.groups.filter((g) =>
+    g.spans.some((s) => s.from < FIRST_FIT_YEAR),
+  );
+  expect(early.groups).toEqual(groups);
+  for (const g of groups)
+    for (const s of g.spans)
+      for (const id of s.islands)
+        expect(early.rings[id as keyof typeof early.rings]).toEqual(
+          built.rings[id as keyof typeof built.rings],
+        );
+});
+
 it.skipIf(!existsSync("public/data/base/epochs.json"))(
   "gives Ulleungdo and Dokdo to Korea and nobody else",
   () => {
     setIslandGroups(built as IslandGroups, true);
-    for (const e of epochs().filter((e) => e.end >= 1800 && e.start <= 1910)) {
-      const year = Math.max(e.start, 1800);
+    const overlays = runtimeOverlays(
+      JSON.parse(readFileSync("public/data/overlay/east-asia.geojson", "utf8"))
+        .features,
+      false,
+    );
+    const years = new Set(
+      [...epochs().map((e) => e.start), ...KOREA.flatMap(([a, b]) => [a, b])]
+        .flatMap((y) => [y - 1, y, y + 1])
+        .filter((y) => y >= 490 && y <= 2024),
+    );
+    for (const year of years) {
+      const { file } = epochs().find((e) => e.start <= year && year <= e.end)!;
       const rows = fillIslandGroups(
         markIslandGroups(
           mergeDisplayYear(
             toPolities(
-              JSON.parse(readFileSync("public/data/base/" + e.file, "utf8")),
+              JSON.parse(readFileSync("public/data/base/" + file, "utf8")),
             ),
-            [],
+            overlays,
             year,
             new Set(),
           ),
           year,
         ),
       );
-      for (const point of [
-        [130.86, 37.5],
-        [131.8614, 37.2428],
-      ])
-        expect(
-          rows
-            .filter((f) =>
-              (f.geometry.type === "Polygon"
-                ? [f.geometry.coordinates]
-                : f.geometry.coordinates
-              ).some(([shell]) => inRing(point, shell)),
-            )
-            .map((f) => f.properties.id),
-          `${year} ${point}`,
-        ).toEqual([year < 1898 ? "Q28179" : "Q28233"]);
+      const owner = KOREA.find(([a, b]) => a <= year && year <= b)?.[2];
+      for (const point of [[130.86, 37.5], places[0].inside])
+        expect(ownerAt(rows, point)?.properties.id, `${year} ${point}`).toBe(
+          owner,
+        );
     }
   },
+  120_000,
 );
