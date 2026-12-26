@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import data from "../data-src/events/events.json";
 import type { HistoryEvent } from "../src/data/events";
@@ -25,6 +26,7 @@ function setup(year: number) {
     }),
     onClear: vi.fn(() => panel.show(current, null)),
     onShowMap: vi.fn(),
+    onShowYear: vi.fn(),
   };
   const panel = setupEvents(all, actions);
   panel.show(year, null);
@@ -154,4 +156,36 @@ test("a failed load replaces the loading note", () => {
   expect(document.querySelector(".events-note").textContent).toContain(
     "사건을 불러오지 못했어요",
   );
+});
+
+test("an event whose country is not drawn yet explains it and offers a year", () => {
+  const { panel, detail, actions } = setup(698);
+  const balhae = find("발해 건국");
+  const note = detail.querySelector(".event-map-note");
+  panel.open(balhae);
+  expect(note.hidden).toBe(false);
+  expect(note.querySelector("p").textContent).toBe(balhae.map_note!.text_ko);
+  const button = note.querySelector("button");
+  expect(button.textContent).toBe("705년 지도 보기");
+  button.onclick!({});
+  expect(actions.onShowYear).toHaveBeenCalledWith(705);
+
+  panel.open(silla);
+  expect(note.hidden).toBe(true);
+});
+
+test("a map note points at the first year the base map draws the country", () => {
+  const epochs = JSON.parse(
+    readFileSync("public/data/base/epochs.json", "utf8"),
+  ) as { start: number; end: number; file: string }[];
+  const drawn = (year: number) => {
+    const { file } = epochs.find((e) => e.start <= year && year <= e.end)!;
+    return readFileSync(`public/data/base/${file}`, "utf8").includes(
+      '"Q28322"',
+    );
+  };
+  const { year, map_note } = find("발해 건국");
+  expect(drawn(year)).toBe(false);
+  expect(drawn(map_note!.year - 1)).toBe(false);
+  expect(drawn(map_note!.year)).toBe(true);
 });

@@ -1,3 +1,5 @@
+import { geoDistance } from "d3-geo";
+import type { Position } from "geojson";
 import { createRelief, shade } from "./relief";
 import { fitsWholeCoast, isLand, shoreFit } from "./shore-fit";
 import { displayBorders } from "./border-display";
@@ -15,6 +17,7 @@ import type { HistoryEvent } from "../data/events";
 import {
   formatCamera,
   parseCamera,
+  changeCamera,
   eventCamera,
   featureCenter,
   viewportZoom,
@@ -314,10 +317,14 @@ export function createGlobe(
     },
   );
 
-  function flyTo(location: { lat: number; lng: number }, instant = false) {
+  function flyTo(
+    location: { lat: number; lng: number },
+    instant = false,
+    altitude = globe.pointOfView().altitude,
+  ) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     globe.pointOfView(
-      eventCamera(location, globe.pointOfView().altitude),
+      eventCamera(location, altitude),
       instant || reduced.matches ? 0 : 650,
     );
   }
@@ -358,6 +365,18 @@ export function createGlobe(
       flyTo(event, instant);
     },
     clearSelection: () => select(null),
+    // Bring a changed border into view. Stay still while it can be compared.
+    reveal(points: Position[]) {
+      const view = globe.pointOfView();
+      const horizon = Math.acos(1 / (1 + view.altitude));
+      const target = changeCamera(points, view, ({ lat, lng }) => {
+        if (geoDistance([lng, lat], [view.lng, view.lat]) > horizon)
+          return false;
+        const { x, y } = globe.getScreenCoords(lat, lng, 0);
+        return x >= 0 && y >= 0 && x <= globe.width() && y <= globe.height();
+      });
+      if (target) flyTo(target, false, target.altitude);
+    },
     selectPolity(feature: PolityFeature) {
       flyTo(featureCenter(feature.geometry));
       select(feature);

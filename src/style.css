@@ -18,6 +18,12 @@
   box-sizing: border-box;
 }
 
+/* Quick repeated taps on a control must not zoom the page. Pinching still can. */
+html,
+button {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   overflow: hidden;
@@ -442,6 +448,19 @@ summary {
   line-height: 1.75;
 }
 
+.event-map-note:not([hidden]) {
+  margin: 0.875rem 0;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid var(--gold);
+  background: var(--navy-raised);
+  font-size: 0.9375rem;
+}
+
+.event-map-note button {
+  margin-left: -0.75rem;
+  color: var(--blue);
+}
+
 .sheet-actions {
   display: none;
 }
@@ -766,6 +785,8 @@ summary {
 
 .year-form {
   left: 0.5rem;
+  /* Set while an on-screen keyboard is open, see year-form.ts. */
+  transform: translateY(calc(-1 * var(--lift, 0px)));
 }
 
 .year-form:not([hidden]) {
@@ -1755,4 +1776,15 @@ dialog header button {
 .chronology [data-relation] {
   font-size: 0.9rem;
   margin: 0.7rem 0;
+}
+
+/* On phones and portrait tablets the comparison opens where its button was, near the thumb. */
+@media (max-width: 559.98px),
+  (max-width: 899.98px) and (orientation: portrait),
+  (max-height: 520px) {
+  .compare-bar:not([hidden]) {
+    order: 1;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
 }

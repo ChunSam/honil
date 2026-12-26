@@ -1,4 +1,4 @@
-import { SLIDER_MAX_YEAR, SLIDER_MIN_YEAR } from "../data/epochs";
+import { SLIDER_MAX_YEAR, SLIDER_MIN_YEAR } from "../data/epochs.ts";
 
 export function formatYear(year: number) {
   return year < 0 ? `기원전 ${-year}년` : `${year}년`;

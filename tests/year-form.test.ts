@@ -268,3 +268,39 @@ test("the shortcut note closes on an outside press or Escape, without taking foc
   // With nothing open, Escape is left to the panel.
   expect(escape()).toBe(0);
 });
+
+test("stays above the on-screen keyboard and returns when it closes", () => {
+  const listeners = new Map<string, () => void>();
+  const view = {
+    offsetTop: 0,
+    height: 700,
+    addEventListener: (type: string, run: () => void) =>
+      listeners.set(type, run),
+  };
+  vi.stubGlobal("visualViewport", view);
+  const { toggle, form } = setup();
+  let lift = 0;
+  form.style.setProperty.mockImplementation((_: string, value: string) => {
+    lift = parseFloat(value);
+  });
+  Object.assign(form, {
+    getBoundingClientRect: () => ({ bottom: 600 - lift }),
+  });
+
+  toggle.onclick!({});
+  expect(lift).toBe(0);
+  view.height = 400;
+  listeners.get("resize")!();
+  expect(lift).toBe(208);
+  // A repeat measures the lifted form and must not add to the lift.
+  listeners.get("resize")!();
+  expect(lift).toBe(208);
+  // Safari may also scroll the visible area while the keyboard is open.
+  view.offsetTop = 150;
+  listeners.get("scroll")!();
+  expect(lift).toBe(58);
+  view.offsetTop = 0;
+  view.height = 700;
+  listeners.get("resize")!();
+  expect(lift).toBe(0);
+});

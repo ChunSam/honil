@@ -1,5 +1,5 @@
-import { geoArea, geoCentroid } from "d3-geo";
-import type { MultiPolygon, Polygon } from "geojson";
+import { geoArea, geoCentroid, geoDistance } from "d3-geo";
+import type { MultiPolygon, Polygon, Position } from "geojson";
 
 // Above the surface, in globe radii.
 export const minAltitude = 0.08;
@@ -60,6 +60,24 @@ export function formatCamera({
 // view across the shorter dimension on phones, independent of saved altitude.
 export function viewportZoom(width: number, height: number) {
   return width <= 640 ? Math.min(1, width / height) : 1;
+}
+
+// Where to look for a change on the map, or nothing while most of it is already
+// on screen. Never zooms in, and zooms out only as far as the change needs.
+export function changeCamera(
+  points: Position[],
+  view: Location & { altitude: number },
+  onScreen: (location: Location) => boolean,
+) {
+  const shown = points.filter(([lng, lat]) => onScreen({ lat, lng })).length;
+  if (!points.length || shown * 2 >= points.length) return;
+  const [lng, lat] = geoCentroid({ type: "MultiPoint", coordinates: points });
+  const radius = Math.max(
+    ...points.map(([x, y]) => geoDistance([lng, lat], [x, y])),
+  );
+  // globe.gl's camera sees 25 degrees to each side of its center.
+  const fit = (1.2 * radius) / Math.tan((25 * Math.PI) / 180);
+  return clampCamera({ lat, lng, altitude: Math.max(view.altitude, fit) });
 }
 
 // Aim at the largest part, since the center of scattered land can be open sea.
