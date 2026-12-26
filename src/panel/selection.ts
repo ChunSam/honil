@@ -58,9 +58,13 @@ export function confidenceText(level: number) {
 }
 
 export function sourceUrl(value: string) {
-  if (!URL.canParse(value)) return;
-  const url = new URL(value);
-  if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+  // Not URL.canParse, which Chrome before 120 and Safari before 17 lack.
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+  } catch {
+    // Some sources are plain text.
+  }
 }
 
 export function membershipText(name: string) {

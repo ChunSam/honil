@@ -45,6 +45,21 @@ test("labels each confidence level in Korean", () => {
   expect([1, 2, 3].map(confidenceText)).toEqual(["추정", "보통", "확실"]);
 });
 
+// Chrome before 120 and Safari before 17 have no URL.canParse. The error cut
+// every overlay and theory from the map there.
+test("reads sources without URL.canParse", () => {
+  const canParse = URL.canParse;
+  Reflect.deleteProperty(URL, "canParse");
+  try {
+    expect(sourceUrl("https://example.invalid/")).toBe(
+      "https://example.invalid/",
+    );
+    expect(sourceUrl("no address")).toBeUndefined();
+  } finally {
+    URL.canParse = canParse;
+  }
+});
+
 test("only links absolute web sources", () => {
   for (const bad of [
     "javascript:alert(1)",
