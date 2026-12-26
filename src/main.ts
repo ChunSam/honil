@@ -20,6 +20,7 @@ import {
   writeTheoryChoices,
   type Theory,
 } from "./data/theories";
+import { changedPoints } from "./data/theory-change";
 import { setupTheories } from "./panel/theories";
 import { isNearbyEvent, type HistoryEvent } from "./data/events";
 import { setupEvents, showEventsError } from "./panel/events";
@@ -225,7 +226,10 @@ async function start() {
     picker.clear,
   );
   const showTheories = setupTheories(choices, (theory) => {
+    const group = theories.filter((t) => t.group === theory.group);
+    const previous = effectiveTheory(group, choices);
     choices.set(theory.group, theory.id);
+    globe.reveal(changedPoints(overlays, currentYear, previous.id, theory.id));
     writeTheoryChoices(url.searchParams, theories, choices);
     scheduleSave();
     render(currentYear);
@@ -310,6 +314,10 @@ async function start() {
           eventPanel?.show(currentYear, null);
         },
         onShowMap: sheets.collapse,
+        onShowYear(year) {
+          setYear(year);
+          if (window.matchMedia(sheetQuery).matches) sheets.collapse();
+        },
       });
     } else showEventsError();
     picker.setEvents(extra.events);

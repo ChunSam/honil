@@ -48,6 +48,9 @@ it.each([
   { summary_ko: "한 문장..." },
   { summary_ko: "하나. 둘. 셋. 넷." },
   { summary_ko: "3.1 운동이다." },
+  { map_note: { text_ko: " ", year: 480 } },
+  { map_note: { text_ko: "설명", year: 475 } },
+  { map_note: { text_ko: "설명", year: 501 } },
   { sources: [] },
   ...[
     "ftp://example.com",
@@ -58,6 +61,10 @@ it.each([
 ])("rejects %j", (patch) =>
   expect(() => parse({ ...row, ...patch })).toThrow(),
 );
+it("accepts a map note that names a year near the event", () =>
+  expect(
+    parse({ ...row, map_note: { text_ko: "설명", year: 500 } }),
+  ).toHaveLength(1));
 it("allows secondary Wikipedia only for world history", () => {
   const wiki = { title: "Wiki", url: "https://en.wikipedia.org/wiki/Rome" };
   const world = {

@@ -335,7 +335,8 @@ Cliopatria grouping drawn together with its own members, e.g. 946 오대 십국 
 Survey: docs/ux/README.md (expert walkthrough, not a student test).
 - [x] **9-1** Keep the disputed border visible on mobile: the theory sheet opens as a compact
   comparison (both choices plus a "설명과 출처" disclosure), and switching choices neither moves the
-  map nor changes the disclosure. Desktop keeps the explanation open
+  map nor changes the disclosure (since 9-4 the map moves only when most of the
+  changed border is off screen). Desktop keeps the explanation open
 - [x] **9-2** Jump to a year: the year is a button that opens a number field with an explicit
   기원전/서기 choice. Invalid years show an inline, announced error and leave the map alone. The slider
   and its shortcuts are unchanged
@@ -345,7 +346,11 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   while a year's map is loading or has failed to load, so it never offers the previous year's rows
 - [x] **9-3 follow-up** Add a keyboard-accessible sidebar toggle that expands the map and preserves the active tab
 - [ ] **9-4** Follow-up: the physical-device checks (iOS Safari, Android Chrome) and the
-  five-participant check in docs/ux/README.md. Neither has been run
+  five-participant check in docs/ux/README.md. iPhone was run once on 2026-12-26
+  ([results](ux/device-check.md)); its fixes need a retest there. Android and the participants
+  remain
+- [ ] **9-5** Year changes feel slightly slow on an iPhone 15 Pro Max. Measure where the time goes
+  first (the 200 ms target is known to be missed), then plan the optimization
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view

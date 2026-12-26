@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SLIDER_MIN_YEAR, SLIDER_MAX_YEAR } from "../../src/data/epochs.ts";
+import { yearToSlider } from "../../src/timeline/year.ts";
 import type { Point } from "../overlay/assemble.ts";
 
 const text = z.string().regex(/\S/);
@@ -24,6 +25,8 @@ const event = z.strictObject({
   lng: z.number().min(-180).max(180),
   place_ko: text,
   place_wikidata: z.string().regex(/^Q[1-9]\d*$/),
+  // Why the map does not show the subject yet, and the first year that does.
+  map_note: z.strictObject({ text_ko: text, year: z.int() }).optional(),
   sources: z.array(source).min(1),
 });
 export const events = z.array(event).min(1);
@@ -48,6 +51,12 @@ export function validateEvents(input: unknown, places: Record<string, Point>) {
           });
         if (seen.has(row.id)) error("id", "Duplicate id");
         seen.add(row.id);
+        // Further away than 25 years the event would close itself.
+        if (row.map_note) {
+          const wait = yearToSlider(row.map_note.year) - yearToSlider(row.year);
+          if (wait < 1 || wait > 25)
+            error("map_note", "Expected a year up to 25 years later");
+        }
         const point = places[row.place_wikidata];
         if (
           !point ||

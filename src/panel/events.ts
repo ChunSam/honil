@@ -19,6 +19,7 @@ export function setupEvents(
     onSelect: (event: HistoryEvent) => void;
     onClear: () => void;
     onShowMap: () => void;
+    onShowYear: (year: number) => void;
   },
 ) {
   const panel = document.querySelector<HTMLElement>(".events")!;
@@ -27,6 +28,9 @@ export function setupEvents(
   const title = detail.querySelector("h2")!;
   const place = detail.querySelector(".event-place")!;
   const summary = detail.querySelector(".event-summary")!;
+  const mapNote = detail.querySelector<HTMLElement>(".event-map-note")!;
+  const mapNoteText = mapNote.querySelector("p")!;
+  const mapNoteButton = mapNote.querySelector("button")!;
   const evidence = detail.querySelector(".evidence")!;
   const timeline = panel.querySelector<HTMLElement>(".event-timeline")!;
   const heading = timeline.querySelector("h3")!;
@@ -82,6 +86,13 @@ export function setupEvents(
     title.textContent = event.title_ko;
     place.textContent = event.place_ko;
     summary.textContent = event.summary_ko;
+    const note = event.map_note;
+    mapNote.hidden = !note;
+    if (note) {
+      mapNoteText.textContent = note.text_ko;
+      mapNoteButton.textContent = `${formatYear(note.year)} 지도 보기`;
+      mapNoteButton.onclick = () => actions.onShowYear(note.year);
+    }
     evidence.replaceChildren("출처", sourceList(event.sources));
   }
 

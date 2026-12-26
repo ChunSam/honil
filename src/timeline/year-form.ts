@@ -57,11 +57,25 @@ export function setupYearForm(
     return year;
   }
 
+  // The on-screen keyboard covers the bottom of the page without resizing it,
+  // so lift the form to just above whatever part is still visible.
+  const view = globalThis.visualViewport;
+  let lift = 0;
+  function clearKeyboard() {
+    if (!view || form.hidden) return;
+    const bottom = form.getBoundingClientRect().bottom + lift;
+    lift = Math.max(0, bottom + 8 - (view.offsetTop + view.height));
+    form.style.setProperty("--lift", `${lift}px`);
+  }
+  view?.addEventListener("resize", clearKeyboard);
+  view?.addEventListener("scroll", clearKeyboard);
+
   function setOpen(open: boolean) {
     setForm(open);
     if (!open) return toggle.focus();
     setKeys(false);
     fill(currentYear());
+    clearKeyboard();
     input.focus();
     input.select();
   }
