@@ -347,8 +347,8 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
 - [x] **9-3 follow-up** Add a keyboard-accessible sidebar toggle that expands the map and preserves the active tab
 - [ ] **9-4** Follow-up: the physical-device checks (iOS Safari, Android Chrome) and the
   five-participant check in docs/ux/README.md. iPhone was run once on 2026-12-26
-  ([results](ux/device-check.md)); its fixes need a retest there. Android and the participants
-  remain
+  ([results](ux/device-check.md)); its fixes need a retest there. Android ran on an
+  emulator (2026-12-27), not on a phone. The participants remain
 - [ ] **9-5** Year changes feel slightly slow on an iPhone 15 Pro Max. Measure where the time goes
   first (the 200 ms target is known to be missed), then plan the optimization
 
