@@ -3,6 +3,7 @@ import type { Position } from "geojson";
 import { createRelief, shade } from "./relief";
 import { fitsWholeCoast, isLand, shoreFit } from "./shore-fit";
 import { displayBorders } from "./border-display";
+import { storedFit } from "./stored-fit";
 import { ownerAt } from "./places";
 import { surface, capGeometry } from "./surface";
 import { setupGeography } from "./geography";
@@ -402,14 +403,18 @@ export function createGlobe(
       selection?: PolityFeature["properties"],
       peninsula: "current" | "baseline" | "preEurope500" = "current",
     ) {
+      const rounded = displayBorders(polities);
+      const stored =
+        peninsula === "current" ? storedFit(polities, rounded, year) : null;
       const features = reuse(
-        shoreFit(
-          displayBorders(polities),
-          (x, y) => isLand(land, x, y),
-          fitsWholeCoast(year) || import.meta.env.VITE_BOUNDARY_PILOT === "1",
-          peninsula,
-          year,
-        ),
+        stored?.features ??
+          shoreFit(
+            rounded,
+            (x, y) => isLand(land, x, y),
+            fitsWholeCoast(year) || import.meta.env.VITE_BOUNDARY_PILOT === "1",
+            peninsula,
+            year,
+          ),
       );
       displayed = new Map(polities.map((f, i) => [f.geometry, features[i]]));
       originals = new Map(features.map((f, i) => [f, polities[i]]));
@@ -427,7 +432,11 @@ export function createGlobe(
         caps.set(id, material);
         paint(id);
       }
-      exteriors = exteriorBorders(features);
+      exteriors = stored
+        ? new Map(
+            [...stored.exteriors].map(([i, lines]) => [features[i], lines]),
+          )
+        : exteriorBorders(features);
       globe.polygonsData(features);
       // Mesh reuse also gives unchanged overlays stable identities across epochs.
       const overlays = features.filter(

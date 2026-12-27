@@ -10,6 +10,7 @@ import {
 } from "./merge.ts";
 import { loadCoastDetours } from "./coast-detours.ts";
 import { loadIslandGroups } from "./island-groups.ts";
+import { dropFitted, loadFitted } from "./fitted-store.ts";
 import type { Names } from "./names";
 import type { Theory } from "./theories";
 import type { HistoryEvent } from "./events";
@@ -120,6 +121,12 @@ export function loadEpochs() {
   ));
 }
 
+// What the browser needs to fit outlines to the coast itself.
+export const loadCoastDetails = (period: Epoch) =>
+  Promise.all([loadIslandGroups(period), loadCoastDetours(period)]).catch(
+    (error) => console.warn("Could not load coast details", error),
+  );
+
 // Bound decoded data while preserving in-flight deduplication during rapid seeks.
 const pendingEpochs = new Map<string, Promise<PolityFeature[]>>();
 export function loadEpoch({ file, start, end }: EpochEntry) {
@@ -131,18 +138,21 @@ export function loadEpoch({ file, start, end }: EpochEntry) {
   }
   const loading = pendingEpochs.get(file);
   if (loading) return loading;
-  const groups = Promise.all([
-    loadIslandGroups({ start, end }),
-    loadCoastDetours({ start, end }),
-  ]).catch((error) => console.warn("Could not load coast details", error));
+  const details = loadFitted({ file, start, end }, fetchData).then((stored) =>
+    stored ? undefined : loadCoastDetails({ start, end }),
+  );
   const request: Promise<PolityFeature[]> = fetchData<PolityTopology>(
     `base/${file}`,
   )
     .then(toPolities)
     .then(async (rows) => {
-      await groups;
+      await details;
       cache.set(file, request);
-      if (cache.size > 12) cache.delete(cache.keys().next().value!);
+      if (cache.size > 12) {
+        const oldest = cache.keys().next().value!;
+        cache.delete(oldest);
+        dropFitted(oldest);
+      }
       return rows;
     })
     .finally(() => pendingEpochs.delete(file));

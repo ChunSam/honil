@@ -1,0 +1,92 @@
+# Year-change speed (Task 9-5)
+
+Measured 2026-12-27 at 9b1f28e on an Apple M1 Pro: headless Chrome with the Metal backend,
+430×932 at 3x, camera `37,127,1.5`, production data, unminified build. Not measured on an
+iPhone; the report that started this came from an iPhone 15 Pro Max ("slightly slow").
+
+"Busy" is the time from the key press to the end of the last task over 50 ms. Zero means that no
+task reached 50 ms. Epoch files were already loaded, so network time is not included.
+
+## Where it is slow
+
+One in five period changes, 101 in all. Each was stepped forward, back and forward again.
+
+| Years     | Changes | First visit, median / max | Stepping back, median / max | Over 200 ms on first visit |
+| --------- | ------- | ------------------------- | --------------------------- | -------------------------- |
+| BCE       | 21      | 0 / 62 ms                 | 0 / 0 ms                    | 0                          |
+| 1–999     | 32      | 70 / 100 ms               | 69 / 104 ms                 | 0                          |
+| 1000–1499 | 13      | 103 / 192 ms              | 94 / 135 ms                 | 0                          |
+| 1500–1799 | 15      | 333 / 431 ms              | 239 / 303 ms                | 15                         |
+| 1800–1913 | 10      | 377 / 462 ms              | 272 / 302 ms                | 10                         |
+| 1914–1945 | 5       | 459 / 581 ms              | 353 / 624 ms                | 5                          |
+| 1946–2024 | 5       | 404 / 493 ms              | 349 / 364 ms                | 5                          |
+
+The 200 ms goal holds before 1500 and fails everywhere after it. 1500 is where the general coast
+fit starts (`FIT_PERIODS`).
+
+## Where the time goes
+
+Medians of three profiled runs, in ms. Indented steps are part of the step above.
+
+| Step                    | 674 | 1700 | 1800 | 1914 | 1942 | 1946 |
+| ----------------------- | --- | ---- | ---- | ---- | ---- | ---- |
+| `setPolities`           | 42  | 246  | 213  | 326  | 391  | 369  |
+| – `shoreFit`            | 36  | 229  | –    | 291  | 356  | 339  |
+| – – `bank`              | –   | 71   | 85   | 108  | 122  | 124  |
+| – – `applyCoastDetours` | –   | 21   | 52   | 82   | 115  | 109  |
+| `CapMesh`               | 22  | 50   | 81   | 82   | 73   | 107  |
+| `mergeDisplayYear`      | –   | –    | –    | 30   | 52   | 41   |
+
+A dash means under 1 ms or not reported by the profiler (1800 lost the `shoreFit` name).
+
+- Fitting outlines to the coast (`shoreFit`) is most of the first task. Building the meshes
+  (`CapMesh`) is most of the second.
+- Meshes are kept for unchanged outlines, but the fit is not kept. Going back to a year just seen
+  runs all of it again.
+
+## Stored outlines (Task 9-6)
+
+From 1500 on the app loads outlines that were fitted offline, and no longer fits them itself.
+Earlier years are quick enough and keep the old path. Every theory choice ends by 734, so each
+display state after 1500 has one result.
+
+- `scripts/build-fitted.ts` (part of `build:data`, 70 s) stores all 181 display states as the
+  difference from the outlines before the fit. New shores repeat between periods, so they are kept
+  once in a shared file. `src/data/fitted.ts` describes the format.
+- `npm run build` stops when the stored outlines belong to older recipes or code.
+- While a recipe outside `data-src/overlay/` is unreviewed, nothing is stored and the browser fits
+  the outlines, because drafts must not reach production.
+- The app compares a signature of the outlines before the fit. If it differs, or a file is
+  missing, the browser fits the period as before.
+- Development always fits in the browser, so an edited recipe shows at once.
+
+Busy time on a first visit, median of three runs, same machine and method as above:
+
+| Year | Fitted in the browser | Stored |
+| ---- | --------------------- | ------ |
+| 1700 | 342 ms                | 95 ms  |
+| 1800 | 351 ms                | 136 ms |
+| 1914 | 497 ms                | 199 ms |
+| 1936 | 616 ms                | 285 ms |
+| 1942 | 572 ms                | 213 ms |
+| 1946 | 574 ms                | 233 ms |
+| 2024 | 331 ms                | 0 ms   |
+
+- **Size:** the shared shores are 966 KB compressed and a period adds 17 KB (median, 43 KB at
+  most), 3.3 MB for everything. They replace the coast detours and island groups, so a first load
+  after 1500 transferred 200–250 KB less.
+- **Same map:** the coordinates that the browser draws were compared between the old and the new
+  build in all 181 states: 21,725 outlines and the shared border lines match within 5e-7 degrees
+  (6 cm). A comparison of 46 pictures had first shown that 1816–1819 lost some Dalmatian islands,
+  because a change within a period was missed. `tests/fitted-years.test.ts` now covers that.
+- **Memory:** 120–126 MB over 240 year changes, without growth.
+- **Still over 200 ms:** 1936, 1942 and 1946. What is left there is the mesh work (`CapMesh`, up to
+  129 ms) and `mergeDisplayYear` (up to 55 ms). Not measured on an iPhone.
+
+## Repeat
+
+```sh
+npx vite build --minify false --outDir /tmp/honil-speed
+npx vite preview --outDir /tmp/honil-speed --port 4199
+node scripts/measure-years.ts http://localhost:4199/ 674 1700 1942
+```

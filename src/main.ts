@@ -30,6 +30,7 @@ import { setupPicker } from "./panel/picker";
 import { setupHelp } from "./panel/help";
 import { setupTip } from "./panel/tip";
 import {
+  loadCoastDetails,
   loadExtras,
   loadHistories,
   loadGeography,
@@ -43,6 +44,7 @@ import {
   mergeDisplayYear,
   type OverlayFeature,
 } from "./data/merge";
+import { watchFitted } from "./data/fitted-store";
 import { findEpoch } from "./data/epochs";
 import { setupSlider } from "./timeline/slider";
 import { setupYearForm } from "./timeline/year-form";
@@ -329,6 +331,13 @@ async function start() {
       scheduleSave();
     }
     overlays = extra.overlays;
+    const missed = watchFitted((year) => {
+      void loadCoastDetails({ start: year, end: year }).then(() =>
+        render(currentYear),
+      );
+    });
+    // Compare the first map with its stored outlines again.
+    if (missed) select.reset();
     function applyLayers(peer: typeof globe) {
       peer.setSeas(
         layers.seas === "on" ? extra.seas.map((s) => ({ ...s })) : [],

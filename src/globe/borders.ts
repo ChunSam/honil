@@ -1,13 +1,23 @@
-import { easternNotes } from "../data/roman-islands";
-import { beforeDetours } from "../data/coast-detours";
-import { covers, fittedBaseSegments, splitEdges } from "../data/merge";
+import { easternNotes } from "../data/roman-islands.ts";
+import { beforeDetours } from "../data/coast-detours.ts";
+import { covers, fittedBaseSegments, splitEdges } from "../data/merge.ts";
 import { geoLength } from "d3-geo";
 import type { PolityFeature } from "../data/loader";
 import type { Position } from "geojson";
 
 export type BorderPath = { points: Position[]; dashed: boolean };
 
+// Outlines that were fitted offline bring their lines along. The searches
+// below compare exact points, which stored outlines do not keep.
+const fitted = new WeakMap<PolityFeature["geometry"], BorderPath[]>();
+export const setFittedLines = (
+  g: PolityFeature["geometry"],
+  lines: BorderPath[],
+) => fitted.set(g, lines);
+
 export function borderPaths(f: PolityFeature): BorderPath[] {
+  const known = fitted.get(f.geometry);
+  if (known) return known.map((path) => ({ ...path }));
   const paths = evidencePaths(f);
   const before = beforeDetours(f.geometry);
   if (!paths.length || !before) return paths;

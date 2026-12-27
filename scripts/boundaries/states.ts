@@ -64,17 +64,22 @@ export function useStep(step: Step) {
     step === "detours" ? (detours as unknown as CoastDetours) : undefined,
   );
 }
-export function draw(state: State, step: Step, held = true) {
+export const merged = (state: State) =>
+  mergeDisplayYear(
+    toPolities(read("base/" + state.file)),
+    overlays,
+    state.start,
+    new Set(),
+  );
+export function draw(
+  state: State,
+  step: Step,
+  held = true,
+  rows = displayBorders((useStep(step), merged(state))),
+) {
   useStep(step);
   return shoreFit(
-    displayBorders(
-      mergeDisplayYear(
-        toPolities(read("base/" + state.file)),
-        overlays,
-        state.start,
-        new Set(),
-      ),
-    ),
+    rows,
     coast,
     step !== "before" && fitsWholeCoast(state.start),
     "current",
