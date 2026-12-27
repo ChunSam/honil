@@ -97,6 +97,7 @@ Cliopatria fields: `Name`, `geometry` (EPSG:4326 polygons), `Area`, `Type` (POLI
 public/data/
   base/epochs.json            # years where any border changes (slider snapping)
   base/{epochStart}.topojson  # simplified world polygons per epoch
+  fitted/{epochStart}.json    # outlines fitted to the coast, from 1500 (year-change-speed.md)
   overlay/east-asia.geojson   # Korean-scholarship East Asia layer
   names/ko.json               # Wikidata ID → Korean name
   events/events.json          # East/West events
@@ -349,8 +350,12 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   five-participant check in docs/ux/README.md. iPhone was run once on 2026-12-26
   ([results](ux/device-check.md)); its fixes need a retest there. Android ran on an
   emulator (2026-12-27), not on a phone. The participants remain
-- [ ] **9-5** Year changes feel slightly slow on an iPhone 15 Pro Max. Measure where the time goes
-  first (the 200 ms target is known to be missed), then plan the optimization
+- [x] **9-5** Measure why year changes feel slightly slow on an iPhone 15 Pro Max and plan the fix.
+  The 200 ms target holds before 1500 and is missed after it, because the coast fit runs again on
+  every change ([measurements and plan](year-change-speed.md))
+- [x] **9-6** Store the fitted outlines from 1500 on and load them instead of fitting in the
+  browser. Year changes there are two to four times as quick with the same map. 1936, 1942 and
+  1946 still take 210–290 ms on the test machine; check on an iPhone whether that matters
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view

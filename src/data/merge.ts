@@ -13,6 +13,7 @@ import {
 import { contactVersions, markDisplayCuts } from "./display-cuts.ts";
 import { heldVersions } from "./held-islands.ts";
 import { islandGroupVersions, markIslandGroups } from "./island-groups.ts";
+import { fittedVersions } from "./fitted-store.ts";
 import { coastDetourVersions, markCoastDetours } from "./coast-detours.ts";
 import slivers from "./slivers.json" with { type: "json" };
 import { visibleGroups } from "./groups.ts";
@@ -633,6 +634,7 @@ export function displayVersions(
     ...islandGroupVersions(year),
     ...heldVersions(year),
     ...coastDetourVersions(year),
+    ...fittedVersions(year),
     ...islandVersions(
       year,
       query?.has("romanPreview") || query?.has("easternPreview"),
