@@ -1,5 +1,5 @@
 import { ringBox } from "./ring-box.ts";
-import { applyFragments } from "./source-fragments.ts";
+import { applyFragments, fragmentVersions } from "./source-fragments.ts";
 import { divideRyukyu, ryukyuRule } from "./ryukyu.ts";
 import { markPockets, pocketVersions } from "./coastal-pockets.ts";
 import { peninsulaVersions } from "./peninsula.ts";
@@ -635,6 +635,7 @@ export function displayVersions(
     ...heldVersions(year),
     ...coastDetourVersions(year),
     ...fittedVersions(year),
+    ...fragmentVersions(year),
     ...islandVersions(
       year,
       query?.has("romanPreview") || query?.has("easternPreview"),
@@ -669,7 +670,7 @@ export function mergeYear(
     ? R
     : never
 ) {
-  return mergeWithPockets(undefined, applyFragments(base), ...rest);
+  return mergeWithPockets(undefined, applyFragments(base, rest[1]), ...rest);
 }
 export function mergeWithPockets(
   draft: boolean | undefined,

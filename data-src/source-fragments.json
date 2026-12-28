@@ -1,14 +1,17 @@
 [
   {
     "id": "nazi-germany-raster-1936",
-    "owner": "Q7318",
+    "owners": ["Q7318"],
     "before": "Q41304",
     "start": 1936,
     "end": 1944,
     "prewar_end": 1939,
     "max_km2": 400,
     "keep": [
-      { "name_ko": "쥘트섬", "box": [8.18, 54.81, 8.45, 55.03] },
+      {
+        "name_ko": "쥘트섬",
+        "box": [8.18, 54.81, 8.45, 55.03]
+      },
       {
         "name_ko": "낙소스섬",
         "box": [25.32, 36.99, 25.58, 37.2],
@@ -19,9 +22,271 @@
     "confidence": 1,
     "reviewed": true,
     "sources": [
-      "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion",
-      "https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939"
+      {
+        "title": "홀로코스트 백과사전",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion"
+      },
+      {
+        "title": "독일사 문서 자료",
+        "url": "https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939"
+      }
     ],
     "note_ko": "원자료에는 독일 땅이 아니었던 호숫가와 해안에 독일로 표시된 작은 조각이 있습니다. 한 나라에만 닿은 조각은 그 나라 땅으로 표시하고, 나머지는 비워 두었습니다."
+  },
+  {
+    "id": "lindau-1956",
+    "owners": ["Q69829", "Q200686"],
+    "start": 1956,
+    "end": 2024,
+    "at": [[9.7, 47.66]],
+    "to": ["Q713750", "Q183"],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "바이에른주 법령집 1955년 11호",
+        "url": "https://www.verkuendung-bayern.de/files/gvbl/1955/11/gvbl-1955-11.pdf"
+      },
+      {
+        "title": "위키백과 · 린다우군",
+        "url": "https://en.wikipedia.org/wiki/Lindau_(district)"
+      }
+    ],
+    "note_ko": "린다우는 제2차 세계 대전 뒤 프랑스가 점령했다가 1955년 9월 독일 바이에른주로 돌아갔습니다. 원자료에는 그 뒤에도 프랑스 땅으로 남아 있어 1956년부터 독일 땅으로 고쳤습니다."
+  },
+  {
+    "id": "qingdao-1923",
+    "owners": ["Q188712"],
+    "start": 1923,
+    "end": 1937,
+    "at": [[120.48, 36.19]],
+    "to": "around",
+    "or_blank": true,
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "미국 국무부 · 산둥 문제 조약(1922)",
+        "url": "https://history.state.gov/historicaldocuments/frus1922v01/d792"
+      },
+      {
+        "title": "위키백과 · 칭다오",
+        "url": "https://en.wikipedia.org/wiki/Qingdao"
+      }
+    ],
+    "note_ko": "일본은 1922년에 맺은 조약에 따라 그해 12월 칭다오를 중국에 돌려주었습니다. 원자료에는 1937년까지 일본 땅으로 남아 있어 1923년부터 둘레와 같게 고쳤습니다. 1924~1927년은 원자료가 중국 북부를 비워 두어 이곳도 비어 있습니다."
+  },
+  {
+    "id": "hongkong-1842",
+    "owners": ["Q8680"],
+    "start": 1842,
+    "end": 1897,
+    "at": [[114.27, 22.36]],
+    "to": ["Q8733"],
+    "island": [114.2, 22.25],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "홍콩 연감 2006 · 역사",
+        "url": "https://www.yearbook.gov.hk/2006/en/21_04.htm"
+      }
+    ],
+    "note_ko": "영국은 1842년에 홍콩섬을, 1860년에 주룽반도 끝을 얻었고, 신계는 1898년에야 빌렸습니다. 원자료에는 처음부터 신계까지 영국 땅이라 1897년까지는 홍콩섬만 남겼습니다. 주룽반도 끝은 너무 작아 표시하지 않았습니다."
+  },
+  {
+    "id": "hongkong-1998",
+    "owners": ["Q8680"],
+    "start": 1998,
+    "end": 1999,
+    "at": [[114.27, 22.36]],
+    "to": ["Q148"],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "홍콩 연감 2006 · 역사",
+        "url": "https://www.yearbook.gov.hk/2006/en/21_04.htm"
+      }
+    ],
+    "note_ko": "홍콩은 1997년 7월 1일 중국에 반환되었습니다. 원자료에는 1999년까지 영국 땅으로 남아 있어 1998년부터 중국 땅으로 고쳤습니다."
+  },
+  {
+    "id": "panama-canal-1980",
+    "owners": ["Q30"],
+    "start": 1980,
+    "end": 1999,
+    "at": [[-79.87, 9.06]],
+    "to": ["Q804"],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "미국 국무부 · 파나마 운하 조약",
+        "url": "https://history.state.gov/milestones/1977-1980/panama-canal"
+      }
+    ],
+    "note_ko": "파나마 운하 지대는 1979년 10월 1일에 없어졌습니다. 운하 운영은 1999년 말까지 넘겨받는 기간이 이어졌습니다. 원자료에는 1999년까지 미국 땅이라 1980년부터 파나마 땅으로 고쳤습니다."
+  },
+  {
+    "id": "india-durand-1947",
+    "owners": ["Q668", "Q129286", "Q8680"],
+    "start": 1947,
+    "end": 2024,
+    "at": [
+      [63.795, 29.505],
+      [66.295, 29.955]
+    ],
+    "to": ["Q843"],
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "내셔널 지오그래픽 · 듀랜드 라인",
+        "url": "https://education.nationalgeographic.org/resource/durand-line/"
+      }
+    ],
+    "note_ko": "파키스탄과 아프가니스탄 국경에 인도로 표시된 작은 네모 두 개는 영국령 인도 시기의 칸이 남은 것으로 보입니다. 이 국경은 1947년에 파키스탄이 이어받았으므로 파키스탄 땅으로 고쳤습니다. 네모 모양은 실제 국경과 다를 수 있습니다."
+  },
+  {
+    "id": "pakistan-bangladesh-1973",
+    "owners": ["Q843"],
+    "start": 1973,
+    "end": 2024,
+    "at": [[90.04, 21.98]],
+    "to": ["Q902"],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "방글라피디아 · 독립 전쟁",
+        "url": "https://en.banglapedia.org/index.php/War_of_Liberation,_The"
+      }
+    ],
+    "note_ko": "방글라데시는 1971년 12월 파키스탄에서 독립했습니다. 원자료에는 남쪽 해안 한 조각이 파키스탄 땅으로 남아 있어 방글라데시 땅으로 고쳤습니다."
+  },
+  {
+    "id": "menton-1848",
+    "owners": ["Q12560"],
+    "start": 1848,
+    "end": 1852,
+    "at": [
+      [7.43, 43.865],
+      [7.27, 43.765]
+    ],
+    "to": ["Q2577303"],
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "모나코 정부 · 망통과 로크브륀의 분리",
+        "url": "https://www.gouv.mc/en/government-institutions/history-and-heritage/periods/times-of-trouble-1793-1861/secession-of-menton-and-roquebrune"
+      },
+      {
+        "title": "위키백과 · 망통과 로크브륀 자유시",
+        "url": "https://en.wikipedia.org/wiki/Free_Cities_of_Menton_and_Roquebrune"
+      }
+    ],
+    "note_ko": "망통과 로크브륀은 1848년 모나코에서 떨어져 나와 자유시를 선언했고, 이듬해 사르데냐의 보호를 받았습니다. 원자료에는 오스만 제국 땅이라 사르데냐 쪽으로 고쳤습니다. 땅이 작아 자유시는 따로 표시하지 않았습니다."
+  },
+  {
+    "id": "shamailiyah-1820",
+    "owners": ["Q846"],
+    "start": 1820,
+    "end": 1849,
+    "at": [[56.15, 25.4]],
+    "to": ["Q842"],
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "위키백과 · 푸자이라 토후국",
+        "url": "https://en.wikipedia.org/wiki/Emirate_of_Fujairah"
+      }
+    ],
+    "note_ko": "아라비아반도 동쪽 끝의 샤마일리야 해안은 1850년까지 무스카트(오만)에 속했습니다. 원자료에는 카타르 땅이라 오만 땅으로 고쳤습니다. 내륙 쪽 범위는 불확실합니다."
+  },
+  {
+    "id": "shamailiyah-1850",
+    "owners": ["Q846"],
+    "start": 1850,
+    "end": 1904,
+    "at": [[56.15, 25.4]],
+    "to": ["Q1852345"],
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "위키백과 · 푸자이라 토후국",
+        "url": "https://en.wikipedia.org/wiki/Emirate_of_Fujairah"
+      }
+    ],
+    "note_ko": "아라비아반도 동쪽 끝의 샤마일리야 해안은 1850년에 샤르자의 카시미 가문에 넘어갔습니다. 원자료에는 카타르 땅이라 샤르자가 속한 휴전 오만(지금의 아랍 에미리트)으로 고쳤습니다."
+  },
+  {
+    "id": "french-india-1856",
+    "owners": ["Q33788", "Q185682", "Q71092", "Q70802", "Q69829"],
+    "start": 1856,
+    "end": 1955,
+    "at": [
+      [79.8, 11.0],
+      [75.6, 11.5],
+      [79.8, 11.9],
+      [82.3, 16.8],
+      [88.4, 22.7]
+    ],
+    "to": ["Q646374"],
+    "polity": {
+      "id": "Q646374",
+      "year": 1846
+    },
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "페르피냥 대학교 · 프랑스령 인도 이양 협정",
+        "url": "https://mjp.univ-perp.fr/france/reft1954inde.htm"
+      }
+    ],
+    "note_ko": "퐁디셰리, 카리칼, 마에, 야나옹, 찬다나가르는 프랑스령 인도였습니다. 원자료에는 누벨칼레도니나 프랑스령 인도차이나로 묶여 있어 이름을 바로잡았습니다. 땅은 실제보다 크게 그려져 있습니다."
+  },
+  {
+    "id": "western-jin-313",
+    "owners": ["Q7352"],
+    "start": 313,
+    "end": 391,
+    "at": [[126.97, 38.77]],
+    "to": "around",
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 대방군",
+        "url": "https://encykorea.aks.ac.kr/Contents/Item/E0014398"
+      }
+    ],
+    "note_ko": "낙랑군과 대방군은 313년 무렵 고구려에 밀려 한반도에서 사라졌습니다. 원자료에는 그 뒤에도 서진 땅이 한 칸 남아 있어 가장 길게 맞닿은 나라의 땅으로 고쳤습니다."
+  },
+  {
+    "id": "liechtenstein-1815",
+    "owners": [],
+    "start": 1815,
+    "end": 2024,
+    "at": [],
+    "to": null,
+    "polity": {
+      "id": "Q347",
+      "year": 1814
+    },
+    "land": true,
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "리히텐슈타인 대사관 · 역사",
+        "url": "https://www.liechtensteinusa.org/history"
+      }
+    ],
+    "note_ko": "리히텐슈타인은 1806년에 주권을 얻어 지금까지 이어지는 나라입니다. 원자료에는 1814년까지만 있어 같은 땅을 2024년까지 이어서 표시했습니다."
   }
 ]

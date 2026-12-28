@@ -1,10 +1,13 @@
 import { afterEach, expect, it } from "vitest";
+import type { Ring } from "polygon-clipping";
 import type { PolityFeature } from "../src/data/loader";
 import recipes from "../data-src/source-fragments.json";
 import built from "../src/data/source-fragments.json";
 import {
   applyFragments,
   fragmentKey,
+  fragmentNotes,
+  fragmentVersions,
   setFragments,
   type FragmentRule,
 } from "../src/data/source-fragments";
@@ -28,7 +31,7 @@ const base = () => [
 ];
 const rule = (reviewed: boolean): FragmentRule => ({
   id: "test",
-  owner: "A",
+  owners: ["A"],
   reviewed,
   rows: {
     1: [
@@ -42,7 +45,7 @@ afterEach(() => setFragments());
 it("joins a fragment to its neighbour and drops one without", () => {
   setFragments([rule(true)]);
   const rows = base();
-  const [a, b] = applyFragments(rows);
+  const [a, b] = applyFragments(rows, 1);
   expect(a.geometry.coordinates).toEqual([box(0, 0, 9, 9)]);
   // One joined outline, so no border is drawn along the old seam.
   expect(b.geometry.type).toBe("Polygon");
@@ -59,9 +62,9 @@ it("joins a fragment to its neighbour and drops one without", () => {
 it("hides drafts unless they are previewed", () => {
   setFragments([rule(false)]);
   const rows = base();
-  expect(applyFragments(rows)).toBe(rows);
+  expect(applyFragments(rows, 1)).toBe(rows);
   setFragments([rule(false)], true);
-  expect(applyFragments(rows)[0].geometry.coordinates).toHaveLength(1);
+  expect(applyFragments(rows, 1)[0].geometry.coordinates).toHaveLength(1);
 });
 
 it("leaves a row alone when a piece is not the pinned one", () => {
@@ -69,11 +72,11 @@ it("leaves a row alone when a piece is not the pinned one", () => {
   r.rows[1][0][1] = "1,2,3,4";
   setFragments([r]);
   const rows = base();
-  expect(applyFragments(rows)).toBe(rows);
+  expect(applyFragments(rows, 1)).toBe(rows);
 });
 
 it("keeps Sylt with Germany", () => {
-  const [w, s, e, n] = recipes[0].keep[0].box;
+  const [w, s, e, n] = recipes[0].keep![0].box;
   for (const list of Object.values(built[0].rows))
     for (const [, key] of list as unknown as [number, string][]) {
       const [a, b, c, d] = key.split(",").map((v) => Number(v) / 1e3);
@@ -82,7 +85,7 @@ it("keeps Sylt with Germany", () => {
 });
 
 it("keeps Naxos German in 1944 only", () => {
-  const { box: b, start, end } = recipes[0].keep[1];
+  const { box: b, start, end } = recipes[0].keep![1];
   expect([start, end]).toEqual([1944, 1944]);
   const hits = Object.values(built[0].rows).map(
     (list) =>
@@ -101,8 +104,102 @@ it("gives every recipe sources, a note and capped confidence", () => {
     recipes.map((r) => [r.id, r.reviewed]),
   );
   for (const r of recipes) {
-    expect(r.sources.every((s) => s.startsWith("https://"))).toBe(true);
+    expect(r.sources.length).toBeGreaterThan(0);
+    for (const s of r.sources) {
+      expect(s.url).toMatch(/^https:/);
+      expect(s.title).toBeTruthy();
+    }
     expect(r.note_ko).toBeTruthy();
     if (!r.reviewed) expect(r.confidence).toBeLessThanOrEqual(2);
   }
+});
+
+it("moves a piece only in the years given, and splits the display there", () => {
+  const r = rule(true);
+  r.rows = { 1: [[1, fragmentKey(box(21, 0, 22, 1)), "B", 5, 8]] };
+  setFragments([r]);
+  const rows = base();
+  const size = (year: number) =>
+    applyFragments(rows, year)[0].geometry.coordinates.length;
+  expect([4, 5, 8, 9].map(size)).toEqual([3, 2, 2, 3]);
+  const [a, b, c, d] = [4, 5, 8, 9].map((y) => fragmentVersions(y).join());
+  expect(a).not.toBe(b);
+  expect(b).toBe(c);
+  expect(c).not.toBe(d);
+  const notes = (year: number) =>
+    applyFragments(rows, year).map((f) => fragmentNotes(f.properties).length);
+  expect(notes(4)).toEqual([0, 0]);
+  expect(notes(5)).toEqual([1, 1]);
+});
+
+it("applies several rules to one row", () => {
+  const one = rule(true),
+    two = rule(true);
+  one.rows = { 1: [[1, fragmentKey(box(21, 0, 22, 1)), "B"]] };
+  two.id = "other";
+  two.rows = { 1: [[2, fragmentKey(box(30, 0, 31, 1)), null]] };
+  setFragments([one, two]);
+  expect(applyFragments(base(), 1)[0].geometry.coordinates).toHaveLength(1);
+});
+
+it("hands pieces to a country that the source leaves out, from both outlines", () => {
+  const polity = { ...row("C", 7, []).properties, polityFrom: 0, polityTo: 9 };
+  const r = rule(true);
+  const piece = [1, fragmentKey(box(21, 0, 22, 1)), "C"] as [
+    number,
+    string,
+    string,
+  ];
+  r.rows = { 1: [piece], 3: [piece] };
+  r.polity = polity;
+  setFragments([r]);
+  // Row 3 stands for the group that holds the same land once more.
+  const rows = [
+    ...base(),
+    { ...row("A", 3, []), geometry: base()[0].geometry },
+  ];
+  const out = applyFragments(rows, 1);
+  const added = out.filter((f) => f.properties.id === "C");
+  expect(added).toHaveLength(1);
+  expect(added[0].geometry.coordinates.flat(9)).toHaveLength(10);
+  expect(out[0].geometry.coordinates).toHaveLength(2);
+  expect(out[2].geometry.coordinates).toHaveLength(2);
+  expect(fragmentNotes(added[0].properties)).toHaveLength(1);
+});
+
+it("continues a country in the years the source leaves blank", () => {
+  const r = rule(true);
+  r.rows = {};
+  r.polity = { ...row("C", 7, []).properties, polityFrom: 0, polityTo: 9 };
+  r.land = { start: 3, end: 9, geometry: [[box(40, 0, 41, 1) as Ring]] };
+  setFragments([r]);
+  const rows = [...base(), row("D", 4, [[box(41, 0, 45, 5)]])];
+  // Nothing is added to a partial map without the neighbours.
+  expect(applyFragments(base(), 3)).toHaveLength(2);
+  expect(applyFragments(rows, 2)).toHaveLength(3);
+  expect(applyFragments(rows, 3).at(-1)!.properties.id).toBe("C");
+  // An earlier outline of the same country shows its whole span.
+  const own = applyFragments([row("C", 5, [[box(40, 0, 41, 1)]])], 2);
+  expect(own[0].properties.polityTo).toBe(9);
+});
+
+it("keeps an island with the owner of the piece around it", () => {
+  const r = rule(true);
+  r.rows = { 1: [[1, fragmentKey(box(21, 0, 22, 1)), "B"]] };
+  r.island = box(21.4, 0.4, 21.6, 0.6) as Ring;
+  setFragments([r]);
+  const [a, b] = applyFragments(base(), 1);
+  expect(a.geometry.coordinates).toHaveLength(3);
+  expect(a.geometry.coordinates).toContainEqual([r.island]);
+  const [polygon] = [b.geometry.coordinates] as number[][][][];
+  expect(polygon).toHaveLength(2);
+});
+
+it("leaves out a country drawn only in the wrong place", () => {
+  const r = rule(true);
+  r.owners = ["B"];
+  r.rows = { 2: [[0, fragmentKey(box(20, 0, 21, 5)), "A"]] };
+  setFragments([r]);
+  const out = applyFragments(base(), 1);
+  expect(out.map((f) => f.properties.id)).toEqual(["A"]);
 });

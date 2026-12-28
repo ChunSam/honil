@@ -56,6 +56,8 @@ type Polity = Partial<
   islandSupplement?: boolean;
   landContour?: boolean;
   coastParents?: Position[][];
+  // Rules of source-fragments.ts that changed this outline.
+  fragments?: string[];
   originalName?: string;
 };
 export type PolityTopology = Topology<{ polities: GeometryCollection<Polity> }>;
