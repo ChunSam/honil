@@ -100,5 +100,5 @@ it.each([1595, 1599, 1636, 1639])("restores Joseon in %i", (year) => {
   }
   // In 1636 river crossings also split base edges, exposing only their
   // exterior portions. Count the remaining edges, including the coasts.
-  expect(seen.size).toBe(early ? 93 : 409);
+  expect(seen.size).toBe(early ? 93 : 407);
 });

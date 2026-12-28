@@ -22,6 +22,15 @@ export type FragmentRule = {
   // A country of the same source that has no row in these years.
   polity?: PolityFeature["properties"];
   land?: { start: number; end: number; geometry: MultiPolygon };
+  // Cells that the source leaves blank between its countries.
+  fills?: {
+    to: string;
+    start: number;
+    end: number;
+    ring: Ring;
+    // Land that need not touch its owner, such as a separate coast.
+    apart?: true;
+  }[];
   // Stays with the owner when the piece around it moves.
   island?: Ring;
 };
@@ -46,10 +55,11 @@ const inYears = (
 // Names each span of years between two changes of these rules.
 export function fragmentVersions(year: number) {
   const cuts = new Set<number>();
-  for (const { rows, land } of shown()) {
+  for (const { rows, land, fills = [] } of shown()) {
     const spans = [
       ...Object.values(rows).flatMap((l) => l.map(([, , , a, b]) => [a, b])),
       land ? [land.start, land.end] : [],
+      ...fills.map((f) => [f.start, f.end]),
     ];
     for (const [a, b] of spans) {
       if (a != null) cuts.add(a);
@@ -98,6 +108,22 @@ const noted = (f: PolityFeature, { id }: FragmentRule): PolityFeature => ({
 const unwind = (list: MultiPolygon) =>
   // The library winds the other way round from the source.
   list.map((p) => p.map((r) => r.slice().reverse()));
+
+// Later island rules find a piece by its position in the outline, so a grown
+// piece takes the place of the first piece it holds. New land goes last.
+function inPlace(all: MultiPolygon, near: MultiPolygon, grown: MultiPolygon) {
+  const at = new Map<MultiPolygon[number], MultiPolygon>();
+  const extra: MultiPolygon = [];
+  for (const g of grown) {
+    const old = near.find((p) => clip.intersection(p, g).length);
+    if (old) at.set(old, [...(at.get(old) ?? []), g]);
+    else extra.push(g);
+  }
+  return [
+    ...all.flatMap((p) => (near.includes(p) ? (at.get(p) ?? []) : [p])),
+    ...extra,
+  ];
+}
 
 // Run on source rows, before borders are rounded or shores are fitted.
 export function applyFragments(rows: PolityFeature[], year: number) {
@@ -152,6 +178,26 @@ export function applyFragments(rows: PolityFeature[], year: number) {
         ...joined,
       ]);
     }
+    const blank = new Map<string, NonNullable<FragmentRule["fills"]>>();
+    for (const cell of rule.fills ?? [])
+      if (inYears(cell.start, cell.end, year))
+        blank.set(cell.to, [...(blank.get(cell.to) ?? []), cell]);
+    for (const [to, cells] of blank)
+      for (const [k, f] of result.entries()) {
+        if (f.properties.id !== to || f.properties.source !== "cliopatria")
+          continue;
+        const all = parts(f);
+        const mine = cells.filter(
+          (c) => c.apart || all.some((p) => borders(p, c.ring)),
+        );
+        if (!mine.length) continue;
+        const near = all.filter((p) => mine.some((c) => borders(p, c.ring)));
+        const added = mine.map((c) => [c.ring]);
+        edit()[k] = withParts(
+          noted(result[k], rule),
+          inPlace(all, near, unwind(clip.union(near, added))),
+        );
+      }
     const { polity, land } = rule;
     if (polity) {
       // A partial map without its neighbours does not cover that place.
@@ -203,6 +249,33 @@ const continued = (
     },
     list,
   );
+
+// The cell was cut from the source, so an owner beside it holds two corners.
+export function borders(poly: MultiPolygon[number], cell: Ring) {
+  if (!meets(poly[0], cell)) return false;
+  let held = 0;
+  for (const [x, y] of cell.slice(1))
+    if (
+      poly.some((ring) =>
+        ring.some((q, i) => {
+          if (!i) return false;
+          const [a, b] = ring[i - 1],
+            [c, d] = q;
+          if (
+            x < Math.min(a, c) - 1e-9 ||
+            x > Math.max(a, c) + 1e-9 ||
+            y < Math.min(b, d) - 1e-9 ||
+            y > Math.max(b, d) + 1e-9
+          )
+            return false;
+          const cross = (c - a) * (y - b) - (d - b) * (x - a);
+          return Math.abs(cross) <= 1e-9 * Math.hypot(c - a, d - b);
+        }),
+      )
+    )
+      held++;
+  return held > 1;
+}
 
 function meets(a: number[][], b: number[][]) {
   const box = (r: number[][]) => {

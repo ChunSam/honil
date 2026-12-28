@@ -1,7 +1,7 @@
 {
   "records": "afff1da61b21360d7fe89f28db0718900a50e6e214dfae474eed906024e6ccb7",
-  "components": "41ad158c8f49b53b0f638eaba0e095d2301a14a07ff03e498bdfdb207a1a3611",
-  "size": 5373,
+  "components": "fb07a8021d3a6b2c418546274277f27ec8d86747404764887e2529d6a2713c4c",
+  "size": 5372,
   "physical": 353,
   "status": { "empty": 35632, "partial": 1231, "full-unverified": 555 },
   "touched": [
@@ -10,7 +10,7 @@
     884, 5783, 5785, 3912, 907, 5865, 3870, 2916, 527, 1313, 1315, 2599, 3548,
     3987, 3992, 4883
   ],
-  "pairs": 7281,
+  "pairs": 7277,
   "conflicts": [],
   "transfers": [],
   "switches": [84, 85],
