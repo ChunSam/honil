@@ -203,3 +203,77 @@ it("leaves out a country drawn only in the wrong place", () => {
   const out = applyFragments(base(), 1);
   expect(out.map((f) => f.properties.id)).toEqual(["A"]);
 });
+
+it("fills a blank cell for a neighbour, in the years given only", () => {
+  const r = rule(true);
+  r.rows = {};
+  r.fills = [{ to: "B", start: 3, end: 5, ring: box(21, 0, 22, 5) as Ring }];
+  setFragments([r]);
+  const rows = base();
+  const width = (year: number) => {
+    const b = applyFragments(rows, year)[1];
+    return Math.max(...(b.geometry.coordinates.flat(3) as number[]));
+  };
+  expect([2, 3, 5, 6].map(width)).toEqual([21, 22, 22, 21]);
+  // One outline without a seam, and the panel can name the rule.
+  const [, b] = applyFragments(rows, 3);
+  expect(b.geometry.type).toBe("Polygon");
+  expect(fragmentNotes(b.properties)).toHaveLength(1);
+  expect(fragmentVersions(2)).not.toEqual(fragmentVersions(3));
+});
+
+it("adds no cell when its new owner is not drawn beside it", () => {
+  const r = rule(true);
+  r.rows = {};
+  r.fills = [
+    { to: "B", start: 3, end: 5, ring: box(60, 1, 61, 2) as Ring },
+    { to: "Z", start: 3, end: 5, ring: box(21, 0, 22, 5) as Ring },
+  ];
+  setFragments([r]);
+  const rows = base();
+  expect(applyFragments(rows, 3)).toEqual(rows);
+});
+
+it("adds land set apart from its owner only when the rule says so", () => {
+  const r = rule(true);
+  r.rows = {};
+  r.fills = [
+    {
+      to: "B",
+      start: 3,
+      end: 5,
+      ring: box(60, 1, 61, 2) as Ring,
+      apart: true,
+    },
+  ];
+  setFragments([r]);
+  expect(applyFragments(base(), 3)[1].geometry.coordinates).toHaveLength(2);
+});
+
+// The island rules find their piece by its place in the source outline.
+it("keeps the order of the pieces when it fills a cell beside one", () => {
+  const r = rule(true);
+  r.rows = {};
+  r.fills = [{ to: "B", start: 3, end: 5, ring: box(21, 0, 22, 5) as Ring }];
+  setFragments([r]);
+  const rows = base();
+  const [, b] = rows;
+  const first = (
+    b.geometry.type === "Polygon"
+      ? b.geometry.coordinates
+      : b.geometry.coordinates[0]
+  ) as Ring[];
+  const far = [
+    [box(40, 0, 41, 1) as Ring],
+    [box(50, 0, 51, 1) as Ring],
+  ] as Ring[][];
+  rows[1] = {
+    ...b,
+    geometry: { type: "MultiPolygon", coordinates: [far[0], first, far[1]] },
+  };
+  const out = applyFragments(rows, 3)[1].geometry.coordinates as Ring[][];
+  expect(out).toHaveLength(3);
+  expect(out[0]).toEqual(far[0]);
+  expect(Math.max(...out[1][0].map(([x]) => x))).toBe(22);
+  expect(out[2]).toEqual(far[1]);
+});

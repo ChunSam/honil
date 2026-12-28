@@ -1,6 +1,7 @@
 import { easternNotes } from "../data/roman-islands.ts";
 import { beforeDetours } from "../data/coast-detours.ts";
 import { covers, fittedBaseSegments, splitEdges } from "../data/merge.ts";
+import { ringBox } from "../data/ring-box.ts";
 import { geoLength } from "d3-geo";
 import type { PolityFeature } from "../data/loader";
 import type { Position } from "geojson";
@@ -163,8 +164,59 @@ export function exteriorBorders(features: PolityFeature[]) {
       }
       result.set(group[index], visible);
     });
+    // Two fitted copies of a cut can differ slightly. A line with the same
+    // country on both sides is no border.
+    if (cuts.length)
+      for (const f of group) result.set(f, outside(result.get(f) ?? [], group));
   }
   return result;
+}
+
+function outside(paths: BorderPath[], group: PolityFeature[]) {
+  const polygons = group
+    .flatMap(({ geometry: g }) =>
+      g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+    )
+    .map((rings) => ({ rings, box: ringBox(rings[0]) }));
+  const within = (x: number, y: number) =>
+    polygons.some(
+      ({ rings, box: [w, s, e, n] }) =>
+        x > w &&
+        x < e &&
+        y > s &&
+        y < n &&
+        // Holes count as crossings too.
+        rings.reduce((odd, r) => odd !== crossed(r, x, y), false),
+    );
+  return paths.flatMap(({ points, dashed }) => {
+    const found: BorderPath[] = [];
+    let run: Position[] | undefined;
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = points[i - 1],
+        [c, d] = points[i];
+      const length = Math.hypot(c - a, d - b) || 1,
+        dx = ((d - b) / length) * 2e-3,
+        dy = ((a - c) / length) * 2e-3,
+        x = (a + c) / 2,
+        y = (b + d) / 2;
+      if (within(x + dx, y + dy) && within(x - dx, y - dy)) {
+        run = undefined;
+        continue;
+      }
+      if (!run) found.push({ points: (run = [points[i - 1]]), dashed });
+      run.push(points[i]);
+    }
+    return found;
+  });
+}
+function crossed(ring: Position[], x: number, y: number) {
+  let odd = false;
+  for (let i = 1; i < ring.length; i++) {
+    const [a, b] = ring[i - 1],
+      [c, d] = ring[i];
+    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) odd = !odd;
+  }
+  return odd;
 }
 
 export function contextPaths(parents: PolityFeature[]) {

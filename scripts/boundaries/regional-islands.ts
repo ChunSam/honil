@@ -13,7 +13,9 @@ import { toPolities } from "../../src/data/loader.ts";
 import { markDisplayCuts } from "../../src/data/display-cuts.ts";
 import {
   mergeDisplayYear,
+  mergeFills,
   mergeYear,
+  restoreBorders,
   runtimeOverlays,
 } from "../../src/data/merge.ts";
 import { displayBorders } from "../../src/globe/border-display.ts";
@@ -312,11 +314,9 @@ if (import.meta.main) {
     if (state.choices.length) {
       for (const peer of theoryPeers(state, inv)) {
         const other = peer.choices;
-        const merged = mergeYear(
-          base,
-          overlays,
-          dates[0],
-          new Set<string>(other),
+        // The inventory records the source outlines, before local corrections.
+        const merged = restoreBorders(
+          mergeFills(base, overlays, dates[0], new Set<string>(other)),
         );
         assert.deepEqual(
           merged.map((f) => [

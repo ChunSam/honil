@@ -1,0 +1,52 @@
+[
+  {
+    "id": "goryeo-983-coast",
+    "overlay": "goryeo-983",
+    "from": "Q4958",
+    "max_km2": 400,
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 북계",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024632"
+      }
+    ]
+  },
+  {
+    "id": "goryeo-996-coast",
+    "overlay": "goryeo-996",
+    "from": "Q4958",
+    "max_km2": 400,
+    "confidence": 1,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 · 강동육주",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001049"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 북계",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024632"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 압록강",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035176"
+      },
+      {
+        "title": "위키데이터 · 황금평",
+        "url": "https://www.wikidata.org/wiki/Q706910"
+      }
+    ],
+    "cut": [
+      [124.370209, 40.098253],
+      [124.3099997182338, 39.97914202121368],
+      [124.25, 39.86],
+      [124.25, 39.6],
+      [124.8, 39.6],
+      [124.8, 39.9],
+      [124.370209, 40.098253]
+    ],
+    "cut_note": "The lower Yalu, Hwanggumpyong and the sea, the same line as in overlay/joseon-1636.json. The rest runs inside Goryeo."
+  }
+]
