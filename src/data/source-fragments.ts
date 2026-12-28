@@ -1,20 +1,33 @@
-import clip, { type MultiPolygon } from "polygon-clipping";
+import clip, { type MultiPolygon, type Ring } from "polygon-clipping";
 import built from "./source-fragments.json" with { type: "json" };
 import type { PolityFeature } from "./loader";
 
-// Small pieces that the source gives to a country which never held them.
-// Each entry is [piece index in the source row, extent, new owner or null].
+// Small pieces that the source gives to a country which never held them, or
+// not in those years. Each entry is [piece index in the source row, extent,
+// new owner or null, first year, last year]. The years default to the row's.
+export type FragmentEntry = [
+  number,
+  string,
+  string | null,
+  (number | null)?,
+  (number | null)?,
+];
 export type FragmentRule = {
   id: string;
-  owner: string;
+  owners: string[];
   reviewed: boolean;
   note_ko?: string;
-  sources?: string[];
-  rows: Record<string, [number, string, string | null][]>;
+  sources?: { title: string; url: string }[];
+  rows: Record<string, FragmentEntry[]>;
+  // A country of the same source that has no row in these years.
+  polity?: PolityFeature["properties"];
+  land?: { start: number; end: number; geometry: MultiPolygon };
+  // Stays with the owner when the piece around it moves.
+  island?: Ring;
 };
 let rules = built as unknown as FragmentRule[];
 let preview = import.meta.env?.VITE_FRAGMENT_PREVIEW === "1";
-let cache = new WeakMap<PolityFeature[], PolityFeature[]>();
+let cache = new WeakMap<PolityFeature[], Map<string, PolityFeature[]>>();
 export function setFragments(
   next = built as unknown as FragmentRule[],
   drafts = false,
@@ -22,6 +35,29 @@ export function setFragments(
   rules = next;
   preview = drafts;
   cache = new WeakMap();
+}
+const shown = () => rules.filter((r) => r.reviewed || preview);
+const inYears = (
+  start: number | null | undefined,
+  end: number | null | undefined,
+  year: number,
+) => (start ?? -Infinity) <= year && year <= (end ?? Infinity);
+
+// Names each span of years between two changes of these rules.
+export function fragmentVersions(year: number) {
+  const cuts = new Set<number>();
+  for (const { rows, land } of shown()) {
+    const spans = [
+      ...Object.values(rows).flatMap((l) => l.map(([, , , a, b]) => [a, b])),
+      land ? [land.start, land.end] : [],
+    ];
+    for (const [a, b] of spans) {
+      if (a != null) cuts.add(a);
+      if (b != null) cuts.add(b + 1);
+    }
+  }
+  const passed = [...cuts].filter((y) => y <= year).length;
+  return passed ? ["fragments:" + passed] : [];
 }
 
 export const fragmentKey = (ring: number[][]) =>
@@ -40,60 +76,133 @@ const withParts = (f: PolityFeature, list: MultiPolygon): PolityFeature => ({
       : { type: "MultiPolygon", coordinates: list },
 });
 
-const ruleFor = ({ id, row, source }: PolityFeature["properties"]) =>
-  source === "cliopatria" && row !== undefined
-    ? rules.find(
-        (r) => (r.reviewed || preview) && r.owner === id && r.rows[row],
-      )
-    : undefined;
-export const fragmentNote = ruleFor;
+const entries = (
+  r: FragmentRule,
+  { id, row, source }: PolityFeature["properties"],
+  year: number,
+) =>
+  source === "cliopatria" && row !== undefined && r.owners.includes(id)
+    ? (r.rows[row] ?? []).filter(([, , , a, b]) => inYears(a, b, year))
+    : [];
+// The rules that changed this outline, for the panel.
+export const fragmentNotes = ({ fragments }: PolityFeature["properties"]) =>
+  rules.filter((r) => fragments?.includes(r.id));
+const noted = (f: PolityFeature, { id }: FragmentRule): PolityFeature => ({
+  ...f,
+  properties: {
+    ...f.properties,
+    fragments: [...new Set([...(f.properties.fragments ?? []), id])],
+  },
+});
+
+const unwind = (list: MultiPolygon) =>
+  // The library winds the other way round from the source.
+  list.map((p) => p.map((r) => r.slice().reverse()));
 
 // Run on source rows, before borders are rounded or shores are fitted.
-export function applyFragments(rows: PolityFeature[]) {
-  const known = cache.get(rows);
+export function applyFragments(rows: PolityFeature[], year: number) {
+  const version = fragmentVersions(year).join();
+  let versions = cache.get(rows);
+  if (!versions) cache.set(rows, (versions = new Map()));
+  const known = versions.get(version);
   if (known) return known;
   let result = rows;
-  for (const [i, f] of rows.entries()) {
-    const rule = ruleFor(f.properties);
-    if (!rule) continue;
-    const list = rule.rows[f.properties.row!],
-      from = parts(f);
-    // A changed source must not lose the wrong piece.
-    if (
-      !list.every(([n, key]) => from[n] && fragmentKey(from[n][0]) === key) ||
-      list.length >= from.length
-    )
-      continue;
-    const gone = new Set(list.map(([n]) => n));
-    if (result === rows) result = rows.slice();
-    result[i] = withParts(
-      f,
-      from.filter((_, n) => !gone.has(n)),
-    );
-    const given = new Map<string, MultiPolygon>();
-    for (const [n, , to] of list)
-      if (to) given.set(to, [...(given.get(to) ?? []), from[n]]);
-    for (const [to, polys] of given) {
+  const edit = () => (result === rows ? (result = rows.slice()) : result);
+  // Read the pinned pieces from the source row, whatever another rule took.
+  const gone = new Map<number, Set<number>>();
+  const kept = new Map<number, MultiPolygon>();
+  for (const rule of shown()) {
+    const given = new Map<string, Map<string, MultiPolygon[number]>>();
+    for (const [i, f] of rows.entries()) {
+      const list = entries(rule, f.properties, year);
+      if (!list.length) continue;
+      const from = parts(f);
+      // A changed source must not lose the wrong piece.
+      if (!list.every(([n, key]) => from[n] && fragmentKey(from[n][0]) === key))
+        continue;
+      const lost = gone.get(i) ?? new Set<number>();
+      gone.set(i, lost);
+      edit()[i] = noted(result[i], rule);
+      for (const [n, key, to] of list) {
+        lost.add(n);
+        // A group and its member hold the same piece. Give it once.
+        if (to) given.set(to, (given.get(to) ?? new Map()).set(key, from[n]));
+      }
+      if (rule.island) kept.set(i, [...(kept.get(i) ?? []), [rule.island]]);
+    }
+    for (const [to, found] of given) {
+      const polys = [...found.values()];
       const k = result.findIndex(
         (r) => r.properties.id === to && r.properties.source === "cliopatria",
       );
-      if (k < 0) continue;
+      if (k < 0) {
+        if (rule.polity?.id === to)
+          edit().push(noted(continued(rule.polity, polys), rule));
+        continue;
+      }
       // Join only the parts in reach, and keep the others as they are.
       const all = parts(result[k]);
       const near = all.filter((p) => polys.some((q) => meets(p[0], q[0])));
-      // The library winds the other way round from the source.
-      const joined = clip
-        .union(near, polys)
-        .map((p) => p.map((r) => r.slice().reverse()));
-      result[k] = withParts(result[k], [
+      const whole = clip.union(near, polys);
+      const joined = unwind(
+        rule.island ? clip.difference(whole, [rule.island]) : whole,
+      );
+      edit()[k] = withParts(noted(result[k], rule), [
         ...all.filter((p) => !near.includes(p)),
         ...joined,
       ]);
     }
+    const { polity, land } = rule;
+    if (polity) {
+      // A partial map without its neighbours does not cover that place.
+      if (
+        land &&
+        inYears(land.start, land.end, year) &&
+        rows.some((f) =>
+          parts(f).some((p) => land.geometry.some((q) => meets(p[0], q[0]))),
+        )
+      )
+        edit().push(noted(continued(polity, land.geometry), rule));
+      // Other periods of the country tell its whole span as well.
+      for (const [i, f] of result.entries())
+        if (f.properties.id === polity.id && f.properties.row !== polity.row)
+          edit()[i] = {
+            ...f,
+            properties: {
+              ...f.properties,
+              polityFrom: polity.polityFrom,
+              polityTo: polity.polityTo,
+            },
+          };
+    }
   }
-  cache.set(rows, result);
+  for (const [i, lost] of gone) {
+    // A receiving row can lose pieces too, so match them by identity.
+    const source = parts(rows[i]);
+    const taken = new Set([...lost].map((n) => source[n]));
+    edit()[i] = withParts(result[i], [
+      ...parts(result[i]).filter((p) => !taken.has(p)),
+      ...(kept.get(i) ?? []),
+    ]);
+  }
+  // A misplaced piece can be all that the source draws of a country.
+  if (gone.size) result = result.filter((f) => parts(f).length);
+  versions.set(version, result);
   return result;
 }
+
+const continued = (
+  polity: PolityFeature["properties"],
+  list: MultiPolygon,
+): PolityFeature =>
+  withParts(
+    {
+      type: "Feature",
+      properties: { ...polity },
+      geometry: { type: "MultiPolygon", coordinates: [] },
+    },
+    list,
+  );
 
 function meets(a: number[][], b: number[][]) {
   const box = (r: number[][]) => {

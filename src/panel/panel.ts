@@ -1,6 +1,6 @@
 import { peninsulaRules } from "../data/peninsula.ts";
 import { omissionNote } from "../data/display-omissions";
-import { fragmentNote } from "../data/source-fragments";
+import { fragmentNotes } from "../data/source-fragments";
 import { groupNotes } from "../data/island-groups";
 import {
   easternNotes,
@@ -65,14 +65,14 @@ function renderEvidence(
         omission.additional,
       ),
     );
-  const fragment = fragmentNote(row);
-  if (fragment?.note_ko)
-    paragraph(fragment.note_ko + " ").append(
-      ...(fragment.sources ?? []).flatMap((url, i) => [
-        i ? " " : "",
-        sourceLink(i ? "독일사 문서 자료" : "홀로코스트 백과사전", url),
-      ]),
-    );
+  for (const { note_ko, sources = [] } of fragmentNotes(row))
+    if (note_ko)
+      paragraph(note_ko + " ").append(
+        ...sources.flatMap(({ title, url }, i) => [
+          i ? " · " : "",
+          sourceLink(title, url),
+        ]),
+      );
   const cut = displayCutNote(row);
   if (cut) paragraph(cut);
   for (const peninsula of peninsulaRules(row))

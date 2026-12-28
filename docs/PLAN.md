@@ -356,6 +356,16 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
 - [x] **9-6** Store the fitted outlines from 1500 on and load them instead of fitting in the
   browser. Year changes there are two to four times as quick with the same map. 1936, 1942 and
   1946 still take 210–290 ms on the test machine; check on an iPhone whether that matters
+- [x] **9-7** Correct small pieces that the source gives to the wrong country or in the wrong years.
+  A scan of every period found 1,935 detached pieces and 298 enclosed blanks, most of them real.
+  Thirteen rules in `data-src/source-fragments.json` fix the ten clear errors (Lindau, Qingdao, Hong
+  Kong, the Panama Canal Zone, two cells on the Durand Line, coastal Bangladesh, Menton, Shamailiyah,
+  French India, a Western Jin cell in Korea) and continue Liechtenstein to 2024. The user approved
+  the previews on 2026-12-28
+- [ ] **9-8** Fill the uncoloured border cells and gaps (1946–48 northern Greece, 1956–60 Yemen,
+  1853–55 Shamailiyah), sort the single-cell dots, and join the leftover Goryeo and Joseon pieces
+- [ ] **9-9** Show city-sized zones that the source inflates (Tianjin, Berlin, Gibraltar, Macau and
+  others) as small markers, and say where outlines are only approximate
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view
