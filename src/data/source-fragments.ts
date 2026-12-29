@@ -33,6 +33,20 @@ export type FragmentRule = {
   }[];
   // Stays with the owner when the piece around it moves.
   island?: Ring;
+  // A town drawn far too large. Its cells go to the land around.
+  zone?: {
+    pieces: ZonePiece[];
+    // A speck that stays with the holder, or only with the countries in seats.
+    seat?: Ring;
+    seats?: string[];
+  };
+};
+export type ZonePiece = {
+  id: string;
+  key: string;
+  to: string | null;
+  start: number;
+  end: number;
 };
 let rules = built as unknown as FragmentRule[];
 let preview = import.meta.env?.VITE_FRAGMENT_PREVIEW === "1";
@@ -55,11 +69,12 @@ const inYears = (
 // Names each span of years between two changes of these rules.
 export function fragmentVersions(year: number) {
   const cuts = new Set<number>();
-  for (const { rows, land, fills = [] } of shown()) {
+  for (const { rows, land, fills = [], zone } of shown()) {
     const spans = [
       ...Object.values(rows).flatMap((l) => l.map(([, , , a, b]) => [a, b])),
       land ? [land.start, land.end] : [],
       ...fills.map((f) => [f.start, f.end]),
+      ...(zone?.pieces ?? []).map((p) => [p.start, p.end]),
     ];
     for (const [a, b] of spans) {
       if (a != null) cuts.add(a);
@@ -173,10 +188,7 @@ export function applyFragments(rows: PolityFeature[], year: number) {
       const joined = unwind(
         rule.island ? clip.difference(whole, [rule.island]) : whole,
       );
-      edit()[k] = withParts(noted(result[k], rule), [
-        ...all.filter((p) => !near.includes(p)),
-        ...joined,
-      ]);
+      edit()[k] = withParts(noted(result[k], rule), inPlace(all, near, joined));
     }
     const blank = new Map<string, NonNullable<FragmentRule["fills"]>>();
     for (const cell of rule.fills ?? [])
@@ -231,9 +243,67 @@ export function applyFragments(rows: PolityFeature[], year: number) {
       ...(kept.get(i) ?? []),
     ]);
   }
+  for (const rule of shown())
+    if (rule.zone) result = clearZone(result, rule, rule.zone, year);
   // A misplaced piece can be all that the source draws of a country.
-  if (gone.size) result = result.filter((f) => parts(f).length);
+  if (result !== rows) result = result.filter((f) => parts(f).length);
   versions.set(version, result);
+  return result;
+}
+
+function clearZone(
+  rows: PolityFeature[],
+  rule: FragmentRule,
+  { pieces, seat, seats }: NonNullable<FragmentRule["zone"]>,
+  year: number,
+) {
+  const active = pieces.filter((p) => inYears(p.start, p.end, year));
+  if (!active.length) return rows;
+  const result = rows.slice();
+  let changed = false;
+  // A group and its member hold the same piece. Give it once.
+  const given = new Map<string, Map<string, MultiPolygon[number]>>();
+  for (const [i, f] of rows.entries()) {
+    if (f.properties.source !== "cliopatria") continue;
+    const mine = active.filter((p) => p.id === f.properties.id);
+    if (!mine.length) continue;
+    let keeps = !!seat && (!seats || seats.includes(f.properties.id));
+    let found = false;
+    const left = parts(f).flatMap((p) => {
+      const key = fragmentKey(p[0]);
+      const piece = mine.find((m) => m.key === key);
+      if (!piece) return [p];
+      found = true;
+      if (piece.to)
+        given.set(piece.to, (given.get(piece.to) ?? new Map()).set(key, p));
+      if (!keeps) return [];
+      // The speck takes the place of the piece in the outline.
+      keeps = false;
+      return [[seat!]];
+    });
+    changed ||= found;
+    // A zone is explained at its marker, other rules in the panel.
+    if (found) result[i] = withParts(rule.note_ko ? noted(f, rule) : f, left);
+  }
+  // An unchanged state must stay the same object.
+  if (!changed) return rows;
+  for (const [to, found] of given) {
+    const k = result.findIndex(
+      (f) =>
+        f.properties.id === to &&
+        f.properties.source === "cliopatria" &&
+        !f.properties.group,
+    );
+    if (k < 0) continue;
+    const polys = [...found.values()],
+      all = parts(result[k]);
+    const near = all.filter((p) => polys.some((q) => meets(p[0], q[0])));
+    const whole = clip.union(near, polys);
+    result[k] = withParts(
+      result[k],
+      inPlace(all, near, unwind(seat ? clip.difference(whole, [seat]) : whole)),
+    );
+  }
   return result;
 }
 

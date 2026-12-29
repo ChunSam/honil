@@ -100,7 +100,8 @@ it("keeps Naxos German in 1944 only", () => {
 });
 
 it("gives every recipe sources, a note and capped confidence", () => {
-  expect(built.map((r) => [r.id, r.reviewed])).toEqual(
+  // Towns have their own recipes, see small-zones.test.ts.
+  expect(built.filter((r) => !r.zone).map((r) => [r.id, r.reviewed])).toEqual(
     recipes.map((r) => [r.id, r.reviewed]),
   );
   for (const r of recipes) {

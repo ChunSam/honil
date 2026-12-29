@@ -1,5 +1,6 @@
 import { routeLocations, trade, type Route, type Stop } from "../data/trade";
 import { setupTrade } from "./trade";
+import { zonesAt } from "../data/small-zones";
 import { landforms } from "../data/landforms";
 import { surface } from "./surface";
 import type { GlobeInstance } from "globe.gl";
@@ -31,6 +32,18 @@ export function scaleAt(
     altitude / Math.min(1, Math.max(0.45, Math.min(width, height) / 600));
   if (distance < (previous === "local" ? 0.27 : 0.24)) return "local";
   return distance < (previous === "world" ? 0.85 : 0.95) ? "region" : "world";
+}
+// Towns can lie closer together than their labels at any zoom. Move the later
+// label to the side where its town lies.
+export function shifts(
+  lat: number,
+  box: Box,
+  placed: { box: Box; lat: number }[],
+) {
+  const beside = placed.find((p) => intersects(p.box, box));
+  if (!beside) return [0];
+  const side = lat < beside.lat ? 1 : -1;
+  return [0, 48, 96, -48, -96].map((d) => d * side);
 }
 type Stroke = {
   points: number[][];
@@ -145,6 +158,15 @@ export function setupGeography(
         kind: item.kind,
       });
     }
+    // Towns whose land is too small to draw, so they need no layer switch.
+    if (scale !== "world")
+      for (const item of zonesAt(year))
+        candidates.push({
+          item,
+          text: "◆ " + item.ko,
+          priority: 2,
+          kind: "작은 구역",
+        });
     for (const item of rivers)
       if (local || item === target)
         candidates.push({
@@ -157,6 +179,7 @@ export function setupGeography(
     for (const row of candidates) if (row.item === target) row.priority = -1;
     const shown = new Set<Location>();
     const occupied: Box[] = [];
+    const towns: { box: Box; lat: number }[] = [];
     if (candidates.length) {
       for (const node of document.querySelectorAll<HTMLElement>(
         ".trade-legend,.trade-marks span,.theory-context,.layers-open,.sidebar-toggle,.place-label,.sea-label,.event-pin,.event-pin span",
@@ -210,6 +233,13 @@ export function setupGeography(
         button.style.top = y + 40 + "px";
         rect = button.getBoundingClientRect();
       }
+      const town = "zone" in item;
+      if (town && item !== target)
+        for (const shift of shifts(item.lat, rect, towns)) {
+          button.style.top = y + shift + "px";
+          rect = button.getBoundingClientRect();
+          if (!occupied.some((box) => intersects(box, rect))) break;
+        }
       if (
         rect.left < view.left ||
         rect.top < view.top ||
@@ -219,6 +249,7 @@ export function setupGeography(
       )
         continue;
       occupied.push(rect);
+      if (town) towns.push({ box: rect, lat: item.lat });
       shown.add(item);
       if (item === target && focus) {
         button.focus({ preventScroll: true });

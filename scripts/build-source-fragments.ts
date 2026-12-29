@@ -13,11 +13,15 @@ import {
   applyFragments,
   borders,
   fragmentKey,
+  fragmentVersions,
   setFragments,
   type FragmentEntry,
   type FragmentRule,
+  type ZonePiece,
 } from "../src/data/source-fragments.ts";
+import type { SmallZone } from "../src/data/small-zones.ts";
 import { detailedLand } from "./build-land.ts";
+import { fetchSource } from "./fetch-source.ts";
 import { epochs } from "./remaining/fingerprint.ts";
 import { area, bounds, intersect } from "./remaining/measure.ts";
 
@@ -473,6 +477,310 @@ function borrowed(r: {
   };
 }
 
+type Zone = SmallZone & {
+  box: number[];
+  max_km2: number;
+  start?: number;
+  end?: number;
+  // Who keeps a speck of land at the place, because it has no other land.
+  seat?: string[];
+  // Nothing shows who held the land around, so leave it uncoloured.
+  blank?: true;
+  // Countries whose pieces in the box are not part of the zone.
+  keep?: string[];
+};
+const zones: Zone[] = JSON.parse(
+  readFileSync("data-src/small-zones.json", "utf8"),
+);
+
+// A speck of about 1 km on the land nearest to the place.
+async function speck(z: Zone): Promise<Ring> {
+  const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
+    g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+  ) as MultiPolygon;
+  const k = Math.cos((z.lat * Math.PI) / 180);
+  for (let far = 0; far < 0.08; far += 0.005)
+    for (let a = 0; a < 16; a++) {
+      const x = z.lng + (far * Math.cos((a * Math.PI) / 8)) / k,
+        y = z.lat + far * Math.sin((a * Math.PI) / 8);
+      const ring = [...Array(9).keys()].map((i): [number, number] => {
+        const t = (-(i % 8) * Math.PI) / 4;
+        return [
+          Math.round((x + (0.009 * Math.cos(t)) / k) * 1e6) / 1e6,
+          Math.round((y + 0.009 * Math.sin(t)) * 1e6) / 1e6,
+        ];
+      });
+      const [w, s, e, n] = bounds([[ring]]);
+      const near = land.filter((p) => {
+        const b = bounds([p]);
+        return b[0] < e && b[2] > w && b[1] < n && b[3] > s;
+      });
+      if (
+        near.length &&
+        area(intersect([[ring]], near)) > area([[ring]]) * 0.999
+      )
+        return ring;
+    }
+  throw Error(z.id + ": no land");
+}
+
+// Runs on the states that the rules before have corrected. All zones share a
+// state, so that no zone is given to the one beside it.
+async function zoned(earlier: FragmentRule[]) {
+  setFragments(earlier, true);
+  const built = new Map(
+    zones.map((z) => [
+      z.id,
+      { pieces: [] as ZonePiece[], holders: [] as SmallZone["holders"] },
+    ]),
+  );
+  for (const e of epochs()) {
+    // Earlier island rules count the pieces of an outline.
+    if (e.end < 1500) continue;
+    const base = load(e.file);
+    // A rule or a zone can begin or end within a period of the source.
+    let version = "";
+    const spans: { start: number; end: number }[] = [];
+    for (let y = Math.max(e.start, 1500); y <= e.end; y++) {
+      const next = [
+        ...fragmentVersions(y),
+        ...zones.map((z) => y >= (z.start ?? y) && y <= (z.end ?? y)),
+      ].join();
+      if (next === version) spans.at(-1)!.end = y;
+      else spans.push({ start: y, end: y });
+      version = next;
+    }
+    for (const { start, end } of spans) {
+      const state = applyFragments(base, start);
+      const pieces = state.flatMap((f) =>
+        parts(f).flatMap((poly) => {
+          const b = bounds([poly]);
+          const z = zones.find(
+            ({ box, ...z }) =>
+              start >= (z.start ?? start) &&
+              start <= (z.end ?? start) &&
+              b[0] > box[0] &&
+              b[1] > box[1] &&
+              b[2] < box[2] &&
+              b[3] < box[3] &&
+              !z.keep?.includes(f.properties.id) &&
+              area([poly]) <= z.max_km2,
+          );
+          return z ? [{ z, f, poly, key: fragmentKey(poly[0]) }] : [];
+        }),
+      );
+      if (!pieces.length) continue;
+      const taken = new Set(pieces.map((p) => p.poly));
+      const rest = index(state.filter((f) => !f.properties.group)).filter(
+        (p) => !taken.has(p.poly),
+      );
+      for (const { z, f, key } of pieces) {
+        const { pieces: list, holders } = built.get(z.id)!,
+          { id, name, group } = f.properties;
+        const near = new Map<string, number>();
+        const beside = pieces.filter((p) => p.z === z);
+        for (const { poly } of beside)
+          for (const [p, v] of around({ id, poly, box: bounds([poly]) }, rest))
+            near.set(p.id, (near.get(p.id) ?? 0) + v / beside.length);
+        const [best] = [...near].sort((a, b) => b[1] - a[1]);
+        const to = !z.blank && best && best[1] >= 0.1 ? best[0] : null;
+        const last = list.filter((s) => s.id === id && s.key === key).at(-1);
+        // A group and its member can share an id.
+        if (!last || last.end < start) {
+          if (last && last.to === to && last.end === start - 1) last.end = end;
+          else list.push({ id, key, to, start, end });
+        }
+        const parent = beside.find((p) => p.key === key && p.f.properties.group)
+          ?.f.properties;
+        // A group without a member here is a holder itself.
+        if (group && beside.some((p) => p.key === key && !p.f.properties.group))
+          continue;
+        const under =
+          parent && parent.id !== id
+            ? { id: parent.id, name: parent.name.replace(/^\((.*)\)$/, "$1") }
+            : undefined;
+        const held = holders
+          .filter((h) => h.id === id && h.under?.id === under?.id)
+          .at(-1);
+        if (held && held.to >= start - 1) held.to = end;
+        else
+          holders.push({
+            id,
+            name,
+            from: start,
+            to: end,
+            ...(under && { under }),
+          });
+      }
+    }
+  }
+  const rules: FragmentRule[] = [];
+  for (const z of zones) {
+    const { pieces, holders } = built.get(z.id)!;
+    assert(pieces.length, z.id + ": no piece");
+    holders.sort((a, b) => a.from - b.from);
+    console.log(
+      z.id,
+      pieces.length,
+      "pieces to",
+      [...new Set(pieces.map((s) => s.to))].join(),
+    );
+    for (const h of holders)
+      console.log("  ", h.from, h.to, h.name, h.under?.name ?? "");
+    rules.push({
+      id: z.id,
+      owners: [],
+      reviewed: z.reviewed,
+      rows: {},
+      zone: {
+        pieces,
+        ...(z.seat && { seat: await speck(z), seats: z.seat }),
+      },
+    });
+    const { id, ko, lat, lng, wikidata, area_km2, reviewed } = z;
+    towns.push({
+      id,
+      ko,
+      lat,
+      lng,
+      wikidata,
+      ...(area_km2 && { area_km2 }),
+      reviewed,
+      note_ko: z.note_ko,
+      sources: z.sources,
+      holders,
+    });
+  }
+  return rules;
+}
+
+type Split = {
+  id: string;
+  reviewed: boolean;
+  // A point on the island, and a box that holds the cells drawn for it.
+  at: [number, number];
+  box: number[];
+  // Whoever holds this point holds the north when the source leaves it out.
+  capital: [number, number];
+  sides: { north: string; south: string };
+  years: [number, number][];
+  note_ko: string;
+  sources: { title: string; url: string }[];
+};
+const splits: Split[] = JSON.parse(
+  readFileSync("data-src/island-splits.json", "utf8"),
+);
+
+// Replace the cells of two countries on one island with its real halves.
+async function divided(r: Split, earlier: FragmentRule[]) {
+  const commit = "ca96624a56bd078437bca8184e78163e5039ad19",
+    filename = "ne_10m_admin_0_countries.geojson";
+  const path = await fetchSource({
+    commit,
+    filename,
+    directory: "data-raw/naturalearth/countries",
+    url: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${commit}/geojson/${filename}`,
+    sha256: "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+  });
+  const countries: PolityFeature[] = JSON.parse(
+    readFileSync(path, "utf8"),
+  ).features;
+  const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
+    g.type === "Polygon" ? [g.coordinates] : g.coordinates,
+  ) as MultiPolygon;
+  const island = land.find((p) => inside(p[0], ...r.at))!;
+  const half = (code: string): Ring => {
+    const [poly, ...more] = parts(
+      countries.find(
+        (f) =>
+          (f.properties as unknown as { ADM0_A3: string }).ADM0_A3 === code,
+      )!,
+    );
+    assert(!more.length && poly.length === 1, code);
+    // The two files round the same shore differently.
+    return poly[0].map(
+      ([x, y]) =>
+        island[0].find(([a, b]) => Math.hypot(a - x, b - y) < 1e-5) ?? [x, y],
+    );
+  };
+  const north = half(r.sides.north),
+    south = half(r.sides.south);
+  const total = area([[north]]) + area([[south]]);
+  assert(Math.abs(total - area([island])) < 0.1, `${r.id}: ${total}`);
+
+  setFragments(earlier, true);
+  const sides = { north: [] as ZonePiece[], south: [] as ZonePiece[] };
+  const fills: Fill[] = [];
+  for (const [from, to] of r.years)
+    for (let start = from, end; start <= to; start = end + 1) {
+      const e = epochs().find((e) => e.start <= start && e.end >= start)!;
+      const version = fragmentVersions(start).join();
+      end = start;
+      while (
+        end < Math.min(e.end, to) &&
+        fragmentVersions(end + 1).join() === version
+      )
+        end++;
+      const state = applyFragments(load(e.file), start);
+      const found = { north: 0, south: 0 };
+      for (const f of state)
+        for (const poly of parts(f)) {
+          const b = bounds([poly]);
+          if (
+            b[0] < r.box[0] ||
+            b[1] < r.box[1] ||
+            b[2] > r.box[2] ||
+            b[3] > r.box[3]
+          )
+            continue;
+          const side =
+            area(intersect([poly], [island])) > area([island]) / 2
+              ? "south"
+              : "north";
+          if (!f.properties.group) found[side]++;
+          const key = fragmentKey(poly[0]),
+            { id } = f.properties;
+          const last = sides[side].find(
+            (p) => p.id === id && p.key === key && p.end === start - 1,
+          );
+          if (last) last.end = end;
+          else if (
+            !sides[side].some(
+              (p) => p.id === id && p.key === key && p.start === start,
+            )
+          )
+            sides[side].push({ id, key, to: null, start, end });
+        }
+      assert(found.south === 1 && found.north < 2, `${r.id}: ${start}`);
+      if (found.north) continue;
+      const [holder] = at(
+        index(state.filter((f) => !f.properties.group)),
+        ...r.capital,
+      );
+      const last = fills.at(-1);
+      if (last?.to === holder.id && last.end === start - 1) last.end = end;
+      else fills.push({ to: holder.id, start, end, ring: north, apart: true });
+    }
+  for (const s of [...sides.south, ...sides.north, ...fills])
+    console.log(r.id, "id" in s ? s.id : "fill " + s.to, s.start, s.end);
+  const { reviewed, note_ko, sources } = r;
+  const rule = { owners: [], reviewed, note_ko, sources, rows: {} };
+  return [
+    {
+      ...rule,
+      id: r.id + "-south",
+      zone: { pieces: sides.south, seat: south },
+    },
+    {
+      ...rule,
+      id: r.id + "-north",
+      fills,
+      zone: { pieces: sides.north, seat: north },
+    },
+  ];
+}
+
+const towns: SmallZone[] = [];
 const out: FragmentRule[] = [];
 for (const r of recipes) {
   if (r.blanks || r.region || r.piece) {
@@ -591,4 +899,7 @@ for (const r of recipes) {
     rows,
   });
 }
+out.push(...(await zoned(out)));
+for (const r of splits) out.push(...(await divided(r, out)));
+writeFileSync("src/data/small-zones.json", JSON.stringify(towns) + "\n");
 writeFileSync("src/data/source-fragments.json", JSON.stringify(out) + "\n");
