@@ -370,8 +370,13 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   longer drawn. Other single-cell dots, lakes, Kashmir, older blanks over 120 km² and blanks the
   source leaves open (many in 1936–44) stay as they are. The user approved the previews on
   2026-12-28; most of the 132 places were checked by area only, not by eye
-- [ ] **9-9** Show city-sized zones that the source inflates (Tianjin, Berlin, Gibraltar, Macau and
-  others) as small markers, and say where outlines are only approximate
+- [x] **9-9** Show city-sized zones that the source inflates (Tianjin, Berlin, Gibraltar, Macau and
+  others) as small markers, and say where outlines are only approximate. 23 zones in
+  `data-src/small-zones.json`, from 1500 on; holders and years follow the source. Land around the
+  Gold Coast forts stays blank, because nothing shows who held it. Belgium 1915–18 and Italy 1944
+  and 1946 have only Tianjin in the source, so only the marker names them. Saint Martin is divided
+  along the present border (`data-src/island-splits.json`); 1805–10 and years with one holder stay
+  as drawn, and Anguilla is blank in the divided years. The user approved the previews on 2026-12-29
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view

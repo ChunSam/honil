@@ -1,0 +1,401 @@
+[
+  {
+    "id": "zone-tianjin",
+    "ko": "톈진의 조계",
+    "wikidata": "Q934998",
+    "lat": 39.1336,
+    "lng": 117.2054,
+    "box": [116.7, 38.6, 118, 40.1],
+    "max_km2": 1300,
+    "keep": ["Q8733"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "1860년부터 여러 나라가 톈진 시내에 조계를 두었습니다. 조계는 외국이 행정을 맡은 구역입니다.",
+    "sources": [
+      {
+        "title": "위키백과 · 톈진의 외국 조계",
+        "url": "https://en.wikipedia.org/wiki/Foreign_concessions_in_Tianjin"
+      }
+    ]
+  },
+  {
+    "id": "zone-berlin",
+    "ko": "베를린",
+    "wikidata": "Q64",
+    "lat": 52.5167,
+    "lng": 13.3833,
+    "box": [12.8, 52.2, 13.9, 52.8],
+    "max_km2": 1000,
+    "area_km2": 891,
+    "start": 1945,
+    "end": 1990,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "1945년부터 1990년까지 미국, 영국, 프랑스, 소련이 나누어 관리한 도시입니다. 동독은 1949년부터 동베를린을 수도로 삼았지만, 서방 세 나라는 이를 인정하지 않았습니다.",
+    "sources": [
+      {
+        "title": "베를린시 · 1945년 이후의 베를린",
+        "url": "https://www.berlin.de/en/history/8481782-8619314-berlin-after-1945.en.html"
+      }
+    ]
+  },
+  {
+    "id": "zone-gibraltar",
+    "ko": "지브롤터",
+    "wikidata": "Q1410",
+    "lat": 36.14,
+    "lng": -5.35,
+    "box": [-5.7, 35.95, -5, 36.4],
+    "max_km2": 1000,
+    "area_km2": 6.8,
+    "seat": ["Q8680"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "이베리아반도 남쪽 끝에 있는 작은 땅입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-ceuta",
+    "ko": "세우타",
+    "wikidata": "Q5823",
+    "lat": 35.8867,
+    "lng": -5.3,
+    "box": [-5.7, 35.6, -5, 36],
+    "max_km2": 1000,
+    "area_km2": 18.5,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "북아프리카 해안의 도시입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-melilla",
+    "ko": "멜리야",
+    "wikidata": "Q5831",
+    "lat": 35.2825,
+    "lng": -2.9475,
+    "box": [-3.3, 35, -2.6, 35.6],
+    "max_km2": 400,
+    "area_km2": 12.3,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "북아프리카 해안의 도시입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-macau",
+    "ko": "마카오",
+    "wikidata": "Q14773",
+    "lat": 22.19,
+    "lng": 113.5381,
+    "box": [113.2, 21.8, 113.9, 22.5],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "중국 남부 해안의 도시입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-chandernagore",
+    "ko": "찬데르나고르",
+    "wikidata": "Q695591",
+    "lat": 22.8671,
+    "lng": 88.3674,
+    "box": [88.3, 22.55, 88.55, 22.82],
+    "max_km2": 1000,
+    "area_km2": 19,
+    "seat": ["Q646374"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "후글리강 가에 있던 프랑스의 무역 거점입니다.",
+    "sources": [
+      {
+        "title": "위키백과 · 후글리현",
+        "url": "https://en.wikipedia.org/wiki/Hooghly_district"
+      }
+    ]
+  },
+  {
+    "id": "zone-chinsurah",
+    "ko": "친수라",
+    "wikidata": "Q20099772",
+    "lat": 22.9089,
+    "lng": 88.3967,
+    "box": [88.3, 22.7, 88.65, 22.95],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "후글리강 가에 있던 네덜란드의 무역 거점입니다.",
+    "sources": [
+      {
+        "title": "위키백과 · 후글리현",
+        "url": "https://en.wikipedia.org/wiki/Hooghly_district"
+      }
+    ]
+  },
+  {
+    "id": "zone-serampore",
+    "ko": "세람푸르",
+    "wikidata": "Q1815367",
+    "lat": 22.75,
+    "lng": 88.34,
+    "box": [88.3, 22.44, 88.52, 22.61],
+    "max_km2": 1000,
+    "area_km2": 11.6,
+    "seat": ["Q912382"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "후글리강 가에 있던 덴마크의 무역 거점입니다. 1845년 영국에 팔렸습니다.",
+    "sources": [
+      {
+        "title": "덴마크 국립박물관 · 세람푸르의 역사",
+        "url": "https://en.natmus.dk/historical-knowledge/historical-knowledge-the-world/asia/india/the-history-of-serampore/"
+      }
+    ]
+  },
+  {
+    "id": "zone-calcutta",
+    "ko": "콜카타",
+    "wikidata": "Q1348",
+    "lat": 22.5675,
+    "lng": 88.37,
+    "box": [88.1, 22.05, 88.5, 22.48],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "지금의 콜카타입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-yanam",
+    "ko": "야남",
+    "wikidata": "Q277322",
+    "lat": 16.7333,
+    "lng": 82.2167,
+    "box": [82.2, 16.7, 82.5, 16.9],
+    "max_km2": 1000,
+    "area_km2": 30,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "인도 동쪽 해안에 있던 프랑스의 거점입니다.",
+    "sources": [
+      {
+        "title": "푸두체리 정부 · 행정 구역",
+        "url": "https://www.py.gov.in/districts"
+      }
+    ]
+  },
+  {
+    "id": "zone-madras",
+    "ko": "마드라스 (첸나이)",
+    "wikidata": "Q1352",
+    "lat": 13.0825,
+    "lng": 80.275,
+    "box": [80.05, 12.7, 80.4, 13.2],
+    "max_km2": 1000,
+    "seat": ["Q617219"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "지금의 첸나이입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-sadras",
+    "ko": "사드라스",
+    "wikidata": "Q4992182",
+    "lat": 12.525,
+    "lng": 80.1622,
+    "box": [79.95, 12.4, 80.35, 12.8],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "인도 동남쪽 해안의 마을입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-tranquebar",
+    "ko": "트랑케바르",
+    "wikidata": "Q732594",
+    "lat": 11.0325,
+    "lng": 79.8531,
+    "box": [79.6, 11, 79.95, 11.25],
+    "max_km2": 1000,
+    "seat": ["Q912382"],
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "덴마크가 1620년에 요새를 세운 무역 거점입니다. 1845년 영국에 팔렸습니다.",
+    "sources": [
+      {
+        "title": "인도 문화부 · 단스보르 요새",
+        "url": "https://www.indianculture.gov.in/forts-of-india/discovering-the-forts-of-india/fort-dansborg-danish-bastion-tamil-nadu"
+      },
+      {
+        "title": "덴마크 국립박물관 · 세람푸르의 역사",
+        "url": "https://en.natmus.dk/historical-knowledge/historical-knowledge-the-world/asia/india/the-history-of-serampore/"
+      }
+    ]
+  },
+  {
+    "id": "zone-mahe",
+    "ko": "마에",
+    "wikidata": "Q277480",
+    "lat": 11.7011,
+    "lng": 75.5367,
+    "box": [75.4, 11.4, 75.75, 11.65],
+    "max_km2": 1000,
+    "area_km2": 9,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "인도 서남쪽 해안에 있던 프랑스의 거점입니다.",
+    "sources": [
+      {
+        "title": "푸두체리 정부 · 행정 구역",
+        "url": "https://www.py.gov.in/districts"
+      }
+    ]
+  },
+  {
+    "id": "zone-cochin",
+    "ko": "코친",
+    "wikidata": "Q3595166",
+    "lat": 9.9658,
+    "lng": 76.2421,
+    "box": [76.1, 9.2, 76.7, 10.1],
+    "max_km2": 2500,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "포르투갈의 거점이었고, 1663년 네덜란드가 차지했습니다.",
+    "sources": [
+      {
+        "title": "위키백과 · 네덜란드령 말라바르",
+        "url": "https://en.wikipedia.org/wiki/Dutch_Malabar"
+      }
+    ]
+  },
+  {
+    "id": "zone-calicut",
+    "ko": "캘리컷",
+    "wikidata": "Q28729",
+    "lat": 11.2478,
+    "lng": 75.7803,
+    "box": [75.5, 10.9, 76, 11.4],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "인도 서남쪽 해안의 도시입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-cannanore",
+    "ko": "칸나노르",
+    "wikidata": "Q2663176",
+    "lat": 11.8538,
+    "lng": 75.3724,
+    "box": [75, 11.8, 75.5, 12.4],
+    "max_km2": 1100,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "포르투갈의 거점이었고, 1663년 네덜란드가 차지했습니다.",
+    "sources": [
+      {
+        "title": "위키백과 · 네덜란드령 말라바르",
+        "url": "https://en.wikipedia.org/wiki/Dutch_Malabar"
+      }
+    ]
+  },
+  {
+    "id": "zone-surat",
+    "ko": "수라트",
+    "wikidata": "Q4629",
+    "lat": 21.205,
+    "lng": 72.84,
+    "box": [72.5, 20.8, 73.2, 21.4],
+    "max_km2": 1000,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "인도 서쪽 해안의 도시입니다.",
+    "sources": []
+  },
+  {
+    "id": "zone-cape-coast",
+    "ko": "케이프코스트 일대",
+    "wikidata": "Q1254826",
+    "lat": 5.1036,
+    "lng": -1.2412,
+    "box": [-1.4, 5.05, -0.6, 5.5],
+    "max_km2": 1000,
+    "end": 1787,
+    "blank": true,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "유럽 나라들이 요새와 무역소를 두고 다투던 해안입니다.",
+    "sources": [
+      {
+        "title": "유네스코 · 가나의 성채들",
+        "url": "https://whc.unesco.org/en/list/34/"
+      }
+    ]
+  },
+  {
+    "id": "zone-elmina",
+    "ko": "엘미나 일대",
+    "wikidata": "Q55264655",
+    "lat": 5.0827,
+    "lng": -1.3482,
+    "box": [-1.85, 4.8, -1.05, 5.4],
+    "max_km2": 2500,
+    "seat": ["Q770776"],
+    "end": 1787,
+    "blank": true,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "유럽 나라들의 요새가 있던 해안입니다.",
+    "sources": [
+      {
+        "title": "유네스코 · 가나의 성채들",
+        "url": "https://whc.unesco.org/en/list/34/"
+      }
+    ]
+  },
+  {
+    "id": "zone-friedrichsburg",
+    "ko": "그로스프리드리히스부르크 일대",
+    "wikidata": "Q896065",
+    "lat": 4.7911,
+    "lng": -2.1339,
+    "box": [-3, 4.6, -1.7, 5.4],
+    "max_km2": 2500,
+    "seat": ["Q157367"],
+    "end": 1787,
+    "blank": true,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "유럽 나라들의 작은 요새가 이어져 있던 해안입니다.",
+    "sources": [
+      {
+        "title": "유네스코 · 가나의 성채들",
+        "url": "https://whc.unesco.org/en/list/34/"
+      }
+    ]
+  },
+  {
+    "id": "zone-christiansborg",
+    "ko": "크리스티안스보르 일대",
+    "wikidata": "Q1082964",
+    "lat": 5.5466,
+    "lng": -0.1827,
+    "box": [-0.75, 5.2, 0.4, 6],
+    "max_km2": 1200,
+    "seat": ["Q770833"],
+    "blank": true,
+    "confidence": 1,
+    "reviewed": true,
+    "note_ko": "지금의 아크라 해안입니다. 유럽 나라들의 작은 요새가 가까이 모여 있었습니다.",
+    "sources": [
+      {
+        "title": "유네스코 · 가나의 성채들",
+        "url": "https://whc.unesco.org/en/list/34/"
+      }
+    ]
+  }
+]

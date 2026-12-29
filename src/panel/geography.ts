@@ -5,6 +5,8 @@ import {
   type Geography,
   type Location,
 } from "../data/geography";
+import { holdersAt, zonesAt } from "../data/small-zones";
+import { displayName } from "../data/names";
 import type { Layers } from "../data/layers";
 import type { Names } from "../data/names";
 import { formatYear } from "../timeline/year";
@@ -45,6 +47,32 @@ export function setupGeographyDetail(
       if (form.kind !== "고개") link("기상청 산악예보 지점", mountainSource);
       else
         link("문경새재 일대", "https://encykorea.aks.ac.kr/Article/E0019398");
+      dialog.showModal();
+      return;
+    }
+    const zone = zonesAt(year()).find((z) => z.id === item.id)?.zone;
+    if (zone) {
+      heading.textContent = "◆ " + zone.ko;
+      const holders = holdersAt(zone, year()).map(({ id, name, under }) => {
+        const own = displayName(id, name, names),
+          whole = under && displayName(under.id, under.name, names);
+        return whole && whole !== own ? `${own} (${whole})` : own;
+      });
+      paragraph(
+        `${formatYear(year())} · 맡은 나라: ${[...new Set(holders)].join(", ")}`,
+      );
+      paragraph(zone.note_ko);
+      paragraph(
+        "원자료는 약 7km 칸으로 그려서 이곳을 실제보다 훨씬 크게 보여 줍니다. 그래서 땅을 칠하는 대신 위치만 표시합니다." +
+          (zone.area_km2 ? ` 지금의 넓이는 약 ${zone.area_km2}㎢입니다.` : "") +
+          " 맡은 나라와 연도는 원자료를 따랐습니다.",
+      );
+      for (const { title, url } of zone.sources) link(title, url);
+      link(
+        "Cliopatria · 맡은 나라와 연도",
+        "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      );
+      link("위키데이터 · 위치", item.source);
       dialog.showModal();
       return;
     }

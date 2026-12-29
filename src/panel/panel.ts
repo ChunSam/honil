@@ -1,5 +1,6 @@
 import { peninsulaRules } from "../data/peninsula.ts";
 import { omissionNote } from "../data/display-omissions";
+import { scatteredNote } from "../data/scattered";
 import { fragmentNotes } from "../data/source-fragments";
 import { groupNotes } from "../data/island-groups";
 import {
@@ -73,6 +74,8 @@ function renderEvidence(
           sourceLink(title, url),
         ]),
       );
+  const scattered = scatteredNote(row);
+  if (scattered) paragraph(scattered);
   const cut = displayCutNote(row);
   if (cut) paragraph(cut);
   for (const peninsula of peninsulaRules(row))
