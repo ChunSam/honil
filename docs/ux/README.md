@@ -45,4 +45,6 @@ Test first with five students or teachers using the existing homepage. Ask each 
 
 ## Release check
 
+Scope changed on 2026-12-28 by the user: only the iPhone and desktop Chrome parts were required, and the iPhone part passed ([results](device-check.md)). Physical Android and the five participants were not tested; feedback from real users after release replaces them. The original check is kept below for later use.
+
 Repeat the four steps on physical iOS Safari and Android Chrome, plus desktop Chrome. Record before/after captures and failures. Ask five fresh participants to reach 676 from home, describe the boundary change and find the 668 event. Proposed target: at least four complete each task unaided. Treat results as formative. Do not change historical recipes for these UI tasks.
