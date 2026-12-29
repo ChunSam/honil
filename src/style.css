@@ -1445,7 +1445,8 @@ dialog header button {
 }
 .trade-legend {
   position: absolute;
-  bottom: 0.6rem;
+  /* Above the 44px compare and play buttons in the same corner. */
+  bottom: calc(1.2rem + 44px);
   left: 0.6rem;
   max-width: calc(100% - 7.5rem);
   background: #0f1e31f5;

@@ -1980,5 +1980,14 @@
     "kind": "override",
     "method": "history-go-kr",
     "source": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i501650"
+  },
+  {
+    "id": "Q187830",
+    "en": "Second Republic of Austria",
+    "ko": "오스트리아",
+    "kind": "override",
+    "method": "kowiki",
+    "source": "https://ko.wikipedia.org/wiki/오스트리아",
+    "note": "Cliopatria links the present republic to the item for the history of Austria, whose label is not a country name."
   }
 ]

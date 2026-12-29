@@ -346,10 +346,11 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   explains tapping and zooming until it is dismissed or a country is selected. The list is empty
   while a year's map is loading or has failed to load, so it never offers the previous year's rows
 - [x] **9-3 follow-up** Add a keyboard-accessible sidebar toggle that expands the map and preserves the active tab
-- [ ] **9-4** Follow-up: the physical-device checks (iOS Safari, Android Chrome) and the
-  five-participant check in docs/ux/README.md. iPhone was run once on 2026-12-26
-  ([results](ux/device-check.md)); its fixes need a retest there. Android ran on an
-  emulator (2026-12-27), not on a phone. The participants remain
+- [x] **9-4** Follow-up: the physical-device check on iOS Safari. It ran on 2026-12-26 and
+  again after the fixes on 2026-12-28, when all 16 items passed ([results](ux/device-check.md)).
+  Scope changed by the user on 2026-12-28: Android ran only on an emulator (2026-12-27), and
+  neither a physical Android phone nor the five participants were tested. Feedback from real
+  users after release replaces both; each problem reported becomes a new task
 - [x] **9-5** Measure why year changes feel slightly slow on an iPhone 15 Pro Max and plan the fix.
   The 200 ms target holds before 1500 and is missed after it, because the coast fit runs again on
   every change ([measurements and plan](year-change-speed.md))
@@ -387,7 +388,7 @@ Reviewer checks in Chrome, passed 2026-12-16:
 Exit criteria:
 - In the prepared 676 view at 390×844 and 360×740, both Silla lines can be compared without
   dragging or closing the choices (passed in the reviewer check above)
-- At least four of five participants complete each task unaided (not yet tested, see 9-4)
+- At least four of five participants complete each task unaided (not tested; dropped from the release check, see 9-4)
 
 ### Phase 10 — Integrated interface (2026-12-16)
 Approved visual references: docs/ux/directions/ (index.html, 1366proposal.jpg, 390proposal.jpg).
@@ -418,7 +419,7 @@ Reviewer checks in Chrome, passed 2026-12-16:
 - Theories at 100 BCE, 490 and 676
 - Keyboard use and axe scans
 
-Not tested: a physical phone, or any student or teacher (see 9-4).
+Not tested in this phase: a physical phone, or any student or teacher. An iPhone was checked later (see 9-4).
 
 ### Phase 11 — Historical geography layers (proposed 2026-12-16)
 
