@@ -34,6 +34,55 @@
     "note_ko": "원자료에는 독일 땅이 아니었던 호숫가와 해안에 독일로 표시된 작은 조각이 있습니다. 한 나라에만 닿은 조각은 그 나라 땅으로 표시하고, 나머지는 비워 두었습니다."
   },
   {
+    "id": "republican-china-1917",
+    "owners": ["Q31113"],
+    "start": 1917,
+    "end": 1929,
+    "like": {
+      "id": "Q175379",
+      "year": 1916
+    },
+    "as": {
+      "id": "Q13426199",
+      "year": 1915
+    },
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "우리역사넷 · 만주 사변",
+        "url": "https://contents.history.go.kr/front/tg/view.do?treeId=0100&levelId=tg_004_2470"
+      },
+      {
+        "title": "미국 국무부 · 중국 정부 승인 문제(1928)",
+        "url": "https://history.state.gov/historicaldocuments/frus1928v02/d108"
+      },
+      {
+        "title": "위키백과 · 북양 정부",
+        "url": "https://en.wikipedia.org/wiki/Beiyang_government"
+      }
+    ],
+    "note_ko": "1916년 위안스카이가 죽은 뒤 1928년까지 중국은 여러 군벌이 나누어 다스렸습니다. 원자료는 이 시기 땅의 일부를 비워 두고 나머지를 국민당 지역으로 표시했습니다. 군벌마다 차지한 땅의 경계는 근거가 부족해, 1916년의 땅을 바탕으로 1929년까지 하나의 중화민국으로 표시했습니다."
+  },
+  {
+    "id": "fujian-1920",
+    "owners": ["Q188712"],
+    "start": 1920,
+    "end": 1923,
+    "at": [[118, 26]],
+    "to": ["Q13426199"],
+    "max_km2": 200000,
+    "confidence": 2,
+    "reviewed": true,
+    "sources": [
+      {
+        "title": "위키백과 · 남푸젠 호법구",
+        "url": "https://en.wikipedia.org/wiki/Constitution_Protection_Region_of_Southern_Fujian"
+      }
+    ],
+    "note_ko": "원자료에는 1920년부터 1923년까지 푸젠성이 일본 땅으로 표시되어 있습니다. 이 무렵 푸젠성은 중국의 군벌과 광둥군이 다투던 곳이라 중화민국 땅으로 고쳤습니다."
+  },
+  {
     "id": "lindau-1956",
     "owners": ["Q69829", "Q200686"],
     "start": 1956,

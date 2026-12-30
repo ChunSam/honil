@@ -278,3 +278,64 @@ it("keeps the order of the pieces when it fills a cell beside one", () => {
   expect(Math.max(...out[1][0].map(([x]) => x))).toBe(22);
   expect(out[2]).toEqual(far[1]);
 });
+
+it("draws one country again where the source left parts of it out", () => {
+  const r = rule(true);
+  r.rows = {};
+  const polity = { ...row("C", 7, []).properties, from: 1, to: 2 };
+  const geometry = [[box(0, 0, 20, 9) as Ring]];
+  r.whole = [{ ids: ["A"], start: 3, end: 5, polity, geometry }];
+  // Later rules see the restored country, not the row that it replaces.
+  const next = rule(true);
+  next.id = "next";
+  next.owners = ["B"];
+  next.rows = { 2: [[0, fragmentKey(box(20, 0, 21, 5)), "C"]] };
+  setFragments([r, next]);
+  const rows = base();
+  const ids = (y: number) =>
+    applyFragments(rows, y).map((f) => f.properties.id);
+  expect(ids(2)).toEqual(["A"]);
+  expect(ids(3)).toEqual(["C"]);
+  expect(ids(6)).toEqual(["A"]);
+  const [c] = applyFragments(rows, 3);
+  expect([c.properties.from, c.properties.to]).toEqual([3, 5]);
+  expect(fragmentNotes(c.properties).map((n) => n.id)).toEqual([
+    "test",
+    "next",
+  ]);
+  expect(c.geometry.type).toBe("Polygon");
+  // A partial map without the replaced country stays as it is.
+  const other = [row("D", 4, [[box(41, 0, 45, 5)]])];
+  expect(applyFragments(other, 3)).toBe(other);
+  setFragments([{ ...r, reviewed: false }]);
+  expect(applyFragments(rows, 3)).toBe(rows);
+});
+
+it("leaves no hole at Tianjin in the restored China", () => {
+  // The Austrian, Russian and German pieces, which the source drops in turn.
+  const points = [
+    [117.4, 39.58],
+    [117.55, 39.35],
+    [117.35, 38.95],
+    [117.35, 39.85],
+  ];
+  const inside = (ring: number[][], [x, y]: number[]) =>
+    ring.slice(1).reduce((odd, [c, d], i) => {
+      const [a, b] = ring[i];
+      return b > y !== d > y && x < a + ((y - b) / (d - b)) * (c - a)
+        ? !odd
+        : odd;
+    }, false);
+  const rule = (built as unknown as FragmentRule[]).find(
+    (r) => r.id === "republican-china-1917",
+  )!;
+  for (const { start, geometry } of rule.whole!)
+    for (const p of points)
+      expect(
+        geometry.some(
+          ([outer, ...holes]) =>
+            inside(outer, p) && !holes.some((h) => inside(h, p)),
+        ),
+        `${start} ${p}`,
+      ).toBe(true);
+});

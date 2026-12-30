@@ -378,6 +378,11 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   and 1946 have only Tianjin in the source, so only the marker names them. Saint Martin is divided
   along the present border (`data-src/island-splits.json`); 1805–10 and years with one holder stay
   as drawn, and Anguilla is blank in the divided years. The user approved the previews on 2026-12-29
+- [x] **9-10** Show China as one Republic of China in 1917–29, where the source leaves part of it blank
+  and calls the rest Kuomintang, and return Fujian from Japan in 1920–23. The outline starts from
+  1916. Warlord borders are not drawn for lack of evidence, so the Northern Expedition does not show,
+  and Mongolia stays blank in 1920–21 as in the source. Tianjin concession cells
+  that the source drops go to China. The user approved the previews on 2026-12-30
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view

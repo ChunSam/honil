@@ -22,6 +22,14 @@ export type FragmentRule = {
   // A country of the same source that has no row in these years.
   polity?: PolityFeature["properties"];
   land?: { start: number; end: number; geometry: MultiPolygon };
+  // A country drawn whole again, in place of the rows of these ids.
+  whole?: {
+    ids: string[];
+    start: number;
+    end: number;
+    polity: PolityFeature["properties"];
+    geometry: MultiPolygon;
+  }[];
   // Cells that the source leaves blank between its countries.
   fills?: {
     to: string;
@@ -69,11 +77,11 @@ const inYears = (
 // Names each span of years between two changes of these rules.
 export function fragmentVersions(year: number) {
   const cuts = new Set<number>();
-  for (const { rows, land, fills = [], zone } of shown()) {
+  for (const { rows, land, whole = [], fills = [], zone } of shown()) {
     const spans = [
       ...Object.values(rows).flatMap((l) => l.map(([, , , a, b]) => [a, b])),
       land ? [land.start, land.end] : [],
-      ...fills.map((f) => [f.start, f.end]),
+      ...[...whole, ...fills].map((f) => [f.start, f.end]),
       ...(zone?.pieces ?? []).map((p) => [p.start, p.end]),
     ];
     for (const [a, b] of spans) {
@@ -141,12 +149,14 @@ function inPlace(all: MultiPolygon, near: MultiPolygon, grown: MultiPolygon) {
 }
 
 // Run on source rows, before borders are rounded or shores are fitted.
-export function applyFragments(rows: PolityFeature[], year: number) {
+export function applyFragments(source: PolityFeature[], year: number) {
   const version = fragmentVersions(year).join();
-  let versions = cache.get(rows);
-  if (!versions) cache.set(rows, (versions = new Map()));
+  let versions = cache.get(source);
+  if (!versions) cache.set(source, (versions = new Map()));
   const known = versions.get(version);
   if (known) return known;
+  // The other rules are pinned to the restored countries.
+  const rows = restored(source, year);
   let result = rows;
   const edit = () => (result === rows ? (result = rows.slice()) : result);
   // Read the pinned pieces from the source row, whatever another rule took.
@@ -248,6 +258,26 @@ export function applyFragments(rows: PolityFeature[], year: number) {
   // A misplaced piece can be all that the source draws of a country.
   if (result !== rows) result = result.filter((f) => parts(f).length);
   versions.set(version, result);
+  return result;
+}
+
+function restored(rows: PolityFeature[], year: number) {
+  let result = rows;
+  for (const rule of shown())
+    for (const { ids, start, end, polity, geometry } of rule.whole ?? []) {
+      if (!inYears(start, end, year)) continue;
+      const old = (f: PolityFeature) =>
+        f.properties.source === "cliopatria" && ids.includes(f.properties.id);
+      const first = result.findIndex(old);
+      if (first < 0) continue;
+      const whole = noted(
+        continued({ ...polity, from: start, to: end }, geometry),
+        rule,
+      );
+      result = result.flatMap((f, i) =>
+        i === first ? [whole] : old(f) ? [] : [f],
+      );
+    }
   return result;
 }
 
