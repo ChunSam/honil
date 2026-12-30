@@ -225,6 +225,7 @@ Honil adds Korean labels and ranks active polities by area.
 | Q1627675   | Pyu City-States                       | 쀼 도시국가                    | override | textbook-convention | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/쀼_시국)                                     |
 | Q837855    | Qi                                    | 제나라                         | override | kowiki              | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/제나라)                                      |
 | Q34756     | Qin                                   | 진(秦)                         | override | textbook-convention | [ko.wikipedia.org](<https://ko.wikipedia.org/wiki/진_(영성)>)                                 |
+| Q13426199  | Republic of China                     | 중화민국                       | override | kowiki              | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/중화민국)                                    |
 | Q216068    | Sabaeans                              | 사바 왕국                      | override | kowiki              | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/사바_왕국)                                   |
 | Q1275225   | Scandinavian minor kingdoms           | 스칸디나비아 소왕국(벤델 시대) | override | textbook-convention | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/벤델_시대)                                   |
 | Q187830    | Second Republic of Austria            | 오스트리아                     | override | kowiki              | [ko.wikipedia.org](https://ko.wikipedia.org/wiki/오스트리아)                                  |

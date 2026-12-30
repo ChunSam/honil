@@ -28,8 +28,32 @@ import { area, bounds, intersect } from "./remaining/measure.ts";
 const recipes = JSON.parse(
   readFileSync("data-src/source-fragments.json", "utf8"),
 );
-const load = (file: string): PolityFeature[] =>
+const source = (file: string): PolityFeature[] =>
   toPolities(JSON.parse(readFileSync("public/data/base/" + file, "utf8")));
+// The browser restores these countries before it runs any other rule.
+const restored: FragmentRule[] = [];
+const load = (file: string): PolityFeature[] => {
+  const rows = source(file),
+    { start } = epochs().find((e) => e.file === file)!;
+  return rows.flatMap((f) => {
+    const w = restored
+      .flatMap((r) => r.whole!)
+      .find(
+        (w) =>
+          w.start <= start && w.end >= start && w.ids.includes(f.properties.id),
+      );
+    if (!w) return [f];
+    const { ids } = w;
+    if (rows.find((g) => ids.includes(g.properties.id)) !== f) return [];
+    return [
+      {
+        ...f,
+        properties: { ...w.polity, from: w.start, to: w.end },
+        geometry: { type: "MultiPolygon", coordinates: w.geometry },
+      } as PolityFeature,
+    ];
+  });
+};
 const parts = ({ geometry: g }: PolityFeature) =>
   (g.type === "Polygon" ? [g.coordinates] : g.coordinates) as MultiPolygon;
 function inside(r: Ring, x: number, y: number) {
@@ -101,6 +125,8 @@ type Named = {
   polity?: { id: string; year: number };
   land?: true;
   island?: [number, number];
+  // Raises the limit that keeps whole provinces from moving by mistake.
+  max_km2?: number;
 };
 async function named(r: Named): Promise<Partial<FragmentRule>> {
   const all = epochs();
@@ -152,7 +178,10 @@ async function named(r: Named): Promise<Partial<FragmentRule>> {
     for (const f of state.filter((f) => r.owners.includes(f.properties.id))) {
       for (const [n, poly] of parts(f).entries()) {
         if (!r.at.some(([x, y]) => inside(poly[0], x, y))) continue;
-        assert(area([poly]) < 1e4, `${r.id}: large piece in ${e.start}`);
+        assert(
+          area([poly]) < (r.max_km2 ?? 1e4),
+          `${r.id}: large piece in ${e.start}`,
+        );
         let to: string | undefined;
         if (r.to === "around") {
           const near = new Map<string, number>();
@@ -477,6 +506,97 @@ function borrowed(r: {
   };
 }
 
+type Whole = {
+  id: string;
+  owners: string[];
+  start: number;
+  end: number;
+  // The last outline before the source divides or drops the country.
+  like: { id: string; year: number };
+  // The country that the land is shown as, with a year in which it is drawn.
+  as: { id: string; year: number };
+};
+
+// The earlier outline and whatever the source still draws, without the land of
+// the other countries in each period.
+function whole(r: Whole): Partial<FragmentRule> {
+  const all = epochs();
+  const row = (id: string, year: number) => {
+    const f = source(
+      all.find((e) => e.start <= year && e.end >= year)!.file,
+    ).find((f) => f.properties.id === id);
+    assert(f, `${r.id}: no ${id} in ${year}`);
+    return f;
+  };
+  const home = bounds(parts(row(r.like.id, r.like.year)));
+  // A small zone is shown as a marker, and its pieces go to the country around
+  // it. The source drops some of them later, so fill their holes here.
+  const inZone = source(
+    all.find((e) => e.start <= r.like.year && e.end >= r.like.year)!.file,
+  ).flatMap((f) =>
+    parts(f).filter((poly) => {
+      const b = bounds([poly]);
+      return zones.some(
+        (z) =>
+          r.like.year >= (z.start ?? r.like.year) &&
+          r.like.year <= (z.end ?? r.like.year) &&
+          !z.blank &&
+          !z.keep?.includes(f.properties.id) &&
+          b[0] > z.box[0] &&
+          b[1] > z.box[1] &&
+          b[2] < z.box[2] &&
+          b[3] < z.box[3] &&
+          area([poly]) <= z.max_km2 &&
+          b[0] > home[0] &&
+          b[1] > home[1] &&
+          b[2] < home[2] &&
+          b[3] < home[3],
+      );
+    }),
+  );
+  const like = clip.union(
+      parts(row(r.like.id, r.like.year)),
+      ...inZone.map((p) => [p] as MultiPolygon),
+    ),
+    polity = { ...row(r.as.id, r.as.year).properties };
+  delete polity.group;
+  const spans = all
+    .filter((e) => e.end >= r.start && e.start <= r.end)
+    .map((e) => {
+      assert(e.start >= r.start && e.end <= r.end, `${r.id}: ${e.start}`);
+      const state = source(e.file).filter((f) => !f.properties.group);
+      const own = state.filter((f) => r.owners.includes(f.properties.id));
+      assert(own.length, `${r.id}: no row in ${e.start}`);
+      const joined = clip.union(like, ...own.map(parts));
+      const b = bounds(joined);
+      const others = state
+        .filter((f) => !own.includes(f))
+        .flatMap(parts)
+        .filter((p) => {
+          const c = bounds([p]);
+          return c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1];
+        });
+      const geometry = clip
+        .difference(joined, ...others)
+        // Slivers where two outlines of one border differ.
+        .filter((p) => area([p]) > 20)
+        // Same winding as the source.
+        .map((p) => p.map((ring) => ring.slice().reverse()));
+      console.log(
+        r.id,
+        e.start,
+        e.end,
+        Math.round(area(own.flatMap(parts))),
+        "to",
+        Math.round(area(geometry)),
+        "km2 in",
+        geometry.length,
+      );
+      return { ids: r.owners, start: e.start, end: e.end, polity, geometry };
+    });
+  return { rows: {}, whole: spans };
+}
+
 type Zone = SmallZone & {
   box: number[];
   max_km2: number;
@@ -783,6 +903,21 @@ async function divided(r: Split, earlier: FragmentRule[]) {
 const towns: SmallZone[] = [];
 const out: FragmentRule[] = [];
 for (const r of recipes) {
+  if (!r.like) continue;
+  restored.push({
+    id: r.id,
+    owners: [],
+    reviewed: r.reviewed,
+    note_ko: r.note_ko,
+    sources: r.sources,
+    ...whole(r),
+  } as FragmentRule);
+}
+for (const r of recipes) {
+  if (r.like) {
+    out.push(restored.find((w) => w.id === r.id)!);
+    continue;
+  }
   if (r.blanks || r.region || r.piece) {
     out.push({
       id: r.id,
