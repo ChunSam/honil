@@ -1,4 +1,5 @@
 import { strict as assert } from "node:assert";
+import type { Position } from "geojson";
 import type { CoastDetours } from "../../src/data/coast-detours.ts";
 
 // Continue a coast build from one displayed state. Paths and patches are
@@ -106,4 +107,27 @@ export function joinParts(parts: CoastDetours[]): CoastDetours {
     states,
     ...(patches.size && { patches: list(patches) }),
   };
+}
+
+// Leave out each patch in the displayed states where its country already
+// covers the ground. States that end up equal join again.
+export function prunePatches<S extends { start: number; end: number }>(
+  data: CoastDetours,
+  plan: S[],
+  covered: (state: S, id: string, patch: Position[][]) => boolean,
+): CoastDetours {
+  const states = plan.flatMap((e) => {
+    const s = data.states.find((s) => e.start >= s.from && e.start <= s.to);
+    if (!s) return [];
+    const patches = Object.fromEntries(
+      Object.entries(s.patches ?? {})
+        .map(([id, list]) => [
+          id,
+          list.filter((i) => !covered(e, id, data.patches![i])),
+        ])
+        .filter(([, list]) => list.length),
+    );
+    return [{ from: e.start, to: e.end, rows: s.rows, patches }];
+  });
+  return joinParts([{ ...data, states }]);
 }

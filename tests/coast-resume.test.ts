@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { joinParts, keepBefore, partYears } from "../scripts/boundaries/resume";
+import {
+  joinParts,
+  keepBefore,
+  partYears,
+  prunePatches,
+} from "../scripts/boundaries/resume";
 import type { CoastDetours } from "../src/data/coast-detours";
 
 const plan = [
@@ -60,4 +65,24 @@ it("reads the years of a part", () => {
   expect(partYears(["--part", "1500", "1599"])).toEqual([1500, 1599]);
   expect(partYears([])).toBeUndefined();
   expect(() => partYears(["--part", "1599", "1500"])).toThrow();
+});
+
+it("drops a patch only in the years when its country covers the ground", () => {
+  const pruned = prunePatches(
+    data,
+    plan,
+    ({ start }, id, patch) =>
+      start === 1810 && id === "a" && patch === data.patches![0],
+  );
+  expect(pruned.states).toEqual([
+    { from: 1800, to: 1809, rows: { a: [0, 1] }, patches: { a: [0] } },
+    { from: 1810, to: 1819, rows: { a: [0, 1] }, patches: {} },
+    { from: 1914, to: 1945, rows: { a: [2], b: [1] }, patches: { b: [1] } },
+  ]);
+  // Nothing covered: only the states outside the plan are gone.
+  expect(prunePatches(data, plan, () => false)).toEqual({
+    ...data,
+    paths: data.paths.slice(0, 3),
+    states: data.states.slice(0, 2),
+  });
 });

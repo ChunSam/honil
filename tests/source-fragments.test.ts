@@ -3,6 +3,7 @@ import type { Ring } from "polygon-clipping";
 import type { PolityFeature } from "../src/data/loader";
 import recipes from "../data-src/source-fragments.json";
 import built from "../src/data/source-fragments.json";
+import { freeYears } from "../scripts/free-years";
 import {
   applyFragments,
   fragmentKey,
@@ -338,4 +339,61 @@ it("leaves no hole at Tianjin in the restored China", () => {
         ),
         `${start} ${p}`,
       ).toBe(true);
+});
+
+it("leaves the years that another rule has filled", () => {
+  expect(freeYears(1, 9, [])).toEqual([[1, 9]]);
+  expect(freeYears(1, 9, [[4, 6]])).toEqual([
+    [1, 3],
+    [7, 9],
+  ]);
+  expect(
+    freeYears(1, 9, [
+      [-3, 2],
+      [9, 12],
+    ]),
+  ).toEqual([[3, 8]]);
+  expect(freeYears(1, 9, [[1, 9]])).toEqual([]);
+  expect(freeYears(1, 9, [[20, 30]])).toEqual([[1, 9]]);
+});
+
+it("gives each cell with a known border to one country a year", () => {
+  const find = (id: string) =>
+    (built as unknown as FragmentRule[]).find((r) => r.id === id)!.fills!;
+  const known = find("blank-cells-known-borders"),
+    rest = find("blank-cells");
+  for (const [i, f] of known.entries())
+    for (const g of [...rest, ...known.slice(i + 1)])
+      expect(
+        String(f.ring) !== String(g.ring) || f.end < g.start || g.end < f.start,
+        `${f.to} ${f.start} and ${g.to} ${g.start}`,
+      ).toBe(true);
+  // The middle of the cell, a year, and the country that the treaty names.
+  for (const [x, y, year, to] of [
+    [-76.8, 38.25, 1862, "Q30"],
+    [-66.61, -9.84, 1903, "Q750"],
+    [-66.61, -9.84, 1904, "Q155"],
+    [-56.16, -27.39, 1877, "Q414"],
+    [6.66, 52.02, 1764, "Q12548"],
+    [6.66, 52.02, 1765, "Q170072"],
+    [6.66, 52.02, 1939, "Q55"],
+    [14.56, 51.68, 1950, "Q16957"],
+    [14.56, 51.68, 2024, "Q183"],
+    [21.42, 56.28, 1939, "Q211"],
+    [35.56, 33.88, 1272, "Q55502"],
+    [40.52, 34.2, 1936, "Q149805"],
+    [41.23, 35.03, 1944, "Q8680"],
+    [44.79, 42.72, 1992, "Q159"],
+  ] as const) {
+    const held = [...known, ...rest].filter((f) => {
+      const [xs, ys] = [0, 1].map((k) => f.ring.map((p) => p[k]));
+      const near = (v: number[], c: number) =>
+        Math.abs((Math.min(...v) + Math.max(...v)) / 2 - c) < 0.02;
+      return near(xs, x) && near(ys, y) && f.start <= year && f.end >= year;
+    });
+    expect(
+      held.map((f) => f.to),
+      `${x},${y} ${year}`,
+    ).toEqual([to]);
+  }
 });
