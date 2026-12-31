@@ -22,6 +22,7 @@ import {
 import type { SmallZone } from "../src/data/small-zones.ts";
 import { detailedLand } from "./build-land.ts";
 import { fetchSource } from "./fetch-source.ts";
+import { freeYears } from "./free-years.ts";
 import { epochs } from "./remaining/fingerprint.ts";
 import { area, bounds, intersect } from "./remaining/measure.ts";
 
@@ -237,6 +238,9 @@ type Blank = {
   at: [number, number];
   start?: number;
   end?: number;
+  // The countries on the right side of a border known from other sources. The
+  // first one beside the blank gets it. Without this, see blanks below.
+  to?: string[];
 };
 type Blanks = {
   id: string;
@@ -328,7 +332,18 @@ const span = (list: Iterable<string>) =>
   }, 0);
 
 function blanks(r: Blanks, earlier: FragmentRule[]): Partial<FragmentRule> {
-  setFragments(earlier, true);
+  // A cell that an earlier list filled for some years only is still a blank to
+  // this one, which leaves out those years.
+  const lists = new Set(
+    r.blanks
+      ? recipes.filter((q: Blanks) => q.blanks).map((q: Blanks) => q.id)
+      : [],
+  );
+  const filled = earlier.filter((e) => lists.has(e.id));
+  setFragments(
+    earlier.filter((e) => !lists.has(e.id)),
+    true,
+  );
   const all = epochs(),
     listed = r.blanks ?? [];
   const states = all.map((e) => ({
@@ -364,7 +379,7 @@ function blanks(r: Blanks, earlier: FragmentRule[]): Partial<FragmentRule> {
     if (same) same.end = end;
     else fills.push({ to, start, end, ring });
   };
-  const count = { before: 0, border: 0, followed: 0, open: 0 };
+  const count = { known: 0, before: 0, border: 0, followed: 0, open: 0 };
   if (r.region) {
     const { box, like, ...years } = r.region;
     const there = load(
@@ -434,6 +449,13 @@ function blanks(r: Blanks, earlier: FragmentRule[]): Partial<FragmentRule> {
         count.open++;
         continue;
       }
+      if (b.to) {
+        const to = b.to.find((id) => near.has(id));
+        assert(to, `${r.id}: nobody takes ${b.at} in ${e.start}`);
+        add(to, ring, start, end);
+        count.known++;
+        continue;
+      }
       let to: string | undefined;
       const run = last[n]?.end === e.start - 1 ? last[n] : null;
       const longest = (of: (s: Set<string>) => number) =>
@@ -464,7 +486,11 @@ function blanks(r: Blanks, earlier: FragmentRule[]): Partial<FragmentRule> {
         }
       }
       last[n] = { to: to!, held: near.get(to!)!, end: e.end };
-      add(to!, ring, start, end);
+      const taken = filled
+        .flatMap((q) => q.fills!)
+        .filter((f) => String(f.ring) === String(ring))
+        .map((f): [number, number] => [f.start, f.end]);
+      for (const [a, z] of freeYears(start, end, taken)) add(to!, ring, a, z);
     }
   }
   console.log(r.id, fills.length, "cells", JSON.stringify(count));

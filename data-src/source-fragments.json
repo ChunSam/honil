@@ -339,6 +339,87 @@
     "note_ko": "리히텐슈타인은 1806년에 주권을 얻어 지금까지 이어지는 나라입니다. 원자료에는 1814년까지만 있어 같은 땅을 2024년까지 이어서 표시했습니다."
   },
   {
+    "id": "blank-cells-known-borders",
+    "max_km2": 120,
+    "blanks": [
+      { "at": [-76.8, 38.25], "start": 1862, "end": 1862, "to": ["Q30"] },
+      { "at": [-66.61, -9.84], "start": 1904, "end": 2024, "to": ["Q155"] },
+      { "at": [-56.16, -27.39], "start": 1877, "end": 2024, "to": ["Q414"] },
+      {
+        "at": [6.66, 52.02],
+        "start": 1765,
+        "end": 1939,
+        "to": ["Q170072", "Q188553", "Q774783", "Q55"]
+      },
+      {
+        "at": [14.56, 51.68],
+        "start": 1949,
+        "end": 2024,
+        "to": ["Q16957", "Q183"]
+      },
+      { "at": [21.42, 56.28], "start": 1936, "end": 1939, "to": ["Q211"] },
+      { "at": [35.56, 33.88], "start": 1272, "end": 1293, "to": ["Q55502"] },
+      {
+        "at": [40.52, 34.2],
+        "start": 1936,
+        "end": 1944,
+        "to": ["Q149805", "Q8680"]
+      },
+      {
+        "at": [41.23, 35.03],
+        "start": 1936,
+        "end": 1944,
+        "to": ["Q149805", "Q8680"]
+      },
+      { "at": [44.79, 42.72], "start": 1992, "end": 2024, "to": ["Q159"] }
+    ],
+    "confidence": 2,
+    "reviewed": false,
+    "sources": [
+      {
+        "title": "Natural Earth · 오늘날의 국경",
+        "url": "https://github.com/nvkelso/natural-earth-vector"
+      },
+      {
+        "title": "메릴랜드주 기록관 · 남북 전쟁 때의 메릴랜드",
+        "url": "https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000176/html/am176--41.html"
+      },
+      {
+        "title": "미국 국무부 · 페트로폴리스 조약(1903)",
+        "url": "https://history.state.gov/historicaldocuments/frus1904/d74"
+      },
+      {
+        "title": "미국 국무부 · 아르헨티나와 파라과이의 국경 조약(1876)",
+        "url": "https://history.state.gov/historicaldocuments/frus1876/d7"
+      },
+      {
+        "title": "베스트팔렌 박물관 · 1765년 뷔를로 협약",
+        "url": "https://westfalen.museum-digital.de/pdf/object/19172.pdf?lang=en"
+      },
+      {
+        "title": "미국 국무부 · 오데르-나이세선과 1950년 협정",
+        "url": "https://history.state.gov/historicaldocuments/frus1950v04/d514"
+      },
+      {
+        "title": "케임브리지 국제법 저널 · 1921년 라트비아·리투아니아 국경 중재",
+        "url": "https://cilj.co.uk/uti-possidetis-ethnical-composition-and-equity-in-1921-latvian-lithuanian-border-arbitration/"
+      },
+      {
+        "title": "위키백과 · 베이루트 영지",
+        "url": "https://en.wikipedia.org/wiki/Lordship_of_Beirut"
+      },
+      {
+        "title": "미국 국무부 · 이라크와 시리아의 국경",
+        "url": "https://data.geodata.state.gov/guidance/DoS_Bulletin_24-Iraq-Syria-Euphrates%20Salient-2006.pdf"
+      },
+      {
+        "title": "위키백과 · 조지아와 러시아의 국경",
+        "url": "https://en.wikipedia.org/wiki/Georgia-Russia_border"
+      }
+    ],
+    "note_ko": "원자료의 국경에 색이 없는 칸이 남아 있습니다. 이 칸은 그 시기의 조약이나 기록으로 국경을 알 수 있어, 그 국경 안쪽에 있는 나라의 색으로 채웠습니다. 칸이 약 7km로 커서 정확한 국경은 아닙니다."
+  },
+  {
     "id": "blank-cells",
     "max_km2": 120,
     "blanks": [
