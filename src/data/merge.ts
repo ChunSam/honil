@@ -25,6 +25,7 @@ import type { Feature, Polygon } from "geojson";
 import type { Overlay } from "../../scripts/overlay/validate";
 import { isActive } from "./epochs.ts";
 import type { PolityFeature } from "./loader";
+import { ringBox } from "./ring-box.ts";
 
 export type OverlayFeature = Feature<
   Polygon | null,
@@ -145,6 +146,13 @@ export function covers(
   );
 }
 
+// Whether two parts can share land. Most islands are far from any overlay.
+function near(a: clipping.Polygon, b: clipping.Polygon) {
+  const p = ringBox(a[0]),
+    q = ringBox(b[0]);
+  return p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1];
+}
+
 function partsOf(geometry: Area) {
   return (
     geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates
@@ -184,7 +192,9 @@ function relabel(
   // Clip each touched component directly against the same mask. Passing the
   // entire multipart row to difference can dissolve unrelated islands.
   for (const part of original) {
-    const cut = maskIntersection({ type: "Polygon", coordinates: part }, mask);
+    const cut = near(part, mask.coordinates as clipping.Polygon)
+      ? maskIntersection({ type: "Polygon", coordinates: part }, mask)
+      : [];
     if (!cut.length) {
       outside.push(part);
       continue;
@@ -471,7 +481,12 @@ function preferOverlays(rows: PolityFeature[]) {
         poly.map((r) => splitEdges(r, crossings)),
       );
     const masks = candidates.filter(({ f, parts }) => {
-      const overlap = clipping.intersection(parts, original);
+      const here = original.filter((p) => parts.some((q) => near(p, q)));
+      if (!here.length) return false;
+      const overlap = clipping.intersection(
+        parts.filter((q) => here.some((p) => near(p, q))),
+        here,
+      );
       if (!overlap.length) return false;
       if (geoArea(asArea(wind(overlap))) * 6371 ** 2 > 1000) {
         note(f, row);

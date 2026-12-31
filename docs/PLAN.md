@@ -384,7 +384,7 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   and Mongolia stays blank in 1920–21 as in the source. Tianjin concession cells
   that the source drops go to China. The user approved the previews on 2026-12-30
 - [x] **9-11** Cut the work of the slowest year changes (1936, 1942, 1946) without changing the map. The
-  script steps take 32–56% less time on the same machine. The 200 ms goal is still to be confirmed on
+  script steps take 39–47% less time on the same machine. The 200 ms goal is still to be confirmed on
   the M1 Pro ([measurements](year-change-speed.md#less-work-for-the-same-map-task-9-11))
 
 Reviewer checks in Chrome, passed 2026-12-16:
