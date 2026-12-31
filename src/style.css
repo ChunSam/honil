@@ -275,13 +275,37 @@ dialog header button {
   pointer-events: none;
 }
 
-[role="alert"] {
-  position: fixed;
-  inset: 5rem 1rem auto;
-  padding: 1rem;
+/* Below the applied theory, which stays usable. */
+.map-error:not([hidden]) {
+  position: absolute;
+  top: 4.25rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
   border-radius: var(--radius);
   background: #481f29;
   text-align: center;
+  transform: translateX(-50%);
+}
+
+.map-error button {
+  border: 1px solid currentcolor;
+}
+
+.map-error button:hover {
+  background: #6a2f3d;
+}
+
+.map-error button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 /* Panel */
@@ -1630,9 +1654,6 @@ dialog header button {
 }
 /* The map error above floats over the page. This one sits in the form. */
 .play-settings [role="alert"] {
-  position: static;
-  padding: 0;
-  background: none;
   color: #ffb7a9;
 }
 .play-bar:not([hidden]) {

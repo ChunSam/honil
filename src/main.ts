@@ -28,6 +28,7 @@ import { setupSheets } from "./panel/sheets";
 import { setupPanel } from "./panel/panel";
 import { setupPicker } from "./panel/picker";
 import { setupHelp } from "./panel/help";
+import { setupMapError } from "./panel/map-error";
 import { setupTip } from "./panel/tip";
 import {
   loadCoastDetails,
@@ -54,15 +55,12 @@ import { parseYear, stepYear } from "./timeline/year";
 import { viewHref } from "./view-href";
 import "./style.css";
 
-const message = document.createElement("p");
-message.setAttribute("role", "alert");
+const mapError = setupMapError();
 
-function reportError(error: unknown) {
-  console.error(error);
-  document.querySelector(".loading")?.remove();
-  message.textContent =
-    "지도 데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요.";
-  document.body.append(message);
+// The URL holds the year, camera and theories, so a reload keeps them.
+function reloadPage() {
+  location.reload();
+  return new Promise<never>(() => {});
 }
 
 async function start() {
@@ -111,17 +109,30 @@ async function start() {
 
   // Start the selected epoch as soon as the index arrives. The switcher
   // shares this cached request and owns display, retries and neighbor loads.
-  const index = loadEpochs().then((epochs) => {
+  const loadIndex = async () => {
+    const epochs = await loadEpochs();
     const first = findEpoch(epochs, currentYear);
     if (first) void loadEpoch(first).catch(() => {});
     return epochs;
+  };
+  let codeFailed = false;
+  const loadGlobe = () =>
+    import("./globe/globe").catch((error) => {
+      codeFailed = true;
+      throw error;
+    });
+  // A retry requests only what failed, because the loaders keep the rest.
+  const loadBase = () =>
+    Promise.all([loadIndex(), loadLand(), loadNames(), loadGlobe()]);
+  const [epochs, land, names, { createGlobe }] = await new Promise<
+    Awaited<ReturnType<typeof loadBase>>
+  >((resolve) => {
+    void mapError.run(async () => {
+      // Browsers may remember a failed module until the page reloads.
+      if (codeFailed) return reloadPage();
+      resolve(await loadBase());
+    });
   });
-  const [epochs, land, names, { createGlobe }] = await Promise.all([
-    index,
-    loadLand(),
-    loadNames(),
-    import("./globe/globe"),
-  ]);
   const container = document.querySelector("main")!;
   const theories: Theory[] = [];
   let overlays: OverlayFeature[] = [];
@@ -251,12 +262,9 @@ async function start() {
     theoryIds = new Set(
       groups.map((group) => effectiveTheory(group, choices).id),
     );
-    message.remove();
+    mapError.clear();
     if (comparison?.active) comparison.render();
-    else {
-      ready = select(year);
-      void ready.catch(reportError);
-    }
+    else void mapError.run(() => (ready = select(year)));
   }
 
   function reportLayerError(error: unknown) {
@@ -499,7 +507,8 @@ async function start() {
                   );
               (target ?? countryPanel).focus({ preventScroll: true });
             })
-            .catch(reportError);
+            // The map itself already reports a failed load.
+            .catch(console.error);
         };
       }
       if (action === "play" && range) {
@@ -544,4 +553,4 @@ async function start() {
   initialized = true;
   render(currentYear);
 }
-start().catch(reportError);
+start().catch((error) => mapError.show(error, reloadPage));

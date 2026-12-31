@@ -107,6 +107,7 @@ let names: Promise<Names> | undefined;
 export function loadNames() {
   return (names ??= fetchData<Names>("names/ko.json").catch((error) => {
     console.warn("Could not load Korean names", error);
+    names = undefined;
     return {};
   }));
 }
@@ -162,7 +163,15 @@ export function loadEpoch({ file, start, end }: EpochEntry) {
   return request;
 }
 
-export async function loadLand() {
+let land: Promise<CoastAtlas> | undefined;
+export function loadLand() {
+  return (land ??= fetchLand().catch((error) => {
+    land = undefined;
+    throw error;
+  }));
+}
+
+async function fetchLand() {
   const atlas = await fetchData<CoastAtlas>("base/coast.json");
   if (
     !Array.isArray(atlas.overview) ||
