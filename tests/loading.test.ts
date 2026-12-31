@@ -39,6 +39,15 @@ vi.mock("../src/panel/layers", () => ({
   loadLayerSettings: () => ({ seas: "on" }),
 }));
 vi.mock("../src/panel/geography", () => ({ setupGeographyDetail: vi.fn() }));
+vi.mock("../src/panel/map-error", () => ({
+  setupMapError: () => ({
+    run: (task: () => Promise<unknown>) => task(),
+    clear() {},
+    show(error: unknown) {
+      throw error;
+    },
+  }),
+}));
 vi.mock("../src/panel/help", () => ({ setupHelp() {} }));
 vi.mock("../src/panel/tip", () => ({ setupTip: () => mock.dismissTip }));
 vi.mock("../src/panel/panel", () => ({

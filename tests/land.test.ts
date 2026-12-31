@@ -42,14 +42,22 @@ test("land survives conversion and loading with holes and no source attributes",
     land[0].geometry.coordinates.map((ring: number[][]) => ring.length),
   ).toEqual([5, 5]);
 });
-test("loads the global coast overview under the configured base", async () => {
+test("retries a failed coast overview and then keeps it", async () => {
   const atlas = { overview: Array(648).fill(0), detail: [] };
-  const fetch = vi.fn().mockResolvedValue(Response.json(atlas));
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json(atlas));
   vi.stubGlobal("fetch", fetch);
   vi.stubEnv("BASE_URL", "/honil/");
   try {
+    await expect(loadLand()).rejects.toThrow("503");
     expect(await loadLand()).toEqual(atlas);
-    expect(fetch).toHaveBeenCalledWith("/honil/data/base/coast.json");
+    expect(await loadLand()).toEqual(atlas);
+    expect(fetch.mock.calls).toEqual([
+      ["/honil/data/base/coast.json"],
+      ["/honil/data/base/coast.json"],
+    ]);
   } finally {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();

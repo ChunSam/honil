@@ -94,6 +94,10 @@ test("a failed epoch can be retried", async () => {
 
 test("loads Korean names once under the Vite base", async () => {
   vi.stubEnv("BASE_URL", "/honil/");
+  // A failure shows source names, and a map retry asks again.
+  vi.spyOn(console, "warn").mockImplementationOnce(() => {});
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  expect(await loadNames()).toEqual({});
   const fetch = vi.fn().mockResolvedValue(Response.json({ Q1: "가" }));
   vi.stubGlobal("fetch", fetch);
   expect(await Promise.all([loadNames(), loadNames()])).toEqual([
