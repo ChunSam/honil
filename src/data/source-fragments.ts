@@ -1,6 +1,8 @@
 import clip, { type MultiPolygon, type Ring } from "polygon-clipping";
 import built from "./source-fragments.json" with { type: "json" };
 import type { PolityFeature } from "./loader";
+import { holds, innerPoint, pinched } from "./inner-point.ts";
+import { ringBox, sameCoordinates } from "./ring-box.ts";
 
 // Small pieces that the source gives to a country which never held them, or
 // not in those years. Each entry is [piece index in the source row, extent,
@@ -66,6 +68,7 @@ export function setFragments(
   rules = next;
   preview = drafts;
   cache = new WeakMap();
+  joins.clear();
 }
 const shown = () => rules.filter((r) => r.reviewed || preview);
 const inYears = (
@@ -132,19 +135,64 @@ const unwind = (list: MultiPolygon) =>
   // The library winds the other way round from the source.
   list.map((p) => p.map((r) => r.slice().reverse()));
 
+// The number of the first old piece that each grown piece overlaps, or -1.
+// An overlay sweep of two whole coasts answers that slowly. A union holds
+// every old piece in just one of its own, so one inner point tells which.
+export function origins(near: MultiPolygon, grown: MultiPolygon, cut?: Ring) {
+  const homes = near.map((p) => {
+    const point = innerPoint(p);
+    return point && grown.find((g) => holds(g, point));
+  });
+  // The cut or a ring that touches itself can leave a piece in several.
+  const single = near.map(
+    (p, i) => homes[i] && !(cut && meets(p[0], cut)) && !pinched(p),
+  );
+  return grown.map((g) =>
+    near.findIndex(
+      (p, i) =>
+        homes[i] === g ||
+        (!single[i] && meets(p[0], g[0]) && clip.intersection(p, g).length > 0),
+    ),
+  );
+}
+
+// Neighbouring years mostly join the same outlines, so keep the last join of
+// each rule and country.
+type Join = {
+  near: MultiPolygon;
+  added: MultiPolygon;
+  grown: MultiPolygon;
+  from: number[];
+};
+const joins = new Map<string, Join>();
+
 // Later island rules find a piece by its position in the outline, so a grown
 // piece takes the place of the first piece it holds. New land goes last.
-function inPlace(all: MultiPolygon, near: MultiPolygon, grown: MultiPolygon) {
-  const at = new Map<MultiPolygon[number], MultiPolygon>();
-  const extra: MultiPolygon = [];
-  for (const g of grown) {
-    const old = near.find((p) => clip.intersection(p, g).length);
-    if (old) at.set(old, [...(at.get(old) ?? []), g]);
-    else extra.push(g);
+function join(
+  name: string,
+  all: MultiPolygon,
+  near: MultiPolygon,
+  added: MultiPolygon,
+  cut?: Ring,
+) {
+  let known = joins.get(name);
+  if (
+    !known ||
+    !sameCoordinates(known.near, near) ||
+    !sameCoordinates(known.added, added)
+  ) {
+    const whole = clip.union(near, added);
+    const grown = unwind(cut ? clip.difference(whole, [cut]) : whole);
+    known = { near, added, grown, from: origins(near, grown, cut) };
+    joins.set(name, known);
   }
+  const { grown, from } = known;
   return [
-    ...all.flatMap((p) => (near.includes(p) ? (at.get(p) ?? []) : [p])),
-    ...extra,
+    ...all.flatMap((p) => {
+      const i = near.indexOf(p);
+      return i < 0 ? [p] : grown.filter((_, k) => from[k] === i);
+    }),
+    ...grown.filter((_, k) => from[k] < 0),
   ];
 }
 
@@ -194,11 +242,10 @@ export function applyFragments(source: PolityFeature[], year: number) {
       // Join only the parts in reach, and keep the others as they are.
       const all = parts(result[k]);
       const near = all.filter((p) => polys.some((q) => meets(p[0], q[0])));
-      const whole = clip.union(near, polys);
-      const joined = unwind(
-        rule.island ? clip.difference(whole, [rule.island]) : whole,
+      edit()[k] = withParts(
+        noted(result[k], rule),
+        join(`${rule.id}|${to}`, all, near, polys, rule.island),
       );
-      edit()[k] = withParts(noted(result[k], rule), inPlace(all, near, joined));
     }
     const blank = new Map<string, NonNullable<FragmentRule["fills"]>>();
     for (const cell of rule.fills ?? [])
@@ -217,7 +264,7 @@ export function applyFragments(source: PolityFeature[], year: number) {
         const added = mine.map((c) => [c.ring]);
         edit()[k] = withParts(
           noted(result[k], rule),
-          inPlace(all, near, unwind(clip.union(near, added))),
+          join(`${rule.id}|fill|${to}|${f.properties.row}`, all, near, added),
         );
       }
     const { polity, land } = rule;
@@ -328,10 +375,9 @@ function clearZone(
     const polys = [...found.values()],
       all = parts(result[k]);
     const near = all.filter((p) => polys.some((q) => meets(p[0], q[0])));
-    const whole = clip.union(near, polys);
     result[k] = withParts(
       result[k],
-      inPlace(all, near, unwind(seat ? clip.difference(whole, [seat]) : whole)),
+      join(`${rule.id}|zone|${to}`, all, near, polys, seat),
     );
   }
   return result;
@@ -378,20 +424,7 @@ export function borders(poly: MultiPolygon[number], cell: Ring) {
 }
 
 function meets(a: number[][], b: number[][]) {
-  const box = (r: number[][]) => {
-    let w = Infinity,
-      s = Infinity,
-      e = -Infinity,
-      n = -Infinity;
-    for (const [x, y] of r) {
-      if (x < w) w = x;
-      if (x > e) e = x;
-      if (y < s) s = y;
-      if (y > n) n = y;
-    }
-    return [w, s, e, n];
-  };
-  const p = box(a),
-    q = box(b);
+  const p = ringBox(a),
+    q = ringBox(b);
   return p[0] <= q[2] && p[2] >= q[0] && p[1] <= q[3] && p[3] >= q[1];
 }

@@ -69,11 +69,16 @@ function inclusive({ nodes, samples, timeDeltas }: Profile) {
 const median = (list: number[]) =>
   list.slice().sort((a, b) => a - b)[list.length >> 1];
 
+// Elsewhere set CHROME to a Chromium binary. It then draws without a graphics
+// card, so compare such numbers only with others from the same machine.
+const chrome = process.env.CHROME;
 const browser = await chromium.launch({
   executablePath:
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    chrome ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   headless: true,
-  args: ["--use-angle=metal", "--enable-gpu"],
+  args: chrome
+    ? ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    : ["--use-angle=metal", "--enable-gpu"],
 });
 try {
   for (const year of years) {

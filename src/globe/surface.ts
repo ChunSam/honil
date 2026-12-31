@@ -79,8 +79,11 @@ function protectPolygon(poly: number[][][]) {
   // Each cell remembers the last pass that added a point to it.
   const grid = new Map<number, { xy: number[]; pass: number }>();
   let pass = 0;
+  // Passes are numbered on from polygon to polygon in the shared marks.
+  const first = (marked += 8);
   function add(p: number[]) {
     const key = cell(p[0]) * 1024 + cell(p[1]);
+    marks[key & 0xffff] = first + pass;
     const found = grid.get(key);
     if (found) {
       found.xy.push(p[0], p[1]);
@@ -101,8 +104,10 @@ function protectPolygon(poly: number[][][]) {
       top = cell(y + r);
     for (let u = left; u <= right; u++)
       for (let v = bottom; v <= top; v++) {
-        const key = u * 1024 + v,
-          found = grid.get(key);
+        const key = u * 1024 + v;
+        // Most cells have nothing new after the first pass.
+        if (pass && marks[key & 0xffff] < first + pass - 1) continue;
+        const found = grid.get(key);
         // An edge that reached this pass was already free of older points.
         const fresh = pass === 0 || (found && found.pass >= pass - 1);
         if (
@@ -138,6 +143,9 @@ function protectPolygon(poly: number[][][]) {
   return current;
 }
 const cell = (x: number) => Math.floor(x * 4);
+// The last pass that added a point to a cell, or to another with the same mark.
+const marks = new Float64Array(0x10000);
+let marked = 0;
 function holds(xy: number[] | undefined, x: number, y: number, limit: number) {
   if (xy)
     for (let i = 0; i < xy.length; i += 2) {

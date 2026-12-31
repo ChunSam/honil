@@ -2,7 +2,8 @@
 // build points at this file. A cap on the globe has the same vertices, faces
 // and texture positions as the package gives. It differs in cost only:
 // surface.ts keeps every edge far below the one-degree resolution, so edges
-// need no measuring, and an unchanged outline keeps its mesh.
+// need no measuring, and an unchanged outline keeps its mesh. Caps are drawn
+// without lighting, so they carry no normals.
 import { BufferGeometry, Float32BufferAttribute } from "three";
 // @ts-expect-error The package has types for its own entry only.
 import Original from "../../node_modules/three-conic-polygon-geometry/dist/three-conic-polygon-geometry.mjs";
@@ -29,12 +30,13 @@ export function hasShortEdges(rings: Rings, limit: number) {
 export function sphere(points: Iterable<Position>, count: number, r: number) {
   const out = new Float32Array(count * 3);
   let i = 0;
-  for (const [lng, lat] of points) {
-    const phi = ((90 - lat) * Math.PI) / 180,
-      theta = ((90 - lng) * Math.PI) / 180;
-    out[i++] = r * Math.sin(phi) * Math.cos(theta);
+  for (const p of points) {
+    const phi = ((90 - p[1]) * Math.PI) / 180,
+      theta = ((90 - p[0]) * Math.PI) / 180;
+    const ring = r * Math.sin(phi);
+    out[i++] = ring * Math.cos(theta);
     out[i++] = r * Math.cos(phi);
-    out[i++] = r * Math.sin(phi) * Math.sin(theta);
+    out[i++] = ring * Math.sin(theta);
   }
   return out;
 }
@@ -63,11 +65,51 @@ function samples(west: number, south: number, east: number, north: number) {
   return found;
 }
 
+// West, south, east and north of an outline with short edges. geoBounds also
+// follows the bulge of each great circle, at most 0.001 degrees here. Samples
+// in that strip are outside the outline on the plane, where they are tested,
+// so the plain extent finds the same ones. Leave the cases to geoBounds where
+// the bulge, a pole, the date line or the winding could change the answer.
+export function extent(rings: Rings) {
+  let w = Infinity,
+    s = Infinity,
+    e = -Infinity,
+    n = -Infinity,
+    area = 0;
+  for (const ring of rings)
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i],
+        x = p[0],
+        y = p[1];
+      if (x < w) w = x;
+      if (x > e) e = x;
+      if (y < s) s = y;
+      if (y > n) n = y;
+      if (i) area += (x - ring[i - 1][0]) * (y + ring[i - 1][1]);
+    }
+  const least = Math.min(e - w, n - s);
+  if (
+    area > 1e-6 &&
+    w >= -180 &&
+    e <= 180 &&
+    e - w < 170 &&
+    s > -88 &&
+    n < 88 &&
+    !(least > 0.99 && least < 1)
+  )
+    return [w, s, e, n];
+  const [[west, south], [east, north]] = geoBounds({
+    type: "Polygon",
+    coordinates: rings,
+  });
+  return [west, south, east, north];
+}
+
 // Returns nothing for the rare outlines that the package must handle.
 function build(rings: Rings, radius: number) {
   if (!hasShortEdges(rings, 1)) return;
   const outline: Polygon = { type: "Polygon", coordinates: rings };
-  const [[west, south], [east, north]] = geoBounds(outline);
+  const [west, south, east, north] = extent(rings);
   if (!(west <= east) || north >= 89 || south <= -89) return;
   const points = rings.flat();
   const edge = points.length;
@@ -99,17 +141,19 @@ function build(rings: Rings, radius: number) {
     s = Infinity,
     e = -Infinity,
     n = -Infinity;
-  for (const [x, y] of points) {
+  for (const p of points) {
+    const x = p[0],
+      y = p[1];
     if (x < w) w = x;
     if (x > e) e = x;
     if (y < s) s = y;
     if (y > n) n = y;
   }
   const uv = new Float32Array(points.length * 2);
-  points.forEach(([x, y], i) => {
-    uv[2 * i] = e === w ? 0.5 : (x - w) / (e - w);
-    uv[2 * i + 1] = n === s ? 0.5 : (y - s) / (n - s);
-  });
+  for (let i = 0; i < points.length; i++) {
+    uv[2 * i] = e === w ? 0.5 : (points[i][0] - w) / (e - w);
+    uv[2 * i + 1] = n === s ? 0.5 : (points[i][1] - s) / (n - s);
+  }
   const geometry = new BufferGeometry();
   geometry.addGroup(0, indices.length, 0);
   geometry.setIndex(indices);
@@ -118,7 +162,6 @@ function build(rings: Rings, radius: number) {
     new Float32BufferAttribute(sphere(points, points.length, radius), 3),
   );
   geometry.setAttribute("uv", new Float32BufferAttribute(uv, 2));
-  geometry.computeVertexNormals();
   return geometry;
 }
 

@@ -6,9 +6,13 @@ type Corner = {
   a: Position;
   p: Position;
   b: Position;
-  shared?: boolean;
-  radius?: number;
+  // Seen on other edges too, so it keeps its shape.
+  fixed: boolean;
+  shared: boolean;
+  radius: number;
   curve?: Position[];
+  // Another corner on the same meridian.
+  next?: Corner;
 };
 
 const same = (a: Position, b: Position) => a[0] === b[0] && a[1] === b[1];
@@ -72,7 +76,14 @@ function restoreJunction(features: PolityFeature[]) {
 export const beforeRounding = new WeakMap<PolityFeature, PolityFeature>();
 export function displayBorders(features: PolityFeature[]) {
   features = restoreJunction(features);
-  const corners = new Map<string, Corner | null>();
+  // By longitude, because writing coordinates out as keys is slow.
+  const corners: Corner[] = [];
+  const meridians = new Map<number, Corner>();
+  const find = (p: Position) => {
+    let c = meridians.get(p[0]);
+    while (c && c.p[1] !== p[1]) c = c.next;
+    return c;
+  };
   const rings: Position[][] = [];
   for (const f of features) {
     const g = f.geometry,
@@ -91,29 +102,40 @@ export function displayBorders(features: PolityFeature[]) {
       for (let i = 0; i < n; i++) {
         const a = ring[(i + n - 1) % n],
           p = ring[i],
-          b = ring[i + 1],
-          key = p.join();
-        const prev = corners.get(key);
-        if (eligible && prev === undefined)
-          corners.set(key, { owner: f, a, p, b });
-        else if (
+          b = ring[i + 1];
+        const prev = find(p);
+        if (!prev) {
+          const corner: Corner = {
+            owner: f,
+            a,
+            p,
+            b,
+            fixed: !eligible,
+            shared: false,
+            radius: 0,
+            curve: undefined,
+            next: meridians.get(p[0]),
+          };
+          corners.push(corner);
+          meridians.set(p[0], corner);
+        } else if (
           eligible &&
-          prev &&
+          !prev.fixed &&
           !prev.shared &&
           prev.owner !== f &&
           same(prev.a, b) &&
           same(prev.b, a)
         )
           prev.shared = true;
-        else corners.set(key, null);
+        else prev.fixed = true;
       }
     }
   }
   // Keep the two cuts on every edge disjoint. Reject corners close to
   // unrelated segments, including the opposite side of a narrow enclave.
   const grid = new Map<number, Corner[]>();
-  for (const c of corners.values()) {
-    if (!c?.shared) continue;
+  for (const c of corners) {
+    if (c.fixed || !c.shared) continue;
     // Splitting the T must not make its neighbouring source corner
     // newly eligible for a display curve.
     if (
@@ -157,13 +179,13 @@ export function displayBorders(features: PolityFeature[]) {
         }
     }
   for (const list of grid.values())
-    for (const { p, a, b, radius } of list) {
+    for (const c of list) {
+      const { p, a, b, radius } = c;
       if (!radius) continue;
       const cut = (q: Position) =>
         radius / Math.hypot(q[0] - p[0], q[1] - p[1]);
       const l = cut(a),
         r = cut(b);
-      const c = corners.get(p.join())!;
       c.curve = [0, 0.25, 0.5, 0.75, 1].map((t) =>
         [0, 1].map(
           (i) =>
@@ -176,7 +198,7 @@ export function displayBorders(features: PolityFeature[]) {
     function draw(ring: Position[]) {
       const out: Position[] = [];
       for (const p of ring.slice(0, -1)) {
-        const c = corners.get(p.join());
+        const c = find(p);
         if (!c?.curve) out.push(p);
         else {
           changed = true;

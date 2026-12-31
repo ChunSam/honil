@@ -81,7 +81,43 @@ Busy time on a first visit, median of three runs, same machine and method as abo
   because a change within a period was missed. `tests/fitted-years.test.ts` now covers that.
 - **Memory:** 120–126 MB over 240 year changes, without growth.
 - **Still over 200 ms:** 1936, 1942 and 1946. What is left there is the mesh work (`CapMesh`, up to
-  129 ms) and `mergeDisplayYear` (up to 55 ms). Not measured on an iPhone.
+  129 ms) and `mergeDisplayYear` (up to 55 ms). Not measured on an iPhone. Task 9-11 below takes
+  this up.
+
+## Less work for the same map (Task 9-11)
+
+Measured 2026-12-31 on a 4-core cloud machine without a graphics card, 430×932 at 3x, median of two
+profiled runs, before (903993d) and after. The machine is slower than the M1 Pro above, so only the
+two columns can be compared with each other. Time in ms:
+
+| Step               | 1936      | 1942      | 1946      |
+| ------------------ | --------- | --------- | --------- |
+| `mergeDisplayYear` | 149 → 89  | 144 → 49  | 74 → 48   |
+| `setPolities`      | 60 → 24   | 79 → 24   | 50 → 22   |
+| `capGeometry`      | 98 → 75   | 59 → 42   | 60 → 55   |
+| `CapMesh`          | 310 → 182 | 170 → 84  | 218 → 149 |
+| Sum                | 617 → 370 | 452 → 199 | 402 → 274 |
+
+- **Goal not confirmed.** "Busy" on this machine is mostly software drawing (1.1–1.4 s before and
+  after), so it says nothing about the 200 ms goal. If all of the busy time on the M1 Pro shrank like
+  the sums, 285, 213 and 233 ms would become about 170, 95 and 160 ms. That is an estimate. Repeat
+  the measurement on the M1 Pro.
+- **Boxed points.** `sameCoordinates` read points and lists of points with the same code. V8 then
+  turned points into lists of boxed numbers, and all later work on them took up to twice as long.
+  Each loop now reads one kind of list. Keep it so: a generic recursive comparison brings it back.
+- **`mergeDisplayYear`** was nearly all `applyFragments`. It swept whole coasts to find which old
+  piece a grown piece came from. One inner point answers that (`src/data/inner-point.ts`), and the
+  last join of each rule is kept for the next year. The unions themselves remain.
+- **`CapMesh`** no longer computes normals, which unlit caps never use, nor the great-circle extent
+  or the sines of short edges. Triangulation (Delaunator) and the inside tests remain, and only
+  for outlines that changed.
+- **Same map:** at the start of all 526 display states, the merged rows, the cap outlines and the
+  vertices, faces and texture positions of 179,134 meshes were identical before and after. The
+  stored outlines came out byte for byte the same. Six browser views of 1936, 1942 and 1946 (Europe
+  and East Asia) had no differing pixel.
+- **Limit of these checks:** the machine could not reach Wikidata, so the 19 overlays with place
+  anchors, all in or around Korea, were missing on both sides, and so were the Korean names. CI
+  builds the full data and runs the tests on it.
 
 ## Repeat
 
@@ -89,4 +125,5 @@ Busy time on a first visit, median of three runs, same machine and method as abo
 npx vite build --minify false --outDir /tmp/honil-speed
 npx vite preview --outDir /tmp/honil-speed --port 4199
 node scripts/measure-years.ts http://localhost:4199/ 674 1700 1942
+# Not on a Mac: CHROME=/path/to/chromium node scripts/measure-years.ts ...
 ```
