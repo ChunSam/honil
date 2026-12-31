@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import type { BufferGeometry } from "three";
-import CapMesh from "../src/globe/cap-mesh";
+import { geoBounds } from "d3-geo";
+import CapMesh, { extent } from "../src/globe/cap-mesh";
 import CapStroke from "../src/globe/cap-stroke";
 import { capGeometry } from "../src/globe/surface";
 import type { Polygon } from "geojson";
@@ -68,4 +69,27 @@ it("draws no line where the data stops at 180 degrees", () => {
   const index = [...line.getIndex()!.array];
   expect(index).toEqual([0, 1, 1, 2, 3, 4]);
   expect(line.groups).toEqual([{ start: 0, count: 6, materialIndex: 0 }]);
+});
+
+it("measures an outline as d3 does, apart from the bulge of its edges", () => {
+  const ring = (west: number, south: number, size: number) =>
+    (capGeometry(square(west, size)) as Polygon).coordinates.map((r) =>
+      r.map(([x, y]) => [x, y + south]),
+    );
+  for (const [west, south, size] of [
+    [20, 30, 0.5],
+    [20, 30, 0.995],
+    [-170, -60, 25],
+    [100, 60, 20],
+    [100, 70, 19.5],
+  ]) {
+    const rings = ring(west, south, size);
+    const [[w, s], [e, n]] = geoBounds({ type: "Polygon", coordinates: rings });
+    extent(rings).forEach((v, i) =>
+      expect(Math.abs(v - [w, s, e, n][i])).toBeLessThan(0.001),
+    );
+  }
+  // An outline wound the wrong way is the rest of the globe.
+  const back = ring(20, 30, 5).map((r) => r.slice().reverse());
+  expect(extent(back)).toEqual([-180, -90, 180, 90]);
 });

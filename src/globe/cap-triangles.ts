@@ -63,6 +63,10 @@ export function shorten(
     if (o === -1) continue;
     const a = triangles[e],
       b = triangles[next(e)];
+    // No chord is longer than the line on the plane, which needs no sines.
+    const dx = (coords[2 * b] - coords[2 * a]) * rad,
+      dy = (coords[2 * b + 1] - coords[2 * a + 1]) * rad;
+    if (dx * dx + dy * dy < 0.999 * limit ** 2) continue;
     const old = chord(a, b);
     if (old < limit ** 2) continue;
     const e1 = next(e),

@@ -51,12 +51,15 @@ function locate({ scale, south, bands }: Index, x: number, y: number) {
   return odd;
 }
 
-export function booleanPointInPolygon([x, y]: Position, polygon: Polygon) {
+export function booleanPointInPolygon(point: Position, polygon: Polygon) {
+  const x = point[0],
+    y = point[1];
   let rings = indices.get(polygon);
   if (!rings) indices.set(polygon, (rings = polygon.coordinates.map(index)));
-  return rings.every((ring, i) => {
-    const at = locate(ring, x, y);
-    return at === 2 || at === (i ? 0 : 1);
-  });
+  for (let i = 0; i < rings.length; i++) {
+    const at = locate(rings[i], x, y);
+    if (at !== 2 && at !== (i ? 0 : 1)) return false;
+  }
+  return true;
 }
 export default booleanPointInPolygon;
