@@ -374,7 +374,7 @@
       { "at": [44.79, 42.72], "start": 1992, "end": 2024, "to": ["Q159"] }
     ],
     "confidence": 2,
-    "reviewed": false,
+    "reviewed": true,
     "sources": [
       {
         "title": "Natural Earth · 오늘날의 국경",

@@ -372,7 +372,7 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   source leaves open (many in 1936–44) stay as they are. The user approved the previews on
   2026-12-28; most of the 132 places were checked by area only, not by eye. All 132 were opened in a
   browser on 2026-12-31 ([record](review/blank-cells.md)): ten cells get the owner that the known
-  border gives, and four lose a stray line
+  border gives, and four lose a stray line. The user approved the preview that day
 - [x] **9-9** Show city-sized zones that the source inflates (Tianjin, Berlin, Gibraltar, Macau and
   others) as small markers, and say where outlines are only approximate. 23 zones in
   `data-src/small-zones.json`, from 1500 on; holders and years follow the source. Land around the

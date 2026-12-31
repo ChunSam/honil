@@ -11420,7 +11420,7 @@
   {
     "id": "blank-cells-known-borders",
     "owners": [],
-    "reviewed": false,
+    "reviewed": true,
     "note_ko": "원자료의 국경에 색이 없는 칸이 남아 있습니다. 이 칸은 그 시기의 조약이나 기록으로 국경을 알 수 있어, 그 국경 안쪽에 있는 나라의 색으로 채웠습니다. 칸이 약 7km로 커서 정확한 국경은 아닙니다.",
     "sources": [
       {

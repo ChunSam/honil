@@ -1,4 +1,4 @@
-Awaiting human review for the recipe `blank-cells-known-borders` in `data-src/source-fragments.json`.
+**Approved by the human reviewer on 2026-12-31 (`reviewed: true`) for `blank-cells-known-borders`.**
 
 # Eye check of the 132 filled border cells · Task 9-8
 
@@ -14,12 +14,12 @@ A cell counted as a wrong owner only where the present border in Natural Earth a
 
 ## Result
 
-| Result                                       | Places |
-| -------------------------------------------- | -----: |
-| Good                                         |    110 |
-| Wrong owner in some years, corrected (draft) |     10 |
-| A line drawn round the filled cell, removed  |      4 |
-| Left as drawn, unsure                        |      9 |
+| Result                                      | Places |
+| ------------------------------------------- | -----: |
+| Good                                        |    110 |
+| Wrong owner in some years, corrected        |     10 |
+| A line drawn round the filled cell, removed |      4 |
+| Left as drawn, unsure                       |      9 |
 
 Beirut (72) had both faults, so the rows add up to 133.
 
