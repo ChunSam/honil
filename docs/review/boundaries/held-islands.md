@@ -1,6 +1,6 @@
 # Islands that the coast fit painted, and islands held back
 
-This covers all four fitted periods, 1500–2024. It was written during R4, after the review of commit e630277, and it changes the output of R1–R3.
+(Since task 9-12 the fit covers all years. Six entries now start in AD 1 and two in 1206, and Kastellorizo and Ro from 1306 and Pserimos from 1202 are held too; see the [record](../coasts.md).) This covers all four fitted periods, 1500–2024. It was written during R4, after the review of commit e630277, and it changes the output of R1–R3.
 
 ## What happened
 

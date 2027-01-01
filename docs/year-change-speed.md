@@ -46,6 +46,10 @@ A dash means under 1 ms or not reported by the profiler (1800 lost the `shoreFit
 
 ## Stored outlines (Task 9-6)
 
+> Since task 9-12 every year is stored, not only 1500–2024, and the shared shores are split into six
+> eras. The build takes about 8 minutes and the sizes differ ([record](review/coasts.md#cost)). The
+> text below describes the state after task 9-6.
+
 From 1500 on the app loads outlines that were fitted offline, and no longer fits them itself.
 Earlier years are quick enough and keep the old path. Every theory choice ends by 734, so each
 display state after 1500 has one result.
