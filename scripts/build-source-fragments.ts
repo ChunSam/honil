@@ -21,7 +21,7 @@ import {
 } from "../src/data/source-fragments.ts";
 import type { SmallZone } from "../src/data/small-zones.ts";
 import { detailedLand } from "./build-land.ts";
-import { fetchSource } from "./fetch-source.ts";
+import { presentCountries } from "./boundaries/present-countries.ts";
 import { freeYears } from "./free-years.ts";
 import { epochs } from "./remaining/fingerprint.ts";
 import { area, bounds, intersect } from "./remaining/measure.ts";
@@ -819,18 +819,7 @@ const splits: Split[] = JSON.parse(
 
 // Replace the cells of two countries on one island with its real halves.
 async function divided(r: Split, earlier: FragmentRule[]) {
-  const commit = "ca96624a56bd078437bca8184e78163e5039ad19",
-    filename = "ne_10m_admin_0_countries.geojson";
-  const path = await fetchSource({
-    commit,
-    filename,
-    directory: "data-raw/naturalearth/countries",
-    url: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${commit}/geojson/${filename}`,
-    sha256: "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
-  });
-  const countries: PolityFeature[] = JSON.parse(
-    readFileSync(path, "utf8"),
-  ).features;
+  const countries = await presentCountries();
   const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
     g.type === "Polygon" ? [g.coordinates] : g.coordinates,
   ) as MultiPolygon;
