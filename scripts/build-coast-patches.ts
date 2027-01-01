@@ -89,6 +89,26 @@ const onTile = (poly: Polygon) =>
       ((x === poly[0][i - 1][0] && x % 4 === 0) ||
         (y === poly[0][i - 1][1] && y % 4 === 0)),
   );
+// Whether the ground lies between a hole of this country and open water.
+function onInlandSea(poly: Polygon, id: string, fills: Fill[]) {
+  const b = bounds([poly]);
+  const own = fills.filter((f) => f.id === id && overlaps(b, f.b));
+  let hole = false,
+    water = false;
+  for (const ring of poly)
+    for (let i = 1; i < ring.length; i++) {
+      const [u, v] = [ring[i - 1], ring[i]];
+      if ([0, 1].some((k) => u[k] === v[k] && u[k] % 4 === 0)) continue;
+      const middle: Pair = [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2];
+      const at = own.flatMap((f) =>
+        f.poly.flatMap((r, k) => (locate(r, middle) >= 0 ? [k] : [])),
+      );
+      if (at.includes(0)) return false;
+      if (at.length) hole = true;
+      else water = true;
+    }
+  return hole && water;
+}
 const joined = new Map<string, Found>();
 const patches = [...kept.patches] as Polygon[];
 const patchIds = new Map(patches.map((p, i) => [JSON.stringify(p), i]));
@@ -183,13 +203,22 @@ for (const e of kept.todo) {
     if (!found) {
       await pace();
       found = [];
-      for (const { poly: whole, parts } of joinTiles(list, WIDE)) {
+      const areas = joinTiles(list, WIDE);
+      const judged = new Set(areas.flatMap(({ parts }) => parts));
+      for (const { poly: whole, parts } of areas) {
         const wide = thickness(whole, 40);
         if (wide < NARROW || wide >= WIDE) continue;
         const ids = new Set(parts.flatMap((g) => g.ids));
         if (ids.size !== 1) continue;
         const [id] = ids;
         for (const g of parts) found.push({ id, poly: round(g.poly) });
+      }
+      // A country round an inland sea has that shore as a hole, where detours
+      // do not work. One broad stretch must not leave the whole shore blank.
+      for (const g of list) {
+        if (judged.has(g) || g.wide < NARROW || g.wide >= WIDE) continue;
+        if (g.ids.length === 1 && onInlandSea(g.poly, g.ids[0], fills))
+          found.push({ id: g.ids[0], poly: round(g.poly) });
       }
       joined.set(key, found);
     }
