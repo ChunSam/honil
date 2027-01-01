@@ -120,14 +120,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      deployments: read
       pages: write
       id-token: write
     concurrency:
       group: pages
       cancel-in-progress: false
+      # Keep every waiting deploy: by default a later arrival cancels the one
+      # waiting, and that could drop the newest commit.
+      queue: max
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/deploy-guard.sh
+          sparse-checkout-cone-mode: false
+      # Runs inside the pages group, so no other deploy can slip in between.
+      - id: guard
+        run: scripts/deploy-guard.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deployment
+        if: steps.guard.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
