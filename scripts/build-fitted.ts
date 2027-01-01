@@ -83,7 +83,7 @@ let most = 0,
   rows = 0;
 // Each era has its own list of shores, so a first visit does not download the
 // shores of every other year.
-const ERAS = [FIRST_FIT_YEAR, 500, 1500];
+const ERAS = [FIRST_FIT_YEAR, 500, 1000, 1500, 1800, 1914];
 const lists = ERAS.map(() => shoreList());
 const eraOf = (year: number) =>
   ERAS.filter((start) => year >= start).length - 1;
