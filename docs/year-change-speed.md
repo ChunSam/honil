@@ -98,10 +98,8 @@ the M1 Pro above, so only the two sides can be compared with each other. Time in
 | `CapMesh`          | 276 → 148 | 139 → 82  | 198 → 121 |
 | Sum                | 621 → 336 | 482 → 255 | 479 → 292 |
 
-- **Goal not confirmed.** "Busy" on this machine is mostly software drawing (1.1–1.6 s before and
-  after), so it says nothing about the 200 ms goal. If all of the busy time on the M1 Pro shrank like
-  the sums, 285, 213 and 233 ms would become about 155, 115 and 140 ms. That is an estimate. Repeat
-  the measurement on the M1 Pro.
+- **Goal:** "busy" on this machine is mostly software drawing (1.1–1.6 s before and after), so it
+  says nothing about the 200 ms goal. The M1 Pro results below do.
 - **Boxed points.** `sameCoordinates` read points and lists of points with the same code. V8 then
   turned points into lists of boxed numbers, and all later work on them took up to twice as long.
   Each loop now reads one kind of list. Keep it so: a generic recursive comparison brings it back.
@@ -115,6 +113,26 @@ the M1 Pro above, so only the two sides can be compared with each other. Time in
   vertices, faces and texture positions of 180,014 meshes were identical before and after. Before
   1500 this covers the outlines before the coast fit. Six browser views of 1936, 1942 and 1946
   (Europe and East Asia) had no differing pixel. No theory choice was compared this way.
+
+### On the M1 Pro
+
+Measured 2027-01-01 on the Apple M1 Pro with the method at the top (Chrome 159, Metal, on mains
+power), with full data rebuilt for each commit. Before is 903993d, after is 5e1026b, which also
+contains #68 and #70. Two rounds of five runs each, before and after in turn. "Busy" time on a first
+visit, median of each round:
+
+| Year | Before       | After        | 200 ms goal        |
+| ---- | ------------ | ------------ | ------------------ |
+| 1936 | 334 / 335 ms | 214 / 219 ms | missed by 14–19 ms |
+| 1942 | 262 / 263 ms | 154 / 155 ms | met                |
+| 1946 | 277 / 278 ms | 186 / 188 ms | met                |
+
+- **1936 still misses the goal.** Its two long tasks take about 70 and 138 ms. `CapMesh` is the
+  largest step (88 ms, before 130), then `mergeDisplayYear` (50 ms, before 95).
+- The before times are higher than in the Task 9-6 table (285, 213 and 233 ms). The cause was not
+  looked into, so compare only within this table.
+- Other years after, median of three runs: 1700 98 ms, 1800 119 ms, 1914 139 ms, 2024 0 ms. No other
+  year was measured, and nothing was measured on an iPhone.
 
 ## Repeat
 
