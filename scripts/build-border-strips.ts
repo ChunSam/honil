@@ -39,12 +39,14 @@ const NARROW = 1.2,
   OPEN = 40,
   // From here on, try the present border before the nearest outline.
   TODAY = 1946;
-const countries = (await presentCountries()).map(({ geometry: g }) => {
-  const land = (
-    g.type === "Polygon" ? [g.coordinates] : g.coordinates
-  ) as MultiPolygon;
-  return { land, b: bounds(land) };
-});
+const countries = (await presentCountries()).map(
+  ({ geometry: g, properties }) => {
+    const land = (
+      g.type === "Polygon" ? [g.coordinates] : g.coordinates
+    ) as MultiPolygon;
+    return { id: properties.WIKIDATAID, land, b: bounds(land) };
+  },
+);
 const data = loaded as unknown as CoastDetours;
 const part = partYears(process.argv);
 const plan = (part ? [part] : FIT_PERIODS).flatMap(([a, b]) =>
@@ -132,7 +134,7 @@ for (const e of plan) {
             ? alongBorder(
                 gap,
                 divideStrip(gap, sides),
-                countries.filter((c) => overlaps(box, c.b)).map((c) => c.land),
+                countries.filter((c) => overlaps(box, c.b)),
               )
             : divideStrip(gap, sides)
         )

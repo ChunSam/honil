@@ -106,12 +106,24 @@ it("follows the border of today where it parts the same two countries", () => {
       (id) =>
         area(list.filter((s) => s.id === id).map((s) => s.poly)) / area([gap]),
     );
-  const today = [[box(-1, -1, 0.3, 1)], [box(0.3, -1, 2, 1)]];
+  const east = { id: "y", land: [box(0.3, -1, 2, 1)] };
+  const today = [{ id: "x", land: [box(-1, -1, 0.3, 1)] }, east];
   const [a, b] = sizes(alongBorder(gap, shares, today));
   expect(a).toBeCloseTo(0.3, 3);
   expect(b).toBeCloseTo(0.7, 3);
+  // The ID decides, even where the other side is nearer to most of it.
+  const moved = [
+    { id: "a", land: [box(-1, -1, 0.9, 1)] },
+    { id: "y", land: [box(0.9, -1, 2, 1)] },
+  ];
+  expect(sizes(alongBorder(gap, shares, moved))[0]).toBeCloseTo(0.9, 3);
   // One country holds all of it today, or a third one takes part.
-  expect(alongBorder(gap, shares, [[box(-1, -1, 2, 1)]])).toBe(shares);
-  const three = [[box(-1, -1, 0.2, 1)], [box(0.2, -1, 0.4, 1)], today[1]];
+  const all = [{ id: "a", land: [box(-1, -1, 2, 1)] }];
+  expect(alongBorder(gap, shares, all)).toBe(shares);
+  const three = [
+    { id: "x", land: [box(-1, -1, 0.2, 1)] },
+    { id: "z", land: [box(0.2, -1, 0.3, 1)] },
+    east,
+  ];
   expect(alongBorder(gap, shares, three)).toBe(shares);
 });

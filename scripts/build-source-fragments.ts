@@ -827,9 +827,8 @@ async function divided(r: Split, earlier: FragmentRule[]) {
   const half = (code: string): Ring => {
     const [poly, ...more] = parts(
       countries.find(
-        (f) =>
-          (f.properties as unknown as { ADM0_A3: string }).ADM0_A3 === code,
-      )!,
+        (f) => f.properties.ADM0_A3 === code,
+      ) as unknown as PolityFeature,
     );
     assert(!more.length && poly.length === 1, code);
     // The two files round the same shore differently.

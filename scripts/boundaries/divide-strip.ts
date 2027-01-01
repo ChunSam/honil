@@ -112,41 +112,40 @@ export function divideStrip(
 }
 
 // Where the border of today runs through the strip between the same sides, it
-// is a better line than the nearest outline. Each present country must fall
-// to a different side, and every side must get one. Otherwise nothing is known.
+// is a better line than the nearest outline. A present country belongs to the
+// side with its own ID, or else to the side that is nearest to most of it. Each
+// must fall to a different side, and every side must get one. Otherwise the
+// strip stays as it was divided.
 export function alongBorder(
   gap: Polygon,
   shares: Side[],
-  countries: MultiPolygon[],
+  countries: { id: string; land: MultiPolygon }[],
 ): Side[] {
   const least = area([gap]) * 0.03;
-  const ids = [...new Set(shares.map(({ id }) => id))];
-  const km2 = new Map(
-    ids.map((id) => [
-      id,
-      area(shares.filter((s) => s.id === id).map((s) => s.poly)),
-    ]),
+  const landOf = (id: string) =>
+    shares.filter((s) => s.id === id).map((s) => s.poly);
+  const sides = [...new Set(shares.map(({ id }) => id))].filter(
+    (id) => area(landOf(id)) >= least,
   );
-  const sides = ids.filter((id) => km2.get(id)! >= least);
+  const present = countries
+    .map(({ id, land }) => ({ id, ground: clip.intersection(gap, land) }))
+    .filter(({ ground }) => area(ground) >= least);
+  if (sides.length < 2 || present.length !== sides.length) return shares;
   const given = new Map<string, MultiPolygon>();
-  for (const country of countries) {
-    const ground = clip.intersection(gap, country);
-    if (area(ground) < least) continue;
-    const [best] = sides
+  for (const { id, ground } of present)
+    if (sides.includes(id)) given.set(id, ground);
+  for (const { ground } of present.filter(({ id }) => !sides.includes(id))) {
+    const left = sides.filter((id) => !given.has(id));
+    // The last side left needs no measure.
+    const [best] = left
       .map((id) => ({
         id,
-        km2: area(
-          clip.intersection(
-            ground,
-            shares.filter((s) => s.id === id).map((s) => s.poly),
-          ),
-        ),
+        km2: left.length > 1 ? area(clip.intersection(ground, landOf(id))) : 1,
       }))
       .sort((a, b) => b.km2 - a.km2);
-    if (given.has(best.id)) return shares;
+    if (!best.km2) return shares;
     given.set(best.id, ground);
   }
-  if (sides.length < 2 || given.size !== sides.length) return shares;
   const known = [...given.values()].flat();
   return [
     ...[...given].flatMap(([id, ground]) =>
