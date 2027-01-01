@@ -12,8 +12,7 @@ export async function loadFitted(
   { file }: Epoch & { file: string },
   fetchData: <T>(file: string) => Promise<T>,
 ) {
-  if (import.meta.env.DEV || refused.has(file))
-    return false;
+  if (import.meta.env.DEV || refused.has(file)) return false;
   try {
     const { shores: name, states } = await fetchData<StoredFile>(
       `fitted/${file.replace("topojson", "json")}`,

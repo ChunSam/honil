@@ -126,8 +126,8 @@ export function loadEpochs() {
 
 // What the browser needs to fit outlines to the coast itself.
 export const loadCoastDetails = (period: Epoch) =>
-  Promise.all([loadIslandGroups(), loadCoastDetours(period)]).catch(
-    (error) => console.warn("Could not load coast details", error),
+  Promise.all([loadIslandGroups(), loadCoastDetours(period)]).catch((error) =>
+    console.warn("Could not load coast details", error),
   );
 
 // Bound decoded data while preserving in-flight deduplication during rapid seeks.
