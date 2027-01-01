@@ -2,10 +2,11 @@ import { strict as assert } from "node:assert";
 import type { Position } from "geojson";
 import type { CoastDetours } from "../../src/data/coast-detours.ts";
 
+type Years = { start: number; end: number; theory?: string };
 // Continue a coast build from one displayed state. Paths and patches are
 // numbered by first use, so the earlier states own a prefix of both lists.
 // Only valid while the source of the kept states is unchanged.
-export function keepBefore<S extends { start: number; end: number }>(
+export function keepBefore<S extends Years>(
   data: CoastDetours,
   plan: S[],
   year?: number,
@@ -15,7 +16,10 @@ export function keepBefore<S extends { start: number; end: number }>(
   assert(at >= 0, `no displayed state starts in ${year}`);
   const done = plan.slice(0, at);
   const states = data.states.flatMap((s) => {
-    const inside = done.filter(({ start }) => start >= s.from && start <= s.to);
+    const inside = done.filter(
+      ({ start, theory }) =>
+        start >= s.from && start <= s.to && theory === s.theory,
+    );
     return inside.length
       ? [{ ...s, to: Math.min(s.to, inside.at(-1)!.end) }]
       : [];
@@ -92,8 +96,8 @@ export function joinParts(parts: CoastDetours[]): CoastDetours {
         }),
       };
       const last = states.at(-1);
-      const same = ({ rows, patches }: typeof next) =>
-        JSON.stringify([rows, patches]);
+      const same = ({ rows, patches, theory }: typeof next) =>
+        JSON.stringify([rows, patches, theory]);
       if (last && last.to === s.from - 1 && same(last) === same(next))
         last.to = s.to;
       else states.push(next);
@@ -111,13 +115,15 @@ export function joinParts(parts: CoastDetours[]): CoastDetours {
 
 // Leave out each patch in the displayed states where its country already
 // covers the ground. States that end up equal join again.
-export function prunePatches<S extends { start: number; end: number }>(
+export function prunePatches<S extends Years>(
   data: CoastDetours,
   plan: S[],
   covered: (state: S, id: string, patch: Position[][]) => boolean,
 ): CoastDetours {
   const states = plan.flatMap((e) => {
-    const s = data.states.find((s) => e.start >= s.from && e.start <= s.to);
+    const s = data.states.find(
+      (s) => e.start >= s.from && e.start <= s.to && s.theory === e.theory,
+    );
     if (!s) return [];
     const patches = Object.fromEntries(
       Object.entries(s.patches ?? {})
@@ -127,7 +133,15 @@ export function prunePatches<S extends { start: number; end: number }>(
         ])
         .filter(([, list]) => list.length),
     );
-    return [{ from: e.start, to: e.end, rows: s.rows, patches }];
+    return [
+      {
+        from: e.start,
+        to: e.end,
+        ...(e.theory && { theory: e.theory }),
+        rows: s.rows,
+        patches,
+      },
+    ];
   });
   return joinParts([{ ...data, states }]);
 }

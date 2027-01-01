@@ -6,8 +6,6 @@ import clip, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { detailedLand } from "./build-land.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, overlaps } from "./remaining/measure.ts";
-import { FIRST_FIT_YEAR } from "../src/data/fit-periods.ts";
-import { pickGroups } from "./reviewed-islands.ts";
 import { pieceKey } from "../src/data/island-groups.ts";
 import { inRing, type Group, type Span } from "./island-groups.ts";
 
@@ -219,10 +217,4 @@ const result = {
   rings: outlines,
 };
 writeFileSync("src/data/island-groups.json", JSON.stringify(result) + "\n");
-// Years before the fitted periods load only the few groups that they need.
-const early = groups.filter((g) => g.start < FIRST_FIT_YEAR).map((g) => g.id);
-writeFileSync(
-  "src/data/early-island-groups.json",
-  JSON.stringify(pickGroups(result, (g) => early.includes(g.id))) + "\n",
-);
 console.log(rings.size + " outlines", Math.round(total) + " km²");

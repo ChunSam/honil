@@ -38,7 +38,7 @@ export default defineConfig({
             ),
           );
         if (
-          /\/src\/data\/(early-)?island-groups\.json$/.test(id) &&
+          id.endsWith("/src/data/island-groups.json") &&
           process.env.VITE_ISLAND_PREVIEW !== "1"
         )
           return JSON.stringify(

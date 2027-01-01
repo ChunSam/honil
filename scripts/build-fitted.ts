@@ -81,7 +81,13 @@ const files = new Map<string, FittedState[]>();
 let most = 0,
   kept = 0,
   rows = 0;
-const list = shoreList();
+// Each era has its own list of shores, so a first visit does not download the
+// shores of every other year.
+const ERAS = [FIRST_FIT_YEAR, 500, 1500];
+const lists = ERAS.map(() => shoreList());
+const eraOf = (year: number) =>
+  ERAS.filter((start) => year >= start).length - 1;
+type List = (typeof lists)[number];
 const flat = (value: unknown) => [value].flat(Infinity) as number[];
 function compare(a: number[], b: number[]) {
   if (a.length !== b.length) throw Error("Stored outline lost a point");
@@ -89,7 +95,7 @@ function compare(a: number[], b: number[]) {
     most = Math.max(most, Math.abs(v - b[i]));
   });
 }
-function check(source: Shape, target: Shape) {
+function check(source: Shape, target: Shape, list: List) {
   const stored = encodeFit(source, target, list);
   compare(
     flat(target.coordinates),
@@ -98,6 +104,7 @@ function check(source: Shape, target: Shape) {
   return stored;
 }
 for (const state of states) {
+  const list = lists[eraOf(parseInt(state.file))];
   useStep("detours");
   const polities = merged(state);
   const source = displayBorders(polities);
@@ -121,7 +128,7 @@ for (const state of states) {
     if (paths.length) lines[i] = store(paths);
     if (exterior) exteriors[i] = store(exterior);
     rows++;
-    const stored = check(old, f.geometry);
+    const stored = check(old, f.geometry, list);
     if (!stored) kept++;
     return stored;
   });
@@ -137,10 +144,15 @@ for (const state of states) {
   files.set(state.file, saved);
 }
 const sizes: number[] = [];
-const shared = JSON.stringify(list.shores);
-const shores = `shores-${createHash("sha256").update(shared).digest("hex").slice(0, 12)}.json`;
-await writeFile(`${dir}/${shores}`, shared);
+const shared = lists.map((list) => JSON.stringify(list.shores));
+const names = shared.map(
+  (text) =>
+    `shores-${createHash("sha256").update(text).digest("hex").slice(0, 12)}.json`,
+);
+for (const [i, name] of names.entries())
+  await writeFile(`${dir}/${name}`, shared[i]);
 for (const [file, saved] of files) {
+  const shores = names[eraOf(parseInt(file))];
   const json = JSON.stringify({ shores, states: saved } satisfies StoredFile);
   await writeFile(`${dir}/${file.replace("topojson", "json")}`, json);
   sizes.push(gzipSync(json).length);
@@ -154,5 +166,5 @@ console.log(
 // Rounding to a millionth of a degree moves a point by half of one at most.
 if (most > 5.1e-7) throw Error(`A stored point moved by ${most} degrees`);
 console.log(
-  `${kept} of ${rows} outlines unchanged, ${list.shores.length} shared shores (${kb(gzipSync(shared).length)} KB compressed), largest shift ${most.toExponential(1)} degrees`,
+  `${kept} of ${rows} outlines unchanged, ${lists.map((l) => l.shores.length).join(" + ")} shared shores (${shared.map((text) => kb(gzipSync(text).length)).join(" + ")} KB compressed), largest shift ${most.toExponential(1)} degrees`,
 );

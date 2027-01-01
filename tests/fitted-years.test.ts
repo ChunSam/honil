@@ -5,7 +5,7 @@ import { displayStates, useStep } from "../scripts/boundaries/states.ts";
 
 // A period can change its islands halfway, as 1815-1819 does in Dalmatia.
 // Those years must not share one stored map.
-test("every display state from 1500 has its own stored outlines", () => {
+test("every display state has its own stored outlines", () => {
   // While a recipe is a draft, the build stores nothing and names the draft.
   const dir = "public/data/fitted/";
   const index = JSON.parse(readFileSync(dir + "index.json", "utf8"));
@@ -15,7 +15,7 @@ test("every display state from 1500 has its own stored outlines", () => {
     return;
   }
   useStep("detours");
-  const states = displayStates(1500, 2024);
+  const states = displayStates(-3000, 2024);
   const read = (file: string): StoredFile =>
     JSON.parse(readFileSync(dir + file.replace("topojson", "json"), "utf8"));
   const files = [...new Set(states.map((s) => s.file))];
@@ -23,5 +23,5 @@ test("every display state from 1500 has its own stored outlines", () => {
     files.flatMap((file) =>
       read(file).states.map(({ from, to }) => ({ start: from, end: to, file })),
     ),
-  ).toEqual(states);
+  ).toEqual(states.map(({ start, end, file }) => ({ start, end, file })));
 });

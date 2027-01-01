@@ -21,6 +21,8 @@ export type CoastDetours = {
   states: {
     from: number;
     to: number;
+    // Set where the years have several theories to choose from.
+    theory?: string;
     rows: Record<string, number[]>;
     patches?: Record<string, number[]>;
   }[];
@@ -76,10 +78,25 @@ export function detour(ring: Position[], { from, to, path }: Detour) {
   return out.length > 3 ? out : undefined;
 }
 
-const stateAt = (year: number) =>
-  data?.states.find((s) => year >= s.from && year <= s.to);
-export const coastDetourVersions = (year: number) => {
-  const state = stateAt(year);
+type Theories = ReadonlySet<string> | string | null;
+// A detour was measured with one theory on show, and may cross the border of
+// another.
+const stateAt = (year: number, theories: Theories) =>
+  data?.states.find(
+    (s) =>
+      year >= s.from &&
+      year <= s.to &&
+      (s.theory === undefined
+        ? typeof theories !== "string" && !theories?.size
+        : typeof theories === "string"
+          ? theories === s.theory
+          : theories?.has(s.theory)),
+  );
+export const coastDetourVersions = (
+  year: number,
+  theories: Theories = null,
+) => {
+  const state = stateAt(year, theories);
   return state ? [`detours:${state.from}`] : [];
 };
 
@@ -87,8 +104,12 @@ type Props = PolityFeature["properties"];
 // Rows of one country share a set, so each detour is used once.
 const marks = new WeakMap<Props, Set<number>>();
 const extras = new WeakMap<Props, Set<number>>();
-export function markCoastDetours(rows: PolityFeature[], year: number) {
-  const state = stateAt(year);
+export function markCoastDetours(
+  rows: PolityFeature[],
+  year: number,
+  theories: Theories = null,
+) {
+  const state = stateAt(year, theories);
   if (!state) return rows;
   const sets = (from?: Record<string, number[]>) =>
     new Map(

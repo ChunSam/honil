@@ -1,6 +1,5 @@
 import type { Epoch } from "./epochs";
 import type { FittedState, Shore, StoredFile } from "./fitted.ts";
-import { FIRST_FIT_YEAR } from "./fit-periods.ts";
 
 type Stored = { shores: Shore[]; states: FittedState[] };
 const stored = new Map<string, Stored>();
@@ -10,10 +9,10 @@ const shoreLists = new Map<string, Promise<Shore[]>>();
 // Resolves to whether this whole period has stored outlines. Development
 // always fits in the browser, to show an edited recipe at once.
 export async function loadFitted(
-  { file, start }: Epoch & { file: string },
+  { file }: Epoch & { file: string },
   fetchData: <T>(file: string) => Promise<T>,
 ) {
-  if (import.meta.env.DEV || start < FIRST_FIT_YEAR || refused.has(file))
+  if (import.meta.env.DEV || refused.has(file))
     return false;
   try {
     const { shores: name, states } = await fetchData<StoredFile>(
@@ -35,10 +34,16 @@ export async function loadFitted(
 }
 export const dropFitted = (file: string) => stored.delete(file);
 
-export function fittedState(year: number) {
+// Years with several theories store one state for each. The signature tells
+// which of them belongs to the outlines on show.
+export function fittedState(year: number, source?: number) {
   for (const [file, { shores, states }] of stored)
     for (const state of states)
-      if (year >= state.from && year <= state.to)
+      if (
+        year >= state.from &&
+        year <= state.to &&
+        (source === undefined || state.source === source)
+      )
         return { file, state, shores };
 }
 export const fittedVersions = (year: number) => {

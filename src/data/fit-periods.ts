@@ -6,6 +6,7 @@ export const FIT_PERIODS: readonly (readonly [number, number])[] = [
   // Listed last so the earlier periods keep their generated order.
   [1914, 1945],
   [1500, 1799],
+  [-3000, 1499],
 ];
 
 export const FIRST_FIT_YEAR = Math.min(...FIT_PERIODS.map(([a]) => a));

@@ -3,9 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Group } from "../scripts/island-groups";
 import source from "../data-src/island-groups.json";
 import built from "../src/data/island-groups.json";
-import early from "../src/data/early-island-groups.json";
 import places from "../data-src/places-ko.json";
-import { FIRST_FIT_YEAR } from "../src/data/fit-periods";
 import { ownerAt } from "../src/globe/places";
 import { epochs } from "../scripts/remaining/fingerprint";
 import {
@@ -199,19 +197,6 @@ it("explains Ulleungdo and Dokdo in words of their own period", () => {
   expect(EAST).toHaveLength(6);
   for (const g of EAST) expect(g.note_ko, g.id).toMatch(/요\.$/);
 });
-it("keeps a small copy of the groups before the fitted periods", () => {
-  const groups = built.groups.filter((g) =>
-    g.spans.some((s) => s.from < FIRST_FIT_YEAR),
-  );
-  expect(early.groups).toEqual(groups);
-  for (const g of groups)
-    for (const s of g.spans)
-      for (const id of s.islands)
-        expect(early.rings[id as keyof typeof early.rings]).toEqual(
-          built.rings[id as keyof typeof built.rings],
-        );
-});
-
 it.skipIf(!existsSync("public/data/base/epochs.json"))(
   "gives Ulleungdo and Dokdo to Korea and nobody else",
   () => {

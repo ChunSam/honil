@@ -8,7 +8,7 @@
 // --part START END builds only those years, for boundaries/join-coasts.ts.
 import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { mkdirSync, writeFileSync } from "node:fs";
-import clip, { type Pair, type Polygon } from "polygon-clipping";
+import type { Pair, Polygon } from "polygon-clipping";
 import { locate, type CoastDetours } from "../src/data/coast-detours.ts";
 import loaded from "../src/data/coast-detours.json" with { type: "json" };
 import built from "../src/data/island-groups.json" with { type: "json" };
@@ -25,6 +25,7 @@ import {
   type Fill,
 } from "./boundaries/bare-land.ts";
 import { auditBudget } from "./boundaries/budget.ts";
+import { joinTiles } from "./boundaries/join-tiles.ts";
 import {
   fromYear,
   keepBefore,
@@ -182,15 +183,7 @@ for (const e of kept.todo) {
     if (!found) {
       await pace();
       found = [];
-      const [first, ...rest] = list.map((g) => g.poly);
-      for (const whole of clip.union(first, ...rest)) {
-        const b = bounds([whole]);
-        const parts = list.filter(
-          (g) =>
-            overlaps(b, bounds([g.poly])) &&
-            intersect([whole], [g.poly]).length,
-        );
-        if (parts.some((g) => g.wide >= WIDE)) continue;
+      for (const { poly: whole, parts } of joinTiles(list, WIDE)) {
         const wide = thickness(whole, 40);
         if (wide < NARROW || wide >= WIDE) continue;
         const ids = new Set(parts.flatMap((g) => g.ids));
@@ -203,16 +196,26 @@ for (const e of kept.todo) {
     found.forEach(add);
   }
   const detours =
-    data.states.find((s) => e.start >= s.from && e.start <= s.to)?.rows ?? {};
+    data.states.find(
+      (s) => e.start >= s.from && e.start <= s.to && s.theory === e.theory,
+    )?.rows ?? {};
   const last = states.at(-1);
   if (
     last &&
     last.to === e.start - 1 &&
+    last.theory === e.theory &&
     JSON.stringify(last.rows) === JSON.stringify(detours) &&
     JSON.stringify(last.patches) === JSON.stringify(rows)
   )
     last.to = e.end;
-  else states.push({ from: e.start, to: e.end, rows: detours, patches: rows });
+  else
+    states.push({
+      from: e.start,
+      to: e.end,
+      ...(e.theory && { theory: e.theory }),
+      rows: detours,
+      patches: rows,
+    });
   console.log(e.start, Object.values(rows).flat().length, patches.length);
 }
 mkdirSync("coverage/boundaries", { recursive: true });
