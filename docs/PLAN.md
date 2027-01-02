@@ -395,6 +395,9 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
   20 km wide between one country and the sea goes to that country, which changes the rule of
   2026-12-21. Wider blanks and the islands that the source leaves out from 1914 on stay grey
   ([record](review/coasts.md))
+- [x] **9-13** Give the islands that turn grey from 1914 on their owner in each period. 53 island
+  groups cover 505 of the 508 islands; about 30 stay grey for a few years where no source settles
+  the owner. The user approved the groups on 2027-01-02 ([record](review/islands-1914.md))
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view
