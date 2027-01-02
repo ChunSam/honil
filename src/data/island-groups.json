@@ -5339,7 +5339,7 @@
         "https://encykorea.aks.ac.kr/Article/E0028285"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5532,7 +5532,7 @@
         "https://encykorea.aks.ac.kr/Article/E0028285"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5562,7 +5562,7 @@
         "https://encykorea.aks.ac.kr/Article/E0017404"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "광복 뒤 38도선 북쪽의 섬은 소련군정을 거쳐 북한에 속했어요. 6·25 전쟁 중에 국군과 유엔군이 잠시 차지한 섬은 따로 나타내지 않았어요.",
       "spans": [
         {
@@ -5600,7 +5600,7 @@
         "https://encykorea.aks.ac.kr/Article/E0017404"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "광복 뒤 38도선 북쪽의 섬은 소련군정을 거쳐 북한에 속했어요. 6·25 전쟁 중에 국군과 유엔군이 잠시 차지한 섬은 따로 나타내지 않았어요.",
       "spans": [
         {
@@ -5617,7 +5617,7 @@
       "name_ko": "평안도·황해도·함경도 앞 섬",
       "sources": ["https://encykorea.aks.ac.kr/Article/E0038909"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "창린도는 38도선 남쪽에 있어 광복 뒤 남한에 속했어요. 1953년 정전 협정 뒤로는 북한 땅이에요.",
       "spans": [
         {
@@ -5659,7 +5659,7 @@
         "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5752,7 +5752,7 @@
         "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5785,7 +5785,7 @@
         "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5820,7 +5820,7 @@
         "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -5895,7 +5895,7 @@
         "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/hukki60shunen.html"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "제2차 세계 대전 뒤 미국이 다스리다가 1953년 12월 25일 일본에 돌려주었어요.",
       "spans": [
         {
@@ -5929,7 +5929,7 @@
         "https://www.cas.go.jp/jp/ryodo_eg/taiou/hoppou/hoppou01-02.html"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1945년 소련군이 차지한 뒤 지금은 러시아가 다스려요. 일본은 남쪽 네 섬을 돌려 달라고 요구하고 있어요.",
       "spans": [
         {
@@ -5963,7 +5963,7 @@
         "https://en.wikipedia.org/wiki/Invasion_of_the_Kuril_Islands"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1945년 소련군이 차지했고, 지금은 러시아 땅이에요.",
       "spans": [
         {
@@ -6028,7 +6028,7 @@
         "https://jacar.go.jp/english/glossary_en/term/0100-0040-0080-0020-0010-0030-0020.html"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -6095,7 +6095,7 @@
         "https://jacar.go.jp/english/glossary_en/term/0100-0040-0080-0020-0010-0030-0020.html"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1939년 6월 일본군이 저우산섬에 상륙해 1945년까지 점령했어요.",
       "spans": [
         {
@@ -6127,7 +6127,7 @@
         "https://en.wikipedia.org/wiki/Dinghai,_Zhoushan"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1945년 중화민국이 되찾았고, 1950년 5월 중화인민공화국이 차지했어요.",
       "spans": [
         {
@@ -6173,7 +6173,7 @@
       "name_ko": "저우산 군도",
       "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -6203,7 +6203,7 @@
       "name_ko": "저우산 군도",
       "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1946,
@@ -6229,7 +6229,7 @@
         "https://en.wikipedia.org/wiki/Penghu"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -6294,7 +6294,7 @@
         "https://en.wikipedia.org/wiki/Japanese_occupation_of_the_Philippines"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1898년부터 미국이 다스렸고, 1942년부터 1945년까지 일본이 점령했어요. 1946년 7월 4일 독립했어요.",
       "spans": [
         {
@@ -6668,7 +6668,7 @@
         "https://en.wikipedia.org/wiki/Axis_occupation_of_Greece"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "제2차 세계 대전 때 1941년부터 이탈리아가, 1943년 9월부터 독일이 점령했어요.",
       "spans": [
         {
@@ -6741,7 +6741,7 @@
       "name_ko": "이오니아 제도",
       "sources": ["https://en.wikipedia.org/wiki/Antikythera"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -6771,7 +6771,7 @@
       "name_ko": "이오니아 제도",
       "sources": ["https://en.wikipedia.org/wiki/Antikythera"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1945,
@@ -6801,7 +6801,7 @@
       "name_ko": "키클라데스 제도",
       "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "제2차 세계 대전 때 1941년 5월부터 이탈리아가, 1943년 가을부터 독일이 점령했어요.",
       "spans": [
         {
@@ -7043,7 +7043,7 @@
       "name_ko": "키클라데스 제도",
       "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7076,7 +7076,7 @@
         "https://en.wikipedia.org/wiki/Milos_executions"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "밀로스섬은 이웃 섬과 달리 1941년 5월부터 독일이 점령했어요.",
       "spans": [
         {
@@ -7096,7 +7096,7 @@
         "https://en.wikipedia.org/wiki/Milos_executions"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1945,
@@ -7130,7 +7130,7 @@
         "https://en.wikipedia.org/wiki/Dodecanese_campaign"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7183,7 +7183,7 @@
         "https://foundation.parliament.gr/en/node/395"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1945년부터 1947년 3월까지 영국군이 다스렸어요.",
       "spans": [
         {
@@ -7217,7 +7217,7 @@
         "https://foundation.parliament.gr/en/node/395"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1947년 3월 31일 영국군에게서 그리스가 넘겨받았어요.",
       "spans": [
         {
@@ -7290,7 +7290,7 @@
         "https://en.wikipedia.org/wiki/Illyrian_Provinces"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7325,7 +7325,7 @@
         "https://en.wikipedia.org/wiki/London_Pact"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1919,
@@ -7346,7 +7346,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_Rapallo_(1920)"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1921,
@@ -7378,7 +7378,7 @@
         "https://en.wikipedia.org/wiki/Treaties_of_Rome_(1941)"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1920년 라팔로 조약으로 이탈리아 땅이 되었어요.",
       "spans": [
         {
@@ -7400,7 +7400,7 @@
         "https://en.wikipedia.org/wiki/Governorate_of_Dalmatia"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1941년 이탈리아가 유고슬라비아를 공격한 뒤 파그섬, 브라치섬, 흐바르섬을 뺀 섬들을 차지했어요.",
       "spans": [
         {
@@ -7435,7 +7435,7 @@
         "https://history.state.gov/countries/croatia"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1945,
@@ -7515,7 +7515,7 @@
         "https://history.state.gov/countries/croatia"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1996,
@@ -7535,7 +7535,7 @@
         "https://snl.no/Norge_under_andre_verdenskrig"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
       "spans": [
         {
@@ -7708,7 +7708,7 @@
         "https://snl.no/Norge_under_andre_verdenskrig"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
       "spans": [
         {
@@ -7729,7 +7729,7 @@
         "https://snl.no/Norge_under_andre_verdenskrig"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
       "spans": [
         {
@@ -7750,7 +7750,7 @@
         "https://snl.no/Norge_under_andre_verdenskrig"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
       "spans": [
         {
@@ -7770,7 +7770,7 @@
         "https://en.wikipedia.org/wiki/British_occupation_of_the_Faroe_Islands"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "제2차 세계 대전 때 덴마크가 독일에 점령되자 1940년 4월부터 1945년까지 영국군이 지켰어요.",
       "spans": [
         {
@@ -7804,7 +7804,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7906,7 +7906,7 @@
         "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1917,
@@ -7922,7 +7922,7 @@
       "name_ko": "헤브리디스 제도",
       "sources": ["https://en.wikipedia.org/wiki/Outer_Hebrides"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7948,7 +7948,7 @@
         "https://en.wikipedia.org/wiki/Orkney"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -7975,7 +7975,7 @@
         "https://en.wikipedia.org/wiki/History_of_Madeira"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -8008,7 +8008,7 @@
         "https://history.state.gov/countries/cape-verde"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "1975년 7월 포르투갈에서 독립했어요.",
       "spans": [
         {
@@ -8043,7 +8043,7 @@
         "https://history.state.gov/countries/bahamas"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "영국 식민지였다가 1973년 7월 독립했어요.",
       "spans": [
         {
@@ -8113,7 +8113,7 @@
         "https://globaledge.msu.edu/countries/turks-and-caicos-islands/history"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -8133,7 +8133,7 @@
         "https://globaledge.msu.edu/countries/turks-and-caicos-islands/history"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "바하마가 독립한 뒤에도 영국 영토로 남았어요.",
       "spans": [
         {
@@ -8150,7 +8150,7 @@
       "name_ko": "알래스카 부속 섬",
       "sources": ["https://avalon.law.yale.edu/19th_century/treatywi.asp"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -8714,7 +8714,7 @@
       "name_ko": "갈라파고스 제도",
       "sources": ["https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "spans": [
         {
           "from": 1914,
@@ -8733,7 +8733,7 @@
         "https://history.state.gov/countries/fiji"
       ],
       "confidence": 1,
-      "reviewed": false,
+      "reviewed": true,
       "note_ko": "영국 식민지였다가 1970년 10월 독립했어요.",
       "spans": [
         {

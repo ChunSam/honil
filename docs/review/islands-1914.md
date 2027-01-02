@@ -1,6 +1,8 @@
-# Awaiting human review: islands from 1914 on · Task 9-13
+**Approved by the human reviewer on 2027-01-02 (`reviewed: true`) for the 53 groups below.**
 
-The user asked on 2027-01-02 to fix the islands that stay grey from 1914 on ([coast record](coasts.md)). This adds 53 island groups, all `reviewed: false` and confidence 1. Production builds hide them until the user approves them. `VITE_ISLAND_PREVIEW=1` shows them.
+# Islands from 1914 on · Task 9-13
+
+The user asked on 2027-01-02 to fix the islands that stay grey from 1914 on ([coast record](coasts.md)). This adds 53 island groups, all at confidence 1. The user approved them from the preview and this record.
 
 ## Cause
 
@@ -104,4 +106,3 @@ About 1,730 to 1,830 other islands at least 1.8 km wide are grey both before and
 - The 38 approved groups keep their outlines, years and owners. `tests/island-groups.test.ts` holds dated owners for the new ones.
 - Opened in a browser: 61 views in 20 areas, before and after, at chosen years of 1914–2024. No wrongly painted island was seen. Izu (1914, 1950, 2024) and the information panel of Amami (1948) were opened afterwards. All other years were checked by measurement only.
 - `scripts/build-island-groups.ts --part START END` builds one period and `--join` joins them, so four periods run at the same time.
-- `src/data` holds no fitted outlines for these islands until approval; `scripts/build-fitted.ts` must run after it.
