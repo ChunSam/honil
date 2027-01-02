@@ -10,6 +10,7 @@ import {
   type IslandGroups,
 } from "../../src/data/island-groups.ts";
 import { toPolities } from "../../src/data/loader.ts";
+import { activeGroups, type Theory } from "../../src/data/theories.ts";
 import { setLeftovers } from "../../src/data/overlay-leftovers.ts";
 import { setFragments } from "../../src/data/source-fragments.ts";
 import {
@@ -32,7 +33,22 @@ const overlays = runtimeOverlays(
   false,
 );
 const coast = (x: number, y: number) => isLand(atlas, x, y);
-type State = { start: number; end: number; file: string };
+// Every theory of these years is a state of its own.
+export type State = {
+  start: number;
+  end: number;
+  file: string;
+  theory?: string;
+};
+const theories = JSON.parse(
+  readFileSync("data-src/theories.json", "utf8"),
+) as Theory[];
+const choicesIn = (year: number): (string | undefined)[] => {
+  const groups = activeGroups(theories, year, overlays);
+  if (groups.length > 1) throw Error(`Several theory groups in ${year}`);
+  return groups.length ? groups[0].map((t) => t.id) : [undefined];
+};
+const chosen = (theory?: string) => new Set(theory ? [theory] : []);
 
 // Split each source epoch wherever an overlay, a local rule, an island group
 // or a coast detour starts or ends, so that an audit sees every shown state.
@@ -44,13 +60,23 @@ export function displayStates(
   const cuts = new Set(groups.flatMap((g) => [g.start, g.end + 1]));
   const states: State[] = [];
   for (const e of epochs()) {
-    let last = "";
+    let last = "",
+      open: State[] = [];
     for (let y = Math.max(e.start, from); y <= Math.min(e.end, to); y++) {
       if (!y) continue;
-      const key = e.file + displayVersions(overlays, y, new Set()).join();
-      if (key !== last || cuts.has(y))
-        states.push({ start: y, end: y, file: e.file });
-      else states.at(-1)!.end = y;
+      const choices = choicesIn(y);
+      const key = JSON.stringify(
+        choices.map((t) => [t, displayVersions(overlays, y, chosen(t))]),
+      );
+      if (key !== last || cuts.has(y)) {
+        open = choices.map((theory) => ({
+          start: y,
+          end: y,
+          file: e.file,
+          ...(theory && { theory }),
+        }));
+        states.push(...open);
+      } else for (const s of open) s.end = y;
       last = key;
     }
   }
@@ -71,7 +97,7 @@ export const merged = (state: State) =>
     toPolities(read("base/" + state.file)),
     overlays,
     state.start,
-    new Set(),
+    chosen(state.theory),
   );
 export function draw(
   state: State,

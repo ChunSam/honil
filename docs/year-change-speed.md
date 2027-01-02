@@ -46,6 +46,10 @@ A dash means under 1 ms or not reported by the profiler (1800 lost the `shoreFit
 
 ## Stored outlines (Task 9-6)
 
+> Since task 9-12 every year is stored, not only 1500–2024, and the shared shores are split into six
+> eras. The build takes about 8 minutes and the sizes differ ([record](review/coasts.md#cost)). The
+> text below describes the state after task 9-6.
+
 From 1500 on the app loads outlines that were fitted offline, and no longer fits them itself.
 Earlier years are quick enough and keep the old path. Every theory choice ends by 734, so each
 display state after 1500 has one result.
@@ -127,7 +131,9 @@ visit, median of each round:
 | 1942 | 262 / 263 ms | 154 / 155 ms | met                |
 | 1946 | 277 / 278 ms | 186 / 188 ms | met                |
 
-- **1936 still misses the goal.** Its two long tasks take about 70 and 138 ms. `CapMesh` is the
+- **Before Task 9-12.** That task changed the stored outlines of every year. The times have not been
+  measured again since.
+- **1936 missed the goal.** Its two long tasks take about 70 and 138 ms. `CapMesh` is the
   largest step (88 ms, before 130), then `mergeDisplayYear` (50 ms, before 95).
 - The before times are higher than in the Task 9-6 table (285, 213 and 233 ms). The cause was not
   looked into, so compare only within this table.

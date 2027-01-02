@@ -77,6 +77,24 @@ describe("coast detours", () => {
   it("ignores a detour whose ends are not on the ring", () => {
     expect(detour(square, { ...bump, from: [4.1, 3] })).toBeUndefined();
   });
+  it("uses a state only with the theory it was measured with", () => {
+    const made = data();
+    setCoastDetours({
+      ...made,
+      states: [
+        { ...made.states[0], theory: "one" },
+        { ...made.states[0], theory: "two", rows: {} },
+      ],
+    });
+    const rows = [row("A")];
+    expect(markCoastDetours(rows, 1805)).toBe(rows);
+    expect(markCoastDetours(rows, 1805, new Set(["three"]))).toBe(rows);
+    const shown = (theory: string) =>
+      applyCoastDetours(markCoastDetours(rows, 1805, new Set([theory])))[0]
+        .geometry;
+    expect(shown("one")).not.toEqual(rows[0].geometry);
+    expect(shown("two")).toEqual(rows[0].geometry);
+  });
   const patched = (patch: number[][]) => {
     setCoastDetours({
       ...data(),

@@ -81,10 +81,7 @@ test("draws the stored outline in its years only", async () => {
   expect(globe.storedFit([row], [row], 1700)).toBeNull();
 });
 
-test("leaves earlier years, development and missing files to the browser", async () => {
-  const early = { start: 1400, end: 1401, file: "1400.topojson" };
-  expect(await store.loadFitted(early, fetchData)).toBe(false);
-  expect(answer).not.toHaveBeenCalled();
+test("leaves development and missing files to the browser", async () => {
   const missing = { start: 1800, end: 1801, file: "1800.topojson" };
   expect(await store.loadFitted(missing, fetchData)).toBe(false);
   vi.stubEnv("DEV", true);

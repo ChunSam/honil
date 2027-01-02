@@ -4,7 +4,7 @@
     {
       "mask": 93,
       "at": [113.552, 22.128],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "Coloane",
       "why": "The land record cannot establish the early boundary of Macao.",
@@ -13,7 +13,7 @@
     {
       "mask": 147,
       "at": [113.356, 22.034],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "island west of Macao",
       "why": "The land record cannot establish the early boundary of Macao.",
@@ -22,7 +22,7 @@
     {
       "mask": 336,
       "at": [110.522, 21.167],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "island off Leizhou",
       "why": "Needs dated military and evacuation lines.",
@@ -31,7 +31,7 @@
     {
       "mask": 605,
       "at": [121.644, 31.405],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "island in the Yangtze mouth",
       "why": "The shoals moved, so the present island is not evidence for this period.",
@@ -40,7 +40,7 @@
     {
       "mask": 1038,
       "at": [110.502, 21.029],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "island off Leizhou",
       "why": "Needs dated military and evacuation lines.",
@@ -49,11 +49,38 @@
     {
       "mask": 17,
       "at": [142.5, 43.2],
-      "from": 1500,
+      "from": 1,
       "to": 1799,
       "place": "Hokkaido",
       "why": "Japan held only part of it, and its limits in each year are not established. The approved East Asia B06 review says not to fill the island from that part. The fit had added up to 1,900 km2, mostly inland.",
       "source": "https://www.town.yakumo.lg.jp/html-contents/ainuhistory/eng/mosir/"
+    },
+    {
+      "mask": 5770,
+      "at": [29.581, 36.144],
+      "from": 1306,
+      "to": 1499,
+      "place": "Kastellorizo",
+      "why": "The Knights Hospitaller took it in 1306. Egyptians, Catalans and Naples followed. The fit gave it to the holder of the Anatolian coast.",
+      "source": "https://www.kastellorizo.gov.gr/en/history/"
+    },
+    {
+      "mask": 5769,
+      "at": [29.495, 36.156],
+      "from": 1306,
+      "to": 1499,
+      "place": "Ro",
+      "why": "An islet beside Kastellorizo, held for the same years.",
+      "source": "https://www.kastellorizo.gov.gr/en/history/"
+    },
+    {
+      "mask": 5785,
+      "at": [27.457, 36.977],
+      "from": 1202,
+      "to": 1499,
+      "place": "Pserimos",
+      "why": "Lies between Kos and Kalymnos. The fit gave it to the holder of the Anatolian coast, 19 km from that outline. No source read settles its owner in each year.",
+      "source": "https://en.wikipedia.org/wiki/Pserimos"
     },
     {
       "mask": 5770,
@@ -130,7 +157,7 @@
     {
       "mask": 1809,
       "at": [20.917, 38.577],
-      "from": 1500,
+      "from": 1206,
       "to": 1863,
       "place": "Kastos",
       "why": "Part of the state of Lefkada in the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland.",
@@ -139,7 +166,7 @@
     {
       "mask": 2990,
       "at": [20.91, 38.617],
-      "from": 1500,
+      "from": 1206,
       "to": 1863,
       "place": "Kalamos",
       "why": "Part of the state of Lefkada in the Ionian Islands, which had other rulers than the mainland until 1864. The fit gave it to the holder of the mainland. The approved Ionian groups paint it in 1800-1806 and from 1820.",

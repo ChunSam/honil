@@ -1,5 +1,3 @@
-import { touchesFitPeriod } from "./fit-periods.ts";
-import type { Epoch } from "./epochs";
 import type { PolityFeature } from "./loader";
 import { joinParts } from "./join-parts.ts";
 import { retagIslands } from "./roman-islands.ts";
@@ -29,24 +27,16 @@ type Group = IslandGroups["groups"][number];
 
 let data: IslandGroups | undefined;
 let preview = false;
-let full = false;
 export function setIslandGroups(next?: IslandGroups, drafts = false) {
   data = next;
   preview = drafts;
 }
 
-// Most groups belong to the fitted periods, so keep them out of the first
-// download. Earlier years need only a small part, which the full file repeats.
-const EARLY = 512;
-export async function loadIslandGroups({ start, end }: Epoch) {
-  const all = touchesFitPeriod(start, end);
-  if (full || (!all && (data || end < EARLY))) return;
-  const loaded = all
-    ? await import("./island-groups.json")
-    : await import("./early-island-groups.json");
-  // The full file can arrive while the small one is still on its way.
-  if (full) return;
-  full = all;
+// Only used where no stored outlines exist, so keep it out of the first
+// download.
+export async function loadIslandGroups() {
+  if (data) return;
+  const loaded = await import("./island-groups.json");
   setIslandGroups(
     loaded.default as IslandGroups,
     import.meta.env?.VITE_ISLAND_PREVIEW === "1",

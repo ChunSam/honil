@@ -521,6 +521,7 @@ export function shoreFit(
   });
   const islands = fitRomanIslands(
     restoreWest(restoreCentral(applyDisplayCuts(fitted))),
+    pilot,
   );
   const coast = applyOmissions(
     peninsula === "baseline"

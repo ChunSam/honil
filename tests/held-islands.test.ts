@@ -49,7 +49,7 @@ it("holds islands in their years only", () => {
         expect(isHeld(mask, year)).toBe(false);
   }
   expect(isHeld(94, 1700)).toBe(false);
-  expect(heldVersions(1450)).toEqual([]);
+  expect(heldVersions(-500)).toEqual([]);
 });
 it("clears a held island that only the fit had reached", () => {
   for (const { at, from } of source.islands) {
@@ -73,7 +73,7 @@ it("restores the part of a held island that the source paints", () => {
 });
 it("returns the same rows when nothing is held or changed", () => {
   const rows = [square([10, 50], 1)];
-  expect(keepHeld(rows, rows, 1450)).toBe(rows);
+  expect(keepHeld(rows, rows, -500)).toBe(rows);
   expect(keepHeld(rows, rows, 1700)[0]).toBe(rows[0]);
 });
 it("keeps Kastellorizo out of Turkey", () => {

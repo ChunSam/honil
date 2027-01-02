@@ -17,13 +17,11 @@ export function storedFit(
   rounded: PolityFeature[],
   year: number,
 ) {
-  const found = fittedState(year);
-  if (!found) return null;
-  if (
-    found.state.shapes.length !== polities.length ||
-    found.state.source !== signature(polities.map((f) => f.geometry))
-  ) {
-    refuseFitted(found.file, year);
+  const any = fittedState(year);
+  if (!any) return null;
+  const found = fittedState(year, signature(polities.map((f) => f.geometry)));
+  if (!found || found.state.shapes.length !== polities.length) {
+    refuseFitted(any.file, year);
     return null;
   }
   const { state, shores } = found;

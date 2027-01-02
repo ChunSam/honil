@@ -8,7 +8,7 @@
 // --part START END builds only those years, for boundaries/join-coasts.ts.
 import { FIT_PERIODS } from "../src/data/fit-periods.ts";
 import { mkdirSync, writeFileSync } from "node:fs";
-import clip, { type Pair, type Polygon } from "polygon-clipping";
+import type { Pair, Polygon } from "polygon-clipping";
 import { locate, type CoastDetours } from "../src/data/coast-detours.ts";
 import loaded from "../src/data/coast-detours.json" with { type: "json" };
 import built from "../src/data/island-groups.json" with { type: "json" };
@@ -25,6 +25,7 @@ import {
   type Fill,
 } from "./boundaries/bare-land.ts";
 import { auditBudget } from "./boundaries/budget.ts";
+import { joinTiles } from "./boundaries/join-tiles.ts";
 import {
   fromYear,
   keepBefore,
@@ -88,6 +89,26 @@ const onTile = (poly: Polygon) =>
       ((x === poly[0][i - 1][0] && x % 4 === 0) ||
         (y === poly[0][i - 1][1] && y % 4 === 0)),
   );
+// Whether the ground lies between a hole of this country and open water.
+function onInlandSea(poly: Polygon, id: string, fills: Fill[]) {
+  const b = bounds([poly]);
+  const own = fills.filter((f) => f.id === id && overlaps(b, f.b));
+  let hole = false,
+    water = false;
+  for (const ring of poly)
+    for (let i = 1; i < ring.length; i++) {
+      const [u, v] = [ring[i - 1], ring[i]];
+      if ([0, 1].some((k) => u[k] === v[k] && u[k] % 4 === 0)) continue;
+      const middle: Pair = [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2];
+      const at = own.flatMap((f) =>
+        f.poly.flatMap((r, k) => (locate(r, middle) >= 0 ? [k] : [])),
+      );
+      if (at.includes(0)) return false;
+      if (at.length) hole = true;
+      else water = true;
+    }
+  return hole && water;
+}
 const joined = new Map<string, Found>();
 const patches = [...kept.patches] as Polygon[];
 const patchIds = new Map(patches.map((p, i) => [JSON.stringify(p), i]));
@@ -182,15 +203,9 @@ for (const e of kept.todo) {
     if (!found) {
       await pace();
       found = [];
-      const [first, ...rest] = list.map((g) => g.poly);
-      for (const whole of clip.union(first, ...rest)) {
-        const b = bounds([whole]);
-        const parts = list.filter(
-          (g) =>
-            overlaps(b, bounds([g.poly])) &&
-            intersect([whole], [g.poly]).length,
-        );
-        if (parts.some((g) => g.wide >= WIDE)) continue;
+      const areas = joinTiles(list, WIDE);
+      const judged = new Set(areas.flatMap(({ parts }) => parts));
+      for (const { poly: whole, parts } of areas) {
         const wide = thickness(whole, 40);
         if (wide < NARROW || wide >= WIDE) continue;
         const ids = new Set(parts.flatMap((g) => g.ids));
@@ -198,21 +213,38 @@ for (const e of kept.todo) {
         const [id] = ids;
         for (const g of parts) found.push({ id, poly: round(g.poly) });
       }
+      // A country round an inland sea has that shore as a hole, where detours
+      // do not work. One broad stretch must not leave the whole shore blank.
+      for (const g of list) {
+        if (judged.has(g) || g.wide < NARROW || g.wide >= WIDE) continue;
+        if (g.ids.length === 1 && onInlandSea(g.poly, g.ids[0], fills))
+          found.push({ id: g.ids[0], poly: round(g.poly) });
+      }
       joined.set(key, found);
     }
     found.forEach(add);
   }
   const detours =
-    data.states.find((s) => e.start >= s.from && e.start <= s.to)?.rows ?? {};
+    data.states.find(
+      (s) => e.start >= s.from && e.start <= s.to && s.theory === e.theory,
+    )?.rows ?? {};
   const last = states.at(-1);
   if (
     last &&
     last.to === e.start - 1 &&
+    last.theory === e.theory &&
     JSON.stringify(last.rows) === JSON.stringify(detours) &&
     JSON.stringify(last.patches) === JSON.stringify(rows)
   )
     last.to = e.end;
-  else states.push({ from: e.start, to: e.end, rows: detours, patches: rows });
+  else
+    states.push({
+      from: e.start,
+      to: e.end,
+      ...(e.theory && { theory: e.theory }),
+      rows: detours,
+      patches: rows,
+    });
   console.log(e.start, Object.values(rows).flat().length, patches.length);
 }
 mkdirSync("coverage/boundaries", { recursive: true });
