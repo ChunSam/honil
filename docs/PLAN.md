@@ -97,7 +97,7 @@ Cliopatria fields: `Name`, `geometry` (EPSG:4326 polygons), `Area`, `Type` (POLI
 public/data/
   base/epochs.json            # years where any border changes (slider snapping)
   base/{epochStart}.topojson  # simplified world polygons per epoch
-  fitted/{epochStart}.json    # outlines fitted to the coast, from 1500 (year-change-speed.md)
+  fitted/{epochStart}.json    # outlines fitted to the coast (year-change-speed.md)
   overlay/east-asia.geojson   # Korean-scholarship East Asia layer
   names/ko.json               # Wikidata ID → Korean name
   events/events.json          # East/West events
@@ -388,6 +388,12 @@ Survey: docs/ux/README.md (expert walkthrough, not a student test).
 - [x] **9-11** Cut the work of the slowest year changes (1936, 1942, 1946) without changing the map. The
   script steps take 39–47% less time on the same machine. The 200 ms goal is still to be confirmed on
   the M1 Pro ([measurements](year-change-speed.md#less-work-for-the-same-map-task-9-11))
+- [x] **9-12** Carry every country to the coast in every year, and close the narrow slits between
+  countries. The coast fit covers all years instead of 1500–2024. Blank ground under 12 km wide
+  between countries goes to the nearest one (from 1946 along the present border), and ground under
+  20 km wide between one country and the sea goes to that country, which changes the rule of
+  2026-12-21. Wider blanks and the islands that the source leaves out from 1914 on stay grey
+  ([record](review/coasts.md))
 
 Reviewer checks in Chrome, passed 2026-12-16:
 - 360 and 390 px wide: both Silla lines compared in the prepared 676 view

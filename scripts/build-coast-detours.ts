@@ -436,10 +436,17 @@ for (const e of kept.todo) {
   if (
     last &&
     last.to === e.start - 1 &&
+    last.theory === e.theory &&
     JSON.stringify(last.rows) === JSON.stringify(rows)
   )
     last.to = e.end;
-  else states.push({ from: e.start, to: e.end, rows });
+  else
+    states.push({
+      from: e.start,
+      to: e.end,
+      ...(e.theory && { theory: e.theory }),
+      rows,
+    });
   const count = Object.values(rows).flat().length;
   console.log(e.start, count, paths.length, skipped.size);
 }

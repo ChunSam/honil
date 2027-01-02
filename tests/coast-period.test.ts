@@ -5,24 +5,36 @@ import { displayBorders } from "../src/globe/border-display";
 import { touchesFitPeriod } from "../src/data/fit-periods";
 import { fitsWholeCoast, isLand, shoreFit } from "../src/globe/shore-fit";
 
-it("limits the general coast fit to the reviewed periods", () => {
+it("applies the general coast fit to every year on the slider", () => {
   expect(
-    [1499, 1500, 1799, 1800, 1913, 1914, 1945, 1946, 2024, 2025].map(
+    [-3001, -3000, -1, 1, 1499, 1500, 1800, 1914, 1946, 2024, 2025].map(
       fitsWholeCoast,
     ),
-  ).toEqual([false, true, true, true, true, true, true, true, true, false]);
+  ).toEqual([
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+  ]);
 });
 
 it("tells whether an epoch reaches a fitted period", () => {
   expect(
     [
-      [1400, 1499],
-      [1490, 1500],
+      [-3200, -3001],
+      [-3100, -3000],
       [1400, 1400],
       [1940, 1950],
       [2024, 2030],
     ].map(([a, b]) => touchesFitPeriod(a, b)),
-  ).toEqual([false, true, false, true, true]);
+  ).toEqual([false, true, true, true, true]);
 });
 
 it("does not move a shore into another piece of the same country", () => {

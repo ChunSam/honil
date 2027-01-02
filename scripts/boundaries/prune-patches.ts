@@ -18,12 +18,12 @@ const data = structuredClone(loaded) as unknown as CoastDetours;
 for (const s of loaded.states as unknown as CoastDetours["states"])
   delete s.patches;
 const plan = FIT_PERIODS.flatMap(([a, b]) => displayStates(a, b));
-const drawn = new Map<number, Fill[]>();
+const drawn = new Map<(typeof plan)[number], Fill[]>();
 const fills = (state: (typeof plan)[number]) => {
-  let list = drawn.get(state.start);
+  let list = drawn.get(state);
   if (!list) {
     drawn.clear();
-    drawn.set(state.start, (list = fillsOf(draw(state, "detours"))));
+    drawn.set(state, (list = fillsOf(draw(state, "detours"))));
   }
   return list;
 };

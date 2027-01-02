@@ -611,7 +611,7 @@ export function displayVersions(
     ...peninsulaVersions(year),
     ...islandGroupVersions(year),
     ...heldVersions(year),
-    ...coastDetourVersions(year),
+    ...coastDetourVersions(year, theories),
     ...fittedVersions(year),
     ...fragmentVersions(year),
     ...islandVersions(
@@ -621,8 +621,6 @@ export function displayVersions(
   ];
 }
 
-const hasTheory = (ids: TheoryIds) =>
-  typeof ids === "string" || Boolean(ids?.size);
 export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
   const rows = markIslandGroups(
     markOuterIslands(
@@ -638,8 +636,7 @@ export function mergeDisplayYear(...args: Parameters<typeof mergeFills>) {
     ),
     args[2],
   );
-  // The detours were measured without a theory on show.
-  return hasTheory(args[3]) ? rows : markCoastDetours(rows, args[2]);
+  return markCoastDetours(rows, args[2], args[3]);
 }
 
 export function mergeYear(

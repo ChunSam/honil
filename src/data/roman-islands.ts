@@ -329,7 +329,9 @@ export function honshuGaps(
     );
   });
 }
-export function fitRomanIslands(rows: PolityFeature[]) {
+// With fitted, the general coast fit ran first and can already have reached an
+// added island across a narrow strait. Join the island to that piece.
+export function fitRomanIslands(rows: PolityFeature[], fitted = false) {
   return rows.map((f) => {
     const rules = [...romanNotes(f.properties), ...easternNotes(f.properties)];
     if (!rules.length) return f;
@@ -366,10 +368,26 @@ export function fitRomanIslands(rows: PolityFeature[]) {
           goryeo.rules.some((r) => r.id === rule.id)) &&
         j === -1
       ) {
-        if (
-          coordinates.some((p) => clip.intersection(p as Polygon, land).length)
-        )
-          throw Error(rule.id + " overlaps an existing component");
+        const met = coordinates.filter(
+          (p) => clip.intersection(p as Polygon, land).length,
+        ) as Polygon[];
+        if (met.length) {
+          if (!fitted) throw Error(rule.id + " overlaps an existing component");
+          const old = met.flat();
+          const whole = clip
+            .union(land, ...met)
+            .map((part) =>
+              part.map((ring) =>
+                old.reduce((r, s) => keepVertices(r, s), [...ring].reverse()),
+              ),
+            );
+          // Other rules find their piece by position, so keep every place.
+          coordinates[coordinates.indexOf(met[0])] = whole[0];
+          coordinates.push(...whole.slice(1));
+          for (const part of met.slice(1))
+            coordinates.splice(coordinates.indexOf(part), 1);
+          continue;
+        }
         // Natural Earth exterior rings already wind clockwise for d3-geo.
         coordinates.push([rule.ring.slice()]);
         continue;
