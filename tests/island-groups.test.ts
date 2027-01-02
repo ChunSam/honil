@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import type { Group } from "../scripts/island-groups";
+import { joinGroupParts, type Group } from "../scripts/island-groups";
 import source from "../data-src/island-groups.json";
 import built from "../src/data/island-groups.json";
 import places from "../data-src/places-ko.json";
@@ -135,6 +135,62 @@ describe("island groups", () => {
   });
 });
 
+describe("joining parts of a group build", () => {
+  const span = (from: number, to: number, islands: string[]) => ({
+    from,
+    to,
+    owner: "A",
+    islands,
+    replaces: [],
+  });
+  const other = ring.map(([x, y]) => [x + 9, y]);
+  const list = [
+    { id: "old", start: 1800, end: 1913 },
+    { id: "new", start: 1914, end: 2024 },
+  ];
+  const stored = {
+    groups: [{ id: "old", spans: [span(1800, 1913, ["1", "2-5"])] }],
+    rings: { "1": ring, "2-5": ring },
+  };
+  const part = (
+    from: number,
+    to: number,
+    islands: string[],
+    rings: Record<string, number[][]>,
+  ) => ({ from, to, spans: { new: [span(from, to, islands)] }, rings });
+  it("keeps groups outside the parts and joins equal spans", () => {
+    const { spans, rings } = joinGroupParts(list, stored, [
+      part(1951, 2024, ["1", "2-0"], { "1": ring, "2-0": other }),
+      part(1914, 1950, ["1", "2-7"], { "1": ring, "2-7": other }),
+    ]);
+    expect(spans.new).toHaveLength(1);
+    expect([spans.new[0].from, spans.new[0].to]).toEqual([1914, 2024]);
+    expect(spans.old[0].islands.map((id) => rings[id])).toEqual([ring, ring]);
+    expect(spans.new[0].islands.map((id) => rings[id])).toEqual([ring, other]);
+    expect(Object.keys(rings)).toHaveLength(3);
+  });
+  it("keeps a change of outline apart", () => {
+    const { spans, rings } = joinGroupParts(list, stored, [
+      part(1914, 1950, ["2-0"], { "2-0": ring }),
+      part(1951, 2024, ["2-0"], { "2-0": other }),
+    ]);
+    expect(spans.new.map((s) => rings[s.islands[0]])).toEqual([ring, other]);
+  });
+  it("keeps a stored group that the parts reach only in part", () => {
+    const { spans } = joinGroupParts(list, stored, [
+      part(1911, 2024, ["1"], { "1": ring }),
+    ]);
+    expect(spans.old).toMatchObject([{ from: 1800, to: 1913 }]);
+  });
+  it("refuses years that no part built", () => {
+    const some = part(1914, 1950, ["1"], { "1": ring });
+    const late = part(1952, 2024, ["1"], { "1": ring });
+    expect(() => joinGroupParts(list, stored, [some])).toThrow("cover new");
+    expect(() => joinGroupParts(list, stored, [some, late])).toThrow("cover");
+    expect(() => joinGroupParts(list, stored, [some, some])).toThrow("overlap");
+  });
+});
+
 it("keeps the built groups in step with their sources", () => {
   expect(built.groups.map((g) => ({ ...g, spans: undefined }))).toEqual(
     (source.groups as Group[]).map(
@@ -162,6 +218,44 @@ it("keeps the built groups in step with their sources", () => {
         expect(g.members, id).toContain(parseInt(id));
       }
     }
+  }
+});
+
+// Islands whose owner differs from the nearest coast, or is left open.
+const ownersOf = (island: number, year: number) =>
+  built.groups
+    .flatMap((g) => g.spans)
+    .filter((s) => s.from <= year && year <= s.to)
+    .filter((s) => s.islands.some((id) => parseInt(id) === island))
+    .map((s) => s.owner);
+it.each([
+  ["Changnindo", 2648, { 1946: "Q484104", 1952: "Q884", 1953: "Q423" }],
+  ["Baengnyeongdo", 3388, { 1945: "Q503585", 1947: "Q484104", 2024: "Q884" }],
+  ["Tokunoshima", 1049, { 1945: "Q188712", 1952: "Q30", 1953: "Q17" }],
+  ["Shikotan", 350, { 1945: "Q188712", 1946: "Q15180", 1992: "Q159" }],
+  ["Daishan", 154, { 1938: "Q13426199", 1939: "Q188712", 1950: "Q148" }],
+  ["Shengsi", 2946, { 1937: "Q13426199", 1938: null, 1946: "Q13426199" }],
+  ["Milos", 883, { 1940: "Q1358836", 1941: "Q7318", 1945: "Q209065" }],
+  ["Ios", 1797, { 1941: "Q172579", 1944: "Q7318", 1945: "Q209065" }],
+  ["Antikythera", 1789, { 1940: "Q1358836", 1941: null, 1945: "Q209065" }],
+  ["Karpathos", 879, { 1943: "Q172579", 1945: "Q8680", 1947: "Q209065" }],
+  ["Vis", 278, { 1919: null, 1921: "Q191077", 1941: "Q172579", 1944: null }],
+  ["Lastovo", 1818, { 1918: "Q28513", 1921: "Q172579", 1946: "Q83286" }],
+  ["Brač", 913, { 1919: "Q191077", 1941: null, 1945: "Q191077" }],
+  ["Suðuroy", 962, { 1939: "Q35", 1942: "Q8680", 1945: "Q35" }],
+  ["Grand Turk", 1633, { 1972: "Q8680", 1973: "Q145", 2024: "Q145" }],
+  ["Mayaguana", 779, { 1972: "Q8680", 1973: "Q778" }],
+])("dates the owners of %s", (_, island, owners) => {
+  for (const [year, owner] of Object.entries(owners))
+    expect(ownersOf(island, +year), year).toEqual(owner ? [owner] : []);
+});
+it("paints no island from two groups in one year", () => {
+  for (let year = 1800; year <= 2024; year++) {
+    const ids = built.groups
+      .flatMap((g) => g.spans)
+      .filter((s) => s.from <= year && year <= s.to)
+      .flatMap((s) => [...new Set(s.islands.map((id) => parseInt(id)))]);
+    expect(new Set(ids).size, String(year)).toBe(ids.length);
   }
 });
 

@@ -48,7 +48,7 @@ About 60 views: Korea in 13 years, including one other theory for Nangnang, Gogu
 ## What stays
 
 - **Wider blanks.** Ground over 12 km wide between countries, over 20 km wide by the sea, and land that the source leaves open. Examples: north of Crimea (2014–2024), the north-east of Estonia (1992–1995), the shore of Livonia (1400). They need evidence for each place.
-- **Islands from 1914 on.** About 550 islands (27,800 km²) that the source leaves out are grey, such as the Cyclades, Dalmatia and the Aleutians. The approved island groups end in 1913.
+- **Islands from 1914 on.** About 550 islands (27,800 km²) that the source leaves out are grey, such as the Cyclades, Dalmatia and the Aleutians. The approved island groups end in 1913. Task 9-13 adds groups for them ([record](islands-1914.md)).
 - **Straight and overlapping borders of the source** stay as drawn, such as France and Bourbon in 1540–1563.
 - **Short occupations.** Where the source draws an occupied strip on one side of a strait, a sliver on the other side can take the occupier's colour, such as 23–34 km² on the Dilek peninsula in 1942–44.
 

@@ -1,18 +1,59 @@
 // Resolve each reviewed archipelago to the polity that paints its reference
 // point. Usage: node scripts/build-island-groups.ts
+// The full run takes over ten minutes. To change groups of a few years only,
+// run --part START END for ranges that together cover every changed group,
+// in parallel, then --join. Groups outside the ranges keep their stored spans.
 import { strict as assert } from "node:assert";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import clip, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { detailedLand } from "./build-land.ts";
 import { displayStates, draw, useStep } from "./boundaries/states.ts";
 import { area, bounds, overlaps } from "./remaining/measure.ts";
 import { pieceKey } from "../src/data/island-groups.ts";
-import { inRing, type Group, type Span } from "./island-groups.ts";
+import {
+  inRing,
+  joinGroupParts,
+  type Group,
+  type GroupPart,
+  type Span,
+} from "./island-groups.ts";
 
-useStep("fit");
+const PARTS = "coverage/island-groups";
+const FILE = "src/data/island-groups.json";
+const args = process.argv.slice(2);
 const { coast, groups } = JSON.parse(
   readFileSync("data-src/island-groups.json", "utf8"),
 ) as { coast: string; groups: Group[] };
+function save(data: Omit<GroupPart, "from" | "to">) {
+  const result = {
+    coast,
+    groups: groups.map(
+      ({ id, name_ko, sources, confidence, reviewed, note_ko }) => ({
+        id,
+        name_ko,
+        sources,
+        confidence,
+        reviewed,
+        note_ko,
+        spans: data.spans[id] ?? [],
+      }),
+    ),
+    rings: data.rings,
+  };
+  writeFileSync(FILE, JSON.stringify(result) + "\n");
+  console.log(Object.keys(data.rings).length + " outlines");
+}
+if (args[0] === "--join") {
+  const parts = readdirSync(PARTS).map(
+    (name) => JSON.parse(readFileSync(`${PARTS}/${name}`, "utf8")) as GroupPart,
+  );
+  save(joinGroupParts(groups, JSON.parse(readFileSync(FILE, "utf8")), parts));
+  process.exit();
+}
+const range =
+  args[0] === "--part" ? args.slice(1, 3).map(Number) : [-Infinity, Infinity];
+assert(range[0] <= range[1]);
+useStep("fit");
 const land = (await detailedLand()).features.flatMap(({ geometry: g }) =>
   g.type === "Polygon" ? [g.coordinates] : g.coordinates,
 ) as MultiPolygon;
@@ -114,7 +155,11 @@ function replaceable(
 const spans = new Map<string, Span[]>(groups.map((g) => [g.id, []]));
 // Overlays and agreements can start inside an epoch.
 const years = groups.flatMap((g) => [g.start, g.end]);
-for (const e of displayStates(Math.min(...years), Math.max(...years), groups)) {
+for (const e of displayStates(
+  Math.max(range[0], Math.min(...years)),
+  Math.min(range[1], Math.max(...years)),
+  groups,
+)) {
   const year = e.start;
   if (!groups.some((g) => g.start <= e.end && g.end >= year)) continue;
   const shown = draw(e, "fit");
@@ -201,20 +246,13 @@ for (const e of displayStates(Math.min(...years), Math.max(...years), groups)) {
       console.log(g.id, from, owner.name, islands.length);
   }
 }
-const result = {
-  coast,
-  groups: groups.map(
-    ({ id, name_ko, sources, confidence, reviewed, note_ko }) => ({
-      id,
-      name_ko,
-      sources,
-      confidence,
-      reviewed,
-      note_ko,
-      spans: spans.get(id)!,
-    }),
-  ),
-  rings: outlines,
-};
-writeFileSync("src/data/island-groups.json", JSON.stringify(result) + "\n");
-console.log(rings.size + " outlines", Math.round(total) + " km²");
+console.log(Math.round(total) + " km²");
+const made = { spans: Object.fromEntries(spans), rings: outlines };
+if (args[0] === "--part") {
+  mkdirSync(PARTS, { recursive: true });
+  const [from, to] = range;
+  writeFileSync(
+    `${PARTS}/${from}-${to}.json`,
+    JSON.stringify({ from, to, ...made }),
+  );
+} else save(made);

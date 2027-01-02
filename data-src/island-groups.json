@@ -596,6 +596,863 @@
         2370, 2371, 2372, 3425, 3426, 3427, 3428, 3429, 3431, 3525, 3526, 3594,
         3947, 3948, 6757, 6829
       ]
+    },
+    {
+      "id": "korea-southwest-1914",
+      "name_ko": "서해·남해 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [127.0, 37.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0001792",
+        "https://encykorea.aks.ac.kr/Article/E0035186",
+        "https://encykorea.aks.ac.kr/Article/E0048682",
+        "https://encykorea.aks.ac.kr/Article/E0001882",
+        "https://encykorea.aks.ac.kr/Article/E0037680",
+        "https://encykorea.aks.ac.kr/Article/E0038908",
+        "https://encykorea.aks.ac.kr/Article/E0051430",
+        "https://encykorea.aks.ac.kr/Article/E0033161",
+        "https://encykorea.aks.ac.kr/Article/E0028285"
+      ],
+      "members": [
+        679, 1064, 1362, 1363, 1364, 1979, 1980, 1981, 2632, 2633, 2634, 2635,
+        2637, 2638, 2639, 2643, 2644, 2645, 2646, 2650, 2959, 2960, 2962, 2964,
+        2965, 2968, 2969, 2970, 2977, 2979, 2982, 3384, 3388, 5662, 5668, 5684,
+        5701, 5706, 5716, 5719, 5720, 5725, 5731, 5752, 5753, 5788, 5857, 5862,
+        5864, 5871
+      ]
+    },
+    {
+      "id": "korea-southwest-1914-1947",
+      "name_ko": "서해·남해 섬",
+      "start": 1914,
+      "end": 1947,
+      "follow": [127.0, 37.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0001792",
+        "https://encykorea.aks.ac.kr/Article/E0035186",
+        "https://encykorea.aks.ac.kr/Article/E0048682",
+        "https://encykorea.aks.ac.kr/Article/E0001882",
+        "https://encykorea.aks.ac.kr/Article/E0037680",
+        "https://encykorea.aks.ac.kr/Article/E0038908",
+        "https://encykorea.aks.ac.kr/Article/E0051430",
+        "https://encykorea.aks.ac.kr/Article/E0033161",
+        "https://encykorea.aks.ac.kr/Article/E0028285"
+      ],
+      "members": [2631, 5695, 5744]
+    },
+    {
+      "id": "korea-north-1914",
+      "name_ko": "평안도·황해도·함경도 앞 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [125.7, 39.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0032957",
+        "https://encykorea.aks.ac.kr/Article/E0000077",
+        "https://encykorea.aks.ac.kr/Article/E0056133",
+        "https://encykorea.aks.ac.kr/Article/E0056965",
+        "https://encykorea.aks.ac.kr/Article/E0038909",
+        "https://encykorea.aks.ac.kr/Article/E0017404"
+      ],
+      "note_ko": "광복 뒤 38도선 북쪽의 섬은 소련군정을 거쳐 북한에 속했어요. 6·25 전쟁 중에 국군과 유엔군이 잠시 차지한 섬은 따로 나타내지 않았어요.",
+      "members": [2662, 2663, 2995]
+    },
+    {
+      "id": "korea-north-1932-1935",
+      "name_ko": "평안도·황해도·함경도 앞 섬",
+      "start": 1932,
+      "end": 1935,
+      "follow": [125.7, 39.3],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0032957",
+        "https://encykorea.aks.ac.kr/Article/E0000077",
+        "https://encykorea.aks.ac.kr/Article/E0056133",
+        "https://encykorea.aks.ac.kr/Article/E0056965",
+        "https://encykorea.aks.ac.kr/Article/E0038909",
+        "https://encykorea.aks.ac.kr/Article/E0017404"
+      ],
+      "note_ko": "광복 뒤 38도선 북쪽의 섬은 소련군정을 거쳐 북한에 속했어요. 6·25 전쟁 중에 국군과 유엔군이 잠시 차지한 섬은 따로 나타내지 않았어요.",
+      "members": [1985, 3212]
+    },
+    {
+      "id": "changnindo-1914",
+      "name_ko": "평안도·황해도·함경도 앞 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [125.36, 37.95],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://encykorea.aks.ac.kr/Article/E0038909"],
+      "note_ko": "창린도는 38도선 남쪽에 있어 광복 뒤 남한에 속했어요. 1953년 정전 협정 뒤로는 북한 땅이에요.",
+      "members": [2648]
+    },
+    {
+      "id": "seto-1914",
+      "name_ko": "세토내해 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [133.9, 34.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.city.kure.lg.jp/uploaded/life/56599_145319_misc.pdf",
+        "https://www.mlit.go.jp/tagengo-db/R2-01864.html",
+        "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
+      ],
+      "members": [
+        1316, 1977, 2958, 2963, 2966, 2971, 2974, 3383, 5621, 5625, 5641, 5654,
+        5657, 5658, 5663, 5675, 5690, 5692, 5726
+      ]
+    },
+    {
+      "id": "izu-1914",
+      "name_ko": "이즈 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [138.4, 35.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/02_izusyotonituite",
+        "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
+      ],
+      "members": [347, 1978, 2629, 3382, 3385, 5664]
+    },
+    {
+      "id": "oki-1914",
+      "name_ko": "오키 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [133.28, 36.25],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.hi.u-tokyo.ac.jp/publication/kiyo/23/kiyo0023-06.pdf",
+        "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
+      ],
+      "members": [158, 1446, 1982]
+    },
+    {
+      "id": "goto-1914",
+      "name_ko": "고토 열도·히라도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [130.6, 32.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.mlit.go.jp/tagengo-db/common/001781510.pdf",
+        "https://www8.cao.go.jp/ocean/kokkyouritou/ritou_kankou/area/area_10.html",
+        "https://www.mlit.go.jp/tagengo-db/common/001553843.pdf",
+        "https://history.state.gov/milestones/1945-1952/japan-reconstruction"
+      ],
+      "members": [
+        1056, 1057, 1377, 2953, 2954, 2955, 2956, 5575, 5581, 5587, 5599, 5601,
+        5608
+      ]
+    },
+    {
+      "id": "amami-1914",
+      "name_ko": "아마미 군도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [129.35, 28.35],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/gaikyou/documents/01.pdf",
+        "https://www.pref.kagoshima.jp/aq01/chiiki/oshima/chiiki/zeniki/hukki60shunen.html"
+      ],
+      "note_ko": "제2차 세계 대전 뒤 미국이 다스리다가 1953년 12월 25일 일본에 돌려주었어요.",
+      "members": [342, 343, 1049, 2609, 5480, 5481]
+    },
+    {
+      "id": "kuril-south-1914",
+      "name_ko": "쿠릴 열도 남부",
+      "start": 1914,
+      "end": 2024,
+      "follow": [147.8, 45.1],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Shimoda",
+        "https://www.cas.go.jp/jp/ryodo_eg/taiou/hoppou/hoppou01-02.html"
+      ],
+      "note_ko": "1945년 소련군이 차지한 뒤 지금은 러시아가 다스려요. 일본은 남쪽 네 섬을 돌려 달라고 요구하고 있어요.",
+      "members": [350, 3619, 3620, 3621]
+    },
+    {
+      "id": "kuril-north-1914",
+      "name_ko": "쿠릴 열도 중북부",
+      "start": 1914,
+      "end": 2024,
+      "follow": [147.8, 45.1],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Saint_Petersburg_(1875)",
+        "https://en.wikipedia.org/wiki/Invasion_of_the_Kuril_Islands"
+      ],
+      "note_ko": "1945년 소련군이 차지했고, 지금은 러시아 땅이에요.",
+      "members": [352, 353, 354, 355, 1074, 1076, 1988, 3389, 3555]
+    },
+    {
+      "id": "zhoushan-1914",
+      "name_ko": "저우산 군도",
+      "start": 1914,
+      "end": 1938,
+      "follow": [106.5, 29.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zhoushan",
+        "https://paperspast.natlib.govt.nz/newspapers/NZH19390801.2.89",
+        "https://jacar.go.jp/english/glossary_en/term/0100-0040-0080-0020-0010-0030-0020.html"
+      ],
+      "members": [154, 155, 345, 2941, 2944, 5518, 5523, 5526, 5530, 5532]
+    },
+    {
+      "id": "zhoushan-1939",
+      "name_ko": "저우산 군도",
+      "start": 1939,
+      "end": 1945,
+      "follow": [121, 29],
+      "owners": ["Q188712"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zhoushan",
+        "https://paperspast.natlib.govt.nz/newspapers/NZH19390801.2.89",
+        "https://jacar.go.jp/english/glossary_en/term/0100-0040-0080-0020-0010-0030-0020.html"
+      ],
+      "note_ko": "1939년 6월 일본군이 저우산섬에 상륙해 1945년까지 점령했어요.",
+      "members": [154, 155, 345, 2941, 2944, 5518, 5523, 5526, 5530, 5532]
+    },
+    {
+      "id": "zhoushan-1946",
+      "name_ko": "저우산 군도",
+      "start": 1946,
+      "end": 2024,
+      "follow": [106.5, 29.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zhoushan",
+        "https://jacar.go.jp/english/glossary_en/term/0100-0040-0080-0020-0010-0030-0020.html",
+        "https://en.wikipedia.org/wiki/Dinghai,_Zhoushan"
+      ],
+      "note_ko": "1945년 중화민국이 되찾았고, 1950년 5월 중화인민공화국이 차지했어요.",
+      "members": [154, 155, 345, 2941, 2944, 5518, 5523, 5526, 5530, 5532]
+    },
+    {
+      "id": "shengsi-1914",
+      "name_ko": "저우산 군도",
+      "start": 1914,
+      "end": 1937,
+      "follow": [106.5, 29.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
+      "members": [2946, 5543]
+    },
+    {
+      "id": "shengsi-1946",
+      "name_ko": "저우산 군도",
+      "start": 1946,
+      "end": 2024,
+      "follow": [106.5, 29.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Zhoushan"],
+      "members": [2946, 5543]
+    },
+    {
+      "id": "penghu-1914",
+      "name_ko": "펑후 제도와 타이완 부속 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [120.9, 23.8],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki",
+        "https://en.wikipedia.org/wiki/Penghu"
+      ],
+      "members": [1961, 2592, 3545, 3546, 3547, 5070, 5103, 5106, 5121]
+    },
+    {
+      "id": "philippines-1914",
+      "name_ko": "필리핀 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [121.0, 15.5],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://avalon.law.yale.edu/19th_century/sp1898.asp",
+        "https://en.wikipedia.org/wiki/History_of_the_Philippines_(1565%E2%80%931898)",
+        "https://www.nationalww2museum.org/war/articles/july-4-1946-philippines-independence",
+        "https://en.wikipedia.org/wiki/Japanese_occupation_of_the_Philippines"
+      ],
+      "note_ko": "1898년부터 미국이 다스렸고, 1942년부터 1945년까지 일본이 점령했어요. 1946년 7월 4일 독립했어요.",
+      "members": [
+        142, 143, 427, 428, 429, 523, 524, 595, 601, 602, 660, 662, 1218, 1226,
+        1426, 2201, 2327, 2577, 2578, 2805, 2806, 2807, 2816, 3202, 3476, 3477,
+        3478, 3479, 3616, 4517, 4627, 4633, 4649, 4652, 4659, 4660, 4661, 4665,
+        4666, 4667, 4673, 4675, 4677, 4687, 4701, 4705, 4707, 4709, 4722, 4723,
+        4726, 4728, 4733, 4735, 4739, 4751, 4754, 4755, 4758, 4764, 4774, 4776,
+        4810, 4861
+      ]
+    },
+    {
+      "id": "ionian-1914",
+      "name_ko": "이오니아 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [20.55, 38.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/United_States_of_the_Ionian_Islands",
+        "https://en.wikipedia.org/wiki/Treaty_of_London_(1864)",
+        "https://www.dcstamps.com/ionian-islands-italian-occupation-in-ww2-1941-1943/",
+        "https://en.wikipedia.org/wiki/Axis_occupation_of_Greece"
+      ],
+      "note_ko": "제2차 세계 대전 때 1941년부터 이탈리아가, 1943년 9월부터 독일이 점령했어요.",
+      "members": [901, 1812, 2991]
+    },
+    {
+      "id": "antikythera-1914",
+      "name_ko": "이오니아 제도",
+      "start": 1914,
+      "end": 1940,
+      "follow": [23.8, 38.1],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Antikythera"],
+      "members": [1789]
+    },
+    {
+      "id": "antikythera-1945",
+      "name_ko": "이오니아 제도",
+      "start": 1945,
+      "end": 2024,
+      "follow": [23.8, 38.1],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Antikythera"],
+      "members": [1789]
+    },
+    {
+      "id": "cyclades-1914",
+      "name_ko": "키클라데스 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [25.5, 37.05],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
+      "note_ko": "제2차 세계 대전 때 1941년 5월부터 이탈리아가, 1943년 가을부터 독일이 점령했어요.",
+      "members": [
+        885, 887, 889, 1790, 1791, 1792, 1794, 1796, 1797, 1798, 1800, 1801,
+        2988, 3282, 3284, 3286, 3288, 3289, 3290, 5876, 5888
+      ]
+    },
+    {
+      "id": "milos-1914",
+      "name_ko": "키클라데스 제도",
+      "start": 1914,
+      "end": 1940,
+      "follow": [25.5, 37.05],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/History_of_the_Cyclades"],
+      "members": [883]
+    },
+    {
+      "id": "milos-1941",
+      "name_ko": "키클라데스 제도",
+      "start": 1941,
+      "end": 1944,
+      "follow": [25.2, 39.9],
+      "owners": ["Q7318"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Cyclades",
+        "https://en.wikipedia.org/wiki/Milos_executions"
+      ],
+      "note_ko": "밀로스섬은 이웃 섬과 달리 1941년 5월부터 독일이 점령했어요.",
+      "members": [883]
+    },
+    {
+      "id": "milos-1945",
+      "name_ko": "키클라데스 제도",
+      "start": 1945,
+      "end": 2024,
+      "follow": [25.5, 37.05],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Cyclades",
+        "https://en.wikipedia.org/wiki/Milos_executions"
+      ],
+      "members": [883]
+    },
+    {
+      "id": "dodecanese-1914",
+      "name_ko": "도데카니사 제도",
+      "start": 1914,
+      "end": 1944,
+      "follow": [28, 36.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago",
+        "https://en.wikipedia.org/wiki/Dodecanese",
+        "https://en.wikipedia.org/wiki/Dodecanese_campaign"
+      ],
+      "members": [
+        271, 272, 607, 879, 882, 2984, 2985, 2987, 3283, 3287, 5776, 5855
+      ]
+    },
+    {
+      "id": "dodecanese-1945",
+      "name_ko": "도데카니사 제도",
+      "start": 1945,
+      "end": 1946,
+      "follow": [33, 35],
+      "owners": ["Q8680"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago",
+        "https://en.wikipedia.org/wiki/Dodecanese",
+        "https://foundation.parliament.gr/en/node/395"
+      ],
+      "note_ko": "1945년부터 1947년 3월까지 영국군이 다스렸어요.",
+      "members": [
+        271, 272, 607, 879, 882, 2984, 2985, 2987, 3283, 3287, 5776, 5855
+      ]
+    },
+    {
+      "id": "dodecanese-1947",
+      "name_ko": "도데카니사 제도",
+      "start": 1947,
+      "end": 2024,
+      "follow": [28, 36.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vilayet_of_the_Archipelago",
+        "https://en.wikipedia.org/wiki/Dodecanese",
+        "https://foundation.parliament.gr/en/node/395"
+      ],
+      "note_ko": "1947년 3월 31일 영국군에게서 그리스가 넘겨받았어요.",
+      "members": [
+        271, 272, 607, 879, 882, 2984, 2985, 2987, 3283, 3287, 5776, 5855
+      ]
+    },
+    {
+      "id": "dalmatia-1914",
+      "name_ko": "달마티아 섬",
+      "start": 1914,
+      "end": 1918,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces"
+      ],
+      "members": [
+        278, 279, 911, 912, 913, 914, 1818, 1821, 3010, 3012, 5987, 5993, 6002,
+        6009
+      ]
+    },
+    {
+      "id": "dalmatia-1919",
+      "name_ko": "달마티아 섬",
+      "start": 1919,
+      "end": 1940,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/London_Pact"
+      ],
+      "members": [279, 913, 5993]
+    },
+    {
+      "id": "dalmatia-1921",
+      "name_ko": "달마티아 섬",
+      "start": 1921,
+      "end": 1940,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/London_Pact",
+        "https://en.wikipedia.org/wiki/Treaty_of_Rapallo_(1920)"
+      ],
+      "members": [278, 911, 912, 914, 1821, 3010, 3012, 5987, 6002, 6009]
+    },
+    {
+      "id": "lastovo-1921",
+      "name_ko": "달마티아 섬",
+      "start": 1921,
+      "end": 1943,
+      "follow": [12.1, 43.0],
+      "owners": ["Q172579"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/Treaty_of_Rapallo_(1920)",
+        "https://en.wikipedia.org/wiki/Treaties_of_Rome_(1941)"
+      ],
+      "note_ko": "1920년 라팔로 조약으로 이탈리아 땅이 되었어요.",
+      "members": [1818]
+    },
+    {
+      "id": "dalmatia-1941",
+      "name_ko": "달마티아 섬",
+      "start": 1941,
+      "end": 1943,
+      "follow": [12.1, 43.0],
+      "owners": ["Q172579"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/Treaties_of_Rome_(1941)",
+        "https://en.wikipedia.org/wiki/Governorate_of_Dalmatia"
+      ],
+      "note_ko": "1941년 이탈리아가 유고슬라비아를 공격한 뒤 파그섬, 브라치섬, 흐바르섬을 뺀 섬들을 차지했어요.",
+      "members": [
+        278, 279, 914, 1821, 3010, 3012, 5987, 5993, 6002, 6007, 6009, 6018
+      ]
+    },
+    {
+      "id": "dalmatia-1945",
+      "name_ko": "달마티아 섬",
+      "start": 1945,
+      "end": 2024,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/Treaty_of_Peace_with_Italy,_1947",
+        "https://history.state.gov/countries/croatia"
+      ],
+      "members": [
+        278, 279, 911, 912, 913, 914, 1818, 1821, 3010, 3012, 5987, 5993, 6002,
+        6009
+      ]
+    },
+    {
+      "id": "dalmatia-1996-2024",
+      "name_ko": "달마티아 섬",
+      "start": 1996,
+      "end": 2024,
+      "follow": [16.6, 43.7],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingdom_of_Dalmatia",
+        "https://en.wikipedia.org/wiki/Illyrian_Provinces",
+        "https://en.wikipedia.org/wiki/Treaty_of_Peace_with_Italy,_1947",
+        "https://history.state.gov/countries/croatia"
+      ],
+      "members": [5981]
+    },
+    {
+      "id": "norway-1914",
+      "name_ko": "노르웨이 연안 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [8.5, 61.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
+        "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden",
+        "https://snl.no/Norge_under_andre_verdenskrig"
+      ],
+      "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
+      "members": [
+        967, 968, 2030, 2031, 2685, 2686, 2691, 2692, 2733, 3081, 3091, 3100,
+        3130, 3329, 3336, 3340, 5846, 6115, 6124, 6346, 6356, 6372, 6380, 6388,
+        6393, 6401, 6440, 6442, 6461, 6518, 6593, 6646, 6658, 6659, 6662, 6664,
+        6666, 6680, 6688, 6692, 6693, 6694, 6699, 6700, 6705
+      ]
+    },
+    {
+      "id": "norway-1914-1935",
+      "name_ko": "노르웨이 연안 섬",
+      "start": 1914,
+      "end": 1935,
+      "follow": [8.5, 61.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
+        "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden",
+        "https://snl.no/Norge_under_andre_verdenskrig"
+      ],
+      "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
+      "members": [1909]
+    },
+    {
+      "id": "norway-1945-2024",
+      "name_ko": "노르웨이 연안 섬",
+      "start": 1945,
+      "end": 2024,
+      "follow": [8.5, 61.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
+        "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden",
+        "https://snl.no/Norge_under_andre_verdenskrig"
+      ],
+      "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
+      "members": [1909]
+    },
+    {
+      "id": "norway-1940-1944",
+      "name_ko": "노르웨이 연안 섬",
+      "start": 1940,
+      "end": 1944,
+      "follow": [8.5, 61.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
+        "https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden",
+        "https://snl.no/Norge_under_andre_verdenskrig"
+      ],
+      "note_ko": "1940년부터 1945년까지 독일이 점령했어요.",
+      "members": [981, 3342, 6709]
+    },
+    {
+      "id": "faroe-1914",
+      "name_ko": "페로 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-7.0, 62.15],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Treaty_of_Kiel",
+        "https://en.wikipedia.org/wiki/British_occupation_of_the_Faroe_Islands"
+      ],
+      "note_ko": "제2차 세계 대전 때 덴마크가 독일에 점령되자 1940년 4월부터 1945년까지 영국군이 지켰어요.",
+      "members": [962, 2693, 2694, 2697, 2699, 3331]
+    },
+    {
+      "id": "aland-1914",
+      "name_ko": "올란드 제도와 핀란드 남서쪽 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [24.5, 62.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_%C3%85land",
+        "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
+      ],
+      "members": [
+        956, 1884, 1885, 1888, 1889, 2008, 2009, 2016, 2018, 2023, 2024, 3086,
+        3090, 3394, 3395, 3396, 3610, 6276, 6305, 6307, 6323, 6344
+      ]
+    },
+    {
+      "id": "aland-1917-1917",
+      "name_ko": "올란드 제도와 핀란드 남서쪽 섬",
+      "start": 1917,
+      "end": 1917,
+      "follow": [24.5, 62.0],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_%C3%85land",
+        "https://en.wikipedia.org/wiki/Treaty_of_Fredrikshamn"
+      ],
+      "members": [3327, 3713]
+    },
+    {
+      "id": "hebrides-1914",
+      "name_ko": "헤브리디스 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-4.0, 56.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Outer_Hebrides"],
+      "members": [1856, 1864, 1868, 3316, 3317, 3318, 3319]
+    },
+    {
+      "id": "northern-isles-1914",
+      "name_ko": "오크니·셰틀랜드 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-4.0, 56.9],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Shetland",
+        "https://en.wikipedia.org/wiki/Orkney"
+      ],
+      "members": [1874, 1877, 2688, 2690, 3321]
+    },
+    {
+      "id": "azores-madeira-1914",
+      "name_ko": "아조레스·마데이라 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-25.4, 37.79],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Districts_of_Portugal",
+        "https://en.wikipedia.org/wiki/Captaincy_General_of_the_Azores",
+        "https://en.wikipedia.org/wiki/History_of_Madeira"
+      ],
+      "members": [275, 886, 904, 1786, 1814]
+    },
+    {
+      "id": "cape-verde-1914",
+      "name_ko": "카보베르데",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-23.62, 15.08],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Portuguese_Cape_Verde",
+        "https://history.state.gov/countries/cape-verde"
+      ],
+      "note_ko": "1975년 7월 포르투갈에서 독립했어요.",
+      "members": [270, 3978, 3980]
+    },
+    {
+      "id": "bahamas-1914",
+      "name_ko": "바하마 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-78.0, 24.6],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Bahamas",
+        "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands",
+        "https://history.state.gov/countries/bahamas"
+      ],
+      "note_ko": "영국 식민지였다가 1973년 7월 독립했어요.",
+      "members": [
+        223, 779, 780, 788, 1637, 1645, 1646, 1649, 1654, 1655, 2857, 2863,
+        2882, 2904, 2914, 2915, 3204, 3207, 3239, 5445
+      ]
+    },
+    {
+      "id": "turks-caicos-1914",
+      "name_ko": "터크스 케이커스 제도",
+      "start": 1914,
+      "end": 1972,
+      "follow": [-78.0, 24.6],
+      "owners": ["Q8680"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Bahamas",
+        "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands",
+        "https://globaledge.msu.edu/countries/turks-and-caicos-islands/history"
+      ],
+      "members": [146, 669, 1436, 1633, 2845, 3206]
+    },
+    {
+      "id": "turks-caicos-1973",
+      "name_ko": "터크스 케이커스 제도",
+      "start": 1973,
+      "end": 2024,
+      "follow": [-1, 52],
+      "owners": ["Q145"],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_Bahamas",
+        "https://en.wikipedia.org/wiki/History_of_the_Turks_and_Caicos_Islands",
+        "https://globaledge.msu.edu/countries/turks-and-caicos-islands/history"
+      ],
+      "note_ko": "바하마가 독립한 뒤에도 영국 영토로 남았어요.",
+      "members": [146, 669, 1436, 1633, 2845, 3206]
+    },
+    {
+      "id": "alaska-1914",
+      "name_ko": "알래스카 부속 섬",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-153.5, 57.4],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://avalon.law.yale.edu/19th_century/treatywi.asp"],
+      "members": [
+        167, 172, 177, 182, 285, 286, 356, 359, 360, 704, 707, 708, 709, 710,
+        731, 923, 924, 925, 926, 927, 928, 929, 1081, 1086, 1087, 1094, 1491,
+        1492, 1497, 1498, 1708, 1710, 1711, 1712, 1713, 1715, 1716, 1717, 1721,
+        1722, 1827, 1828, 1829, 1830, 1831, 1832, 1833, 1834, 1851, 1989, 1990,
+        1991, 1993, 1994, 3056, 3057, 3067, 3076, 3078, 3087, 3092, 3095, 3104,
+        3115, 3120, 3217, 3302, 3303, 3312, 3390, 3391, 3700, 3701, 6068, 6070,
+        6071, 6077, 6078, 6084, 6088, 6237, 6744
+      ]
+    },
+    {
+      "id": "galapagos-1914",
+      "name_ko": "갈라파고스 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [-78.6, -1.2],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": ["https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"],
+      "members": [121, 129, 130, 646, 6731]
+    },
+    {
+      "id": "fiji-1914",
+      "name_ko": "피지 제도",
+      "start": 1914,
+      "end": 2024,
+      "follow": [178.0, -17.8],
+      "confidence": 1,
+      "reviewed": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Colony_of_Fiji",
+        "https://history.state.gov/countries/fiji"
+      ],
+      "note_ko": "영국 식민지였다가 1970년 10월 독립했어요.",
+      "members": [
+        509, 510, 1296, 1297, 1298, 1368, 2066, 2272, 2273, 2274, 2275, 2276,
+        2277, 2278, 2285, 2288, 2289, 2290, 2291, 2366, 2369, 2370, 2371, 2372,
+        3425, 3426, 3427, 3428, 3429, 3431, 3525, 3526, 3947, 3948
+      ]
     }
   ]
 }
